@@ -1,0 +1,1211 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">RECEIPT IN (WAGON MOVEMENT)
+                </h3>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+            <div class="collapse-icon accordion-icon-rotate">
+
+                <div id="headingCollapse1" class="card-header primary" (click)="toggleCollapse('collapse1')"
+                    aria-expanded="false" aria-controls="collapse1">
+                    <a class="card-title collapsed">
+                        <i class="fa fa-long-arrow-right"></i>
+                        Gate In
+                    </a><i [ngClass]="getCollapseIconClass('collapse1')" style="margin-right: 20px;"></i>
+                </div>
+                <div id="collapse1" role="tabpanel" [class.show]="activeCollapse === 'collapse1'" aria-labelledby="headingCollapse1"
+                    class="card collapse" aria-expanded="false">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <form id="msform">
+                                        <!-- fieldsets -->
+                                        <fieldset>
+                                            <div class="row mb-1">
+                                                <div class="col-md-12">
+                                                    <div class="ag-theme-alpine">
+                                                        <ag-grid-angular #agGridGateIn class="ag-theme-alpine" [columnDefs]="columnDefsGateIn" [defaultColDef]="defaultColDefGateIn" (gridReady)="BindDataGateIn($event)" [pagination]="true" [paginationPageSize]="20" (selectionChanged)="onSelectionChangedGateIn($event)" [frameworkComponents]="frameworkComponentsGateIn"
+                                                            rowSelection="multiple" [components]="componentsGateIn">
+                                                        </ag-grid-angular>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <form [formGroup]="DepFormGateIn">
+
+                                                <div class="form-card bg-blue bg-lighten-5 pb-1" *ngIf="isTableGateIn && IsPerAdd == '1'">
+                                                    <h2 class="fs-title text-center"></h2>
+                                                    <div class="row">
+
+                                                        <div class="col-md-4">
+                                                            <div class="form-group">
+                                                                <label for="NState">Mode Of Transport /<br>
+                                                                    <span class="telugu-text f-10">రవాణా విధానం</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Select Mode Of Transport"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                                <ng-select formControlName="MOTransport" [ngClass]="{ 'is-invalid': isSubmitGateIn &&  depGateIn.MOTransport.errors }" placeholder="Select Mode Of Transport">
+                                                                    <!-- <ng-option  value="">
+                                                                        Select Mode Of Transport
+                                                                    </ng-option> -->
+                                                                    <ng-option *ngFor="let dist of transportsGateIn" [value]="dist.id">
+                                                                        {{dist.transport}}
+                                                                    </ng-option>
+                                                                </ng-select>
+
+                                                                <div *ngIf="isSubmitGateIn && depGateIn.MOTransport.errors" class="invalid-feedback">
+                                                                    <div *ngIf="depGateIn.MOTransport.errors.required">Mode Of Transport is required</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <!-- <div class="col-md-4">
+                                                            <div class="form-group">
+                                                                <label for="NState">In Truck Type <span class="text-danger">*</span></label>
+                                                                <ng-select formControlName="TruckType" [ngClass]="{ 'is-invalid': isSubmit &&  dep.TruckType.errors }"
+                                                                    placeholder="Select Mode Of Transport">
+                                                                    <ng-option value="LOADED">LOADED</ng-option>
+                                                                    <ng-option value="EMPTY">EMPTY</ng-option>
+                                                                </ng-select>
+                                            
+                                                                <div *ngIf="isSubmit && dep.TruckType.errors" class="invalid-feedback">
+                                                                    <div *ngIf="dep.TruckType.errors.required">In Truck Type
+                                                                        is required</div>
+                                                                </div>
+                                                            </div>
+                                                        </div> -->
+                                                        <div class="col-md-4">
+                                                            <div class="form-group">
+                                                                <label for="employeeid">Vehicle No /<br>
+                                                                    <span class="telugu-text f-10">వాహన నంబర్</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Vehicle No"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                                <input type="text" alphaNumbers maxlength="15" class="form-control" placeholder="Vehicle No" oninput="this.value = this.value.toUpperCase();" formControlName="VehicleNo" [ngClass]="{ 'is-invalid': isSubmitGateIn &&  depGateIn.VehicleNo.errors }">
+                                                                <div *ngIf="isSubmitGateIn && depGateIn.VehicleNo.errors" class="invalid-feedback">
+                                                                    <div *ngIf="depGateIn.VehicleNo.errors.required">Vehicle No is required</div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+
+
+
+                                                        <div class="col-md-4">
+                                                            <div class="form-group">
+                                                                <label for="employeeid">Waybill No /<br>
+                                                                    <span class="telugu-text f-10">వేబిల్ నంబర్</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Waybill No"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                                <input type="text" alphaNumbers maxlength="15" class="form-control" placeholder="Waybill No" formControlName="WaybillNo" [ngClass]="{ 'is-invalid': isSubmitGateIn &&  depGateIn.WaybillNo.errors }">
+                                                                <div *ngIf="isSubmitGateIn && depGateIn.WaybillNo.errors" class="invalid-feedback">
+                                                                    <div *ngIf="depGateIn.WaybillNo.errors.required">Waybill No is required</div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+
+                                                        <div class="col-md-12">
+                                                            <div class="form-group">
+                                                                <label for="NState"> Gate In Time /<br>
+                                                                    <span class="telugu-text f-10">గేట్ ఇన్ టైమ్</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="  Gate In Time"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+
+
+                                                                <div class="row">
+                                                                    <div class="col-md-3"  style="height:120px;">
+                                                                        <ng-select formControlName="hours" [ngClass]="{ 'is-invalid': isSubmitGateIn &&  depGateIn.hours.errors }" placeholder="Hours">
+                                                                            <ng-option 
+                                                                            value="">
+                                                                            Hours
+                                                                        </ng-option>
+                                                                            <ng-option *ngFor="let dist of hourslistGateIn" value="{{dist.number}}">
+                                                                                {{dist.number}}
+                                                                            </ng-option>
+                                                                        </ng-select>
+        
+                                                                        <div *ngIf="isSubmitGateIn && depGateIn.hours.errors" class="invalid-feedback">
+                                                                            <div *ngIf="depGateIn.hours.errors.required">Hours is required</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-3" style="height:120px;">
+                                                                        <ng-select formControlName="minutes" [ngClass]="{ 'is-invalid': isSubmitGateIn &&  depGateIn.minutes.errors }" placeholder="Minutes">
+                                                                            <ng-option 
+                                                                            value="">
+                                                                            Minutes
+                                                                        </ng-option>
+                                                                        <ng-option 
+                                                                        value="0">
+                                                                        
+                                                                    </ng-option>
+                                                                            <ng-option *ngFor="let dist of minuteslistGateIn" value="{{dist.number}}">
+                                                                                {{dist.number}}
+                                                                            </ng-option>
+                                                                        </ng-select>
+        
+                                                                        <div *ngIf="isSubmitGateIn && depGateIn.minutes.errors" class="invalid-feedback">
+                                                                            <div *ngIf="depGateIn.minutes.errors.required">Minutes is required</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-3">
+                                                                        <ng-select formControlName="ampm" [ngClass]="{ 'is-invalid': isSubmitGateIn &&  depGateIn.ampm.errors }" placeholder="Select Day Type">
+                                                                            <ng-option 
+                                                                            value="">
+                                                                            Day Type
+                                                                        </ng-option>
+                                                                            <ng-option  value="AM">
+                                                                                AM
+                                                                             </ng-option>
+                                                                            <ng-option  value="PM">
+                                                                               PM
+                                                                            </ng-option>
+                                                                        </ng-select>
+        
+                                                                        <div *ngIf="isSubmitGateIn && depGateIn.ampm.errors" class="invalid-feedback">
+                                                                            <div *ngIf="depGateIn.ampm.errors.required">Day Type is required</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                               
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="row d-block text-center mb-2 mt-1">
+                                                        <button type="button" (click)="SaveGateInDetailsGateIn('save');" class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> SAVE</button>
+                                                        <button type="button" (click)="SaveGateInDetailsGateIn('next');" class="btn btn-success btn-min-width ml-1"><i class="fa fa-arrow-right"></i> NEXT</button>
+                                                    </div>
+
+                                                </div>
+
+
+                                            </form>
+                                        </fieldset>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="headingCollapse2" class="card-header primary" (click)="toggleCollapse('collapse2')"
+                    aria-expanded="false" aria-controls="collapse2">
+                    <a class="card-title collapsed">
+                        <i class="fa fa-long-arrow-right"></i>
+                        Weighment In
+                    </a><i [ngClass]="getCollapseIconClass('collapse2')" style="margin-right: 20px;"></i>
+                </div>
+                <div id="collapse2" role="tabpanel" [class.show]="activeCollapse === 'collapse2'" aria-labelledby="headingCollapse2"
+                    class="card collapse" aria-expanded="false">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <form id="msform">
+                                        <!-- fieldsets -->
+                                        <fieldset>
+                                            <form [formGroup]="DepFormWeighmentIn">
+
+
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="ag-theme-alpine">
+                                                            <ag-grid-angular #agGridWeighmentIn class="ag-theme-alpine"
+                                                                [columnDefs]="columnDefsWeighmentIn"
+                                                                [defaultColDef]="defaultColDefWeighmentIn"
+                                                                (gridReady)="BindDataWeighmentIn($event)" [pagination]="true"
+                                                                [paginationPageSize]="20"
+                                                                (selectionChanged)="onSelectionChangedWeighmentIn($event)"
+                                                                (cellClicked)="dataclickedWeighmentIn($event)"
+                                                                [frameworkComponents]="frameworkComponentsWeighmentIn"
+                                                                rowSelection="single" [components]="componentsWeighmentIn">
+                                                            </ag-grid-angular>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-card bg-blue bg-lighten-5 pb-1 px-1"
+                                                    *ngIf="isTableWeighmentIn && IsPerAdd == '1'">
+
+                                                    <div class="row justify-content-center mt-1">
+
+
+                                                        <div class="col-md-3" >
+                                                            <div class="form-group">
+                                                                <label for="BagWeight">Token ID/<br>
+                                                                    <span class="telugu-text f-10">టోకెన్ ID</span>
+                                                                    <span class="text-danger">*</span> <a
+                                                                        triggers="mouseenter:mouseleave"
+                                                                        popover="Select Per Bag/Item Weight(Kg's)"
+                                                                        placement="right">
+                                                                        <i class="fa fa-info-circle"></i>
+                                                                    </a></label><br />
+                                                                <label><b style="color: black;">{{tokenWeighmentIn}}</b></label>
+                                                                
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <div class="form-group ">
+                                                                <label for="VWeight">Weighbridge Gross Weight Of Truck(KG's) /<br>
+                                                                    <span class="telugu-text f-10">
+                                                                        వేబ్రిడ్జి బరువు</span><span
+                                                                        class="text-danger">*</span><a
+                                                                        triggers="mouseenter:mouseleave"
+                                                                        popover="Enter Weighbridge Weight(MT's)"
+                                                                        placement="right"><i
+                                                                            class="fa fa-info-circle"></i>
+                                                                    </a></label>
+                                                                    <div class="input-group">
+                                                                        <input type="text" readonly digitsOnly maxlength="10" class="form-control" placeholder="Weight" formControlName="wWeight" [ngClass]="{ 'is-invalid': isSubmitWeighmentIn &&  depWeighmentIn.wWeight.errors }">
+                                                                        <div class="input-group-append">
+                                                                            <span class="input-group-text bg-primary p-0">
+                                                                                <button *ngIf="isTableWeighmentIn" type="button" (click)="CapturewWeighmentIn();" class="btn btn-primary btn-min-width py-0"> Capture Weight</button>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                
+                                                                <div *ngIf="isSubmitWeighmentIn && depWeighmentIn.wWeight.errors" class="invalid-feedback">
+                                                                    <div *ngIf="depWeighmentIn.wWeight.errors.required">Weighbridge Weight is required</div>
+                                                                </div>
+                                                                <div *ngIf="wuWeighmentIn" class="text-muted">
+                                                                    <div>Weighbridge Weight(MT's) :<span class="text-muted font-weight-bold">{{depWeighmentIn.wWeight.value / 1000}}</span></div>
+                                                                </div>
+                                                                <div *ngIf="wuWeighmentIn" class="text-muted">
+                                                                    <div>Weight Updated On :<span class="text-muted font-weight-bold">{{wupdateWeighmentIn}}</span> </div>
+                                                                </div>
+                                                            </div>
+                                                            
+                                                        </div>
+
+                                                        <div class="col-md-4">
+                                                            <div class="form-group ">
+                                                                <label for="VWeight">Gross Weight(Secondary Weight)(MT's) /<br>
+                                                                    <span class="telugu-text f-10">స్థూల
+                                                                        బరువు</span><span class="text-danger">*</span>
+                                                                    <a triggers="mouseenter:mouseleave"
+                                                                        popover="Select Gross Weight(MT's)"
+                                                                        placement="right">
+                                                                        <i class="fa fa-info-circle"></i>
+                                                                    </a></label>
+                                                                <input type="text" digitsOnly maxlength="10"
+                                                                    class="form-control" placeholder="Weight" (input)="grosschangeWeighmentIn()"
+                                                                    formControlName="VWeight"
+                                                                    [ngClass]="{ 'is-invalid': isSubmitWeighmentIn &&  depWeighmentIn.VWeight.errors }">
+                                                                <div *ngIf="isSubmitWeighmentIn && depWeighmentIn.VWeight.errors"
+                                                                    class="invalid-feedback">
+                                                                    <div *ngIf="depWeighmentIn.VWeight.errors.required">Gross
+                                                                        Weight
+                                                                        is required</div>
+                                                                </div>
+                                                                <div *ngIf="depWeighmentIn.VWeight.value" class="text-muted">
+                                                                    <div>Gross Weight (KG's) :<span class="text-muted font-weight-bold">{{grasskgWeighmentIn}}</span></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-12 d-block text-center mb-2 mt-1">
+                                                            <button *ngIf="isTableWeighmentIn" type="button"
+                                                                (click)="SaveWeightDetailsWeighmentIn('save');"
+                                                                class="btn btn-primary btn-min-width ml-1"><i
+                                                                    class="fa fa-paper-plane"></i> SAVE</button>
+                                                            <button *ngIf="isTableWeighmentIn" type="button"
+                                                                (click)="SaveWeightDetailsWeighmentIn('next');"
+                                                                class="btn btn-success btn-min-width ml-1"><i
+                                                                    class="fa fa-arrow-right"></i> NEXT</button>
+                                                        </div>
+
+                                                        <!-- <div class=" text-center">
+                                                                <input type="button" name="next" (click)="SaveWeightDetails();" class="btn btn-primary next action-button"
+                                                value="Next" />
+                                                        </div> -->
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </fieldset>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="headingCollapse3" class="card-header primary" (click)="toggleCollapse('collapse3')"
+                    aria-expanded="false" aria-controls="collapse3">
+                    <a class="card-title collapsed">
+                        <i class="fa fa-long-arrow-right"></i>
+                        Weighment Out
+                    </a><i [ngClass]="getCollapseIconClass('collapse3')" style="margin-right: 20px;"></i>
+                </div>
+                <div id="collapse3" role="tabpanel" [class.show]="activeCollapse === 'collapse3'" aria-labelledby="headingCollapse3"
+                    class="card collapse" aria-expanded="false">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <form id="msform">
+                                        <!-- fieldsets -->
+                                        <fieldset>
+                                            <form [formGroup]="WehoutFormWeighmentOut">
+
+                                                <div class="row mb-1">
+                                                    <div class="col-md-12">
+                                                        <div class="ag-theme-alpine">
+                                                            <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsWeighmentOut" [defaultColDef]="defaultColDefWeighmentOut" (gridReady)="BindDataWeighmentOut($event)" [pagination]="true" [paginationPageSize]="20" (selectionChanged)="onSelectionChangedWeighmentOut($event)"  (cellClicked)="dataclickedWeighmentOut($event)" [frameworkComponents]="frameworkComponentsWeighmentOut"
+                                                                rowSelection="single" [components]="componentsWeighmentOut">
+                                                            </ag-grid-angular>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-card bg-blue bg-lighten-5 pb-1 px-1"
+                                                    *ngIf="isTableWeighmentOut && IsPerAdd == '1'">
+
+                                                    <div class="row mt-2">
+
+
+                                                        <div class="col-md-3" >
+                                                            <div class="form-group">
+                                                                <label for="BagWeight">Token ID/<br>
+                                                                    <span class="telugu-text f-10">టోకెన్ ID</span>
+                                                                    <span class="text-danger">*</span> <a
+                                                                        triggers="mouseenter:mouseleave"
+                                                                        popover="Select Per Bag/Item Weight(Kg's)"
+                                                                        placement="right">
+                                                                        <i class="fa fa-info-circle"></i>
+                                                                    </a></label><br />
+                                                                <label><b style="color: black;">{{tokenWeighmentOut}}</b></label>
+                                                                
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <div class="form-group ">
+                                                                <label for="VWeight">Weighbridge Weight(KG's) /<br>
+                                                                    <span class="telugu-text f-10">
+                                                                        వేబ్రిడ్జి బరువు</span><span
+                                                                        class="text-danger">*</span><a
+                                                                        triggers="mouseenter:mouseleave"
+                                                                        popover="Enter Weighbridge Weight(MT's)"
+                                                                        placement="right"><i
+                                                                            class="fa fa-info-circle"></i>
+                                                                    </a></label>
+                                                                    <div class="input-group">
+                                                                        <input type="text" digitsOnly readonly maxlength="10" class="form-control" placeholder="Weight" formControlName="wWeight" [ngClass]="{ 'is-invalid': isSubmitWeighmentOut &&  depWeighmentOut.wWeight.errors }">
+                                                                        <div class="input-group-append">
+                                                                            <span class="input-group-text bg-primary p-0">
+                                                                                <button *ngIf="isTableWeighmentOut" type="button" (click)="CapturewWeighmentOut('tare');" class="btn btn-primary btn-min-width py-0"> Capture Weight</button>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                
+                                                                <div *ngIf="isSubmitWeighmentOut && depWeighmentOut.wWeight.errors" class="invalid-feedback">
+                                                                    <div *ngIf="depWeighmentOut.wWeight.errors.required">Weighbridge Weight is required</div>
+                                                                </div>
+                                                                <div *ngIf="wuWeighmentOut" class="text-muted">
+                                                                    <div>Weighbridge Weight(MT's) :<span class="text-muted font-weight-bold">{{depWeighmentOut.wWeight.value / 1000}}</span></div>
+                                                                </div>
+                                                                <div *ngIf="wuWeighmentOut" class="text-muted">
+                                                                    <div>Weight Updated On :<span class="text-muted font-weight-bold">{{wupdateWeighmentOut}}</span> </div>
+                                                                </div>
+                                                            </div>
+                                                            
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <div class="form-group">
+                                                                <label for="TarWeight">Tare weight (Empty Truck)(MT's) /<br>
+                                                                    <span class="telugu-text f-10">ఖాళీ లారీ బరువు</span>
+                                                                    <span class="text-danger">*</span> <a
+                                                                        triggers="mouseenter:mouseleave"
+                                                                        popover="Enter Tare weight (Empty Truck)(MT's)"
+                                                                        placement="right">
+                                                                        <i class="fa fa-info-circle"></i>
+                                                                    </a></label>
+                                                                <input type="text" digitsOnly maxlength="6" class="form-control" placeholder="Tare Weight" formControlName="TarWeight" (input)="LoadnetweghtWeighmentOut($event);" [ngClass]="{ 'is-invalid': isSubmitWeighmentOut &&  depWeighmentOut.TarWeight.errors }">
+
+                                                                <div *ngIf="isSubmitWeighmentOut && depWeighmentOut.TarWeight.errors" class="invalid-feedback">
+                                                                    <div *ngIf="depWeighmentOut.TarWeight.errors.required">Tare weight (Empty Truck) is required</div>
+                                                                </div>
+                                                                <div *ngIf="depWeighmentOut.TarWeight.value" class="text-muted">
+                                                                    <div>Tare weight (Empty Truck)(KG's) :<span  class="text-muted font-weight-bold">{{tarkgWeighmentOut}}</span></div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+
+
+                                                        <div class="col-md-3">
+                                                            <div class="form-group">
+                                                                <label for="NoOfBags">No Of Bags /<br>
+                                                                    <span class="telugu-text f-10">సంచుల
+                                                                        సంఖ్య</span>
+                                                                    <span class="text-danger">*</span> <a
+                                                                        triggers="mouseenter:mouseleave"
+                                                                        popover="Enter No Of Bags"
+                                                                        placement="right">
+                                                                        <i class="fa fa-info-circle"></i>
+                                                                    </a></label>
+                                                                <input type="text" numbersOnly maxlength="10" oncopy="return false" onpaste="return false" oncut="return false"
+                                                                    class="form-control"
+                                                                    placeholder="No Of Bags"
+                                                                    formControlName="NoOfBags"  
+                                                                    (input)="taregunnyWeighmentOut($event);"
+                                                                    [ngClass]="{ 'is-invalid': isSubmitWeighmentOut &&  depWeighmentOut.NoOfBags.errors }">
+                                                                <div *ngIf="isSubmitWeighmentOut && depWeighmentOut.NoOfBags.errors"
+                                                                    class="invalid-feedback">
+                                                                    <div *ngIf="depWeighmentOut.NoOfBags.errors.required">
+                                                                        No Of Bags is required</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-md-3">
+                                                            <div class="form-group">
+                                                                <label for="gunnyweight">Each Empty Gunny Bag Weight(KG'S) /<br>
+                                                                    <span class="telugu-text f-10">ప్రతి ఖాళీ గోనె సంచి బరువు(KG'S)</span>
+                                                                    <span class="text-danger">*</span> <a
+                                                                        triggers="mouseenter:mouseleave"
+                                                                        popover="Enter Each Empty Gunny Bag Weight(KG'S)"
+                                                                        placement="right">
+                                                                        <i class="fa fa-info-circle"></i>
+                                                                    </a></label>
+                                                                <input type="text" digitsOnly maxlength="10"
+                                                                    class="form-control"
+                                                                    placeholder="Each Empty Gunny Bag Weight(KG'S)"
+                                                                    formControlName="gunnyweight"
+                                                                    (input)="taregunnyWeighmentOut($event);"
+                                                                    [ngClass]="{ 'is-invalid': isSubmitWeighmentOut &&  depWeighmentOut.gunnyweight.errors }">
+                                                                <div *ngIf="isSubmitWeighmentOut && depWeighmentOut.gunnyweight.errors"
+                                                                    class="invalid-feedback">
+                                                                    <div *ngIf="depWeighmentOut.gunnyweight.errors.required">
+                                                                        Each Empty Gunny Bag Weight(KG'S) is required</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-md-4">
+                                                            <div class="form-group row">
+                                                                <div class="col-md-6">
+                                                                    <label for="grswght">Gross Weight /<br>
+                                                                        <span class="telugu-text f-10">స్థూల బరువు</span></label>
+                                                                    <h5 class="text-dark"><b>{{depWeighmentOut.grswght.value}}</b>
+                                                                    </h5>
+                                                                </div>
+                                                                <div class="col-md-6">
+                                                                    <label for="Netwght">Net Weight Of Truck/
+                                                                      
+                                                                        
+                                                                        <span class="telugu-text f-10">
+                                                                            నికర బరువు</span><a
+                                                                            triggers="mouseenter:mouseleave"
+                                                                            popover="(Gross Weight - Tare Weight)"
+                                                                            placement="right">
+                                                                            <i class="fa fa-info-circle"></i>
+                                                                        </a></label>
+                                                                    <h5 class="text-dark"><b>{{depWeighmentOut.Netwght.value}}</b>
+                                                                    </h5>
+
+                                                                </div>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                        <div class="col-md-4" style="display: none;">
+                                                            <div class="form-group ">
+                                                                <label for="VWeight">Weighbridge Weight(MT's) /<br>
+                                                                    <span class="telugu-text f-10">
+                                                                        వేబ్రిడ్జి బరువు</span><span
+                                                                        class="text-danger">*</span><a
+                                                                        triggers="mouseenter:mouseleave"
+                                                                        popover="Enter Weighbridge Weight(MT's)"
+                                                                        placement="right"><i
+                                                                            class="fa fa-info-circle"></i>
+                                                                    </a></label>
+                                                                    <div class="input-group">
+                                                                        <input type="text" readonly digitsOnly maxlength="10" class="form-control" placeholder="Weight" formControlName="wWeight1" [ngClass]="{ 'is-invalid': isSubmitWeighmentOut &&  depWeighmentOut.wWeight.errors }">
+                                                                        <div class="input-group-append">
+                                                                            <span class="input-group-text bg-primary p-0">
+                                                                                <button *ngIf="isTableWeighmentOut" type="button" (click)="CapturewWeighmentOut('gunny');" class="btn btn-primary btn-min-width py-0"> Capture Weight</button>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                
+                                                                <div *ngIf="isSubmitWeighmentOut && depWeighmentOut.wWeight.errors" class="invalid-feedback">
+                                                                    <div *ngIf="depWeighmentOut.wWeight.errors.required">Weighbridge Weight is required</div>
+                                                                </div>
+                                                                <div *ngIf="wuWeighmentOut" class="text-muted font-weight-bold">
+                                                                    <div>Weight Updated On {{wupdate1WeighmentOut}}</div>
+                                                                </div>
+                                                            </div>
+                                                            
+                                                        </div>
+
+                                                        <div class="col-md-4">
+                                                            <div class="form-group row">
+                                                                <div class="col-md-8">
+                                                                    <label for="EmptyBagsWeight">Gunny Bags Weight(MT's)  /<br>
+                                                                        <span class="telugu-text f-10">
+                                                                            గన్నీ సంచుల బరువు</span><span
+                                                                            class="text-danger">*</span></label>
+                                                                    <input type="text" digitsOnly maxlength="6" readonly class="form-control" placeholder="Gunny Bags Weight"  formControlName="EmptyBagsWeight" [ngClass]="{ 'is-invalid': isSubmitWeighmentOut &&  depWeighmentOut.EmptyBagsWeight.errors }">
+
+                                                                    <div *ngIf="isSubmitWeighmentOut && depWeighmentOut.EmptyBagsWeight.errors" class="invalid-feedback">
+                                                                        <div *ngIf="depWeighmentOut.EmptyBagsWeight.errors.required">
+                                                                            Gunny Bags Weight is required</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-4">
+                                                                    <label for="Netwght">Net Commodity Weight /<br>
+                                                                        <span class="telugu-text f-10">సరుకు బరువు</span> <a
+                                                                            triggers="mouseenter:mouseleave"
+                                                                            popover="(Net Weight - Empty Bags Weight)"
+                                                                            placement="right">
+                                                                            <i class="fa fa-info-circle"></i>
+                                                                        </a></label>
+                                                                    <h5 class="text-dark"><b>{{depWeighmentOut.Commowght.value}}</b>
+                                                                    </h5>
+
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="row mt-1">
+                                                        <div class="col-md-12 d-block text-center mb-2 mt-1">
+                                                            <button type="button" (click)="SaveWeightDetailsWeighmentOut('save');" class="btn btn-primary btn-min-width ml-1"><i
+                                                                    class="fa fa-paper-plane"></i> SAVE</button>
+                                                            <button type="button" (click)="SaveWeightDetailsWeighmentOut('next');" class="btn btn-success btn-min-width ml-1"><i
+                                                                    class="fa fa-arrow-right"></i> NEXT</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </fieldset>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="headingCollapse4" class="card-header primary" (click)="toggleCollapse('collapse4')"
+                    aria-expanded="false" aria-controls="collapse4">
+                    <a class="card-title collapsed">
+                        <i class="fa fa-long-arrow-right"></i>
+                        Stack In
+                    </a><i [ngClass]="getCollapseIconClass('collapse4')" style="margin-right: 20px;"></i>
+                </div>
+                <div id="collapse4" role="tabpanel" [class.show]="activeCollapse === 'collapse4'" aria-labelledby="headingCollapse4"
+                    class="card collapse" aria-expanded="false">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <form id="msform">
+                                        <!-- fieldsets -->
+                                        <fieldset>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="ag-theme-alpine">
+                                                        <ag-grid-angular #agGridStackIn class="ag-theme-alpine" [columnDefs]="columnDefsStackIn" [defaultColDef]="defaultColDefStackIn" (gridReady)="BindDataStackIn($event)" [pagination]="true" [paginationPageSize]="20" (cellClicked)="dataclickedStackIn($event)" [frameworkComponents]="frameworkComponentsStackIn" rowSelection="single" [components]="componentsStackIn">
+                                                        </ag-grid-angular>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <form [formGroup]="DepFormStackIn">
+                                                <div class="form-card bg-blue bg-lighten-5 pb-1 px-1"
+                                                    *ngIf="isTableStackIn && IsPerAdd == '1'">
+
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <div class="row">
+
+                                                                <div class="col-md-3" >
+                                                                    <div class="form-group">
+                                                                        <label for="BagWeight">Token ID/<br>
+                                                                            <span class="telugu-text f-10">టోకెన్ ID</span>
+                                                                            <span class="text-danger">*</span> <a
+                                                                                triggers="mouseenter:mouseleave"
+                                                                                popover="Select Per Bag/Item Weight(Kg's)"
+                                                                                placement="right">
+                                                                                <i class="fa fa-info-circle"></i>
+                                                                            </a></label><br />
+                                                                        <label><b style="color: black;">{{tokenStackIn}}</b></label>
+                                                                        
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-3"   *ngIf="SVTagStackIn">
+                                                                    <div class="form-group">
+                                                                        <label for="HTCompanyName">Select H&T Contractor
+                                                                            Name /<br>
+                                                                            <span class="telugu-text f-10">H&T కాంట్రాక్టర్ పేరు ఎంచుకొనుము</span>
+                                                                            <span class="text-danger">*</span> <a
+                                                                                triggers="mouseenter:mouseleave"
+                                                                                popover="Select H&T Contractor Name"
+                                                                                placement="right">
+                                                                                <i class="fa fa-info-circle"></i>
+                                                                            </a></label>
+                                                                        <ng-select formControlName="HTCompanyName" (change)="LoadHTServicesStackIn($event)" [ngClass]="{ 'is-invalid': isSubmitStackIn &&  depStackIn.HTCompanyName.errors }" placeholder="Select H&T Contractor Name">
+                                                                            <ng-option *ngFor="let dist of htcomlistStackIn" [value]="dist.hT_REGISTRATION_ID">
+                                                                                {{dist.contacT_NAME}}
+                                                                            </ng-option>
+                                                                        </ng-select>
+
+                                                                        <div *ngIf="isSubmitStackIn && depStackIn.HTCompanyName.errors" class="invalid-feedback">
+                                                                            <div *ngIf="depStackIn.HTCompanyName.errors.required">
+                                                                                H&T Contractor Name is required</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-6"   *ngIf="SVTagStackIn">
+                                                                    <div class="form-group">
+                                                                        <label for="ServiceName">Select Service Name /<br>
+                                                                            <span class="telugu-text f-10">సర్వీస్ పేరు ఎంచుకొనుము</span>
+                                                                            <span class="text-danger">*</span> <a
+                                                                                triggers="mouseenter:mouseleave"
+                                                                                popover="Select Service Name"
+                                                                                placement="right">
+                                                                                <i class="fa fa-info-circle"></i>
+                                                                            </a></label>
+                                                                        <ng-select formControlName="ServiceName" (change)="GetPriceStackIn($event)" [ngClass]="{ 'is-invalid': isSubmitStackIn &&  depStackIn.ServiceName.errors }" placeholder="Select Service Name">
+                                                                            <ng-option *ngFor="let dist of htserlistStackIn" [value]="dist.hT_SERVICE_ID">
+                                                                                {{dist.servicE_NAME}}
+                                                                            </ng-option>
+                                                                        </ng-select>
+
+                                                                        <div *ngIf="isSubmitStackIn && depStackIn.ServiceName.errors" class="invalid-feedback">
+                                                                            <div *ngIf="depStackIn.ServiceName.errors.required">
+                                                                                Service Name is required</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-3">
+                                                                    <div class="form-group row">
+                                                                        <div class="col-md-12">
+                                                                            <label for="Netwght">Calculated Each Bag Commodity Net Weight(KGs) /<br>
+                                                                                <span class="telugu-text f-10">అంచనా వేయబడిన ప్రతి బ్యాగ్ వస్తువు బరువు (KGs) 
+                                                                                </span> <a
+                                                                                    triggers="mouseenter:mouseleave"
+                                                                                    popover="(Net Weight / Number Of Bags)"
+                                                                                    placement="right">
+                                                                                    <i class="fa fa-info-circle"></i>
+                                                                                </a></label>
+                                                                            <h5 class="text-dark"><b>{{CalBagWeightStackIn}}</b>
+                                                                            </h5>
+        
+                                                                        </div>
+                                                                     
+                                                                    </div>
+        
+                                                                </div>
+                                                                <div class="col-md-3" style="display: none">
+                                                                    <div class="form-group">
+                                                                        <label for="BagWeight">Per Bag Commodity Weight(KGs) /<br>
+                                                                            <span class="telugu-text f-10">ఒక్కో బ్యాగ్ కమోడిటీ బరువు(KGs)
+                                                                            </span>
+                                                                            <span class="text-danger">*</span> <a
+                                                                                triggers="mouseenter:mouseleave"
+                                                                                popover="Select Per Bag/Item Weight(Kg's)"
+                                                                                placement="right">
+                                                                                <i class="fa fa-info-circle"></i>
+                                                                            </a></label><br />
+                                                                        <!-- <label>{{dep.BagWeight.value}}</label> -->
+                                                                         <input type="text" digitsOnly maxlength="10"
+                                                                            class="form-control"
+                                                                       
+                                                                            placeholder="Bag/Item Weight(Kg's)"
+                                                                            formControlName="BagWeight" readonly
+                                                                            [ngClass]="{ 'is-invalid': isSubmitStackIn &&  depStackIn.BagWeight.errors }">
+                                                                        <div *ngIf="isSubmitStackIn && depStackIn.BagWeight.errors"
+                                                                            class="invalid-feedback">
+                                                                            <div *ngIf="depStackIn.BagWeight.errors.required">
+                                                                                Per Bag/Item Weight(Kg's)
+                                                                                is required</div>
+                                                                    </div> 
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-3"   *ngIf="SVTagStackIn">
+                                                                    <div class="form-group">
+                                                                        <label for="ServiceName">Select Service Price /<br>
+                                                                            <span class="telugu-text f-10">సర్వీస్ ధర ఎంచుకొనుము</span>
+                                                                            <span class="text-danger">*</span> <a
+                                                                                triggers="mouseenter:mouseleave"
+                                                                                popover="Select Service Price"
+                                                                                placement="right">
+                                                                                <i class="fa fa-info-circle"></i>
+                                                                            </a></label>
+                                                                        <ng-select formControlName="ServicePrice" [ngClass]="{ 'is-invalid': isSubmitStackIn &&  depStackIn.ServicePrice.errors }" placeholder="Select Service Price">
+                                                                       
+                                                                            <ng-option *ngFor="let dist of htpriclistStackIn" [value]="dist.ht_price">
+                                                                                {{dist.ht_price}}
+                                                                            </ng-option>
+                                                                        </ng-select>
+
+                                                                        <div *ngIf="isSubmitStackIn && depStackIn.ServicePrice.errors" class="invalid-feedback">
+                                                                            <div *ngIf="depStackIn.ServicePrice.errors.required">
+                                                                                Service Price is required</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                              
+                                                               
+                                                              
+                                                                <div class="col-md-3" style="display: none;">
+                                                                    <div class="form-group">
+                                                                        <label for="GunnyBags">No of Gunny Bags /<br>
+                                                                            <span class="telugu-text f-10">గోతాల సంఖ్య</span>
+                                                                            <a triggers="mouseenter:mouseleave"
+                                                                                popover="Enter Bag/Item Weight(Kg's)"
+                                                                                placement="right">
+                                                                                <i class="fa fa-info-circle"></i>
+                                                                            </a></label>
+                                                                        <input type="text" numbersOnly maxlength="10" class="form-control" placeholder="No of Gunny Bags" formControlName="GunnyBags" [ngClass]="{ 'is-invalid': isSubmitStackIn &&  depStackIn.GunnyBags.errors }">
+                                                                        <div *ngIf="isSubmitStackIn && depStackIn.GunnyBags.errors" class="invalid-feedback">
+                                                                            <div *ngIf="depStackIn.GunnyBags.errors.required">
+                                                                                No of Gunny Bags is required</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="col-md-3">
+                                                                    <div class="form-group">
+                                                                        <label for="MarketValue">Market Value Per 
+                                                                            Ton(MSP Rate)(Rs) /<br>
+                                                                            <span class="telugu-text f-10">మార్కెట్ విలువ ఒక టన్నుకు</span><span class="text-danger">*</span>
+                                                                            <a triggers="mouseenter:mouseleave"
+                                                                                popover="Enter Market Value Per Ton"
+                                                                                placement="right">
+                                                                                <i class="fa fa-info-circle"></i>
+                                                                            </a></label>
+                                                                        <input type="text" digitsOnly maxlength="10" class="form-control" placeholder="Market Value Per Ton" formControlName="MarketValue" [ngClass]="{ 'is-invalid': isSubmitStackIn &&  depStackIn.MarketValue.errors }">
+                                                                        <div *ngIf="isSubmitStackIn && depStackIn.MarketValue.errors" class="invalid-feedback">
+                                                                            <div *ngIf="depStackIn.MarketValue.errors.required">
+                                                                                Market Value Per Ton is required</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+
+                                                                <div class="col-md-3">
+                                                                    <div class="form-group">
+                                                                        <label for="nO_OF_BAGS">No of  Bags /<br>
+                                                                            <span class="telugu-text f-10">
+                                                                                సంచులు సంఖ్య</span>
+                                                                            <a triggers="mouseenter:mouseleave"
+                                                                                popover="No of  Bags"
+                                                                                placement="right">
+                                                                                <i class="fa fa-info-circle"></i>
+                                                                            </a></label>
+                                                                        <input type="text" numbersOnly readonly maxlength="10" class="form-control" placeholder="No of  Bags" formControlName="nO_OF_BAGS" [ngClass]="{ 'is-invalid': isSubmitStackIn &&  depStackIn.nO_OF_BAGS.errors }">
+                                                                        <div *ngIf="isSubmitStackIn && depStackIn.nO_OF_BAGS.errors" class="invalid-feedback">
+                                                                            <div *ngIf="depStackIn.nO_OF_BAGS.errors.required">
+                                                                                No of  Bags is required</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <h5 class="font-weight-bold mb-1 mt-2 text-dark">Stacking Details /<br>
+                                                        <span class="telugu-text f-10">స్టాకింగ్ వివరాలు</span>
+                                                    </h5>
+                                                    <hr />
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <div class="form-card p-0">
+                                                                <div class="col-md-12 px-0">
+                                                                    <div class="">
+                                                                        <table class="table table-hover table-striped table-row-repeat" style="border: 1px solid lightblue;">
+                                                                            <thead class="bg-primary text-white">
+                                                                                <tr>
+                                                                                    <th>Godown</th>
+                                                                                    <th>Compartment</th>
+                                                                                    <th>Stack</th>
+                                                                                    <th>Stack Type</th>
+                                                                                    <th>No of Bags/Units</th>
+                                                                                    <th>Weight(MT's)</th>
+                                                                                    <th>+/-</th>
+                                                                                    <th>Stack Details</th>
+                                                                                </tr>
+                                                                            </thead>
+
+                                                                            <tbody>
+                                                                                <tr *ngFor="let stack of sStackIn.controls; let i = index" [formGroup]="stack">
+                                                                                    <td>
+                                                                                        <ng-select formControlName="GodownName" (change)="GetCompartmentInfoStackIn($event,i)" [ngClass]="{ 'is-invalid': isSubmitStackIn &&  stack.controls.GodownName.errors }" placeholder="Select Godown">
+                                                                                            <ng-option *ngFor="let dist of godownsStackIn" [value]="dist.godowN_ID">
+                                                                                                {{dist.godowN_NAME}}
+                                                                                            </ng-option>
+                                                                                        </ng-select>
+
+                                                                                        <div *ngIf="isSubmitStackIn && stack.controls.GodownName.errors" class="invalid-feedback">
+                                                                                            <div *ngIf="stack.controls.GodownName.errors.required">
+                                                                                                Godown is required</div>
+                                                                                        </div>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <ng-select formControlName="CompartmentName" (change)="GetStacksInfoStackIn($event,i)" [ngClass]="{ 'is-invalid': isSubmitStackIn &&  stack.controls.CompartmentName.errors }" placeholder="Select Compartment">
+                                                                                            <ng-option *ngFor="let dist of comartmentsStackIn" [value]="dist.compartmenT_ID">
+                                                                                                {{dist.compartmenT_NAME}}
+                                                                                            </ng-option>
+                                                                                        </ng-select>
+
+                                                                                        <div *ngIf="isSubmitStackIn && stack.controls.CompartmentName.errors" class="invalid-feedback">
+                                                                                            <div *ngIf="stack.controls.CompartmentName.errors.required">
+                                                                                                Compartment is required</div>
+                                                                                        </div>
+
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <ng-select formControlName="StackName" [ngClass]="{ 'is-invalid': isSubmitStackIn &&  stack.controls.StackName.errors }" placeholder="Select Stack">
+                                                                                            <ng-option *ngFor="let dist of stacksStackIn" [value]="dist.stacK_ID">
+                                                                                                {{dist.stacK_NAME}}
+                                                                                            </ng-option>
+                                                                                        </ng-select>
+
+                                                                                        <div *ngIf="isSubmitStackIn && stack.controls.StackName.errors" class="invalid-feedback">
+                                                                                            <div *ngIf="stack.controls.StackName.errors.required">
+                                                                                                Stack is required</div>
+                                                                                        </div>
+
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <ng-select formControlName="StackType" [ngClass]="{ 'is-invalid': isSubmitStackIn &&  stack.controls.StackType.errors }" placeholder="Select Stack Type">
+                                                                                            <ng-option *ngFor="let dist of stacktypesStackIn" [value]="dist.id">
+                                                                                                {{dist.stacK_TYPE}}
+                                                                                            </ng-option>
+                                                                                        </ng-select>
+
+                                                                                        <div *ngIf="isSubmitStackIn && stack.controls.StackType.errors" class="invalid-feedback">
+                                                                                            <div *ngIf="stack.controls.StackType.errors.required">
+                                                                                                Stack Type is required</div>
+                                                                                        </div>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <div class="form-group">
+                                                                                            <input type="text" numbersOnly maxlength="10"  class="form-control" placeholder="Bags/Units" formControlName="BagsCnt" [ngClass]="{ 'is-invalid': isSubmitStackIn &&  stack.controls.BagsCnt.errors }">
+                                                                                            <div *ngIf="isSubmitStackIn && stack.controls.BagsCnt.errors" class="invalid-feedback">
+                                                                                                <div *ngIf="stack.controls.BagsCnt.errors.required">
+                                                                                                    Bags/Units is required</div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <!-- <label>{{stack.controls.VWeight.value}}</label> -->
+                                                                                        <div class="form-group">
+                                                                                            <input type="text"
+                                                                                            digitsOnly  
+                                                                                                maxlength="10"
+                                                                                                class="form-control"
+                                                                                                placeholder="Weight(MT's)"
+                                                                                                formControlName="VWeight">
+
+                                                                    </div>
+                                                                                    </td>
+                                                                                    <td *ngIf="i==0">
+                                                                                        <button type="button" (click)="AddStackStackIn()" class="btn btn-success btn-sm mt-0"><i
+                                                                                                class="fa fa-plus-circle"></i></button>
+                                                                                    </td>
+                                                                                    <td *ngIf="i!=0">
+                                                                                        <button type="button" (click)="RemoveStackStackIn(i)" class="btn btn-danger btn-sm mt-0"><i
+                                                                                                class="fa fa-minus-circle"></i></button>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <button type="button" (click)="StackDetailsStackIn(i)" class="btn btn btn-warning btn-sm mt-0">Stack Details</button>
+                                                                                    </td>
+                                                                                </tr>
+
+                                                                            </tbody>
+
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row d-block text-center mb-2" *ngIf="SaveNextBtnStackIn">
+                                                        <button type="button" (click)="SaveStackingStackIn('save');" class="btn btn-primary btn-min-width ml-1"><i
+                                                                class="fa fa-paper-plane"></i>
+                                                            Save</button>
+                                                            <button type="button" style="margin:5px;" (click)="SaveStackingStackIn('next');" class="btn btn-success "> Next</button>
+                                                    </div>
+
+                                                </div>
+                                            </form>
+                                        </fieldset>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="headingCollapse5" class="card-header primary" (click)="toggleCollapse('collapse5')"
+                    aria-expanded="false" aria-controls="collapse5">
+                    <a class="card-title collapsed">
+                        <i class="fa fa-long-arrow-right"></i>
+                        Gate Out
+                    </a><i [ngClass]="getCollapseIconClass('collapse5')" style="margin-right: 20px;"></i>
+                </div>
+                <div id="collapse5" role="tabpanel" [class.show]="activeCollapse === 'collapse5'" aria-labelledby="headingCollapse5"
+                    class="card collapse" aria-expanded="false">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <form id="msform">
+                                        <!-- fieldsets -->
+                                        <fieldset>
+                                            <form [formGroup]="DepFormGateOut">
+
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="ag-theme-alpine">
+                                                            <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsGateOut" [defaultColDef]="defaultColDefGateOut" (gridReady)="BindDataGateOut($event)" [pagination]="true" [paginationPageSize]="20" (selectionChanged)="onSelectionChangedGateOut($event)" [frameworkComponents]="frameworkComponentsGateOut"
+                                                                rowSelection="single" [components]="componentsGateOut">
+                                                            </ag-grid-angular>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-card bg-blue bg-lighten-5 pb-1 px-1" *ngIf="isTableGateOut && IsPerAdd == '1'">
+
+
+                                                    <div class="row justify-content-center mt-1">
+                                                    
+                                                        <div class="col-md-12">
+                                                            <div class="form-group">
+                                                                <label for="NState"> Gate Out Time /<br>
+                                                                    <span class="telugu-text f-10">గేట్ అవుట్ సమయం</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="  Gate In Time"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+
+
+                                                                <div class="row">
+                                                                    <div class="col-md-3"  style="height:120px;">
+                                                                        <ng-select formControlName="hours" [ngClass]="{ 'is-invalid': isSubmitGateOut &&  depGateOut.hours.errors }" placeholder="Hours">
+                                                                            <ng-option 
+                                                                            value="">
+                                                                            Hours
+                                                                        </ng-option>
+                                                                            <ng-option *ngFor="let dist of hourslistGateOut" value="{{dist.number}}">
+                                                                                {{dist.number}}
+                                                                            </ng-option>
+                                                                        </ng-select>
+        
+                                                                        <div *ngIf="isSubmitGateOut && depGateOut.hours.errors" class="invalid-feedback">
+                                                                            <div *ngIf="depGateOut.hours.errors.required">Hours is required</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-3"  style="height:120px;">
+                                                                        <ng-select formControlName="minutes" [ngClass]="{ 'is-invalid': isSubmitGateOut &&  depGateOut.minutes.errors }" placeholder="Minutes">
+                                                                            <ng-option 
+                                                                            value="">
+                                                                            Minutes
+                                                                        </ng-option>
+                                                                        <ng-option 
+                                                                        value="0">
+                                                                        0
+                                                                    </ng-option>
+                                                                            <ng-option *ngFor="let dist of minuteslistGateOut" value="{{dist.number}}">
+                                                                                {{dist.number}}
+                                                                            </ng-option>
+                                                                        </ng-select>
+        
+                                                                        <div *ngIf="isSubmitGateOut && depGateOut.minutes.errors" class="invalid-feedback">
+                                                                            <div *ngIf="depGateOut.minutes.errors.required">Minutes is required</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-3">
+                                                                        <ng-select formControlName="ampm" [ngClass]="{ 'is-invalid': isSubmitGateOut &&  depGateOut.ampm.errors }" placeholder="Select Day Type">
+                                                                            <ng-option 
+                                                                            value="">
+                                                                            Day Type
+                                                                        </ng-option>
+                                                                            <ng-option  value="AM">
+                                                                                AM
+                                                                             </ng-option>
+                                                                            <ng-option  value="PM">
+                                                                               PM
+                                                                            </ng-option>
+                                                                        </ng-select>
+        
+                                                                        <div *ngIf="isSubmitGateOut && depGateOut.ampm.errors" class="invalid-feedback">
+                                                                            <div *ngIf="depGateOut.ampm.errors.required">Day Type is required</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                               
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-md-12 text-center">
+                                                            <button type="button" (click)="SaveGateOutGateOut('save');" class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i>  SAVE</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </form>
+                                        </fieldset>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div id="headingCollapse9" style="background-color:rgb(183, 196, 138);" class="card-header primary" (click)="toggleCollapse('collapse9')" aria-expanded="false"
+                    aria-controls="collapse9">
+                    <a class="card-title collapsed">
+                        <i class="fa fa-long-arrow-right"></i>
+                        Relavant Reports/Registers
+                    </a><i [ngClass]="getCollapseIconClass('collapse9')" style="margin-right: 20px;"></i>
+                </div>
+                <div id="collapse9" role="tabpanel" [class.show]="activeCollapse === 'collapse9'" aria-labelledby="headingCollapse9"
+                    class="card collapse" aria-expanded="false">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="report"> Report/Register Type
+                                            <span class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Report Type" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <ng-select [(ngModel)]="RPT" placeholder="Select Report Type" (change)="RPTChange()">
+                                            <ng-option value="/GateRegister">
+                                                Gate Register (Gate In and Gate Out Pass Details)
+                                            </ng-option>
+                                            <ng-option value="/LorryWBRegister">
+                                                Lorry Weighbridge Register (Weighment In and Weighment Out Details)
+                                            </ng-option>
+                                            <ng-option value="/AnalysisRegister">
+                                                Analysis Register(Quality and Quantity Examination Details)
+                                            </ng-option>
+                                            <ng-option value="/DailyTransReg">
+                                                Daily Transaction Register(Stack In Details)
+                                            </ng-option>
+                                        </ng-select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+<!--Gate In Model Details  -->
+
+<!--Gate In modal End-->
+<!-- //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+<!--Weighment In modal Start-->
+
+<!--Weighment In modal end-->
+<!-- //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+<!--Weighment Out modal Start-->
+
+<!--Weighment Out modal Start-->
+<!-- //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+<!--Stack In Modal Start-->
+<div bsModal #sdetailsStackIn="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-xl  modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left"> Stack Details / <span class="telugu-text f-15 telugu-heading">స్టాక్ వివరాలు</span></h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="sdetailsStackIn.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+ 
+ 
+
+                  <div class="form-card pb-1 px-1">
+                    <table class="table table-bordered  table-striped webtable-data">
+                        <thead>
+                            <tr>
+                            <th  rowspan="2" style="text-align:center">Stack </th>
+                            <th  rowspan="2"  style="text-align:center">Commodity </th>
+                            <th  rowspan="2" style="text-align:center">Date Of Receipt/Issue</th>
+                            <th  rowspan="2" style="text-align:center">ACK/RO No</th>
+                            <th colspan="2" style="text-align:center">Received Details</th>
+                            <th colspan="2" style="text-align:center">Delivered Details</th>
+                            <th colspan="2" style="text-align:center">Closing Balance</th>
+                        </tr>
+                        <tr>
+                            <th style="text-align:center">Received Bags</th>
+                            <th style="text-align:center">Received Weight</th>
+                            <th style="text-align:center">Delivered Bags</th>
+                            <th style="text-align:center">Delivered Weight</th>
+                            <th style="text-align:center">Closing Balance Bags</th>
+                            <th style="text-align:center">Closing Balance Weight</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr *ngFor="let s of StockDetailsStackIn;let indexOfelement=index;">
+                                <td style="text-align:center">{{s.stacK_NAME}}</td>
+                                <td style="text-align:center">{{s.commodity}}</td>
+                                <td style="text-align:center">{{s.transactioN_DATE}}</td>
+                                <td style="text-align:center">{{s.acK_NO}}</td>
+                                <td style="text-align:center">{{s.receiveD_BAGS}}</td>
+                                <td style="text-align:center">{{s.receiveD_WEIGHT}}</td>
+                                <td style="text-align:center">{{s.delivereD_BAGS}}</td>
+
+
+                                <td style="text-align:center">{{s.delivereD_WEIGHT}}</td>
+                                <td style="text-align:center">{{s.closinG_BALANCE_BAGS}}</td>
+                                <td style="text-align:center">{{s.closinG_BALANCE_WEIGHT}}</td>
+                               
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+ 
+            </div>
+
+
+
+            
+        </div>
+    </div>
+</div>
+<!--Stack In Modal End-->
+<!-- //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->
+<!--Gate Out modal Start-->
+
+<!--Gate Out modal end-->
+<!-- //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -->

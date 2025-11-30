@@ -1,0 +1,485 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">  Inspection Abstract Register</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>WareHouse Reports</a>
+                        </li>
+                        <li class="breadcrumb-item active">Virtual Inspection
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">  Inspection Abstract Register</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="pdfbtn">
+                                <button class="btn btn-warning btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                        class="fa fa-file-excel-o"></i>
+                                    Export To CSV</button>
+                                 <button class="btn btn-success btn-md ml-1" type="button" (click)="Downloadpdf()"><i
+                                        class="fa fa-download"></i>
+                                    Download PDF</button> 
+                                
+                            </div>
+                            <div *ngIf="pdfbtn1"> 
+                                <button class="btn btn-warning btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                    class="fa fa-file-excel-o"></i>
+                                Export To CSV</button>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="Downloadpdf1()"><i
+                                class="fa fa-download"></i>
+                            Download PDF</button></div>
+
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+
+                                <section class="create">
+                                    <form [formGroup]="DepositorForm">
+                                        <div class="row">
+
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="year">Year<span class="text-danger">*</span>
+                                                        <a
+                                                        triggers="mouseenter:mouseleave"
+                                                        popover="Select Year"
+                                                        placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                    </label>
+                                                    <ng-select formControlName="year"
+                                                     placeholder="Select Year"                                                      
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  qualty.year.errors }">
+                                                        <ng-option *ngFor="let c of yearlist"
+                                                            value="{{c.yearr}}">
+                                                            {{c.yearr}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && qualty.year.errors" class="invalid-feedback">
+                                                        <div *ngIf="qualty.year.errors.required">
+                                                            Year
+                                                            is required</div>
+                                                    </div>
+                                            
+                                                </div>
+                                            
+                                            </div>
+                                            
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="month">Month
+                                                        <a
+                                                        triggers="mouseenter:mouseleave"
+                                                        popover="Select Month"
+                                                        placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                    </label>
+                                                    <ng-select formControlName="month"
+                                                     placeholder="Select Month"                                                     
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  qualty.month.errors }">
+                                                        <ng-option *ngFor="let c of monthlist"
+                                                            value="{{c.month_no}}">
+                                                            {{c.monthh}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && qualty.month.errors" class="invalid-feedback">
+                                                        <div *ngIf="qualty.month.errors.required">
+                                                            Month
+                                                            is required</div>
+                                                    </div>
+                                            
+                                                </div>
+                                            
+                                            </div>
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="regionname">Region
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Region" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+
+                                                    <ng-select
+                                                    formControlName="regionname"
+                                                    (change)="LoadDistricts()"
+                                                    placeholder="Select Region"
+                                                    [ngClass]="{ 'is-invalid': isSubmit1 &&  qualty.regionname.errors }">
+                                                    <ng-option
+                                                    *ngFor="let c of regionlist"
+                                                    value="{{c.regioN_CODE}}">
+                                                    {{c.region}}
+                                                    </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit1 && qualty.regionname.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="qualty.regionname.errors.required">
+                                                            Region
+                                                            is required</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="districts">District
+                                                        <a
+                                                        triggers="mouseenter:mouseleave"
+                                                        popover="Select District Name"
+                                                        placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                    </label>
+
+                                                    <ng-select
+                                                    formControlName="districts"
+                                                    (change)="LoadWareHouses()"
+                                                    placeholder="Select District Name"
+                                                    [ngClass]="{ 'is-invalid': isSubmit1 &&  qualty.districts.errors }">
+                                                    <ng-option
+                                                        *ngFor="let c of distlist"
+                                                        value="{{c.districT_CODE}}">
+                                                        {{c.districT_NAME}}
+                                                    </ng-option>
+                                                </ng-select>
+                                                    <div *ngIf="isSubmit1 && qualty.districts.errors" class="invalid-feedback">
+                                                        <div *ngIf="qualty.districts.errors.required">
+                                                            District 
+                                                            is required</div>
+                                                    </div>
+                                            
+                                                </div>
+                                            
+                                            </div>
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="WHtype">WareHouse Type
+                                                        <a
+                                                        triggers="mouseenter:mouseleave"
+                                                        popover="Select Warehouse Type"
+                                                        placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    
+                                                    <ng-select
+                                                    formControlName="WHtype"
+                                                    [ngClass]="{ 'is-invalid': isSubmit1 &&  qualty.WHtype.errors }"
+                                                    placeholder="Select WareHouse Type">
+                                                    <ng-option
+                                                        *ngFor="let c of WHTypelist"
+                                                        value="{{c.warehousE_TYPE_CODE}}">
+                                                        {{c.warehousE_TYPE}}
+                                                    </ng-option>
+                                                </ng-select>
+                                                    <div *ngIf="isSubmit1 && qualty.WHtype.errors" class="invalid-feedback">
+                                                        <div *ngIf="qualty.WHtype.errors.required">
+                                                             WareHouse Type
+                                                            is required</div>
+                                                    </div>
+                                            
+                                                </div>
+                                            
+                                            </div>
+                                       
+                                            <div class="col-md-2 mt-2" *ngIf="monthdata">
+
+                                                <button type="button" name="next" (click)="GetDetails();"
+                                                    class="btn btn-success btn-min-width ml-1"><i
+                                                        class="fa fa-paper-plane"></i> Get Details</button>
+
+                                            </div>
+                                            <div class="col-md-2 mt-2" *ngIf="yeardata">
+
+                                                <button type="button" name="next" (click)="GetDetails_Yearplan();"
+                                                    class="btn btn-success btn-min-width ml-1"><i
+                                                        class="fa fa-paper-plane"></i> Get Details</button>
+
+                                            </div>
+                                       
+                                           
+                                        </div>
+
+                                        <div class="row mt-2" *ngIf="istable">
+
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindData($event)" [pagination]="true"
+                                                        [paginationPageSize]="20" [suppressExcelExport]="true"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="row mt-2" *ngIf="istable1">
+                                            <div class="col-md-12 text-right mb-1" *ngIf="backbutton">
+                                                <button class="btn btn-secondary btn-md" (click)="Back();"><i class="fa fa-long-arrow-left"></i>Back</button>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs_year" [defaultColDef]="defaultColDef1"
+                                                        (gridReady)="BindData1($event)" [pagination]="true"
+                                                        [paginationPageSize]="20" [suppressExcelExport]="true"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+<!-- Virtual Inspection Modal -->
+<div class="modal fade" id="viModal" bsModal #viModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1" aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header align-items-center">
+                <h4 class="modal-title font-weight-bold" id="addSectionLabel">
+                    <img src="assets/web-styles/images/space-reserve.svg" width="34" style="border: 1px solid; border-radius: 50%;"> Virtual Inspection Details
+                </h4>
+                <button type="button" class="close" data-dismiss="modal" (click)="viModal.hide()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body px-4">
+                <form [formGroup]="InspectionForm">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h4 class="form-section"><i class="fa fa-hand-o-right"></i> Schedule Details</h4>
+                                <div class="card preview-card bg-blue bg-lighten-5 h-auto shadow-none">
+                                    
+                                    <div class="card-body py-1">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>WareHouse Name
+                                                    </label>
+                                                    <h5>{{whname}}</h5>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Scheduled Month
+                                                    </label>
+                                                    <h5>{{Scheduledmonth}}</h5>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Inspection Date
+                                                    </label>
+                                                    <h5>{{Inspectedmonth}}</h5>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Type of Inspection
+                                                    </label>
+                                                    <h5>{{fvtype}}</h5>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Performed By
+                                                    </label>
+                                                    <h5>{{preferredby}}</h5>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Designation
+                                                    </label>
+                                                    <h5>{{Designation}}</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            <div class="col-md-12">
+                                <h4 class="form-section"><i class="fa fa-hand-o-right"></i> Inspection Questionaries List</h4>
+                                <div class="card bg-success bg-accent-1 h-auto shadow-none">
+                                    <div class="card-body py-1">
+                                        <div class="row justify-content-center">
+                                            <!-- <div class="col-md-4">
+                                                <div class="form-group">
+                                                    <label>Inspection Type</label>
+                                                    <ng-select formControlName="VItype"
+                                                     placeholder="Select Inspection Type"  
+                                                     [ngClass]="{ 'is-invalid': isSubmit &&  inspection.VItype.errors }">                                                    
+                                                  
+                                                        <ng-option *ngFor="let c of instypeslist"
+                                                            value="{{c.inspectioN_TYPE}}">
+                                                            {{c.inspectioN_TYPE}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                </div>
+                                            </div> -->
+                                        </div>
+                                        <div class="card">
+                                            <div class="card-body p-1">
+                                                <table class="table table-striped">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>S.No</th>
+                                                            <th>Questions</th>
+                                                            <th>Questions Response</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let m of Questionslist; let i=index">
+                                                            <td>{{i+1}}</td>
+                                                            <td>{{m.question}}</td>
+                                                             <td>{{m.questioN_RESPONSE}}</td>
+                                                            
+                                                        </tr>
+            
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <h4 class="form-section"><i class="fa fa-hand-o-right"></i> Over All Ratings of the WareHouse</h4>
+                                <div class="card preview-card bg-yellow bg-lighten-5 h-auto shadow-none">
+                                    <div class="card-body py-1">
+                                        <div class="card">
+                                            <div class="card-body p-1">
+                                                <table class="table table-striped">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>S.No</th>
+                                                            <th>Observations Made by Regional Manager</th>
+                                                            <th>ATR by WareHouse Manager</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let m of ATRslist; let i=index">
+                                                            <td>{{i+1}}</td>
+                                                             <td>{{m.observation}}</td>
+                                                             <td>{{m.observatioN_ACT_TAKEN}}</td>                                                            
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <h4 class="form-section"><i class="fa fa-hand-o-right"></i> Images & Videos</h4>
+                                <div class="card preview-card bg-blue-grey bg-lighten-5 h-auto shadow-none">
+                                    <div class="card-body py-1">
+                                        <!-- <img src="assets/web-styles/images/space-reserve.svg" width="34" style="border: 1px solid; border-radius: 50%;"> -->
+                                        <div class="card">
+                                            <div class="card-body p-1">
+                                                <table class="table table-striped">
+                                                    <thead>
+                                                        <tr>
+                                                            <th rowspan="2" class="text-center">S.No</th>
+                                                            <th rowspan="2" class="text-center">Inspection Images</th>
+                                                            <th colspan="5" class="text-center">Inspection Videos</th>
+                                                            <th rowspan="2" class="text-center">Inspection Date</th>
+                                                        </tr>
+                                                         <tr>
+                                                            <th class="text-center">Video1</th>
+                                                            <th class="text-center">Video2</th>
+                                                            <th class="text-center">Video3</th>
+                                                            <th class="text-center">Video4</th>
+                                                            <th class="text-center">Video5</th>
+                                                        </tr> 
+
+                                                    </thead>
+                                                    <tbody>
+                                                    <tr>
+                                                            <td class="text-center">1</td>
+                                                            <td class="text-center">{{ImgVideoslist}}</td>
+                                                            <!-- <td class="text-center"><a href="{{video1}}" download >Download</a></td> -->
+                                                            <!-- <td><video controls autoplay> -->
+                                                                <!-- <source src="{{video1}}" type="video/mp4" /> -->
+                                                                <!-- Browser not supported -->
+                                                            <!-- </video></td> -->
+                                                            <td class="text-center"><a href="{{video1}}" target="_blank" style="color: #730ee7 !important;">Download</a></td> 
+                                                            <td class="text-center"><a href="{{video2}}" target="_blank" style="color: #730ee7 !important;">Download</a></td>
+                                                            <td class="text-center"><a href="{{video3}}" target="_blank" style="color: #730ee7 !important;">Download</a></td>
+                                                            <td class="text-center"><a href="{{video4}}" target="_blank" style="color: #730ee7 !important;">Download</a></td>
+                                                            <td class="text-center"><a href="{{video5}}" target="_blank" style="color: #730ee7 !important;">Download</a></td> 
+                                                            <td class="text-center">{{insepectiondate}}</td>
+                                                        </tr> 
+            
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

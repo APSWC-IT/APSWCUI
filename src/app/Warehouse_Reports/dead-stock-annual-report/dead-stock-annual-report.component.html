@@ -1,0 +1,263 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Monthly Dunnage & Dead Stock Report</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>WareHouse Reports</a>
+                        </li>
+                        <li class="breadcrumb-item active">Monthly Dunnage & Dead Stock Report
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Monthly Dunnage & Dead Stock Report</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="pdfbtn">
+                                <button class="btn btn-warning btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                    class="fa fa-file-excel-o"></i>
+                                Export To CSV</button>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="Downloadpdf()"><i
+                                    class="fa fa-download"></i>
+                                Download PDF</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+                             
+                                <section class="create"> 
+                                    <form [formGroup]="AssetForm">
+                                        <div class="row align-items-end">
+
+                                           
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="astype">Asset Type<span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Asset Type"
+                                                            placement="right">
+                                                            <i
+                                                                class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="astype" (change)="ChangeAssetType()"
+                                                        placeholder="Select Asset Type"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  asset.astype.errors }">
+                                                        <ng-option
+                                                            *ngFor="let Categ of CategoryList"
+                                                            value="{{Categ.iteM_ID}}">
+                                                            {{Categ.iteM_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && asset.astype.errors"
+                                                        class="invalid-feedback">
+                                                        <div
+                                                            *ngIf="asset.astype.errors.required">
+                                                            Asset Type
+                                                            is required
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="arName">Article Name<span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Article Name"
+                                                            placement="right">
+                                                            <i
+                                                                class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="arName"
+                                                        placeholder="Select Article Name"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  asset.arName.errors }">
+                                                        <ng-option
+                                                            *ngFor="let AssTD of AssetTypeDetails"
+                                                            value="{{AssTD.iteM_ID}}">
+                                                            {{AssTD.iteM_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && asset.arName.errors"
+                                                        class="invalid-feedback">
+                                                        <div
+                                                            *ngIf="asset.arName.errors.required">
+                                                            Asset Type
+                                                            is required
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="month">Month
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Month"
+                                                            placement="right">
+                                                            <i
+                                                                class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="month"
+                                                        placeholder="Select Month"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  asset.month.errors }">
+                                                        <ng-option
+                                                            *ngFor="let c of mothlist"
+                                                            value="{{c.column2}}">
+                                                            {{c.column1}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && asset.month.errors" class="invalid-feedback">
+                                                        <div *ngIf="asset.month.errors.required">
+                                                            Month is required
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="year">Year
+                                                        <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Year"
+                                                            placement="right">
+                                                            <i
+                                                                class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="year"
+                                                        placeholder="Select Year"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  asset.year.errors }">
+                                                        <ng-option
+                                                            *ngFor="let c of yearlist"
+                                                            value="{{c.column1}}">
+                                                            {{c.column1}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && asset.year.errors"
+                                                        class="invalid-feedback">
+                                                        <div
+                                                            *ngIf="asset.year.errors.required">
+                                                            Year
+                                                            is required
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+ 
+
+                                            <div class="col-md-2">
+
+                                                <button type="button" name="next" (click)="LoadDetails(0);" class="btn btn-success btn-min-width mb-2"><i class="fa fa-paper-plane"></i> Get Details</button>
+
+                                            </div>
+
+
+                                        </div>
+                                        <div class="row mt-1">
+                                            <div class="col-md-12 text-right mb-1" *ngIf="status!=1">
+                                                <button class="btn btn-secondary btn-md" (click)="Back();"><i class="fa fa-long-arrow-left"></i>Back</button>
+                                            </div>
+                                            
+                                            <div class="col-md-12" *ngIf="status==1">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs" (gridReady)="BindData($event)"
+                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                      rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div> 
+                                            </div>
+
+                                            <div class="col-md-12" *ngIf="status==2">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs1" (gridReady)="BindData2($event)"
+                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                      rowSelection="single" [components]="components"> 
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-12" *ngIf="status==3">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs2" (gridReady)="BindData3($event)"
+                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                      rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                            <!-- <div class="col-md-12" *ngIf="status==4">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs4" (gridReady)="BindData4($event)"
+                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                      rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div> -->
+
+                                            <!-- <div class="col-md-12" *ngIf="status==5">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs5" (gridReady)="BindData5($event)"
+                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                      rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div> -->
+                                        </div> 
+                                        
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+

@@ -1,0 +1,272 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+
+
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title"> TOKEN DELETION</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Warehouse</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Warehouse Management</a>
+                        </li>
+                        <li class="breadcrumb-item active">{{tag}}
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Token Deletion</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body px-0">
+                                <section class="create">
+                                    <form id="msform">
+
+
+                                        <form [formGroup]="DepForm">
+                                            <div class="row align-items-end">
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="WHtype">WareHouse
+                                                            Type <span class="text-danger">*</span>
+                                                            <a triggers="mouseenter:mouseleave" popover="Select Warehouse Type"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a>
+                                                        </label>
+                                                        <ng-select formControlName="WHtype" placeholder="Select WareHouse Type"
+                                                            [ngClass]="{ 'is-invalid': isSubmit &&  qualty.WHtype.errors }"
+                                                            (change)="LoadWarehouses('Warehouses','q')">
+                                                            <ng-option *ngFor="let c of WHTypelist" value="{{c.warehousE_TYPE_CODE}}">
+                                                                {{c.warehousE_TYPE}}
+                                                            </ng-option>
+                                                        </ng-select>
+                                                        <div *ngIf="isSubmit && qualty.WHtype.errors" class="invalid-feedback">
+                                                            <div *ngIf="qualty.WHtype.errors.required">
+                                                                WareHouse Type is
+                                                                required</div>
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="Whname">WareHouse
+                                                            Name <span class="text-danger">*</span>
+                                                            <a triggers="mouseenter:mouseleave" popover="Select Warehouse Name"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a>
+                                                        </label>
+                                                        <ng-select formControlName="Whname" placeholder="Select WareHouse Name"
+                                                            [ngClass]="{ 'is-invalid': isSubmit &&  qualty.Whname.errors }">
+                                                            <ng-option *ngFor="let c of whlist" value="{{c.warehousE_CODE}}">
+                                                                {{c.warehousE_NAME}}
+                                                            </ng-option>
+                                                        </ng-select>
+                                                        <div *ngIf="isSubmit && qualty.Whname.errors" class="invalid-feedback">
+                                                            <div *ngIf="qualty.Whname.errors.required">
+                                                                WareHouse Name is
+                                                                required</div>
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="rtype">Token
+                                                            Type
+                                                            <a triggers="mouseenter:mouseleave" popover="Select Token Type"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a>
+                                                        </label>
+                                                        <ng-select formControlName="rtype" placeholder="Select Token Type"
+                                                            [ngClass]="{ 'is-invalid': isSubmit &&  qualty.rtype.errors }">
+                                                            <ng-option value="IN_STACK_DATA">
+                                                                Receipt
+                                                            </ng-option>
+
+                                                            <ng-option value="STACK_OUT_GET">
+                                                                Issue
+                                                            </ng-option>
+                                                        </ng-select>
+                                                        <div *ngIf="isSubmit && qualty.rtype.errors" class="invalid-feedback">
+                                                            <div *ngIf="qualty.rtype.errors.required">
+                                                                Token
+                                                                Type
+                                                                is
+                                                                required
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
+
+
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="sectionname">Date
+                                                            <span class="text-danger">*</span>
+                                                            <a triggers="mouseenter:mouseleave" popover="Select Date" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                        <div class="input-group">
+                                                            <input class="form-control" type="date" placeholder="YYYY-MM-DD" name="Qadate"
+                                                                ngbDatepicker #d15="ngbDatepicker" readonly (click)="d15.toggle()"
+                                                                formControlName="Qadate" />
+                                                            <!-- [minDate]="NgbDateStruct" -->
+                                                            <div class="input-group-append">
+                                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                                    (click)="d15.toggle()" type="button"><i
+                                                                        class="ficon feather icon-calendar"></i></button>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+
+
+
+                                                <div class="col-md-2">
+
+                                                    <button type="button" name="next" (click)="GetDetails();"
+                                                        class="btn btn-success btn-min-width mb-2"><i class="fa fa-paper-plane"></i>
+                                                        Get
+                                                        Details</button>
+
+                                                </div>
+
+                                                <div class="col-md-2">
+
+                                                    <button type="button" name="next" (click)="ExportToExcel1();"
+                                                        class="btn btn-success btn-min-width mb-2"><i class="fa fa-file-excel-o"></i>
+                                                        Excel</button>
+
+                                                </div>
+
+
+
+
+                                            </div>
+                                        </form>
+
+
+                                        <div class="row mb-1" *ngIf="qualty.rtype.value == 'IN_STACK_DATA'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                                        [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true"
+                                                        [paginationPageSize]="20" [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="row mb-1" *ngIf="qualty.rtype.value == 'STACK_OUT_GET'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs1"
+                                                        [defaultColDef]="defaultColDef" (gridReady)="BindData1($event)" [pagination]="true"
+                                                        [paginationPageSize]="20" [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </form>
+
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Quality Checking  -->
+    <div bsModal #CUModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+        aria-labelledby="dialog-child-name">
+        <div class="modal-dialog modal-xl  modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 id="dialog-child-name" class="modal-title pull-left"> Token Variety/Grade Update </h4>
+                    <button type="button" class="close pull-right" aria-label="Close" (click)="CUModal.hide()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-card pb-1 px-1">
+                        <table class="table table-bordered  table-striped webtable-data">
+                            <thead>
+                                <th>Token</th>
+                                <th>Depositor Name</th>
+                                <th>Commodity Name</th>
+                                <th>Variety/Grade</th>
+                                <th>Insurance Value</th>
+                                <th>Crop Year</th>
+                                <th>Godown/Campartment/Stack Name</th>
+                                <th>No Of Bags</th>
+                                <th>Weight (MT's)</th>
+                                <th *ngIf="qualty.rtype.value == 'IN_STACK_DATA'">Ack Number</th>
+                                <th *ngIf="qualty.rtype.value == 'OUT_STACK_DATA'">RO Number</th>
+                                <th *ngIf="qualty.rtype.value == 'IN_STACK_DATA'">Consignment No/Name</th>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>{{dtoken}}</td>
+                                    <td>{{vdepositname}}</td>
+                                    <td>{{vcommoname}}</td>
+                                    <td>{{vvg}}</td>
+                                    <td>{{iv}}</td>
+                                    <td>{{vcy}}</td>
+                                    <td>{{vgodownname}}</td>
+                                    <td>{{vbags}}</td>
+                                    <td>{{vweight}}</td>
+                                    <td *ngIf="qualty.rtype.value == 'IN_STACK_DATA'">{{ack}}</td>
+                                    <td *ngIf="qualty.rtype.value == 'OUT_STACK_DATA'">{{ro}}</td>
+                                    <td *ngIf="qualty.rtype.value == 'IN_STACK_DATA'">{{con}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-12 text-center" *ngIf="deletebtn">
+                        <button type="button" name="next" (click)="deleteTokenPop();" class="btn btn-primary btn-min-width ml-1"><i
+                                class="fa fa-paper-plane"></i> Delete</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

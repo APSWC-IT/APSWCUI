@@ -1,0 +1,668 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h5 class="content-header-title">WareHouse Contractor Details / <span class="telugu-text f-15 telugu-heading">గిడ్డంగి కాంట్రాక్టర్ వివరాలు</span></h5>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Engg. Maintenance</a>
+                        </li>
+                        <li class="breadcrumb-item active">WareHouse Contractor Details
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Warehouse Contractor Details / <span class="telugu-text f-15 telugu-heading">గిడ్డంగి కాంట్రాక్టర్ వివరాలు</span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <button class="btn btn-secondary btn-md" (click)="Addwarehousecons();">
+                                    <i class="fa fa-plus-circle"></i>
+                                    Add</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body py-0">
+                                <section class="create">
+                                    <form>
+                                        <div class="row mt-2">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef" [floatingFilter]="true" (gridReady)="BindData($event)" [pagination]="true" [paginationPageSize]="20" (cellClicked)="dataclicked($event)" [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Add Section Modal -->
+<div class="modal fade" id="AddSection" bsModal #addModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1" aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addSectionLabel">WareHouse Contractor Details / <span class="telugu-text f-15 telugu-heading">గిడ్డంగి కాంట్రాక్టర్ వివరాలు</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="Closemodal()" aria-label="Close">
+                    <!--  -->
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="WHCContractorAddForm">
+                    <div class="card-content">
+                        <div class="card-body pt-0">
+                            <div class="form-body">
+                                <div class="card bg-blue bg-lighten-5">
+                                    <div class="card-body py-1">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="ItemType">Construction Company Name /<br>
+                                                        <span class="telugu-text f-10">నిర్మాణ సంస్థ పేరు</span><span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave" popover="Enter Construction Company Name Here"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+
+
+                                                    <input type="text" formControlName="WHCCname" autocomplete="off" class="form-control" placeholder="Enter Construction Company name" [ngClass]="{ 'is-invalid': submitted && WHCF.WHCCname.errors }">
+
+                                                    <div *ngIf="submitted && WHCF.WHCCname.errors" class="invalid-feedback">
+                                                        <div *ngIf="WHCF.WHCCname.errors.required"> Company Name is required</div>
+                                                        <div *ngIf="WHCF.WHCCname.errors.pattern">Invalid Format Company Name</div>
+                                                        <div *ngIf="WHCF.WHCCname.errors.maxLength">Company Name maxlength exceeded
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="ItemType">Address /<br>
+                                                        <span class="telugu-text f-10">చిరునామా</span><span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave" popover="Enter Address Here" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+
+
+                                                    <input type="text" formControlName="WHCCAddress" autocomplete="off" class="form-control" placeholder="Enter Address Details" [ngClass]="{ 'is-invalid': submitted && WHCF.WHCCAddress.errors }">
+
+                                                    <div *ngIf="submitted && WHCF.WHCCAddress.errors" class="invalid-feedback">
+                                                        <div *ngIf="WHCF.WHCCAddress.errors.required">Address is required</div>
+                                                        <div *ngIf="WHCF.WHCCAddress.errors.maxLength">Address maxlength exceeded
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Section">PanCard Number /<br>
+                                                        <span class="telugu-text f-10">పాన్ నంబర్</span><span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Enter Pancard Number Here"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+
+
+                                                    <input type="text" formControlName="WHCCPan" autocomplete="off" class="form-control" placeholder="Enter Pancard Number" [ngClass]="{ 'is-invalid': submitted && WHCF.WHCCPan.errors }">
+
+                                                    <div *ngIf="submitted && WHCF.WHCCPan.errors" class="invalid-feedback">
+                                                        <div *ngIf="WHCF.WHCCPan.errors.required">Pancard number is required</div>
+                                                        <div *ngIf="WHCF.WHCCPan.errors.pattern">Invalid Format Pancard number</div>
+                                                        <div *ngIf="WHCF.WHCCPan.errors.maxLength">Pancard number maxlength exceeded</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Section">Tender Reference Number /<br>
+                                                        <span class="telugu-text f-10">టెండర్ సూచన నంబర్</span><span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Enter Tender Reference number Here"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <input type="text" formControlName="WHCCTRNO" autocomplete="off" class="form-control" placeholder="Enter Tender Reference Number" [ngClass]="{ 'is-invalid': submitted && WHCF.WHCCTRNO.errors }">
+
+                                                    <div *ngIf="submitted && WHCF.WHCCTRNO.errors" class="invalid-feedback">
+                                                        <div *ngIf="WHCF.WHCCTRNO.errors.required"> Tender Reference Number is required
+                                                        </div>
+                                                        <div *ngIf="WHCF.WHCCTRNO.errors.pattern"> Invalid Format Tender Reference Number
+                                                        </div>
+                                                        <div *ngIf="WHCF.WHCCTRNO.errors.maxLength">Tender Reference Number maxlength exceeded </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Section"> Agreement Period (in Years) /<br>
+                                                        <span class="telugu-text f-10">ఒప్పంద కాలం(సంవత్సరాలలో)</span><span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Enter Agreement Period Here"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="WHCCAPeriod" [ngClass]="{ 'is-invalid': submitted && WHCF.WHCCAPeriod.errors }" placeholder="Select Agreement Period">
+                                                        <ng-option value="" selected>Select Agreement Period</ng-option>
+                                                        <ng-option value="1">1</ng-option>
+                                                        <ng-option value="2">2</ng-option>
+                                                        <ng-option value="3">3</ng-option>
+                                                        <ng-option value="4">4</ng-option>
+                                                        <ng-option value="5">5</ng-option>
+                                                        <ng-option value="6">6</ng-option>
+                                                        <ng-option value="7">7</ng-option>
+                                                        <ng-option value="8">8</ng-option>
+                                                        <ng-option value="9">9</ng-option>
+                                                        <ng-option value="10">10</ng-option>
+                                                        <!-- <ng-option *ngFor="let Itemdd of Regionli" [value]="Itemdd.regioN_CODE">
+                                                            {{Itemdd.region}}
+                                                        </ng-option> -->
+                                                    </ng-select>
+
+                                                    <div *ngIf="submitted && WHCF.WHCCAPeriod.errors" class="invalid-feedback">
+                                                        <div *ngIf="WHCF.WHCCAPeriod.errors.required"> Agreement Period is required
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h4 class="form-section"><i class="fa fa-hand-o-right" aria-hidden="true"></i>Contractor Bank Details / <span class="telugu-text f-15 telugu-heading">కాంట్రాక్టర్ బ్యాంకు వివరాలు</span></h4>
+                                <div class="card bg-success bg-accent-1">
+                                    <div class="card-body py-1">
+                                        <div class="row">
+                                            <input type="hidden" formControlName="AccLength" />
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Section"> IFSC Code /<br>
+                                                        <span class="telugu-text f-10">IFSC కోడ్</span><span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Enter Bank IFSC code Here"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+
+
+                                                    <input type="text" formControlName="WHCCIFSC" autocomplete="off" class="form-control" placeholder="Enter IFSC Code" (change)="GetIFSCDetails();" oninput="this.value=this.value.toUpperCase()" [ngClass]="{ 'is-invalid': submitted && WHCF.WHCCIFSC.errors }">
+
+                                                    <div *ngIf="submitted && WHCF.WHCCIFSC.errors" class="invalid-feedback">
+                                                        <div *ngIf="WHCF.WHCCIFSC.errors.required"> IFSC Code is required</div>
+                                                    </div>
+                                                    <div *ngIf="WHCF.WHCCIFSC.errors.maxLength">IFSC Code Must be 11 Digits</div>
+                                                    <div *ngIf="WHCF.WHCCIFSC.errors.pattern">Invalid Format IFSC Code</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="ItemType">Account Holder Name /<br>
+                                                        <span class="telugu-text f-10">ఖాతాదారుని పేరు</span><span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave" popover="Enter Bank Account Holder Name Here"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+
+
+                                                    <input type="text" formControlName="WHCAHName" maxlength="50" autocomplete="off" class="form-control" placeholder="Enter Bank Account Holder Name" [ngClass]="{ 'is-invalid': submitted && WHCF.WHCAHName.errors }">
+
+                                                    <div *ngIf="submitted && WHCF.WHCAHName.errors" class="invalid-feedback">
+                                                        <div *ngIf="WHCF.WHCAHName.errors.required">Bank Account Holder Name is required
+                                                        </div>
+                                                        <div *ngIf="WHCF.WHCAHName.errors.pattern">Invalid Format Bank Account Holder Name
+                                                        </div>
+                                                        <div *ngIf="WHCF.WHCAHName.errors.maxLength">Bank Account Holder Name maxlength exceeded
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="ItemType">Account Number /<br>
+                                                        <span class="telugu-text f-10">ఖాతా నంబర్</span><span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave" popover="Enter Bank Accountnumber Here"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+
+
+                                                    <input type="password" formControlName="WHCCBAnumber" maxlength="50" autocomplete="off" class="form-control" placeholder="Enter Bank Accountnumber" [ngClass]="{ 'is-invalid': submitted && WHCF.WHCCBAnumber.errors }">
+
+                                                    <div *ngIf="submitted && WHCF.WHCCBAnumber.errors" class="invalid-feedback">
+                                                        <div *ngIf="WHCF.WHCCBAnumber.errors.required">Bank Accountnumber is required</div>
+                                                        <div *ngIf="WHCF.WHCCBAnumber.errors.pattern">Invalid Format Bank Accountnumber
+                                                        </div>
+                                                        <div *ngIf="WHCF.WHCCBAnumber.errors.maxLength"> Bank Accountnumber maxlength exceeded
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="ItemType">Confirm Account Number /<br>
+                                                        <span class="telugu-text f-10">ఖాతా నంబర్ నిర్ధారణ</span><span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave" popover="Enter Confirm Accountnumber Here"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+
+
+                                                    <input type="text" formControlName="WHCCBCAnumber" maxlength="50" autocomplete="off" class="form-control" placeholder="Enter Confirm Accountnumber" [ngClass]="{ 'is-invalid': submitted && WHCF.WHCCBCAnumber.errors }">
+
+                                                    <div *ngIf="submitted && WHCF.WHCCBCAnumber.errors" class="invalid-feedback">
+                                                        <div *ngIf="WHCF.WHCCBCAnumber.errors.required">Confirm Accountnumber is required
+                                                        </div>
+                                                        <div *ngIf="WHCF.WHCCBCAnumber.errors.pattern">Invalid Format Confirm Accountnumber
+                                                        </div>
+                                                        <div *ngIf="WHCF.WHCCBCAnumber.errors.maxLength"> Confirm Accountnumber maxlength exceeded
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Bank Name /<br>
+                                                        <span class="telugu-text f-10">బ్యాంకు పేరు</span><span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave" popover="Enter Employee Bank Name"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" class="form-control" placeholder="Bank Name" formControlName="BankName" [ngClass]="{ 'is-invalid': submitted && WHCF.BankName.errors }" />
+                                                    <div *ngIf="submitted && WHCF.BankName.errors" class="invalid-feedback">
+                                                        <div *ngIf="WHCF.BankName.errors.required">Bank Name is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Section"> Branch Name /<br>
+                                                        <span class="telugu-text f-10">శాఖ పేరు</span><span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Enter Bank Branch Name Here"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+
+
+                                                    <input type="text" formControlName="WHCCBBname" autocomplete="off" class="form-control" placeholder="Enter  Bank Branch Name" [ngClass]="{ 'is-invalid': submitted && WHCF.WHCCBBname.errors }">
+
+                                                    <div *ngIf="submitted && WHCF.WHCCBBname.errors" class="invalid-feedback">
+                                                        <div *ngIf="WHCF.WHCCBBname.errors.required"> Bank Branch Name is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h4 class="form-section"><i class="fa fa-hand-o-right" aria-hidden="true"></i>Upload Agreement Document / <span class="telugu-text f-15 telugu-heading">ఒప్పంద పత్రం జతపరుచుము</span></h4>
+                                <div class="card bg-blue-grey bg-lighten-5">
+                                    <div class="card-body py-1">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+
+                                                    <label for="pdfDoc">Upload Agreement Document /<br>
+                                                        <span class="telugu-text f-10">ఒప్పంద పత్రం జతపరుచుము</span><a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Agreement Document Here" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <input type="file" formControlName="WHCCADOC" #file placeholder="Upload Document" (change)="uploadFile($event)" class="form-control">
+
+                                                    <span>* File size upto 10 MB (pdf)</span>
+                                                    <div>
+                                                        <span class="upload" *ngIf="progress > 0">
+                                                            {{progress}}%
+                                                        </span>
+                                                        <span class="upload" *ngIf="message">
+                                                            {{message}}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Section"> Remarks /<br>
+                                                        <span class="telugu-text f-10">వ్యాఖ్యలు</span><span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Enter Remarks Here" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+
+
+                                                    <input type="text" formControlName="WHCCRemarks" autocomplete="off" class="form-control" placeholder="Enter Remarks" [ngClass]="{ 'is-invalid': submitted && WHCF.WHCCRemarks.errors }">
+
+                                                    <div *ngIf="submitted && WHCF.WHCCRemarks.errors" class="invalid-feedback">
+                                                        <div *ngIf="WHCF.WHCCRemarks.errors.required"> Remarks is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row d-block text-center mb-2">
+                                    <button type="button" class="btn btn-primary" (click)="SubmitAddDetails()">Submit</button>
+                                    <!-- &nbsp;&nbsp;
+                                    <button type="button" class="btn btn-primary" (click)="Closemodal()">Close</button> -->
+                                    <!-- (click)="SubmitAddDetails();" -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- Edit Section Modal -->
+<div class="modal fade" id="AddSection1" bsModal #EDModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1" aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addSectionLabel1">WareHouse Contractor Details / <span class="telugu-text f-15 telugu-heading">గిడ్డంగి కాంట్రాక్టర్ వివరాలు</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="EClosemodal()" aria-label="Close">
+                    <!--  -->
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="WHCEDITForm">
+                    <input type="hidden" formControlName="WHCID">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="ItemType">Construction Company Name /<br>
+                                    <span class="telugu-text f-10">నిర్మాణ సంస్థ పేరు</span><span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Enter Construction Company Name Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+
+                                <input type="text" formControlName="EWHCname" autocomplete="off" class="form-control" placeholder="Enter Construction Company name" readonly [ngClass]="{ 'is-invalid': Esubmitted && EWHCF.EWHCname.errors }">
+
+                                <div *ngIf="Esubmitted && EWHCF.EWHCname.errors" class="invalid-feedback">
+                                    <div *ngIf="EWHCF.EWHCname.errors.required"> Company Name is required</div>
+                                    <div *ngIf="EWHCF.EWHCname.errors.pattern">Invalid Format Company Name</div>
+                                    <div *ngIf="EWHCF.EWHCname.errors.maxLength">Company Name maxlength exceeded
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="Section">Tender Reference Number /<br>
+                                    <span class="telugu-text f-10">టెండర్ సూచన నంబర్</span><span class="text-danger">*</span>
+                                    <a triggers="mouseenter:mouseleave" popover="Enter Tender Reference number Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a>
+                                </label>
+                                <input type="text" formControlName="EWHCTRNO" autocomplete="off" class="form-control" placeholder="Enter Tender Reference Number" readonly>
+
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="Section"> Agreement Period (in Years) /<br>
+                                    <span class="telugu-text f-10">ఒప్పంద కాలం(సంవత్సరాలలో)</span><span class="text-danger">*</span>
+                                    <a triggers="mouseenter:mouseleave" popover="Enter Agreement Period Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a>
+                                </label>
+                                <input type="text" formControlName="EWHAPERIOD" autocomplete="off" class="form-control" placeholder="Enter Construction Company name" readonly>
+
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <div class="form-check-inline">
+
+                                    <label class="form-check-label">
+                                        <input type="radio" formControlName="EWHINActive" value="1"
+                                            [ngClass]="{ 'is-invalid': Esubmitted && EWHCF.EWHINActive.errors }">Active</label>
+                                </div>
+                                <div class="form-check-inline">
+
+                                    <label class="form-check-label">
+                                        <input type="radio" formControlName="EWHINActive" value="0"
+                                            [ngClass]="{ 'is-invalid': Esubmitted && EWHCF.EWHINActive.errors }">InActive</label>
+                                </div>
+                                <div *ngIf="Esubmitted && EWHCF.EWHINActive.errors" class="invalid-feedback">
+                                    <div *ngIf="EWHCF.EWHINActive.errors.required">Active/Inactive is required
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="Section"> Remarks /<br>
+                                    <span class="telugu-text f-10">వ్యాఖ్యలు</span><span class="text-danger">*</span>
+                                    <a triggers="mouseenter:mouseleave" popover="Enter Remarks Here" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a>
+                                </label>
+                                <input type="text" formControlName="EWHRemarks" autocomplete="off" class="form-control" placeholder="Enter Remarks" [ngClass]="{ 'is-invalid': Esubmitted && EWHCF.EWHRemarks.errors }">
+
+                                <div *ngIf="Esubmitted && EWHCF.EWHRemarks.errors" class="invalid-feedback">
+                                    <div *ngIf="EWHCF.EWHRemarks.errors.required"> Remarks is required
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row d-block text-center mb-2">
+                        <button type="button" class="btn btn-primary" (click)="EAddDetails()">Submit</button>
+                        <!-- &nbsp;&nbsp;
+                        <button type="button" class="btn btn-primary" (click)="Closemodal()">Close</button> -->
+                        <!-- (click)="SubmitAddDetails();" -->
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- View Section Modal -->
+<div class="modal fade" id="AddSection2" bsModal #VModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1" aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addSectionLabel2">WareHouse Contractor Details / <span class="telugu-text f-15 telugu-heading">గిడ్డంగి కాంట్రాక్టర్ వివరాలు</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="VClosemodal()" aria-label="Close">
+                    <!--  -->
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card spr-card">
+                    <div class="card-body py-1">
+                        <div class="form-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <h4 class="form-section"><i class="fa fa-hand-o-right" aria-hidden="true"></i> WareHouse Contractor Details / <span class="telugu-text f-15 telugu-heading">గిడ్డంగి కాంట్రాక్టర్ వివరాలు</span></h4>
+                                    <div class="card preview-card bg-blue bg-lighten-5">
+                                        <div class="card-body py-1">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Company Name </label>
+                                                        <h5>{{VCNAME}}</h5>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Agreement Period (In Years)
+                                                        </label>
+                                                        <h5>{{VCAPERIOD}}</h5>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Address
+                                                        </label>
+                                                        <h5>{{VCAddress}}</h5>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Pancard Number
+                                                        </label>
+                                                        <h5>{{VCPANNUM}}</h5>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Tender Reference Number
+                                                        </label>
+                                                        <h5>{{VCTRNUm}}</h5>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label>Contractor Status
+                                                        </label>
+                                                        <h5>{{VCStatus}}</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-top: 15px;">
+                                <div class="col-md-6">
+                                    <h4 class="form-section"><i class="fa fa-hand-o-right" aria-hidden="true"></i> Photo/Document Details / <span class="telugu-text f-15 telugu-heading">ఫోటో/పత్రం వివరాలు</span></h4>
+                                    <div class="card preview-card bg-success bg-accent-1">
+                                        <div class="card-body py-1">
+                                            <div class="row">
+
+
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <label>Photo
+                                                        </label>
+                                                        <h5><a class="btn btn-warning btn-sm" (click)="certificates()"><i class="fa fa-eye"></i>
+                                                                View</a></h5>
+                                                    </div>
+                                                </div>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4 class="form-section"><i class="fa fa-hand-o-right" aria-hidden="true"></i> Bank Details / <span class="telugu-text f-15 telugu-heading">బ్యాంకు వివరాలు</span></h4>
+                                    <div class="card preview-card bg-blue-grey bg-lighten-5">
+                                        <div class="card-body py-1">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <label>Bank Holder Name
+                                                        </label>
+                                                        <h5>{{VCHName}}</h5>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <label>Account Number
+                                                        </label>
+                                                        <h5>{{VCANUM}}</h5>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <label>IFSC Code
+                                                        </label>
+                                                        <h5>{{VCIFSC}}</h5>
+                                                    </div>
+                                                </div>
+
+                                                <!-- <div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <label>Bank Name
+                                                        </label>
+                                                        <h5>{{VCBName}}</h5>
+                                                    </div>
+                                                </div> -->
+
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <label>Branch Name
+                                                        </label>
+                                                        <h5>{{VCBBName}}</h5>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

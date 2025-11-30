@@ -1,0 +1,410 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Updation of Procurement of Services</h3>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Updation of Procurement of Services</h4>
+                            <a class="heading-elements-toggle"><i class="fa 
+                                 fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                        class="fa fa-file-excel"></i>Excel</button>
+                                <button class="btn btn-primary btn-md ml-1 " style="width:120px;text-align: center;"
+                                    (click)="Add()"><i class="fa fa-plus"></i>ADD</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="ag-theme-alpine">
+                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                        [defaultColDef]="defaultColDef" (gridReady)="BindData($event)"
+                                        [pagination]="true" [paginationPageSize]="20"
+                                        [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                        [components]="components">
+                                    </ag-grid-angular>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" bsModal id="perModal" #perModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="perModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="LegModalLabel">Updation of Procurement of Services</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="TDClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <section class="create">
+                            <form [formGroup]="perForm">
+                                <div class="row align-items-top">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="GSTIN">GSTIN</label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" maxlength="15" minlength="15" (change)="gstValidator($event.target.value)" placeholder="enter GSTIN"
+                                                    formControlName="GSTIN" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="TradeLegalName">Trade/Legal Name
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text"
+                                                    placeholder="enter Trade Legal Name"
+                                                    formControlName="TradeLegalName" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="TaxpayerAddress">Taxpayer Address
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text"
+                                                    placeholder="enter Tax payer Address"
+                                                    formControlName="TaxpayerAddress" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="state">State
+                                                <span class="text-danger">*</span></label>
+                                            <ng-select formControlName="state" placeholder="Select state">
+                                                <ng-option *ngFor="let dist of states" [value]="dist.states">
+                                                    {{dist.states}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3" *ngIf="TD.state.value == 'Andhra Pradesh'">
+                                        <div class="form-group">
+                                            <label for="District">District
+                                                <span class="text-danger">*</span></label>
+                                            <ng-select formControlName="District" placeholder="Select District">
+                                                <ng-option *ngFor="let dist of districts" [value]="dist.districT_NAME_ENG">
+                                                    {{dist.districT_NAME_ENG}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <ng-select *ngIf="TD.state.value != 'Andhra Pradesh'" formControlName="District" placeholder="Select District">
+                                                <ng-option value="others">
+                                                    others
+                                                </ng-option>
+                                            </ng-select> -->
+                                            <!-- <input class="form-control" type="text" placeholder="enter District"
+                                                                                            formControlName="District" /> -->
+                                        </div>
+                                    </div>                                    
+                                    <div class="col-md-3" *ngIf="TD.state.value != 'Andhra Pradesh'">
+                                        <div class="form-group">
+                                            <label for="DistrictText">District
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" placeholder="enter District"
+                                                    formControlName="DistrictText" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="PANNo">PAN No
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" maxlength="10" minlength="10" (change)="panValidator($event.target.value)" type="text" placeholder="enter PAN No"
+                                                    formControlName="PANNo" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Aadhaar">Aadhaar No</label>
+                                            <div class="input-group">
+                                                <input class="form-control" maxlength="12" minlength="12" numbersOnly type="text" placeholder="enter Aadhaar"
+                                                    formControlName="Aadhaar" (change)="uidvalidate($event.target.value)"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Mobile">Mobile No
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" maxlength="10" (change)="mobilechange($event.target.value)" numbersOnly placeholder="enter Mobile"
+                                                    formControlName="Mobile" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="BankAccountNo">Bank Account No
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" numbersOnly
+                                                    placeholder="enter Bank Account No"
+                                                    formControlName="BankAccountNo" maxlength="20"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="IFSC">IFSC Code
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" maxlength="11" (change)="ifscValidator($event.target.value)" placeholder="enter IFSC"
+                                                    formControlName="IFSC" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="NameoftheBank">Name of the Bank
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text"
+                                                    placeholder="enter Name of the Bank"
+                                                    formControlName="NameoftheBank" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="BranchName">Branch Name
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" placeholder="enter Branch Name"
+                                                    formControlName="BranchName" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="InvoiceNumber">Invoice Number
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text"
+                                                    placeholder="enter Invoice Number"
+                                                    formControlName="InvoiceNumber" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="InvoiceDate">Invoice Date
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                    ngbDatepicker #d1="ngbDatepicker" formControlName="InvoiceDate"
+                                                    [attr.max]="today" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="InvoiceValue">Invoice Value(₹)
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text"
+                                                    placeholder="enter Invoice Value" formControlName="InvoiceValue"
+                                                    (input)="onCessInput($event)" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="PlaceofSupply">Place of Supply
+                                                <span class="text-danger">*</span></label>
+                                            <ng-select formControlName="PlaceofSupply" placeholder="Select Place of Supply">
+                                                <ng-option *ngFor="let dist of states" [value]="dist.states">
+                                                    {{dist.states}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <div class="input-group">
+                                                <input class="form-control" type="text"
+                                                    placeholder="enter Place of Supply"
+                                                    formControlName="PlaceofSupply" />
+                                            </div> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="TaxableValue">Taxable Value(₹)
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text"
+                                                    placeholder="enter Taxable Value" formControlName="TaxableValue" 
+                                                     (input)="onCessInput($event)"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="IGST">IGST
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" placeholder="enter IGST"
+                                                    formControlName="IGST"  (input)="onCessInput($event)"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="CGST">CGST
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" placeholder="enter CGST"
+                                                    formControlName="CGST"  (input)="onCessInput($event)"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="SGST">SGST
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="text" placeholder="enter SGST"
+                                                    formControlName="SGST"  (input)="onCessInput($event)"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Cess">Cess
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" formControlName="Cess" placeholder="enter Cess"
+                                                type="text" (input)="onCessInput($event)"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group thtd">
+                                            <label for="Month">Month <span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Month"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="Month" placeholder="Select Month">
+                                                <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                    {{c.column1}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group thtd">
+                                            <label for="Year">Year <span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Year"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="Year" placeholder="Select Year">
+                                                <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                    {{c.column1}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12" style="text-align: center;">
+                                    <button type="button" name="save" style="vertical-align: middle;text-align: center;"
+                                        (click)="Submit();" class="btn btn-success btn-min-width"><i
+                                            class="fa fa-paper-plane"></i>
+                                        Submit
+                                    </button>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="reportContent" style="display: none;">
+    <table #table1>
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>GSTIN</th>
+                <th>Trade/Legal Name</th>
+                <th>Taxpayer Address</th>
+                <th>State</th>
+                <th>District</th>
+                <th>PAN No</th>
+                <th>Aadhaar No</th>
+                <th>Mobile No</th>
+                <th>Bank Account No</th>
+                <th>IFSC Code</th>
+                <th>Name of the Bank</th>
+                <th>Branch Name</th>
+                <th>Invoice Number</th>
+                <th>Invoice Date</th>
+                <th>Invoice Value(in Rs)</th>
+                <th>Place of Supply</th>
+                <th>Taxable Value (in Rs)</th>
+                <th>IGST</th>
+                <th>CGST</th>
+                <th>SGST</th>
+                <th>Cess</th>
+                <th>Month</th>
+                <th>Year</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let data of IncGSTlist let i=index">
+                <td>{{i+1}}</td>
+                <td>{{data.gsT_IN_NUMBER}}</td>
+                <td>{{data.tradE_NAME}}</td>
+                <td>{{data.taX_PAYER_ADDRESS}}</td>
+                <td>{{data.state}}</td>
+                <td>{{data.district}}</td>
+                <td>{{data.paN_NUMBER}}</td>
+                <td>{{data.aadhaR_NUMBER}}</td>
+                <td>{{data.mobilE_NUMBER}}</td>
+                <td>{{data.banK_ACCOUNT_NO}}</td>
+                <td>{{data.ifsC_CODE}}</td>
+                <td>{{data.banK_NAME}}</td>
+                <td>{{data.banK_BRANCH}}</td>
+                <td>{{data.invoicE_NUMBER}}</td>
+                <td>{{data.invoicE_DATE}}</td>
+                <td>{{data.invoicE_VALUE}}</td>
+                <td>{{data.supplY_PLACE}}</td>
+                <td>{{data.taX_VALUE}}</td>
+                <td>{{data.igst}}</td>
+                <td>{{data.cgst}}</td>
+                <td>{{data.sgst}}</td>
+                <td>{{data.cess}}</td>
+                <td>{{data.month}}</td>
+                <td>{{data.year}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

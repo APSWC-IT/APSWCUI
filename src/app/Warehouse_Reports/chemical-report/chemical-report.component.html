@@ -1,0 +1,211 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Chemical Register</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>WareHouse Reports</a>
+                        </li>
+                        <li class="breadcrumb-item active">Chemical Register
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Chemical Register </h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="pdfbtn">
+                                <button class="btn btn-warning btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                    class="fa fa-file-excel-o"></i>
+                                Export To CSV</button>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="Downloadpdf()"><i
+                                    class="fa fa-download"></i>
+                                Download PDF</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+                                <div class="card bg-blue bg-lighten-5">
+                                    <div class="card-body py-1">
+                                        <div class="row justify-content-center">
+                                            <div class="col-md-8 text-center">
+                                                <div class="form-group mb-0">
+                                                    <div class="custom-control custom-radio custom-control-inline" style="display: none;">
+                                                        <input type="radio" value="ALL" id="radio-four" name="radname" class="custom-control-input" [(ngModel)]="radname" (change)="reqapp('ALL')">
+                                                        <label class="custom-control-label" for="radio-four">ALL</label>
+                                                    </div>
+                                                    <div class="custom-control custom-radio custom-control-inline">
+                                                        <input type="radio" value="MS0099" id="radio-one" [(ngModel)]="radname" name="radname" class="custom-control-input" (change)="reqapp('MS0099')" checked>
+                                                        <label class="custom-control-label" for="radio-one">Aluminium Phosphide</label>
+                                                    </div>
+                                                    <div class="custom-control custom-radio custom-control-inline">
+                                                        <input type="radio" value="MS0100" id="radio-two" name="radname" class="custom-control-input" [(ngModel)]="radname" (change)="reqapp('MS0100')">
+                                                        <label class="custom-control-label" for="radio-two">Deltamethrin</label>
+                                                    </div>
+                                                    <div class="custom-control custom-radio custom-control-inline">
+                                                        <input type="radio" value="MS0101" id="radio-three" name="radname" class="custom-control-input" [(ngModel)]="radname" (change)="reqapp('MS0101')">
+                                                        <label class="custom-control-label" for="radio-three">Malathion</label>
+                                                    </div>
+
+                                                   
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <section class="create"> 
+                                    <form [formGroup]="DepositorForm">
+                                        <div class="row align-items-end">
+
+                                           
+
+
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="FromDate"> Date <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select  Date" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="FromDate" ngbDatepicker #d12="ngbDatepicker" readonly (click)="d12.toggle()" formControlName="FromDate" [maxDate]="NgbDateStruct" [ngClass]="{ 'is-invalid': isSubmit && qualty.FromDate.errors }"
+                                                        />
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar" type="button" (click)="d12.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                        <div *ngIf="isSubmit && qualty.FromDate.errors" class="invalid-feedback">
+                                                            <div *ngIf="qualty.FromDate.errors.required">
+                                                                 Date is required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-2" style="display: none;">
+                                                <div class="form-group">
+                                                    <label for="FromDate">To Date <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select To Date" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="ToDate" ngbDatepicker #d11="ngbDatepicker" readonly (click)="d11.toggle()" formControlName="ToDate" [maxDate]="NgbDateStruct" [ngClass]="{ 'is-invalid': isSubmit && qualty.ToDate.errors }"
+                                                        />
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar" type="button" (click)="d11.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                        <div *ngIf="isSubmit && qualty.ToDate.errors" class="invalid-feedback">
+                                                            <div *ngIf="qualty.ToDate.errors.required">
+                                                                To Date is required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="col-md-2">
+
+                                                <button type="button" name="next" (click)="GetData();" class="btn btn-success btn-min-width mb-2"><i class="fa fa-paper-plane"></i> Get Details</button>
+
+                                            </div>
+
+
+                                        </div>
+                                        <div class="row mt-1">
+                                            <div class="col-md-12 text-right mb-1" *ngIf="status!=1 && tag">
+                                                <button class="btn btn-secondary btn-md" (click)="Back();"><i class="fa fa-long-arrow-left"></i>Back</button>
+                                            </div>
+                                            
+                                            <div class="col-md-12" *ngIf="status==1">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs" (gridReady)="BindData($event)"
+                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                      rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div> 
+                                            </div>
+
+                                            <div class="col-md-12" *ngIf="status==2">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs2" (gridReady)="BindData2($event)"
+                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                      rowSelection="single" [components]="components"> 
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-12" *ngIf="status==3">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs3" (gridReady)="BindData3($event)"
+                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                      rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-12" *ngIf="status==4">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs4" (gridReady)="BindData4($event)"
+                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                      rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="col-md-12" *ngIf="status==5">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs5" (gridReady)="BindData5($event)"
+                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                      rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                        </div> 
+                                        
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+

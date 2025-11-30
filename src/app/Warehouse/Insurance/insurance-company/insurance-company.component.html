@@ -1,0 +1,725 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+
+
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Insurance Details </h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Registrations</a>
+                        </li>
+                        <li class="breadcrumb-item active">Insurance Details
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Insurance Company Details </h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="IsPerAdd == '1'">
+                                <button class="btn btn-secondary btn-md ml-1" type="button" (click)="AddInsurance()"><i
+                                        class="fa fa-plus-circle"></i>
+                                    Add</button>
+                                <button class="btn btn-info btn-md ml-1" (click)="HistoryInsurance('all');">
+                                    <i class="fa fa-clock-o"></i>
+                                    History</button>
+                                <button class="btn btn-success btn-md ml-1" (click)="ExportDataAsExcel1();">
+                                    
+                                    Excel</button>
+                                    
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <section class="create">
+                                    <form>
+                                        <div class="row">
+                                            <div class="col-md-12 text-right">
+
+                                            </div>
+                                        </div>
+                                        <div class="row mt-2">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindData($event)" [pagination]="true"
+                                                        (cellClicked)="dataclicked($event)" [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+<!-- Edit Section Modal -->
+<div class="modal fade" id="editSection" bsModal #editModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="editSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editSectionLabel">{{modeltitle}} Insurance Company Details </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="this.editModal.hide();"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="InsForm">
+                    <input type="hidden" formControlName="INS_CODE" />
+
+                    <div class="card spr-card">
+                        <div class="card-body">
+
+                            <div class="form-body">
+                                <h4 class="form-section"><img src="assets/web-styles/images/commodity.svg" width="25">
+                                    Insurance Details
+                                </h4>
+                                <div class="card bg-blue bg-lighten-5">
+                                    <div class="card-body py-1">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Owner_Name">Company Name <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Enter Company Name"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <!-- <input type="text" [readonly]='isEdit' lettersOnly
+                                                        autocomplete="off" maxlength="100" formControlName="CompanyName"
+                                                        [ngClass]="{ 'is-invalid': issubmitted && ins.CompanyName.errors }"
+                                                        class="form-control" placeholder="Enter Company Name"> -->
+                                                    <ng-select formControlName="CompanyName"
+                                                        [ngClass]="{ 'is-invalid': issubmitted &&  ins.CompanyName.errors }"
+                                                        placeholder="Select Insurance Company Name ">
+                                                        <ng-option *ngFor="let dist of insurancelist"
+                                                            [value]="dist.iteM_ID">
+                                                            {{dist.iteM_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="issubmitted && ins.CompanyName.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="ins.CompanyName.errors.required">CompanyName Name is
+                                                            required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Variety">Insurance Policy Type <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Insurance Policy Type" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="InsuranceType"
+                                                        placeholder="Select Insurance Policy Type" [readonly]="isEdit"
+                                                        [ngClass]="{ 'is-invalid': issubmitted &&  ins.InsuranceType.errors }">
+                                                        <ng-option value="SFSP_Stocks">
+                                                            SFSP(Stocks)
+                                                        </ng-option>
+                                                        <ng-option value="Burglary">
+                                                            Burglary(10 % First Loss)
+                                                        </ng-option>
+                                                        <ng-option value="Fedility">
+                                                            Fedility
+                                                        </ng-option>
+                                                        <ng-option value="LWB">
+                                                            LWB
+                                                        </ng-option>
+                                                        <ng-option value="SFSP_GODOWN_BUILDINGS">
+                                                            SFSP for Godown Buildings
+                                                        </ng-option>
+                                                        <ng-option value="SFSP_UNDER_WIF">
+                                                            SFSP for Godown Under WIF
+                                                        </ng-option>
+                                                        <ng-option value="SFSP_OFFICE_BUILDINGS">
+                                                            SFSP for Office Buildings
+                                                        </ng-option>
+                                                        <ng-option value="SFSP_OFFICE_BUILDINGS_UNDER_WIF">
+                                                            SFSP for Office Buildings Under WIF
+                                                        </ng-option>
+
+                                                        <!-- <ng-option *ngFor="let dist of insuranceTypelist" value="{{dist.iteM_ID}}">
+                                                            {{dist.iteM_NAME}}
+                                                        </ng-option> -->
+                                                    </ng-select>
+                                                    <div *ngIf="issubmitted && ins.InsuranceType.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="ins.InsuranceType.errors.required">
+                                                            Insurance Policy Type is required</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Owner_Name">Description <span
+                                                            class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Enter Comapny Description" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <!-- <input type="text" lettersOnly autocomplete="off" maxlength="200"
+                                                        formControlName="Description"
+                                                        [ngClass]="{ 'is-invalid': issubmitted && ins.Description.errors }"
+                                                        class="form-control" placeholder="Enter Description"> -->
+
+                                                    <textarea type="text" class="form-control" maxlength="500"
+                                                        autocomplete="off" placeholder=" Description"
+                                                        formControlName="Description"
+                                                        [ngClass]=" { 'is-invalid' : issubmitted && ins.Description.errors }"
+                                                        rows="2" cols="40"></textarea>
+                                                    <div *ngIf="issubmitted && ins.Description.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="ins.Description.errors.required">Description Name is
+                                                            required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Insurance policy No <span
+                                                            class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Enter Insurance policy No " placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="Enter Insurance policy No" formControlName="IPN"
+                                                        [ngClass]="{ 'is-invalid': issubmitted && ins.IPN.errors }" />
+                                                    <div *ngIf="issubmitted && ins.IPN.errors" class="invalid-feedback">
+                                                        <div *ngIf="ins.IPN.errors.required">Insurance policy No is
+                                                            required</div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="StartDate">Start Date <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Comapny Start Date" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                            name="StartDate" ngbDatepicker #d1="ngbDatepicker"
+                                                            [disabled]='isEdit ? true : null' readonly
+                                                            formControlName="StartDate" (click)="d1.toggle()"
+                                                            [ngClass]="{ 'is-invalid': issubmitted && ins.StartDate.errors }" />
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar"
+                                                                type="button" (click)="d1.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                        <div *ngIf="issubmitted && ins.StartDate.errors"
+                                                            class="invalid-feedback">
+                                                            <div *ngIf="ins.StartDate.errors.required">Start Date is
+                                                                required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="EndDate">End Date <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Comapny End Date" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                            name="EndDate" ngbDatepicker #d2="ngbDatepicker"
+                                                            [disabled]='isEdit ? true : null' readonly readonly
+                                                            formControlName="EndDate" (click)="d2.toggle()"
+                                                            [ngClass]="{ 'is-invalid': issubmitted && ins.EndDate.errors }" />
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar"
+                                                                type="button" (click)="d2.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                        <div *ngIf="issubmitted && ins.EndDate.errors"
+                                                            class="invalid-feedback">
+                                                            <div *ngIf="ins.EndDate.errors.required">End Date is
+                                                                required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="PremiumAmount">Sum Insured Amount <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Comapny Sum Insured Amount"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" digitsOnly autocomplete="off" maxlength="15"
+                                                        formControlName="PremiumAmount"
+                                                        [ngClass]="{ 'is-invalid': issubmitted && ins.PremiumAmount.errors }"
+                                                        class="form-control" placeholder="Enter Premium Amount">
+                                                    <div *ngIf="issubmitted && ins.PremiumAmount.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="ins.PremiumAmount.errors.required">Sum Insured
+                                                            Amount is
+                                                            required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="YPremiumAmount">Premium Amount <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Comapny Premium Amount"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" digitsOnly autocomplete="off" maxlength="15"
+                                                        formControlName="YPremiumAmount"
+                                                        [ngClass]="{ 'is-invalid': issubmitted && ins.YPremiumAmount.errors }"
+                                                        class="form-control" placeholder="Enter Premium Amount">
+                                                    <div *ngIf="issubmitted && ins.YPremiumAmount.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="ins.YPremiumAmount.errors.required">Premium
+                                                            Amount is
+                                                            required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="WHtype">Warehouse Type <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Warehouse Type" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <ng-multiselect-dropdown [placeholder]="'Select Warehouse Type'"
+                                                        formControlName="WHtype" [settings]="dropdownSettings"
+                                                        [data]="WHTypelist" (onSelect)="onItemSelect($event)"
+                                                        (onDeSelect)="onItemDeSelect($event)"
+                                                        (onSelectAll)="onSelectAll($event)"
+                                                        (onDeSelectAll)="onDeSelectAll($event)"
+                                                        [ngClass]="{ 'is-invalid': issubmitted && ins.WHtype.errors }">
+                                                    </ng-multiselect-dropdown>
+                                                    <div *ngIf="issubmitted && ins.WHtype.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="ins.WHtype.errors.required">Warehouse Type is
+                                                            required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3" *ngIf="wt != ''">
+                                                <div class="form-group row">
+
+                                                    <div class="col-md-12">
+                                                        <label for="ABagWeight">Warehouse Type
+                                                            <a triggers="mouseenter:mouseleave" popover="Warehouse Type"
+                                                                placement="right">
+
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                        <h5 class="text-dark"><b> {{wt}} </b>
+                                                        </h5>
+
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+
+
+
+                                            <div class="col-md-8"  *ngIf="!isEdit">
+                                                <div class="input-group " style="margin-top: 28px;">
+                                                    <div class="custom-file col-sm-4">
+
+
+
+                                                        <input type="file" formControlName="OutDoc" #file
+                                                            placeholder="Upload" (change)="uploadFileM($event)"
+                                                            class="form-control" id="inputGroupFile04" />
+                                                        <label class="custom-file-label" for="inputGroupFile04">Upload
+                                                            Policy
+                                                            Document <span class="text-danger">*</span></label>
+                                                        <span style="color: red;"> </span>
+
+                                                    </div>
+
+                                                </div>
+                                                <div class="input-group-append ml-2 " style="color: green;">
+                                                    <span class="upload" *ngIf="progress > 0">
+                                                        {{progress}}%
+                                                    </span>
+                                                    <span class="upload ml-2" *ngIf="message">
+                                                        {{message}}
+                                                    </span>
+                                                </div>
+                                                <div class="invalid-feedback" style="display: block !important;">
+                                                    <div> * File size upto 10 MB</div>
+                                                </div>
+
+
+                                                <div class="col-md-1" *ngIf="seldoctype == 'IMAGE'">
+                                                    <img [src]="seldocpath" (click)="Docpriview(seldocpath)"
+                                                        style="height: 100px;width: 100px;">
+                                                </div>
+
+                                                <div class="col-md-1 mt-3" *ngIf="seldoctype == 'PDF'">
+                                                    <a [href]="seldocpath" target="_blank">View</a>
+                                                </div>
+                                            </div>
+
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row my-1" *ngIf="isEdit">
+                        <div class="col-md-12 text-center">
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" name="IsInsActive" id="IsInsActive1" value="1"
+                                    formControlName="IsInsActive" class="custom-control-input">
+                                <label class="custom-control-label" for="IsInsActive1">Active</label>
+                            </div>
+                            <div class="custom-control custom-radio custom-control-inline">
+                                <input type="radio" name="IsInsActive" id="IsInsActive2" value="0"
+                                    formControlName="IsInsActive" class="custom-control-input">
+                                <label class="custom-control-label" for="IsInsActive2">Inactive</label>
+                            </div>
+                            <div *ngIf="ins.IsInsActive.value == '0'" class="col-md-4 mx-auto text-left">
+                                <label for="InsRemarks">Remarks <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Enter Comapny Remarks"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <input type="text" class="form-control" placeholder="Enter Remarks" lettersOnly
+                                    maxlength="200" formControlName="InsRemarks" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row d-block text-center mb-2">
+                        <button type="button" *ngIf="!isEdit" (click)="SubmitInsDetails();"
+                            class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Submit
+                            Details</button>
+                        <button type="button" *ngIf="isEdit" (click)="UpdateOutDetails();"
+                            class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Update
+                            Details</button>
+                    </div>
+                </form>
+            </div>
+
+
+
+
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- View Details Modal -->
+<div class="modal fade" id="viewSection" bsModal #viewModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="viewSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="viewSectionLabel">View Insurance Company Details </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="viewModal.hide()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label for="employeeid" class="font-weight-bold col-md-6">Company Name <span
+                                    class="text-darken-2">:</span></label>
+                            <div class="col-md-6">
+                                {{vcname}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label for="employeeid" class="font-weight-bold col-md-6">Description <span
+                                    class="text-darken-2">:</span></label>
+                            <div class="col-md-6">
+                                {{vdisc}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label for="sectionname" class="font-weight-bold col-md-6">Policy Number<span
+                                    class="text-darken-2">:</span></label>
+                            <div class="col-md-6">
+                                {{vpno}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label for="sectionname" class="font-weight-bold col-md-6">Start Date <span
+                                    class="text-darken-2">:</span></label>
+                            <div class="col-md-6">
+                                {{vsdate}}
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label for="employeename" class="font-weight-bold col-md-6">End Date <span
+                                    class="text-darken-2">:</span></label>
+                            <div class="col-md-6">
+                                {{vedate}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label for="employeename" class="font-weight-bold col-md-6">Sum Insured Amount <span
+                                    class="text-darken-2">:</span></label>
+                            <div class="col-md-6">
+                                {{vpamount}}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label for="employeename" class="font-weight-bold col-md-6">Premium Amount <span
+                                    class="text-darken-2">:</span></label>
+                            <div class="col-md-6">
+                                {{vpremiamount}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label for="employeename" class="font-weight-bold col-md-6">Status <span
+                                    class="text-darken-2">:</span></label>
+                            <div class="col-md-6" *ngIf="vactive == '1'">
+                                <i class="fa fa-circle text-success"></i> Active
+                            </div>
+                            <div class="col-md-6" *ngIf="vactive == '0'">
+                                <i class="fa fa-circle text-danger"></i> Inactive
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label for="employeename" class="font-weight-bold col-md-6">Remarks <span
+                                    class="text-darken-2">:</span></label>
+                            <div class="col-md-6">
+                                {{vremarks}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group row"> 
+                            <label for="employeename" class="font-weight-bold col-md-6">Policy Document <span
+                                    class="text-darken-2">:</span></label>
+                            <div class="col-md-6" *ngIf="mapdocumentpath">
+                              
+                                <a   [href]="mapdocumentpath" target="_blank">View</a>
+                                
+                            </div> 
+                            <div class="col-md-6" *ngIf="!mapdocumentpath">
+                                
+                                 NA 
+                            </div> 
+                        </div>
+                    </div>
+
+
+
+
+
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" (click)="viewModal.hide()"
+                        data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- History Details Modal -->
+<div class="modal fade" id="historySection" bsModal #historyModal="bs-modal" [config]="{backdrop: 'static'}"
+    tabindex="-1" aria-labelledby="historySectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="historySectionLabel">Insurance Company History </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="historyModal.hide()"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <table class="table table-hover table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Sno</th>
+                                    <th>Column Name</th>
+                                    <th *ngIf="isEdit">Event Code</th>
+                                    <th>Old Value</th>
+                                    <th>New Value</th>
+                                    <th>Event Date</th>
+                                    <th>Event By</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let hsty of ins_history;let i=index">
+                                    <td>{{i+1}}</td>
+                                    <td>{{hsty.columN_NAME}}</td>
+                                    <td *ngIf="isEdit">{{hsty.evenT_CODE}}</td>
+                                    <td> {{hsty.olD_VALUE}} </td>
+                                    <td>{{hsty.neW_VALUE}} </td>
+                                    <td>{{hsty.loG_DATE | date:'dd-MM-yyyy HH:mm:ss'}}</td>
+                                    <td>{{hsty.updateD_BY}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="historyModal.hide()"
+                    data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- File Preview -->
+<div class="modal fade" id="previewModal" bsModal #previewModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="previewModalLabel">File Preview / <span
+                        class="telugu-text f-15 telugu-heading">ఫైల్ ప్రివ్యూ</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="previewModal.hide()"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <img [src]="preview" width="100%" height="550px" />
+                <!-- <iframe class="e2e-iframe-trusted-src" [src]="preview" width="100%" height="550px" ></iframe> -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="previewModal.hide()"
+                    data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div id="reportContent" style="display: none;">
+    <table #table1>
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Insurance Name</th>
+                <th>Description</th>
+                <th>Insurance Policy Number</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Insurance Policy Type</th>
+                <th>Sum Insured Amount</th>
+                <th>Premium Amount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let data of insurances let i=index">
+                <td>{{i+1}}</td>
+                <td>{{data.insurancE_COMPANY_NAME}}</td>
+                <td>{{data.insurancE_DESCRIPTION}}</td>
+                <td>{{data.insurancE_POLICY_NO}}</td>
+                <td>{{data.insurancE_START_DATE}}</td>
+                <td>{{data.insurancE_END_DATE}}</td>
+                <td>{{data.insurancE_POLICY_TYPE}}</td>
+                <td>{{data.insurancE_PREMIUM_AMOUNT}}</td>
+                <td>{{data.yearlY_PREMIUM_AMOUNT}}</td>
+                <td>{{data.iS_ACTIVE == "1"?"Active":"Inactive"}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

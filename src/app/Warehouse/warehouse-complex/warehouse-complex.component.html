@@ -1,0 +1,2190 @@
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Shopping Complex / <span
+                        class="telugu-text f-15 telugu-heading">షాపింగ్ కాంప్లెక్స్</span></h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Registrations</a>
+                        </li>
+                        <li class="breadcrumb-item active">Warehouse Details
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Shopping Complex / <span
+                                    class="telugu-text f-15 telugu-heading">షాపింగ్ కాంప్లెక్స్</span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+
+
+                            <div>
+                                <button class="btn btn-secondary btn-md ml-1" type="button" (click)="AddSC();"><i
+                                        class="fa fa-plus-circle"></i>
+                                    Add Shopping Complex </button>
+
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+
+
+                                <div class="row">
+                                    <!-- *ngIf="wcgrid"-->
+                                    <div class="col-md-12">
+                                        <div class="ag-theme-alpine" style="width: 100%;">
+                                            <ag-grid-angular #agGrid class="ag-theme-alpine" style="width: 100%;"
+                                                [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                                                (gridReady)="BindData($event)" [pagination]="true"
+                                                [paginationPageSize]="20" (cellClicked)="dataclicked($event)"
+                                                [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                                [components]="components">
+                                            </ag-grid-angular>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Add Shoping complex-->
+
+<div class="modal fade" id="AddSCModal" bsModal #AddSCModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="previewModalLabel">Shopping Complex Details/ <span
+                        class="telugu-text f-15 telugu-heading">షాపింగ్ కాంప్లెక్స్ వివరాలు</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="addClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="card-content">
+                    <div class="card-body">
+                        <div class="row">
+
+                            <div class="col-md-12">
+
+                                <section class="create">
+                                    <form [formGroup]="WarehouseComplexForm" autocomplete="off">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Whname">WareHouse Name/<br>
+                                                        <span class="telugu-text f-10">గిడ్డంగి పేరు </span><span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Warehouse Name" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="Whname"
+                                                        placeholder="Select WareHouse Name"
+                                                        [ngClass]="{ 'is-invalid': WHsubmit &&  wc.Whname.errors }">
+                                                        <ng-option *ngFor="let c of whlist"
+                                                            value="{{c.warehousE_CODE}}">
+                                                            {{c.warehousE_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="WHsubmit && wc.Whname.errors" class="invalid-feedback">
+                                                        <div *ngIf="wc.Whname.errors.required">
+                                                            WareHouse Name is required</div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="WCname">Shopping Complex Name /<br>
+                                                        <span class="telugu-text f-10">షాపింగ్ కాంప్లెక్స్
+                                                            పేరు</span><span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Shopping Complex Name" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <input type="text" formControlName="WCname" autocomplete="off"
+                                                        [ngClass]="{'is-invalid':WHsubmit && wc.WCname.errors}"
+                                                        class="form-control" placeholder="Enter Shopping Complex Name">
+                                                    <div *ngIf="WHsubmit && wc.WCname.errors" class="invalid-feedback">
+                                                        <div *ngIf="wc.WCname.errors.required">Shopping Complex Name is
+                                                            required
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="shops">Number of Shops /<br>
+                                                        <span class="telugu-text f-10">షాపుల సంఖ్య</span><span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Numberof shopes " placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <input type="text" formControlName="shops" autocomplete="off"
+                                                        digitsOnly
+                                                        [ngClass]="{'is-invalid':WHsubmit && wc.shops.errors}"
+                                                        class="form-control" placeholder="Enter Number of shopes">
+                                                    <div *ngIf="WHsubmit && wc.shops.errors" class="invalid-feedback">
+                                                        <div *ngIf="wc.shops.errors.required">Number of Shops is
+                                                            required
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="flors">Number of Floors /<br>
+                                                        <span class="telugu-text f-10">అంతస్తుల సంఖ్య</span><span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Number of floors " placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <input type="text" formControlName="flors" autocomplete="off"
+                                                        digitsOnly
+                                                        [ngClass]="{'is-invalid':WHsubmit && wc.flors.errors}"
+                                                        class="form-control" placeholder="Enter Number of floors">
+                                                    <div *ngIf="WHsubmit && wc.flors.errors" class="invalid-feedback">
+                                                        <div *ngIf="wc.flors.errors.required">Number of floors is
+                                                            required
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="row d-block text-center mb-2">
+
+                                                    <button type="button" class="btn btn-primary btn-min-width ml-1"
+                                                        (click)="WCSave();">
+                                                        <i class="fa fa-paper-plane"></i> Save Shopping Complex
+                                                        Details</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<!-- Shop Detail save -->
+<div class="modal fade" id="shopModal" bsModal #shopModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="previewModalLabel">Add Shop Details/ <span
+                        class="telugu-text f-15 telugu-heading">షాప్ వివరాలు</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="shopAddModalClose()"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="ShopForm">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="txtShop">Shop Number /<br>
+                                            <span class="telugu-text f-10">షాపు సంఖ్య</span><a
+                                                triggers="mouseenter:mouseleave" popover="Shop Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="txtShop" digitsOnly
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.txtShop.errors}"
+                                            class="form-control" placeholder="Enter Shop Number ">
+                                        <div *ngIf="WHsubmitted && sp.txtShop.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.txtShop.errors.required">Shop Number is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="txtflr">Floor /<br>
+                                            <span class="telugu-text f-10">అంతస్తు </span><a
+                                                triggers="mouseenter:mouseleave" popover="Enter Floor Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="txtflr"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.txtflr.errors}"
+                                            class="form-control" placeholder="Enter Floor Number ">
+                                        <div *ngIf="WHsubmitted && sp.txtflr.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.txtflr.errors.required">Floor Number is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="txtSpace">Space in Sft /<br>
+                                            <span class="telugu-text f-10">చదరపు అడుగులో స్థలం</span><a
+                                                triggers="mouseenter:mouseleave" popover="Please Enter Space in Sft"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="txtSpace"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.txtSpace.errors}"
+                                            class="form-control" placeholder="Enter Space in Sqft  ">
+                                        <div *ngIf="WHsubmitted && sp.txtSpace.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.txtSpace.errors.required">Space in Sft is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="Ownername">Name of the Lessee /<br>
+                                            <span class="telugu-text f-10">యజమాని పేరు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Name of the Owner/Lesse"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="Ownername"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.Ownername.errors}"
+                                            class="form-control" placeholder="Enter Owner Name ">
+                                        <div *ngIf="WHsubmitted && sp.Ownername.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.Ownername.errors.required">Owner Name is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="txtPh">Phone Number /<br>
+                                            <span class="telugu-text f-10">ఫోన్ నంబర్</span><a
+                                                triggers="mouseenter:mouseleave" popover="Phone Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="txtPh"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.txtPh.errors}"
+                                            class="form-control" placeholder="Enter Phone Number" minlength="10"
+                                            maxlength="10">
+                                        <div *ngIf="WHsubmitted && sp.txtPh.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.txtPh.errors.required">Phone Number is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="txtAdh">Aadhaar Number /<br>
+                                            <span class="telugu-text f-10">ఆధార్ నెంబరు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Please Enter Aadhaar Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input minlength="12" maxlength="12" type="text" class="form-control"
+                                            placeholder="Enter  Aadhaar" (change)="uidvalidate1($event.target.value)"
+                                            (focusout)="IsEmployeeExist($event.target.value)" [hiddenInput]="true"
+                                            mask="XXXXXXXX0000" formControlName="txtAdh"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.txtAdh.errors}"
+                                            class="form-control" placeholder="Enter Aadhaar Number ">
+                                        <div *ngIf="WHsubmitted && sp.txtAdh.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.txtAdh.errors.required">Aadhaar Number is required </div>
+                                            <div *ngIf="WHsubmitted && sp.txtAdh.errors.minlength">Aadhaar must be 12
+                                                numbers </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="txtPan">Pan Number /<br>
+                                            <span class="telugu-text f-10"> పాన్ నంబర్</span><a
+                                                triggers="mouseenter:mouseleave" popover="Please Enter Pan Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="txtPan"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.txtPan.errors}"
+                                            class="form-control" placeholder="Enter Pan Number ">
+                                        <div *ngIf="WHsubmitted && sp.txtPan.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.txtPan.errors.required">Pan Number is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="ddlReligion">Religion/<br>
+                                            <span class="telugu-text f-10">మతం </span>
+                                            <a triggers="mouseenter:mouseleave" popover="Enter Religion"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                            <span class="text-danger">*</span>
+
+                                        </label>
+
+                                        <select class="custom-select block selectwarehouse"
+                                            formControlName="ddlReligion"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.ddlReligion.errors }">
+                                            <option value="">Select Religion</option>
+                                            <option *ngFor="let r of religions" value="{{r.id}}">
+                                                {{r.religion}}
+                                            </option>
+                                        </select>
+
+                                        <div *ngIf="WHsubmitted && sp.ddlReligion.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.ddlReligion.errors.required">
+                                                Religion is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="ddlcaste">Caste/<br>
+                                            <span class="telugu-text f-10"> కులం </span>
+                                            <a triggers="mouseenter:mouseleave" popover="Enter Caste" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                            <span class="text-danger">*</span>
+                                        </label>
+
+
+                                        <select class="custom-select block selectwarehouse" formControlName="ddlcaste"
+                                            (change)="CasteChanged()"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.ddlcaste.errors }">
+                                            <option value="">Select Caste</option>
+                                            <option *ngFor="let c of communities" value="{{c.id}}">
+                                                {{c.community}}
+                                            </option>
+                                        </select>
+                                        <div *ngIf="WHsubmitted && sp.ddlcaste.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.ddlcaste.errors.required">
+                                                Caste Name is required</div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3" *ngIf="CasteDocument">
+                                    <div class="form-group">
+                                        <label for="pdfCasteDoc">Caste Document /<br>
+                                            <span class="telugu-text f-10">కులం పత్రం</span>
+
+                                        </label>
+                                        <input type="hidden" formControlName="CastedocHidden" />
+                                        <input type="file" formControlName="Castedoc" #file
+                                            placeholder="Upload Document" (change)="uploadFile($event,'C')"
+                                            class="form-control">
+
+                                        <span class="small">* File size upto 10 MB (pdf)</span>
+                                        <div *ngIf="doc_change">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <span class="upload" *ngIf="progressC > 0">
+                                                        {{progressC}}%
+                                                    </span>
+                                                    <span class="upload" *ngIf="messageC">
+
+                                                        {{messageC}}
+                                                    </span>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div *ngIf="preview_Castedoc!=null"
+                                                        class="position-absolute top-0 start-0">
+                                                        <a [href]="preview_Castedoc" class="btn btn-success btn-md"
+                                                            target="_blank"><i class="fa fa-view"></i> View
+                                                            Document</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="ddlcaste">Physically Handicapped/<br>
+                                            <span class="telugu-text f-10"> శారీరక వికలాంగులు </span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Physically Handicapped"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                            <span class="text-danger">*</span>
+                                        </label>
+
+                                        <div class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" name="IsPhyHC" id="IsPhyHC1" value="Yes"
+                                                formControlName="IsPhyHC" class="custom-control-input">
+                                            <label class="custom-control-label" for="IsPhyHC1">Yes</label>
+                                        </div>
+                                        <div class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" [checked]="true" name="IsPhyHC" id="IsPhyHC2" value="No"
+                                                formControlName="IsPhyHC" class="custom-control-input">
+                                            <label class="custom-control-label" for="IsPhyHC2">No</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3" *ngIf="sp.IsPhyHC.value == 'Yes'">
+                                    <div class="form-group">
+                                        <label for="pdfCasteDoc">Sadarem Document /<br>
+                                            <span class="telugu-text f-10">సదరం పత్రం</span>
+
+                                        </label>
+                                        <input type="file" formControlName="PhyHcdoc" #file
+                                            placeholder="Upload Document" (change)="uploadFile($event,'P')"
+                                            class="form-control">
+
+                                        <span class="small">* File size upto 10 MB (pdf)</span>
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <span class="upload" *ngIf="progressP > 0">
+                                                    {{progressP}}%
+                                                </span>
+                                                <span class="upload" *ngIf="messageP">
+
+                                                    {{messageP}}
+                                                </span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div *ngIf="preview_PhyHCdoc!=null"
+                                                    class="position-absolute top-0 start-0">
+                                                    <a [href]="preview_PhyHCdoc" class="btn btn-success btn-md"
+                                                        target="_blank"><i class="fa fa-view"></i> View
+                                                        Document</a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="ddlstate">State/<br>
+                                            <span class="telugu-text f-10"> రాష్ట్రం </span>
+                                            <a triggers="mouseenter:mouseleave" popover="Please Enter State"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                            <span class="text-danger">*</span>
+                                        </label>
+
+                                        <select class="custom-select block selectwarehouse" formControlName="ddlstate"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.ddlstate.errors }">
+                                            <option value="">Select State</option>
+                                            <option *ngFor="let s of states" value="{{s.id}}">
+                                                {{s.states}}
+                                            </option>
+                                        </select>
+
+                                        <div *ngIf="WHsubmitted && sp.ddlstate.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.ddlstate.errors.required">
+                                                State is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="Pincode">Pincode/<br>
+                                            <span class="telugu-text f-10">పిన్ కోడ్</span><a
+                                                triggers="mouseenter:mouseleave" popover="Please Enter Pincode"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" numbersOnly minlength="6" maxlength="6"
+                                            formControlName="Pincode" autocomplete="off" (change)="PincodeDetails()"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.Pincode.errors}"
+                                            class="form-control" placeholder="Enter Pincode  ">
+                                        <div *ngIf="WHsubmitted && sp.Pincode.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.Pincode.errors.required">Pincode is required
+                                            </div>
+                                            <div *ngIf="sp.Pincode.errors.minlength">Present Pincode
+                                                Must be 6 numbers</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="sectionname">District /<br>
+                                            <span class="telugu-text f-10">జిల్లా</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select District"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                            <span class="text-danger">*</span></label>
+                                        <select class="custom-select block selectwarehouse" formControlName="ddldist"
+                                            (change)="DistrictChange()"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.ddldist.errors }">
+                                            <option value="">Select District</option>
+                                            <option *ngFor="let dist of districts" value="{{dist.districT_CODE}}">
+                                                {{dist.districT_NAME_ENG}}
+                                            </option>
+                                        </select>
+                                        <div *ngIf="WHsubmitted && sp.ddldist.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.ddldist.errors.required"> District is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="sectionname">Area /<br>
+                                            <span class="telugu-text f-10">ప్రాంతం</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Area" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+
+                                            <span class="text-danger">*</span></label>
+                                        <select class="custom-select block selectwarehouse" formControlName="area"
+                                            (change)="DistrictChange()"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.area.errors }">
+                                            <option value="">Select Area</option>
+                                            <option *ngFor="let a of urlist" value="{{a.id}}">
+                                                {{a.urbaN_RURAL}}
+                                            </option>
+                                        </select>
+                                        <div *ngIf="WHsubmitted && sp.area.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.area.errors.required"> Area is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="sectionname">Municipal/Mandal /<br>
+                                            <span class="telugu-text f-10">మున్సిపల్/మండల్</span>
+
+                                            <a triggers="mouseenter:mouseleave" popover="Select Mandal"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                            <span class="text-danger">*</span></label>
+                                        <select class="custom-select block selectwarehouse" (change)="MandalChange()"
+                                            formControlName="ddlmdl"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.ddlmdl.errors }">
+                                            <option value="">Select Municipal/Mandal</option>
+                                            <option *ngFor="let m of nmandals" value="{{m.mmC_CODE}}">
+                                                {{m.mmC_NAME}}
+                                            </option>
+                                        </select>
+                                        <div *ngIf="WHsubmitted && sp.ddlmdl.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.ddlmdl.errors.required">Native Municipal/Mandal is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="sectionname">Village /<br>
+                                            <span class="telugu-text f-10">గ్రామం</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Village"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                            <span class="text-danger">*</span></label>
+                                        <select class="custom-select block selectwarehouse" formControlName="ddlVillage"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.ddlVillage.errors }">
+                                            <option value="">Select Village</option>
+                                            <option *ngFor="let v of nvillages" value="{{v.warD_VILLAGE_CODE}}">
+                                                {{v.warD_VILLAGE_NAME}}
+                                            </option>
+                                        </select>
+                                        <div *ngIf="WHsubmitted && sp.ddlVillage.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.ddlVillage.errors.required">Native Village is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="hno">House No /<br>
+                                            <span class="telugu-text f-10">ఇంటి నంబర్</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Enter House No"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                            <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" alphaNumbers
+                                            placeholder="Enter House No " maxlength="50" formControlName="hno"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.hno.errors }" />
+                                        <div *ngIf="WHsubmitted && sp.hno.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.hno.errors.required">Native House No is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="street">Street Name /<br>
+                                            <span class="telugu-text f-10">వీధి పేరు</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Enter Street Name"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                            <span class="text-danger">*</span></label>
+                                        <input type="text" alphaNumbers maxlength="100" class="form-control"
+                                            placeholder="Enter Street" formControlName="street"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.street.errors }" />
+                                        <div *ngIf="WHsubmitted && sp.street.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.street.errors.required">Street Name is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="txtGAA">goodwill Amount(Non-Refundable) /<br>
+                                            <span class="telugu-text f-10">గుడ్ విల్ అమౌంట్ మొత్తం</span><a
+                                                triggers="mouseenter:mouseleave"
+                                                popover="Please Enter goodwill   Amount" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="txtGAA"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.txtGAA.errors}"
+                                            class="form-control" placeholder="Enter goodwill    Amount  ">
+                                        <div *ngIf="WHsubmitted && sp.txtGAA.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.txtGAA.errors.required">goodwill Amount is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="AmountType">goodwill Amount Transaction Type /<br>
+                                            <span class="telugu-text f-10">గుడ్ విల్ అమౌంట్ లావాదేవీ రకం</span><a
+                                                triggers="mouseenter:mouseleave"
+                                                popover="Please select goodwill  Amount Transaction Type "
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+
+                                        <select class="custom-select block selectwarehouse"
+                                            formControlName="GAAamounttype"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.GAAamounttype.errors }">
+                                            <option value="">--Select--</option>
+                                            <option value="DD NO.">DD NO.</option>
+                                            <option value="Online">Online</option>
+                                            <option value="Cheque">Cheque</option>
+                                        </select>
+
+                                        <div *ngIf="WHsubmitted && sp.GAAamounttype.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.GAAamounttype.errors.required">goodwill Amount Transaction
+                                                Type is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="TransactionNumber">goodwill Amount Transaction Number(DD
+                                            NO./Online/Cheque)/<br>
+                                            <span class="telugu-text f-10">గుడ్ విల్ అమౌంట్ లావాదేవీ సంఖ్య </span><a
+                                                triggers="mouseenter:mouseleave"
+                                                popover="Please Enter goodwill  Amount Transaction Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="GAATrsnssction"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.GAATrsnssction.errors}"
+                                            class="form-control"
+                                            placeholder="Enter goodwill  Amount Transaction Number ">
+                                        <div *ngIf="WHsubmitted && sp.GAATrsnssction.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.GAATrsnssction.errors.required">goodwill Amount Transaction
+                                                Number is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="AgrStrDate">goodwill Amount Transaction Date/<br>
+                                        <span class="telugu-text f-10">గుడ్ విల్ అమౌంట్ లావాదేవీ తేదీ</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select goodwill  Amount Date"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a><span class="text-danger">*</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                            name="GodownDate" ngbDatepicker #d13="ngbDatepicker" readonly
+                                            (click)="d13.toggle()" formControlName="GodownDate"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.GodownDate.errors }" />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                (click)="d13.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+                                        <div *ngIf="WHsubmitted && sp.GodownDate.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.GodownDate.errors.required">
+                                                goodwill Amount Transaction Date is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="txtSecDeposit">Security Deposit(Refundable) /<br>
+                                            <span class="telugu-text f-10">భద్రత డిపాజిట్</span><a
+                                                triggers="mouseenter:mouseleave" popover="Please Enter Security Deposit"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="txtSecDeposit"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.txtSecDeposit.errors}"
+                                            class="form-control" placeholder="Enter Security Deposit  ">
+                                        <div *ngIf="WHsubmitted && sp.txtSecDeposit.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.txtSecDeposit.errors.required">Security Deposit is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="SDAmountType">Security Deposit Transaction Type /<br>
+                                            <span class="telugu-text f-10">సెక్యూరిటీ డిపాజిట్ లావాదేవీ రకం</span><a
+                                                triggers="mouseenter:mouseleave"
+                                                popover="Please select Security Deposit Transaction Type "
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+
+                                        <select class="custom-select block selectwarehouse"
+                                            formControlName="SDamounttype"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.SDamounttype.errors }">
+                                            <option value="">--Select--</option>
+                                            <option value="DD NO.">DD NO.</option>
+                                            <option value="Online">Online</option>
+                                            <option value="Cheque">Cheque</option>
+                                        </select>
+
+                                        <div *ngIf="WHsubmitted && sp.SDamounttype.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.SDamounttype.errors.required">Security Deposit Transaction
+                                                Type is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="SDTransactionNumber">Security Deposit Transaction Number(DD
+                                            NO./Online/Cheque)/<br>
+                                            <span class="telugu-text f-10">సెక్యూరిటీ డిపాజిట్ లావాదేవీ సంఖ్య </span><a
+                                                triggers="mouseenter:mouseleave"
+                                                popover="Please Enter Security Deposit Transaction Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="SDTrsnssction"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.SDTrsnssction.errors}"
+                                            class="form-control"
+                                            placeholder="Enter Security Deposit Transaction Number ">
+                                        <div *ngIf="WHsubmitted && sp.SDTrsnssction.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.SDTrsnssction.errors.required">Security Deposit Transaction
+                                                Number is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="SecurityDepositDate">Security Deposit Transaction Date/<br>
+                                        <span class="telugu-text f-10">సెక్యూరిటీ డిపాజిట్ లావాదేవీ తేదీ</span>
+                                        <a triggers="mouseenter:mouseleave"
+                                            popover="Select Security Deposit Transaction Date" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a><span class="text-danger">*</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="SDDate"
+                                            ngbDatepicker #d14="ngbDatepicker" readonly (click)="d14.toggle()"
+                                            formControlName="SDDate"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.SDDate.errors }" />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                (click)="d14.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+                                        <div *ngIf="WHsubmitted && sp.SDDate.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.SDDate.errors.required">
+                                                Security deposit Transaction Date is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="AwardRent">Award Rent/<br>
+                                            <span class="telugu-text f-10">అవార్డు అద్దె</span><a
+                                                triggers="mouseenter:mouseleave" popover="Please Enter Award Rent"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="awardrent"
+                                            autocomplete="off" (input)="Totadv()"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.awardrent.errors}"
+                                            class="form-control" placeholder="Enter Award Rent  ">
+                                        <div *ngIf="WHsubmitted && sp.awardrent.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.awardrent.errors.required">Award Rent is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                               
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="RentInAdv">Rent in Advance /<br>
+                                            <span class="telugu-text f-10">అడ్వాన్స్ డ్ నెలల సంఖ్య</span><a
+                                                triggers="mouseenter:mouseleave"
+                                                popover="Please select Rent in Advance " placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+
+                                        <select class="custom-select block selectwarehouse" formControlName="RentInAdv"
+                                            (change)="Totadv()"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.RentInAdv.errors }">
+                                            <option value="">--Select--</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                            <option value="6">6</option>
+                                        </select>
+
+                                        <div *ngIf="WHsubmitted && sp.RentInAdv.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.RentInAdv.errors.required">Rent in Advance is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="BagWeight">Total Advance Amount Paid For {{mon}} months /<br>
+                                            <span class="telugu-text f-10">{{mon}} నెలల కొరకు చెల్లించిన మొత్తం
+                                                అడ్వాన్స్ అమౌంట్ </span>
+                                            <span class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                                popover="Select Total Advance Amount Paid For {{mon}} Months"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label><br />
+                                        <label>{{ADVAmt}}</label>
+
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="SDAmountType">Rent in Advance Transaction Type /<br>
+                                            <span class="telugu-text f-10">అడ్వాన్స్ డ్ నెలల సంఖ్య లావాదేవీ రకం</span><a
+                                                triggers="mouseenter:mouseleave"
+                                                popover="Please select Rent in Advance Transaction Type "
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+
+                                        <select class="custom-select block selectwarehouse"
+                                            formControlName="Rentinadvanceamounttype"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.Rentinadvanceamounttype.errors }">
+                                            <option value="">--Select--</option>
+                                            <option value="DD NO.">DD NO.</option>
+                                            <option value="Online">Online</option>
+                                            <option value="Cheque">Cheque</option>
+                                        </select>
+
+                                        <div *ngIf="WHsubmitted && sp.Rentinadvanceamounttype.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="sp.Rentinadvanceamounttype.errors.required">Rent in Advance
+                                                Transaction Type is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="RIATransactionNumber">Rent in Advance Transaction Number(DD
+                                            NO./Online/Cheque)/<br>
+                                            <span class="telugu-text f-10">అడ్వాన్స్ డ్ నెలల లావాదేవీ సంఖ్య </span><a
+                                                triggers="mouseenter:mouseleave"
+                                                popover="Please Enter Rent in Advance Transaction Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="RIATrsnssction"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.RIATrsnssction.errors}"
+                                            class="form-control"
+                                            placeholder="Enter Rent in Advance Transaction Number ">
+                                        <div *ngIf="WHsubmitted && sp.RIATrsnssction.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.RIATrsnssction.errors.required">Rent in Advance Transaction
+                                                Number is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="RentinAdvanceDate">Rent in Advance Transaction Date/<br>
+                                        <span class="telugu-text f-10">అడ్వాన్స్ డ్ నెలల సంఖ్య లావాదేవీ తేదీ</span>
+                                        <a triggers="mouseenter:mouseleave"
+                                            popover="Select Rent in Advance Transaction Date" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a><span class="text-danger">*</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="RIADate"
+                                            ngbDatepicker #d15="ngbDatepicker" readonly (click)="d15.toggle()"
+                                            formControlName="RIADate"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.RIADate.errors }" />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                (click)="d15.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+                                        <div *ngIf="WHsubmitted && sp.RIADate.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.RIADate.errors.required">
+                                                Rent in Advance Transaction Date is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                               
+
+
+
+                                <!-- <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="RentPerMonth">Present Rent Per Month /<br>
+                                            <span class="telugu-text f-10">ప్రస్తుతం అద్దె నెలకు</span><a
+                                                triggers="mouseenter:mouseleave"
+                                                popover="Please Enter Rent per Month" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="RentPerMonth"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.RentPerMonth.errors}"
+                                            class="form-control" placeholder="Enter  Rent per Month  ">
+                                        <div *ngIf="WHsubmitted && sp.RentPerMonth.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.RentPerMonth.errors.required">Rent per month is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>-->
+
+                                <div class="col-md-3" style="display: none;">
+                                    <label for="AgrStrDate">Agreement Start Date/<br>
+                                        <span class="telugu-text f-10">అగ్రిమెంట్ ప్రారంభ తేదీ</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Date" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a><span class="text-danger">*</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                            name="AgrStrDate" ngbDatepicker #d12="ngbDatepicker" readonly
+                                            (click)="d12.toggle()" formControlName="AgrStrDate"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.AgrStrDate.errors }" />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                (click)="d12.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+                                        <div *ngIf="WHsubmitted && sp.AgrStrDate.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.AgrStrDate.errors.required">
+                                                Agreement Start Date is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3" style="display: none;">
+                                    <label for="AgrEndDate">Agreement End Date/<br>
+                                        <span class="telugu-text f-10">అగ్రిమెంట్ ముగింపు తేదీ</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Agreement End Date"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a><span class="text-danger">*</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                            name="AgrEndDate" ngbDatepicker #d11="ngbDatepicker" readonly
+                                            (click)="d11.toggle()" formControlName="AgrEndDate"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.AgrEndDate.errors }" />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                (click)="d11.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+                                        <div *ngIf="WHsubmitted && sp.AgrEndDate.errors" class="invalid-feedback">
+                                            <div *ngIf="sp.AgrEndDate.errors.required">
+                                                Agreement End Date is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-6 " style="padding-top:3%">
+
+                                        <label for="AwardRent">1st Agreement Period(5 Years) with 10% enhancement every
+                                            year
+                                            on over the monthly rent last paid/<br>
+                                            <span class="telugu-text f-10">1వ అగ్రిమెంట్ పీరియడ్(5 సంవత్సరాలు) ప్రతి
+                                                సంవత్సరం చివరిసారిగా చెల్లించిన నెలవారీ అద్దెపై 10% పెంపుదలతో</span><a
+                                                triggers="mouseenter:mouseleave" popover=""
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                    </div>
+
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="AwardRent">From Date<a triggers="mouseenter:mouseleave"
+                                                    popover="Please Select From Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+
+                                            <div class="input-group">
+
+
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                    name="FstAgrFrmDt" ngbDatepicker #d16="ngbDatepicker" readonly
+                                                    (click)="d16.toggle()" formControlName="FstAgrFrmDt" />
+
+
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="d16.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+
+                                            </div>
+
+
+
+                                        </div>
+                                    </div>
+
+
+
+
+
+
+
+
+
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="AwardRent">To Date<a triggers="mouseenter:mouseleave"
+                                                    popover="Please Select To Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a> </label>
+
+                                            <div class="input-group">
+
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                    name="FstAgrToDt" ngbDatepicker #d17="ngbDatepicker" readonly
+                                                    (click)="d17.toggle()" formControlName="FstAgrToDt" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="d17.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="aamt1">After Enhancement Of Rent Amount <a triggers="mouseenter:mouseleave"
+                                                    popover="Please After Enhancement Of Rent Amount " placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a><span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" formControlName="aamt1"
+                                                autocomplete="off" class="form-control"
+                                                placeholder="Enter After Enhancement Of Rent Amount   ">
+
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="col-md-6" style="padding-top:3%">
+                                        <label for="AwardRent">2nd Agreement Period(3 Years) with 10% enhancement every
+                                            year
+                                            on over the monthly rent last
+                                            paid/<br>
+                                            <span class="telugu-text f-10">2వ అగ్రిమెంట్ పీరియడ్(3 సంవత్సరాలు) ప్రతి
+                                                సంవత్సరం చివరిసారిగా చెల్లించిన నెలవారీ
+                                                అద్దెపై 10% పెంపుదలతో</span><a triggers="mouseenter:mouseleave"
+                                                popover="" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                    </div>
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="AwardRent">From Date<a triggers="mouseenter:mouseleave"
+                                                    popover="Please Select To Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a> </label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                    name="SecAgrFrmDt" ngbDatepicker #d30="ngbDatepicker" readonly
+                                                    (click)="d30.toggle()" formControlName="SecAgrFrmDt" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="d30.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="AwardRent">To Date<a triggers="mouseenter:mouseleave"
+                                                    popover="Please Select To Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a> </label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                    name="SecAgrToDt" ngbDatepicker #d31="ngbDatepicker" readonly
+                                                    (click)="d31.toggle()" formControlName="SecAgrToDt" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="d31.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="aamt1">After Enhancement Of Rent Amount  <a triggers="mouseenter:mouseleave"
+                                                    popover="Please After Enhancement Of Rent Amount " placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a><span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" formControlName="aamt2"
+                                                autocomplete="off" class="form-control"
+                                                placeholder="Enter After Enhancement Of Rent Amount   ">
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6" style="padding-top:3%">
+                                        <label for="AwardRent">3rd Agreement Period(3 Years) with 10% enhancement every
+                                            year
+                                            on over the monthly rent last
+                                            paid/<br>
+                                            <span class="telugu-text f-10">3వ అగ్రిమెంట్ పీరియడ్(3 సంవత్సరాలు) ప్రతి
+                                                సంవత్సరం చివరిసారిగా చెల్లించిన నెలవారీ
+                                                అద్దెపై 10% పెంపుదలతో</span><a triggers="mouseenter:mouseleave"
+                                                popover="" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                    </div>
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="AwardRent">From Date<a triggers="mouseenter:mouseleave"
+                                                    popover="Please Select To Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a> </label>
+
+                                            <div class="input-group"> <input class="form-control" type="date"
+                                                    placeholder="DD-MM-YYYY" name="ThreeAgrFrmDt" ngbDatepicker
+                                                    #d24="ngbDatepicker" readonly (click)="d24.toggle()"
+                                                    formControlName="ThreeAgrFrmDt" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="d24.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="AwardRent">To Date<a triggers="mouseenter:mouseleave"
+                                                    popover="Please Select To Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a> </label>
+
+
+
+                                            <div class="input-group"> <input class="form-control" type="date"
+                                                    placeholder="DD-MM-YYYY" name="ThreeAgrToDt" ngbDatepicker
+                                                    #d25="ngbDatepicker" readonly (click)="d25.toggle()"
+                                                    formControlName="ThreeAgrToDt" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="d25.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="aamt1">After Enhancement Of Rent Amount  <a triggers="mouseenter:mouseleave"
+                                                    popover="Please After Enhancement Of Rent Amount " placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a><span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" formControlName="aamt3"
+                                                autocomplete="off" class="form-control"
+                                                placeholder="Enter After Enhancement Of Rent Amount   ">
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6" style="padding-top:3%">
+                                        <label for="AwardRent">1st Agreement Period(5 Years) with 33% 1/3% enhancement
+                                            on
+                                            last paid Rent/<br>
+                                            <span class="telugu-text f-10">చివరిసారిగా చెల్లించిన అద్దెపై 33% 1/3%
+                                                పెంపుదలతో
+                                                1వ అగ్రిమెంట్ పీరియడ్(5 సంవత్సరాలు)</span><a
+                                                triggers="mouseenter:mouseleave" popover=""
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                    </div>
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="AwardRent">From Date<a triggers="mouseenter:mouseleave"
+                                                    popover="Please Select To Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a> </label>
+
+
+                                            <div class="input-group"><input class="form-control" type="date"
+                                                    placeholder="DD-MM-YYYY" name="FstAgrFrmDt1" ngbDatepicker
+                                                    #d18="ngbDatepicker" readonly (click)="d18.toggle()"
+                                                    formControlName="FstAgrFrmDt1" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="d18.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="AwardRent">To Date<a triggers="mouseenter:mouseleave"
+                                                    popover="Please Select To Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a> </label>
+                                            <div class="input-group"><input class="form-control" type="date"
+                                                    placeholder="DD-MM-YYYY" name="FstAgrToDt1" ngbDatepicker
+                                                    #d19="ngbDatepicker" readonly (click)="d19.toggle()"
+                                                    formControlName="FstAgrToDt1" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="d19.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="aamt1">After Enhancement Of Rent Amount <a triggers="mouseenter:mouseleave"
+                                                    popover="Please After Enhancement Of Rent Amount" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a><span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" formControlName="aamt4"
+                                                autocomplete="off" class="form-control"
+                                                placeholder="Enter After Enhancement Of Rent Amount  ">
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6" style="padding-top:3%">
+                                        <label for="AwardRent">2nd Agreement Period(3 Years) with 33% 1/3% enhancement
+                                            on
+                                            last paid Rent/<br>
+                                            <span class="telugu-text f-10">చివరిసారిగా చెల్లించిన అద్దెపై 33% 1/3%
+                                                పెంపుదలతో
+                                                2వ అగ్రిమెంట్ పీరియడ్(3
+                                                సంవత్సరాలు)</span><a triggers="mouseenter:mouseleave"
+                                                popover="" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                    </div>
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="AwardRent">From Date<a triggers="mouseenter:mouseleave"
+                                                    popover="Please Select To Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a> </label>
+
+                                            <div class="input-group">
+                                                 <input class="form-control" type="date"
+                                                placeholder="DD-MM-YYYY" name="SecAgrFrmDt1" ngbDatepicker
+                                                #d22="ngbDatepicker" readonly (click)="d22.toggle()"
+                                                formControlName="SecAgrFrmDt1" />
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d22.toggle()" type="button"><i
+                                                        class="ficon feather icon-calendar"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    </div>
+
+
+                                    <div class="col-md-2" style="padding-top:3%">
+                                        <div class="form-group">
+                                            <label for="AwardRent">To Date<a triggers="mouseenter:mouseleave"
+                                                    popover="Please Select To Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a> </label>
+                                            <div class="input-group"><input class="form-control" type="date"
+                                                placeholder="DD-MM-YYYY" name="SecAgrToDt1" ngbDatepicker
+                                                #d23="ngbDatepicker" readonly (click)="d23.toggle()"
+                                                formControlName="SecAgrToDt1" />
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d23.toggle()" type="button"><i
+                                                        class="ficon feather icon-calendar"></i></button>
+                                            </div>
+                                        </div>
+                                        </div>
+ 
+                                </div>
+
+                                <div class="col-md-2" style="padding-top:3%">
+                                    <div class="form-group">
+                                        <label for="aamt1">After Enhancement Of Rent Amount  <a triggers="mouseenter:mouseleave"
+                                                popover="Please After Enhancement Of Rent Amount " placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="aamt5"
+                                            autocomplete="off" class="form-control"
+                                            placeholder="Enter After Enhancement Of Rent Amount   ">
+
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-6" style="padding-top:3%">
+                                    <label for="AwardRent">3rd Agreement Period(3 Years) with 33% 1/3% enhancement
+                                        on
+                                        last paid Rent/<br>
+                                        <span class="telugu-text f-10">చివరిసారిగా చెల్లించిన అద్దెపై 33% 1/3%
+                                            పెంపుదలతో
+                                            3వ అగ్రిమెంట్ పీరియడ్(3
+                                            సంవత్సరాలు)</span><a triggers="mouseenter:mouseleave"
+                                            popover="" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a><span class="text-danger">*</span></label>
+                                </div>
+                                <div class="col-md-2" style="padding-top:3%">
+                                    <div class="form-group">
+                                        <label for="AwardRent">From Date<a triggers="mouseenter:mouseleave"
+                                                popover="Please Select To Date" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a> </label>
+                                        <div class="input-group"><input class="form-control" type="date"
+                                                placeholder="DD-MM-YYYY" name="ThreeAgrFrmDt1" ngbDatepicker
+                                                #d26="ngbDatepicker" readonly (click)="d26.toggle()"
+                                                formControlName="ThreeAgrFrmDt1" />
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d26.toggle()" type="button"><i
+                                                        class="ficon feather icon-calendar"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-2" style="padding-top:3%">
+                                    <div class="form-group">
+                                        <label for="AwardRent">To Date<a triggers="mouseenter:mouseleave"
+                                                popover="Please Select To Date" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a> </label>
+                                        <div class="input-group"><input class="form-control" type="date"
+                                                placeholder="DD-MM-YYYY" name="ThreeAgrToDt1" ngbDatepicker
+                                                #d27="ngbDatepicker" readonly (click)="d27.toggle()"
+                                                formControlName="ThreeAgrToDt1" />
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d27.toggle()" type="button"><i
+                                                        class="ficon feather icon-calendar"></i></button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+
+                                <div class="col-md-2" style="padding-top:3%">
+                                    <div class="form-group">
+                                        <label for="aamt1">Amount <a triggers="mouseenter:mouseleave"
+                                                popover="Please Amount" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="aamt6"
+                                            autocomplete="off" class="form-control"
+                                            placeholder="Enter Amount  ">
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-3" style="padding-top:3%">
+                                <div class="form-group">
+                                    <label for="Rent">Present Rent Rs. /<br>
+                                        <span class="telugu-text f-10">ప్రస్తుత అద్దె రూ.</span><a
+                                            triggers="mouseenter:mouseleave" popover="Please Enter Rent"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a><span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" formControlName="rentrs" autocomplete="off"
+                                        [ngClass]="{ 'is-invalid': WHsubmitted && sp.rentrs.errors}"
+                                        class="form-control" placeholder="Present Rent Rs. ">
+                                    <div *ngIf="WHsubmitted && sp.rentrs.errors" class="invalid-feedback">
+                                        <div *ngIf="sp.rentrs.errors.required">Rent is required
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-3" style="padding-top:3%">
+                                <div class="form-group">
+                                    <label for="remarks">Remarks /<br>
+                                        <span class="telugu-text f-10">వ్యాఖ్యలు</span><a
+                                            triggers="mouseenter:mouseleave" popover="Please Enter Rent per Month"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a><span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" formControlName="remarks" autocomplete="off"
+                                        [ngClass]="{ 'is-invalid': WHsubmitted && sp.remarks.errors}"
+                                        class="form-control" placeholder="Remarks ">
+                                    <div *ngIf="WHsubmitted && sp.remarks.errors" class="invalid-feedback">
+                                        <div *ngIf="sp.remarks.errors.required">Remarks is required
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3" style="padding-top:3%" style="display:none;">
+                                <div class="form-group">
+                                    <label for="txtPercentage">Enhancement Percentage /<br>
+                                        <span class="telugu-text f-10">మెరుగుదల శాతం</span><a
+                                            triggers="mouseenter:mouseleave"
+                                            popover="Please Enter Enhancement Percentage  " placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a><span class="text-danger">*</span></label>
+                                    <select class="custom-select block selectwarehouse" formControlName="txtPercentage"
+                                        [ngClass]="{ 'is-invalid': WHsubmitted && sp.txtPercentage.errors }">
+                                        <option value="">--Select--</option>
+                                        <option value="10">10% Enhancement</option>
+                                        <option value="33">33% Enhancement</option>
+                                    </select>
+
+                                    <!-- <input type="text" class="form-control" formControlName="txtPercentage"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sp.txtPercentage.errors}"
+                                            class="form-control" placeholder="EnterEnhancement Percentage  "> -->
+                                    <div *ngIf="WHsubmitted && sp.txtPercentage.errors" class="invalid-feedback">
+                                        <div *ngIf="sp.txtPercentage.errors.required">Enhancement Percentage is
+                                            required
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-3" style="padding-top:3%">
+                                <div class="form-group">
+                                    <label for="pdfDoc">Shop Agreement Document /<br>
+                                        <span class="telugu-text f-10">అంగడి ఒప్పందం పత్రం</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Upload WareHouse Document"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a><span class="text-danger">*</span>
+                                    </label>
+                                    <input type="hidden" formControlName="WHdocument" />
+                                    <input type="file" formControlName="Acqdoc" #file placeholder="Upload Document"
+                                        (change)="uploadFile($event,'WH')" class="form-control">
+
+                                    <span class="small">* File size upto 10 MB (pdf)</span>
+                                    <div *ngIf="doc_change">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <span class="upload" *ngIf="progressW > 0">
+                                                    {{progressW}}%
+                                                </span>
+                                                <span class="upload" *ngIf="messageW">
+                                                    {{messageW}}
+                                                </span>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="position-absolute" *ngIf="preview_WHdoc!=null">
+                                                    <a [href]="preview_WHdoc" class="btn btn-success btn-md"
+                                                        target="_blank"><i class="fa fa-view"></i> View
+                                                        Document</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row d-block text-center">
+                            <button type="button" class="btn btn-secondary" (click)="SaveShop();">Save Shop
+                                Details</button>
+                        </div>
+                    </div>
+
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- View Model Details  -->
+<div class="modal fade" id="ViewModal" bsModal #ViewModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="previewModalLabel">Shopes Details/ <span
+                        class="telugu-text f-15 telugu-heading">షాప్ వివరాలు</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="shopViewClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- <form [formGroup]="ShopViewForm">-->
+                <div class="card-content">
+                    <div class="card-body">
+
+                        <div class="row">
+                            <div class="col-md-12">
+
+                                <div class="ag-theme-alpine">
+                                    <ag-grid-angular #agGrid1 class="ag-theme-alpine" [columnDefs]="columnDefs1"
+                                        [defaultColDef]="defaultColDef1" (gridReady)="BindData1($event)"
+                                        [pagination]="true" [paginationPageSize]="20"
+                                        [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                        [components]="components">
+                                    </ag-grid-angular>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- </form>-->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Shop Rent Patriculars Detail save -->
+<div class="modal fade" id="shopRentModal" bsModal #shopRentModal="bs-modal" [config]="{backdrop: 'static'}"
+    tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="previewModalLabel">Shop Rent Particulars Details/ <span
+                        class="telugu-text f-15 telugu-heading">షాప్ రెంట్ వివరాలు</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="shopRentModal.hide()"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="ShopRentForm">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="txtShop">Warehouse Name /<br>
+                                            <span class="telugu-text f-10">గోదాము పేరు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Shop Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label><br />
+                                        {{WHName}}
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="month">Month/<br />
+                                            <span class="telugu-text f-10">నెల</span><span class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Month"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <ng-select formControlName="month" placeholder="Select Month"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted &&  sr.month.errors }">
+                                            <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                {{c.column1}}
+                                            </ng-option>
+                                        </ng-select>
+                                        <div *ngIf="WHsubmitted && sr.month.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.month.errors.required">
+                                                Month is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="year">Year /<br />
+                                            <span class="telugu-text f-10">సంవత్సరం</span><span
+                                                class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Year" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <ng-select formControlName="year" placeholder="Select Year"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted &&  sr.year.errors }">
+                                            <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                {{c.column1}}
+                                            </ng-option>
+                                        </ng-select>
+                                        <div *ngIf="WHsubmitted && sr.year.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.year.errors.required">
+                                                Year
+                                                is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="txtShop">Floor /<br>
+                                            <span class="telugu-text f-10">అంతస్తు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Shop Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label><br />
+                                        {{FloorNo}}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="txtShop">Shop Number/<br>
+                                            <span class="telugu-text f-10">షాపు సంఖ్య</span><a
+                                                triggers="mouseenter:mouseleave" popover="Shop Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label><br />
+                                        {{ShopNo}}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="txtShop">SFT/<br>
+                                            <span class="telugu-text f-10">చదరపు అడుగులో స్థలం</span><a
+                                                triggers="mouseenter:mouseleave" popover="Shop Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label><br />
+                                        {{Sqft}}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="txtShop">Name of the Lessee/<br>
+                                            <span class="telugu-text f-10">యజమాని పేరు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Shop Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label><br />
+                                        {{WonerName}}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="cashrecno">Cash Receipt Number/<br>
+                                            <span class="telugu-text f-10"> క్యాష్ రసీదు నెంబరు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Cash Receipt Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="cashrecno" digitsOnly
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.cashrecno.errors}"
+                                            class="form-control" placeholder="Cash Receipt Numbe ">
+                                        <div *ngIf="WHsubmitted && sr.cashrecno.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.cashrecno.errors.required">Cash Receipt Number is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="invno">Invoice Number/<br>
+                                            <span class="telugu-text f-10"> ఇన్ వాయిస్ నెంబరు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Invoice Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="invno" digitsOnly
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.invno.errors}"
+                                            class="form-control" placeholder="Enter Shop Number ">
+                                        <div *ngIf="WHsubmitted && sr.invno.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.invno.errors.required">Invoice Number is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label for="AgrStrDate">Invoice Date/<br>
+                                        <span class="telugu-text f-10">ఇన్ వాయిస్ తేదీ</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Invoice Date  "
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a><span class="text-danger">*</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="InvDt"
+                                            ngbDatepicker #d33="ngbDatepicker" readonly (click)="d33.toggle()"
+                                            formControlName="InvDt"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.InvDt.errors }" />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                (click)="d33.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+                                        <div *ngIf="WHsubmitted && sr.InvDt.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.InvDt.errors.required">
+                                                Invoice Date is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="rentrs">Rent Rs./<br>
+                                            <span class="telugu-text f-10"> అద్దె రూ.</span><a
+                                                triggers="mouseenter:mouseleave" popover="Rent Rs." placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="rentrs" digitsOnly
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.rentrs.errors}"
+                                            class="form-control" placeholder="Rent Rs. ">
+                                        <div *ngIf="WHsubmitted && sr.rentrs.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.rentrs.errors.required">Rent Rs is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="sgst">SGST/<br>
+                                            <span class="telugu-text f-10">SGST.</span><a
+                                                triggers="mouseenter:mouseleave" popover="SGST" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="sgst" digitsOnly
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.sgst.errors}"
+                                            class="form-control" placeholder="SGST">
+                                        <div *ngIf="WHsubmitted && sr.sgst.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.sgst.errors.required">SGST is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="cgst">CGST/<br>
+                                            <span class="telugu-text f-10"> C జిఎస్ టి.</span><a
+                                                triggers="mouseenter:mouseleave" popover="CGST" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="cgst" digitsOnly
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.cgst.errors}"
+                                            class="form-control" placeholder="CGST">
+                                        <div *ngIf="WHsubmitted && sr.cgst.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.cgst.errors.required">CGST is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="totalClaimeRent">Total Claime Rent/<br>
+                                            <span class="telugu-text f-10"> మొత్తం క్లెయిం అద్దె</span><a
+                                                triggers="mouseenter:mouseleave" popover="Total Claime Rent"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="totalClaimeRent"
+                                            digitsOnly autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.totalClaimeRent.errors}"
+                                            class="form-control" placeholder="Total Claime Rent">
+                                        <div *ngIf="WHsubmitted && sr.totalClaimeRent.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.totalClaimeRent.errors.required">Total Claime Rent is
+                                                required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="totalRecvRent">Total Received Rent/<br>
+                                            <span class="telugu-text f-10"> అందుకున్న మొత్తం అద్దె</span><a
+                                                triggers="mouseenter:mouseleave" popover="Total Received Rent"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="totalRecvRent"
+                                            digitsOnly autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.totalRecvRent.errors}"
+                                            class="form-control" placeholder="Total Received Rent">
+                                        <div *ngIf="WHsubmitted && sr.totalRecvRent.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.totalRecvRent.errors.required">Total Received Rent is
+                                                required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="outStanding">Out Standing/<br>
+                                            <span class="telugu-text f-10"> అవుట్ స్టాండింగ్</span><a
+                                                triggers="mouseenter:mouseleave" popover="Out Standing"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="outStanding" digitsOnly
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.outStanding.errors}"
+                                            class="form-control" placeholder="out Standing">
+                                        <div *ngIf="WHsubmitted && sr.outStanding.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.outStanding.errors.required">Out Standing is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="totalamt"> Total Amount/<br>
+                                            <span class="telugu-text f-10">మొత్తం మొత్తం</span><a
+                                                triggers="mouseenter:mouseleave" popover="Total Amount"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="totalamt"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.totalamt.errors}"
+                                            class="form-control" placeholder="Total Amount">
+                                        <div *ngIf="WHsubmitted && sr.totalamt.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.totalamt.errors.required">Total Amount is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="AmtTrnType">Transaction Type /<br>
+                                            <span class="telugu-text f-10">లావాదేవీ రకం </span><a
+                                                triggers="mouseenter:mouseleave" popover=" Transaction Type "
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+
+                                        <select class="custom-select block selectwarehouse" formControlName="AmtTrnType"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.AmtTrnType.errors }">
+                                            <option value="">--Select--</option>
+                                            <option value="DD NO.">DD NO.</option>
+                                            <option value="Online">Online</option>
+                                            <option value="Cheque">Cheque</option>
+                                        </select>
+
+                                        <div *ngIf="WHsubmitted && sr.AmtTrnType.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.AmtTrnType.errors.required"> Transaction Type is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="traNo"> Transaction Number(DD NO./Online/Cheque)/<br>
+                                            <span class="telugu-text f-10">లావాదేవీ నెంబరు(DD నెంబరు/ఆన్ లైన్/చెక్కు)
+                                            </span><a triggers="mouseenter:mouseleave" popover=" Transaction Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="traNo"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.traNo.errors}"
+                                            class="form-control" placeholder="Transaction Number ">
+                                        <div *ngIf="WHsubmitted && sr.traNo.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.traNo.errors.required"> Transaction Number is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="transDt"> Transaction Date/<br>
+                                        <span class="telugu-text f-10">లావాదేవీ తేదీ</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Transaction Date"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a><span class="text-danger">*</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="transDt"
+                                            ngbDatepicker #d20="ngbDatepicker" readonly (click)="d20.toggle()"
+                                            formControlName="transDt"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.transDt.errors }" />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                (click)="d20.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+                                        <div *ngIf="WHsubmitted && sr.transDt.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.transDt.errors.required">
+                                                Transaction Date is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="horcno"> H.O RC Number/<br>
+                                            <span class="telugu-text f-10">H.O RC నెంబరు</span><a
+                                                triggers="mouseenter:mouseleave" popover=" H.O RC Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="horcno"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.horcno.errors}"
+                                            class="form-control" placeholder="H.O RC Number">
+                                        <div *ngIf="WHsubmitted && sr.horcno.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.horcno.errors.required"> H.O RC Number is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label for="horcDt"> H.O RC Date/<br>
+                                        <span class="telugu-text f-10"> తేదీ</span>
+                                        <a triggers="mouseenter:mouseleave" popover="H.O RC Date" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a><span class="text-danger">*</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="horcDt"
+                                            ngbDatepicker #d21="ngbDatepicker" readonly (click)="d21.toggle()"
+                                            formControlName="horcDt"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.horcDt.errors }" />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                (click)="d21.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+                                        <div *ngIf="WHsubmitted && sr.horcDt.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.horcDt.errors.required">
+                                                H.O RC Date is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="difference"> Difference/<br>
+                                            <span class="telugu-text f-10">తేడా</span><a
+                                                triggers="mouseenter:mouseleave" popover="Difference" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="difference"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.difference.errors}"
+                                            class="form-control" placeholder="Difference">
+                                        <div *ngIf="WHsubmitted && sr.difference.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.difference.errors.required"> Difference is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="remarks"> Remarks/<br>
+                                            <span class="telugu-text f-10">వ్యాఖ్యలు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Remarks" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" formControlName="remarks"
+                                            autocomplete="off"
+                                            [ngClass]="{ 'is-invalid': WHsubmitted && sr.remarks.errors}"
+                                            class="form-control" placeholder="Remarks">
+                                        <div *ngIf="WHsubmitted && sr.remarks.errors" class="invalid-feedback">
+                                            <div *ngIf="sr.remarks.errors.required"> Remarks is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="pdfCasteDoc">Document /<br>
+                                            <span class="telugu-text f-10"> పత్రం</span>
+
+                                        </label>
+
+                                        <input type="file" formControlName="Rentdoc" #file placeholder="Upload Document"
+                                            (change)="uploadFile($event,'R')" class="form-control">
+
+                                        <span class="small">* File size upto 10 MB (pdf)</span>
+                                        <div *ngIf="doc_change">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <span class="upload" *ngIf="progressR > 0">
+                                                        {{progressR}}%
+                                                    </span>
+                                                    <span class="upload" *ngIf="messageR">
+
+                                                        {{messageR}}
+                                                    </span>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div *ngIf="preview_Rentdoc!=null"
+                                                        class="position-absolute top-0 start-0">
+                                                        <a [href]="preview_Rentdoc" class="btn btn-success btn-md"
+                                                            target="_blank"><i class="fa fa-view"></i> View
+                                                            Document</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            <div class="row d-block text-center">
+                                <button type="button" class="btn btn-secondary" (click)="ShopRentSave();">Shop Rent Save
+                                    Details</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

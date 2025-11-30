@@ -1,0 +1,1883 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-2">
+                <h3 class="content-header-title mb-0">Warehouse Invoice Master /
+                    <span class="telugu-text f-15 telugu-heading">గిడ్డంగి ఇన్వాయిస్ మాస్టర్</span></h3>
+                <div class="row breadcrumbs-top">
+                    <div class="breadcrumb-wrapper col-12">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a>Home</a>
+                            </li>
+                            <li class="breadcrumb-item"><a>Components</a>
+                            </li>
+                            <li class="breadcrumb-item active">Warehouse Invoice Master
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="content-body">
+            <!-- card actions section start -->
+            <div class="collapse-icon accordion-icon-rotate">
+                <div id="headingCollapse18" class="card-header primary"  *ngIf="hide" data-toggle="collapse" href="#collapse18" (click)="Invoiceclick()" aria-expanded="false" aria-controls="collapse18">
+                    <a class="card-title lead collapsed">Invoice Mode /
+                        <span class="telugu-text f-15 telugu-heading">ఇన్వాయిస్ విధానం</span></a>
+                </div>
+                <div id="collapse18" *ngIf="hide" role="tabpanel" aria-labelledby="headingCollapse18" class="card collapse" aria-expanded="false" style="height: 0px;">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row" *ngIf="IsPerAdd == '1'">
+                                <div class="col-sm-12 text-right ">
+                                    <button type="button" class="btn btn-primary btn-md mb-1 mr-1 " (click)="AddInvoiceMode()"><i class="fa fa-plus"></i>Add</button>
+                                    <button class="btn btn-success btn-md mb-1" (click)="InvoiceHistory('Modehistory')"><i
+                                            class="fa fa-clock-o"></i>History</button>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="bg-dark text-white">
+                                        <tr>
+                                            <th>InvoiceMode ID</th>
+                                            <th>InvoiceMode Name</th>
+                                            <th>Create By</th>
+                                            <th>Created Date</th>
+                                            <th>Status</th>
+
+
+                                            <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let reg of invoicelisttypes">
+                                            <td>{{reg.iteM_ID}}</td>
+                                            <td>{{reg.iteM_NAME}}</td>
+                                            <td>{{reg.inserteD_BY}}</td>
+                                            <td>{{reg.inserteD_DATE| date: 'dd-MM-yyyy'}}</td>
+                                            <td *ngIf="reg.iS_ACTIVE==1"><span class="WHItemActive">Active</span></td>
+
+                                            <td *ngIf="reg.iS_ACTIVE==0"><span class="WHItemInactive">In Active</span></td>
+
+                                            <td *ngIf="IsPerUpdate == '1'"><button class="btn btn-success btn-sm mr-1" (click)="ModeEdit(reg.iteM_ID,reg.iteM_NAME,reg.iS_ACTIVE)"><i
+                                                        class="fa fa-pencil"></i> Edit </button></td>
+                                        </tr>
+
+
+                                    </tbody>
+                                    <!-- <pagination-controls (pagechange)="p=$event"></pagination-controls>
+                                 -->
+                                </table>
+                            </div>
+
+
+                            <div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div id="headingCollapse23" class="card-header primary" data-toggle="collapse" href="#collapse23"
+                    (click)="Commoditypriceclick()" aria-expanded="false" aria-controls="collapse23">
+                    <a class="card-title lead collapsed">Commodity Price</a>
+                </div>
+                <div id="collapse23" role="tabpanel" aria-labelledby="headingCollapse23" class="card collapse"
+                    aria-expanded="false" style="height: 0px;">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-12 text-right " *ngIf="IsPerAdd == '1'">
+                                    <button type="button" class="btn btn-primary btn-md mb-1 mr-1 "
+                                        (click)="AddComodityprice()"><i class="fa fa-plus"></i>Add</button>
+                                    <button class="btn btn-success btn-md mb-1" (click)="InvoiceHistory('pricehistory')"><i
+                                            class="fa fa-clock-o"></i>History</button>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="bg-dark text-white">
+                                        <tr>
+                                            <th>S.no</th>
+
+                                            <th>Commodity Group Name</th>
+                                            <th>Commodity Id</th>
+                                            <th>Commodity Name</th>
+                                            <th>Invoice Name</th>
+<th>Price</th>
+                                            <th>Transaction StartDate</th>
+                                            <th>Transaction EndDate</th>
+                                            <th>Created By</th>
+                                            <th>Status</th>
+
+
+                                            <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let wht of commoditypricelisttypes;let i=index;">
+                                           <td>{{i+1}}</td>
+                                            <td>{{wht.commoditY_GROUP_NAME}}</td>
+                                            <td>{{wht.commoditY_CODE}}</td>
+
+                                            <td>{{wht.commodity}}</td>
+                                            <td>{{wht.invoicE_NAME}}</td>
+
+<td>{{wht.price}}</td>
+                                          
+                                            <td>{{wht.perioD_START_DATE| date: 'dd-MM-yyyy'}}</td>
+
+                                            <td>{{wht.perioD_END_DATE| date: 'dd-MM-yyyy'}}</td>
+
+                                        <td>{{wht.inserteD_BY}}</td>
+                                            <td *ngIf="wht.iS_ACTIVE==1"><span class="WHItemActive">Active</span></td>
+
+                                            <td *ngIf="wht.iS_ACTIVE==0"><span class="WHItemInactive">In Active</span></td>
+
+                                            <td *ngIf="IsPerUpdate == '1'"><button class="btn btn-success btn-sm mr-1"
+                                                    (click)="commoditypriceEdit(wht.commoditY_CODE,wht.commodity,wht.commoditY_GROUP_NAME,wht.invoicE_NAME,wht.perioD_START_DATE,wht.perioD_END_DATE,wht.iS_ACTIVE,wht.price,wht.invoicE_ID)"><i
+                                                        class="fa fa-pencil"></i> Edit </button></td>
+
+                                        </tr>
+
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+
+                <!-- <div id="headingCollapse2323" class="card-header primary" data-toggle="collapse" href="#collapse2323"
+                    (click)="overandaboveclick()" aria-expanded="false" aria-controls="collapse2323">
+                    <a class="card-title lead collapsed">Over & Above</a>
+                </div>
+                <div id="collapse2323" role="tabpanel" aria-labelledby="headingCollapse2323" class="card collapse"
+                    aria-expanded="false" style="height: 0px;">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-12 text-right " *ngIf="IsPerAdd == '1'">
+                                    <button type="button" class="btn btn-primary btn-md mb-1 mr-1 "
+                                        (click)="Addoverandabove()"><i class="fa fa-plus"></i>Add</button>
+                                    <button class="btn btn-success btn-md mb-1"
+                                        (click)="InvoiceHistory('overandabovehist')"><i
+                                            class="fa fa-clock-o"></i>History</button>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="bg-dark text-white">
+                                        <tr>
+                                            <th>S.no</th>
+                                            <th>Commodity Group</th>
+                                            <th>Commodity ID</th>
+                                            <th>Commodity Name</th>
+                                            <th>Applicable to</th>
+                                            <th>Week</th>
+                                            <th>Percentage</th>
+                                            <th>Create By</th>
+                                            <th>Created Date</th>
+                                            <th>Status</th>
+                                            <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let comd of overlisttypes;let indexOfelement=index;">
+                                            <td>{{indexOfelement+1}}</td>
+                                            <td>{{comd.commoditY_GROUP_NAME}}</td>
+                                            <td>{{comd.commoditY_ID}}</td>
+                                            <td>{{comd.commodity}}</td>
+                                            <td>{{comd.applicablE_TO}}</td>
+                                            <td>{{comd.weeK_TYPE}}</td>
+                                            <td>{{comd.percentage}}</td>
+                                            <td>{{comd.inserteD_BY}}</td>
+                                            <td>{{comd.inserteD_ON| date: 'dd-MM-yyyy'}}</td>
+
+                                            <td *ngIf="comd.iS_ACTIVE==1"><span class="WHItemActive">Active</span></td>
+
+                                            <td *ngIf="comd.iS_ACTIVE==0"><span class="WHItemInactive">In Active</span></td>
+
+                                            <td *ngIf="IsPerUpdate == '1'"><button class="btn btn-success btn-sm mr-1"
+                                                    (click)="Overandaboveedit(comd.percenT_ID,comd.commoditY_GROUP_NAME,comd.commoditY_ID,comd.commodity,comd.applicablE_TO,comd.weeK_TYPE,comd.percentage,comd.iS_ACTIVE)"><i
+                                                        class="fa fa-pencil"></i> Edit </button></td>
+
+                                        </tr>
+
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+                <div id="headingCollapse2147" class="card-header primary" data-toggle="collapse" href="#collapse2147" (click)="Rebateclick()" aria-expanded="false" aria-controls="collapse2147">
+                    <a class="card-title lead collapsed">Rebate /
+                    <span class="telugu-text f-15 telugu-heading">రాయితీ</span></a>
+                </div>
+                <div id="collapse2147" role="tabpanel" aria-labelledby="headingCollapse2147" class="card collapse" aria-expanded="false" style="height: 0px;">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-12 text-right " *ngIf="IsPerAdd == '1'">
+                                    <button type="button" class="btn btn-primary btn-md mb-1 mr-1 " (click)="AddRebate()"><i class="fa fa-plus"></i>Add</button>
+                                    <button class="btn btn-success btn-md mb-1" (click)="InvoiceHistory('rebatehist')"><i
+                                        class="fa fa-clock-o"></i>History</button>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="bg-dark text-white">
+                                        <tr>
+
+                                            <th>Commodity Group</th>
+                                            <th>Commodity ID</th>
+                                            <th>Commodity Name</th>
+                                            <th>Depositor Type</th>
+                                            <th>Rebate Percentage</th>
+                                            <th>Create By</th>
+                                            <th>Created Date</th>
+                                            <th>Status</th>
+                                            <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                        </tr>
+
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let RB of Rebatewisttype;let indexOfelement=index;">
+
+
+                                            <td>{{RB.commoditY_GROUP_NAME}}</td>
+                                            <td>{{RB.commoditY_ID}}</td>
+                                            <td>{{RB.commodity}}</td>
+                                            <td>{{RB.depositoR_TYPE_NAME}}</td>
+                                            <td>{{RB.rebates}}</td>
+                                            <td>{{RB.inserteD_BY}}</td>
+                                            <td>{{RB.inserteD_ON| date: 'dd-MM-yyyy'}}</td>
+
+
+                                            <td *ngIf="RB.iS_ACTIVE==1"><span class="WHItemActive">Active</span></td>
+
+                                            <td *ngIf="RB.iS_ACTIVE==0"><span class="WHItemInactive">In Active</span></td>
+
+                                            <td *ngIf="IsPerUpdate == '1'"><button class="btn btn-success btn-sm mr-1" (click)="RebateEdit(RB.rebatE_ID,RB.commoditY_GROUP_NAME,RB.commoditY_ID,RB.commodity,RB.depositoR_TYPE_NAME,RB.rebates,RB.iS_ACTIVE)"><i
+                                                    class="fa fa-pencil"></i> Edit </button></td>
+
+                                        </tr>
+
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div id="headingCollapse2" class="card-header primary" data-toggle="collapse" href="#collapse2"
+                    (click)="Insuranceclick()" aria-expanded="false" aria-controls="collapse2">
+                    <a class="card-title lead collapsed">Invoice Basedon</a>
+                </div>
+                <div id="collapse2" role="tabpanel" aria-labelledby="headingCollapse2" class="card collapse"
+                    aria-expanded="false" style="height: 0px;">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-12 text-right " *ngIf="IsPerAdd == '1'">
+                                    <button type="button" class="btn btn-primary btn-md mb-1 mr-1 "
+                                        (click)="Addinsurance()"><i class="fa fa-plus"></i>Add</button>
+                                    <button class="btn btn-success btn-md mb-1"
+                                        (click)="InvoiceHistory('insurancehistory')"><i
+                                            class="fa fa-clock-o"></i>History</button>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="bg-dark text-white">
+                                        <tr>
+                                            <th>Invoice ID</th>
+                                            <th>Invoice Name</th>
+                                            <th>Create By</th>
+                                            <th>Created Date</th>
+                                            <th>Status</th>
+
+
+                                            <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let ins of INSURANCElisttypes">
+                                            <td>{{ins.iteM_ID}}</td>
+                                            <td>{{ins.iteM_NAME}}</td>
+                                            <td>{{ins.inserteD_BY}}</td>
+                                            <td>{{ins.inserteD_DATE| date: 'dd-MM-yyyy'}}</td>
+                                            <td *ngIf="ins.iS_ACTIVE==1"><span class="WHItemActive">Active</span></td>
+
+                                            <td *ngIf="ins.iS_ACTIVE==0"><span class="WHItemInactive">In Active</span></td>
+
+                                            <td *ngIf="IsPerUpdate == '1'"><button class="btn btn-success btn-sm mr-1"
+                                                    (click)="insuranceEdit(ins.iteM_ID,ins.iteM_NAME,ins.iS_ACTIVE)"><i
+                                                        class="fa fa-pencil"></i> Edit </button></td>
+                                        </tr>
+
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+                <div id="headingCollapse19" class="card-header primary" data-toggle="collapse" href="#collapse19" (click)="HmServiceclick()" aria-expanded="false" aria-controls="collapse19">
+                    <a class="card-title lead collapsed">H&T Service Details /
+                        <span class="telugu-text f-15 telugu-heading">H&T  సర్వీస్ వివరాలు</span></a>
+                </div>
+                <div id="collapse19" role="tabpanel" aria-labelledby="headingCollapse19" class="card collapse" aria-expanded="false" style="height: 0px;">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-12 text-right " *ngIf="IsPerAdd == '1'">
+                                    <button type="button" class="btn btn-primary btn-md mb-1 mr-1 " (click)="AddHMService()"><i class="fa fa-plus"></i>Add</button>
+                                    <button class="btn btn-success btn-md mb-1" (click)="HMServicesHistoryClick()"><i
+                                            class="fa fa-clock-o"></i>History</button>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="bg-dark text-white">
+                                        <tr>
+                                            <th>Service ID</th>
+                                            <th>Item No</th>
+                                            <th>Service Name</th>
+                                            <th>Service Type</th>
+                                            <th>Service Category</th>
+                                            <th>Rate</th>
+                                            <th>Up To/More Than</th>
+                                            <th> Kg</th>
+                                            <th>Create By</th>
+                                            <th>Created Date</th>
+                                            <th>Status</th>
+                                            <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let reg of hmserviceslist">
+                                            <td>{{reg.servicE_ID}}</td>
+                                            <td>{{reg.iteM_NO}}</td>
+                                            <td>{{reg.servicE_NAME}}</td>
+                                            <td>{{reg.servicE_TYPE}}</td>
+                                            <td *ngIf="reg.hamalieS_TRANSPORT==1">Hamalies</td>
+                                            <td *ngIf="reg.hamalieS_TRANSPORT!=1">Transport</td>
+                                            <td>{{reg.rate}}</td>
+                                            <td>{{reg.uptO_MORE}}</td>
+                                            
+                                            <td>{{reg.uptO_KG}}</td>
+                                            <td>{{reg.inserteD_BY}}</td>
+                                            <td>{{reg.inserteD_ON| date: 'dd-MM-yyyy'}}</td>
+                                            <td *ngIf="reg.iS_ACTIVE==1"><span class="WHItemActive">Active</span></td>
+
+                                            <td *ngIf="reg.iS_ACTIVE==0"><span class="WHItemInactive">In Active</span></td>
+
+                                            <td *ngIf="IsPerUpdate == '1'"><button class="btn btn-success btn-sm mr-1" (click)="HMServicesEdit(reg)"><i
+                                                        class="fa fa-pencil"></i> Edit </button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <div id="headingCollapseINV" style="display:none;" class="card-header primary" data-toggle="collapse" href="#collapseINV" (click)="InvCodeMasterclick()" aria-expanded="false" 
+                aria-controls="collapseINV">
+                    <a class="card-title lead collapsed">Invoice Code GST Master  /
+                    <span class="telugu-text f-15 telugu-heading">ఇన్ వాయిస్ కోడ్ GST మాస్టర్</span></a>
+                </div>
+                <div id="collapseINV" role="tabpanel" style="display:none;" aria-labelledby="headingCollapseINV" class="card collapse" aria-expanded="false" style="height: 0px;">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-sm-12 text-right " *ngIf="IsPerAdd == '1'">
+                                    <button type="button" class="btn btn-primary btn-md mb-1 mr-1 " (click)="AddInvMaster()"><i class="fa fa-plus"></i>Add</button>
+                                    <button class="btn btn-success btn-md mb-1" (click)="InvoiceHistory('rebatehist')"><i
+                                        class="fa fa-clock-o"></i>History</button>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="bg-dark text-white">
+                                        <tr>
+
+                                            <th>Commodity Group</th>
+                                            <th>Commodity ID</th>
+                                            <th>Commodity Name</th>
+                                            <th>Depositor Type</th>
+                                            <th>Rebate Percentage</th>
+                                            <th>Create By</th>
+                                            <th>Created Date</th>
+                                            <th>Status</th>
+                                            <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                        </tr>
+
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let RB of Rebatewisttype;let indexOfelement=index;">
+
+
+                                            <td>{{RB.commoditY_GROUP_NAME}}</td>
+                                            <td>{{RB.commoditY_ID}}</td>
+                                            <td>{{RB.commodity}}</td>
+                                            <td>{{RB.depositoR_TYPE_NAME}}</td>
+                                            <td>{{RB.rebates}}</td>
+                                            <td>{{RB.inserteD_BY}}</td>
+                                            <td>{{RB.inserteD_ON| date: 'dd-MM-yyyy'}}</td>
+
+
+                                            <td *ngIf="RB.iS_ACTIVE==1"><span class="WHItemActive">Active</span></td>
+
+                                            <td *ngIf="RB.iS_ACTIVE==0"><span class="WHItemInactive">In Active</span></td>
+
+                                            <td *ngIf="IsPerUpdate == '1'"><button class="btn btn-success btn-sm mr-1" (click)="RebateEdit(RB.rebatE_ID,RB.commoditY_GROUP_NAME,RB.commoditY_ID,RB.commodity,RB.depositoR_TYPE_NAME,RB.rebates,RB.iS_ACTIVE)"><i
+                                                    class="fa fa-pencil"></i> Edit </button></td>
+
+                                        </tr>
+
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div bsModal #addinvoicemodeModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="dialog-child-name" class="modal-title pull-left">{{heading}}</h4>
+                        <button type="button" class="close pull-right" aria-label="Close" (click)="hideWarehouseModal()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <form [formGroup]="InvoiceModeform">
+
+
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail11">Invoice Name<a triggers="mouseenter:mouseleave"
+                                                popover="Enter Invoice Name" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" le maxlength="100" class="form-control" formControlName="tonbag" lettersOnly [ngClass]="{ 'is-invalid': submitted && f1.tonbag.errors }">
+                                        <div *ngIf="submitted && f1.tonbag.errors" class="invalid-feedback">
+                                            <div *ngIf="f1.tonbag.errors.required">Invoice Name is required</div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="form-group ">
+                                        <label for="exampleInputEmail1 ">Remarks<a triggers="mouseenter:mouseleave"
+                                                popover="Enter Remarks" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" maxlength="2000" class="form-control" formControlName="Moderemarks" [ngClass]="{ 'is-invalid': submitted && f1.Moderemarks.errors }">
+
+                                        <div *ngIf="submitted && f1.Moderemarks.errors" class="invalid-feedback">
+                                            <div *ngIf="f1.Moderemarks.errors.required">Remarks are required
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <button type="submit " class="btn btn-primary" (click)="invoicemodeaddclick()"><i
+                                            _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Add</button>
+
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div bsModal #editinvoiceModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="dialog-child-name" class="modal-title pull-left">{{heading}}</h4>
+                        <button type="button" class="close pull-right" aria-label="Close" (click)="hideeditWarehouseModal()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <form [formGroup]="InvoiceEDITform">
+
+
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail11">Invoice Id<a triggers="mouseenter:mouseleave"
+                                                popover="Invoice id" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" class="form-control" formControlName="invoiceid" readonly>
+
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail11">Invoice Name<a triggers="mouseenter:mouseleave"
+                                                popover="Invoice name" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" class="form-control" formControlName="invoicename" readonly>
+
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" value="1" name="invoiceactive"
+                                                    formControlName="invoiceactive"
+                                                    [ngClass]="{ 'is-invalid': EDITsubmitted && f.invoiceactive.errors }">Active</label>
+                                        </div>
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" value="0" name="invoiceactive"
+                                                    formControlName="invoiceactive"
+                                                    [ngClass]="{ 'is-invalid': EDITsubmitted && f.invoiceactive.errors }">Inactive
+                                            </label>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Active/Inactive" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </div>
+
+                                        <div *ngIf="EDITsubmitted && f.invoiceactive.invalid" class="alert alert-danger">
+                                            <div *ngIf="f.invoiceactive.errors.required">Please Select Active/Inactive
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1 "> Remarks<a triggers="mouseenter:mouseleave"
+                                                popover="Enter Remarks" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" maxlength="2000" class="form-control" formControlName="InvoiceEDITremarks" [ngClass]="{ 'is-invalid': EDITsubmitted && f.InvoiceEDITremarks.errors }">
+
+                                        <div *ngIf="EDITsubmitted && f.InvoiceEDITremarks.errors" class="invalid-feedback">
+                                            <div *ngIf="f.InvoiceEDITremarks.errors.required">Remarks are required
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                    <div>
+                                        <button type="submit " class="btn btn-primary" (click)="InvoiceEDITclick()"><i
+                                                _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Update</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--     
+    <div bsModal #addinvoicebasedModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1"
+    role="dialog" aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left">Invoice Basedon</h4>
+                <button type="button" class="close pull-right" aria-label="Close"
+                    (click)="hideWarehouseModal()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <form [formGroup]="InvoiceBasedonform">
+
+
+
+                            <div class="form-group col-sm-4 ">
+                                <label for="exampleInputEmail1 ">Invoice Based on<a
+                                        triggers="mouseenter:mouseleave"
+                                        popover="Select Within Month/After Month" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                    <ng-select class="" id="exampleFormControlSelect1"
+                                    formControlName="inbaseon"
+                                    [ngClass]="{ 'is-invalid': invoicesubmited && invoice.inbaseon.errors}">
+                                    <ng-option value="" selected>Select Transaction/Startdate</ng-option>
+
+                                    <ng-option value="Transaction">Transaction</ng-option>
+                                    <ng-option value="Startdate">Startdate</ng-option>
+                                </ng-select>
+                                <div *ngIf="invoicesubmited && invoice.inbaseon.errors"
+                                    class="invalid-feedback">
+                                    <div *ngIf="invoice.inbaseon.errors.required">
+                                       Select Within Month/After Month</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group ">
+                                <label for="exampleInputEmail1 ">Remarks<a
+                                        triggers="mouseenter:mouseleave" popover="Enter Remarks"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <input type="text" maxlength="2000" class="form-control"
+                                    formControlName="invoicebaseonremarks"
+                                    [ngClass]="{ 'is-invalid': invoicesubmited && invoice.invoicebaseonremarks.errors }">
+
+                                <div *ngIf="invoicesubmited && invoice.invoicebaseonremarks.errors"
+                                    class="invalid-feedback">
+                                    <div *ngIf="invoice.invoicebaseonremarks.errors.required">Remarks are required
+                                    </div>
+                                </div>
+
+                            </div>
+                            <button type="submit " class="btn btn-primary" (click)="invoicemodeaddclick()"><i
+                                    _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Add</button>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div> -->
+
+        <div bsModal #editinvoiceModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="dialog-child-name" class="modal-title pull-left">Edit /
+                            <span class="telugu-text f-15 telugu-heading">సవరణ</span></h4>
+                        <button type="button" class="close pull-right" aria-label="Close" (click)="hideeditWarehouseModal()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <form [formGroup]="InvoiceEDITform">
+
+
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail11">Invoice Id<a triggers="mouseenter:mouseleave"
+                                                popover="Invoice id" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text " maxlength="100" class="form-control" formControlName="invoiceid" readonly>
+
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail11">Invoice Name<a triggers="mouseenter:mouseleave"
+                                                popover="Invoice name" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text " maxlength="100" class="form-control" formControlName="invoicename" readonly>
+
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" value="1" name="invoiceactive"
+                                                    formControlName="invoiceactive"
+                                                    [ngClass]="{ 'is-invalid': EDITsubmitted && f.invoiceactive.errors }">Active</label>
+                                        </div>
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" value="0" name="invoiceactive"
+                                                    formControlName="invoiceactive"
+                                                    [ngClass]="{ 'is-invalid': EDITsubmitted && f.invoiceactive.errors }">Inactive
+                                            </label>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Active/Inactive" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </div>
+
+                                        <div *ngIf="EDITsubmitted && f.invoiceactive.invalid" class="alert alert-danger">
+                                            <div *ngIf="f.invoiceactive.errors.required">Please Select Active/Inactive
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1 "> Remarks<a triggers="mouseenter:mouseleave"
+                                                popover="Enter Remarks" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" maxlength="2000" class="form-control" formControlName="InvoiceEDITremarks" [ngClass]="{ 'is-invalid': EDITsubmitted && f.InvoiceEDITremarks.errors }">
+
+                                        <div *ngIf="EDITsubmitted && f.InvoiceEDITremarks.errors" class="invalid-feedback">
+                                            <div *ngIf="f.InvoiceEDITremarks.errors.required">Remarks are required
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                    <div>
+                                        <button type="submit " class="btn btn-primary" (click)="InvoiceEDITclick()"><i
+                                                _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Update</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div bsModal #historyWarehousemodal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-lg" style="width: auto;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="dialog-child-name" class="modal-title pull-left">History /
+                            <span class="telugu-text f-15 telugu-heading">హిస్టరీ</span></h4>
+                        <button type="button" class="close pull-right" aria-label="Close" (click)="hidehistorymasterModal()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>S.no</th>
+                                                <th>Column Name</th>
+                                                <th>Event Code</th>
+                                                <th>Old Value</th>
+                                                <th>New Value</th>
+                                                <th>
+                                                    Event Date
+                                                </th>
+                                                <th>
+                                                    Event By
+                                                </th>
+                                            </tr>
+
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let Mastlist of invoicehist;let i=index;">
+
+                                                <td>{{i+1}}</td>
+                                                <td>{{Mastlist.columN_NAME}}</td>
+                                                <td>{{Mastlist.evenT_CODE}}</td>
+                                                <td>{{Mastlist.olD_VALUE}}</td>
+                                                <td>{{Mastlist.neW_VALUE}}</td>
+                                                <td>{{Mastlist.loG_DATE}}</td>
+                                                <td>{{Mastlist.updateD_BY}}</td>
+
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div bsModal #addcommoditypricerModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="dialog-child-name" class="modal-title pull-left">Commodity Price /
+                            <span class="telugu-text f-15 telugu-heading">సరుకు ధర</span></h4>
+                        <button type="button" class="close pull-right" aria-label="Close" (click)="hideaddCommodityModal()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <form [formGroup]="CommodityPriceform">
+
+                                    <div class="form-row">
+
+
+
+                                        <div class="col-md-4 form-group">
+                                            <label for="exampleFormControlSelect1 ">Commodity Group Name<a
+                                                    triggers="mouseenter:mouseleave"
+                                                    popover="Select Commodity Group Name" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select class="" id="exampleFormControlSelect1" formControlName="Commprcgroup" [ngClass]="{ 'is-invalid': commdsubmited && comdity.Commprcgroup.errors}" (change)="Commoditygroupchange()">
+                                                <ng-option value="" selected>Select Commodity Group</ng-option>
+                                                <ng-option *ngFor="let comd of CommodityGroupTypes" [value]="comd.storagE_TYPE_CODE">{{comd.storagE_TYPE}}</ng-option>
+                                            </ng-select>
+                                            <div *ngIf="commdsubmited && comdity.Commprcgroup.errors" class="invalid-feedback">
+                                                <div *ngIf="comdity.Commprcgroup.errors.required">Commodity Group Name is required
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Commodity Name <a
+                                                    triggers="mouseenter:mouseleave" popover="Select Commodity Name"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select class="" id="exampleFormControlSelect1" formControlName="comdgrpname" [ngClass]="{ 'is-invalid': commdsubmited && comdity.comdgrpname.errors}">
+                                                <ng-option value="" selected>Select Commodity Name</ng-option>
+                                                <ng-option *ngFor="let comd of Commoditynameslist" [value]="comd.commoditY_CODE">{{comd.commodity}}</ng-option>
+                                            </ng-select>
+                                            <div *ngIf="commdsubmited && comdity.comdgrpname.errors" class="invalid-feedback">
+                                                <div *ngIf="comdity.comdgrpname.errors.required">Commodity Name is required
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Invoice Mode<a
+                                                    triggers="mouseenter:mouseleave" popover="Select Invoice Mode"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select class="" id="exampleFormControlSelect1" formControlName="invoicemode" [ngClass]="{ 'is-invalid': commdsubmited && comdity.invoicemode.errors}">
+                                                <ng-option value="" selected>Select Invoice Mode</ng-option>
+
+                                                <ng-option *ngFor="let comd of invoicelisttypes" [value]="comd.iteM_ID">
+                                                    {{comd.iteM_NAME}}</ng-option>
+                                            </ng-select>
+                                            <div *ngIf="commdsubmited && comdity.invoicemode.errors" class="invalid-feedback">
+                                                <div *ngIf="comdity.invoicemode.errors.required">
+                                                    Invoice Name is required</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4 form-group">
+                                            <label for="exampleFormControlSelect1 ">Transaction StartDate<a
+                                                    triggers="mouseenter:mouseleave"
+                                                    popover="Select Transaction StartDate" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+
+                                            <div class="input-group">
+                                                <input class="form-control" placeholder="DD-MM-YYYY" name="TransStartDate" ngbDatepicker #d2="ngbDatepicker" readonly formControlName="TransStartDate" (click)="d2.toggle()" [ngClass]="{ 'is-invalid': commdsubmited && comdity.TransStartDate.errors }" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button" (click)="d2.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+                                                <div *ngIf="commdsubmited && comdity.TransStartDate.errors" class="invalid-feedback">
+                                                    <div *ngIf="comdity.TransStartDate.errors.required">StartDate is required</div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="col-md-4 form-group">
+                                            <label for="exampleFormControlSelect1 ">Transaction EndDate<a
+                                                    triggers="mouseenter:mouseleave"
+                                                    popover="Select Transaction EndDate" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+
+                                            <div class="input-group">
+                                                <input class="form-control" placeholder="DD-MM-YYYY" name="TransEndDate" ngbDatepicker #d3="ngbDatepicker" readonly formControlName="TransEndDate" (click)="d3.toggle()" [ngClass]="{ 'is-invalid': commdsubmited && comdity.TransEndDate.errors }" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button" (click)="d3.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+                                                <div *ngIf="commdsubmited && comdity.TransEndDate.errors" class="invalid-feedback">
+                                                    <div *ngIf="comdity.TransEndDate.errors.required">EndDate is required</div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Price<a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Price" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="comprice" digitsOnly [ngClass]="{ 'is-invalid': commdsubmited && comdity.comprice.errors }">
+                                            <div *ngIf="commdsubmited && comdity.comprice.errors" class="invalid-feedback">
+                                                <div *ngIf="comdity.comprice.errors.required">Price is required
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Remarks<a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Remarks" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="2000" class="form-control" formControlName="comdremarks" [ngClass]="{ 'is-invalid': commdsubmited && comdity.comdremarks.errors }">
+                                            <div *ngIf="commdsubmited && comdity.comdremarks.errors" class="invalid-feedback">
+                                                <div *ngIf="comdity.comdremarks.errors.required">Remarks are required
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+                                    <div class="col-sm-12 text-center">
+                                        <button type="submit " class="btn btn-primary" (click)="invoiceaddclick()"><i
+                                                _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Add</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div bsModal #addOverandAboveModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="dialog-child-name" class="modal-title pull-left">Add Over And Above /
+                            <span class="telugu-text f-15 telugu-heading">ఓవర్ మరియు ఎబోవ్ జోడించుము</span></h4>
+                        <button type="button" class="close pull-right" aria-label="Close" (click)="hideaddCommodityModal()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <form [formGroup]="OverandAboveform">
+
+                                    <div class="form-row">
+
+
+
+                                        <div class="col-md-4 form-group">
+                                            <label for="exampleFormControlSelect1 ">Commodity Group<a
+                                                    triggers="mouseenter:mouseleave" popover="Select Commodity Group"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select class="" id="exampleFormControlSelect1" formControlName="overCommprcgroup" [ngClass]="{ 'is-invalid': oversubmited && ovandab.overCommprcgroup.errors}" (change)="Commoditygroupoverchange()">
+                                                <ng-option value="" selected>Select Commodity Group</ng-option>
+                                                <ng-option *ngFor="let comd of CommodityGroupTypes" [value]="comd.storagE_TYPE_CODE">{{comd.storagE_TYPE}}</ng-option>
+                                            </ng-select>
+                                            <div *ngIf="oversubmited && ovandab.overCommprcgroup.errors" class="invalid-feedback">
+                                                <div *ngIf="ovandab.overCommprcgroup.errors.required">Commodity Group is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Commodity Name <a
+                                                    triggers="mouseenter:mouseleave" popover="Select Commodity Name"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select class="" id="exampleFormControlSelect1" formControlName="overcomdgrpname" [ngClass]="{ 'is-invalid': oversubmited && ovandab.overcomdgrpname.errors}">
+                                                <ng-option value="" selected>Select Commodity Name</ng-option>
+                                                <ng-option *ngFor="let comd of Commoditynameslist" [value]="comd.commoditY_CODE">{{comd.commodity}}</ng-option>
+                                            </ng-select>
+                                            <div *ngIf="oversubmited && ovandab.overcomdgrpname.errors" class="invalid-feedback">
+                                                <div *ngIf="ovandab.overcomdgrpname.errors.required">Commodity Name is required
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Week<a triggers="mouseenter:mouseleave"
+                                                    popover="Select Week" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select class="" id="exampleFormControlSelect1" formControlName="week" [ngClass]="{ 'is-invalid': oversubmited && ovandab.week.errors}">
+                                                <ng-option value="" selected>Select Week</ng-option>
+
+                                                <ng-option value="1">1st Week</ng-option>
+                                                <ng-option value="2">2nd Week</ng-option>
+                                                <ng-option value="3">3rd Week</ng-option>
+                                                <ng-option value="4">4th Week</ng-option>
+                                            </ng-select>
+                                            <div *ngIf="oversubmited && ovandab.week.errors" class="invalid-feedback">
+                                                <div *ngIf="ovandab.week.errors.required">
+                                                    Select Week</div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Applicable To<a
+                                                    triggers="mouseenter:mouseleave"
+                                                    popover="Select Within Month/After Month" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select class="" id="exampleFormControlSelect1" formControlName="ovmonth" [ngClass]="{ 'is-invalid': oversubmited && ovandab.ovmonth.errors}">
+                                                <ng-option value="" selected>Select Within Month/After Month</ng-option>
+
+                                                <ng-option value="WithinMonth">Within Month</ng-option>
+                                                <ng-option value="AfterMonth">After Month</ng-option>
+                                            </ng-select>
+                                            <div *ngIf="oversubmited && ovandab.ovmonth.errors" class="invalid-feedback">
+                                                <div *ngIf="ovandab.ovmonth.errors.required">
+                                                    Select Within Month/After Month</div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Percentage<a
+                                                    triggers="mouseenter:mouseleave" popover="Enter Percentage"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="ovPercentage" digitsOnly [ngClass]="{ 'is-invalid': oversubmited && ovandab.ovPercentage.errors }">
+                                            <div *ngIf="oversubmited && ovandab.ovPercentage.errors" class="invalid-feedback">
+                                                <div *ngIf="ovandab.ovPercentage.errors.required">Percentage is required
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Remarks<a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Remarks" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="2000" class="form-control" formControlName="ovremarks" [ngClass]="{ 'is-invalid': oversubmited && ovandab.ovremarks.errors }">
+                                            <div *ngIf="oversubmited && ovandab.ovremarks.errors" class="invalid-feedback">
+                                                <div *ngIf="ovandab.ovremarks.errors.required">Remarks are required
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+                                    <div class="col-sm-12 text-center">
+                                        <button type="submit " class="btn btn-primary" (click)="Overaddclick()"><i
+                                                _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Add</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div bsModal #addRebateModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="dialog-child-name" class="modal-title pull-left">Add Rebate /
+                            <span class="telugu-text f-15 telugu-heading">రాయితీని జోడించుము</span></h4>
+                        <!-- <h4 id="dialog-child-name" class="modal-title pull-left">Rebate<a
+                        triggers="mouseenter:mouseleave" popover="Enter Rebate Price" placement="right">
+                        <i class="fa fa-info-circle"></i>
+                    </a></h4> -->
+                        <button type="button" class="close pull-right" aria-label="Close" (click)="hideaddCommodityModal()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <form [formGroup]="Rebateform">
+
+                                    <div class="form-row">
+
+
+
+                                        <div class="col-md-4 form-group">
+                                            <label for="exampleFormControlSelect1 ">Commodity Group<a
+                                                    triggers="mouseenter:mouseleave"
+                                                    popover="Select Commodity Group Name" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select class="" id="exampleFormControlSelect1" formControlName="rebCommprcgroup" [ngClass]="{ 'is-invalid': rebsubmited && reb.rebCommprcgroup.errors}" (change)="Commoditygrouprebatechange()">
+                                                <ng-option value="" selected>Select Commodity Group</ng-option>
+                                                <ng-option *ngFor="let comd of CommodityGroupTypes" [value]="comd.storagE_TYPE_CODE">{{comd.storagE_TYPE}}</ng-option>
+                                            </ng-select>
+                                            <div *ngIf="rebsubmited && reb.rebCommprcgroup.errors" class="invalid-feedback">
+                                                <div *ngIf="reb.rebCommprcgroup.errors.required">Commodity Group is required
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Commodity Name <a
+                                                    triggers="mouseenter:mouseleave" popover="Select Commodity Name"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select class="" id="exampleFormControlSelect1" formControlName="Rebcommname" [ngClass]="{ 'is-invalid': rebsubmited && reb.Rebcommname.errors}">
+                                                <ng-option value="" selected>Select Commodity Name</ng-option>
+                                                <ng-option *ngFor="let comd of Commoditynameslist" [value]="comd.commoditY_CODE">{{comd.commodity}}</ng-option>
+                                            </ng-select>
+                                            <div *ngIf="rebsubmited && reb.Rebcommname.errors" class="invalid-feedback">
+                                                <div *ngIf="reb.Rebcommname.errors.required">Commodity Name is required
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Depositor Type<a
+                                                    triggers="mouseenter:mouseleave" popover="Select Depositor type"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select class="" id="exampleFormControlSelect1" formControlName="RebateDepositortype" [ngClass]="{ 'is-invalid': rebsubmited && reb.RebateDepositortype.errors}">
+                                                <ng-option value="" selected>Select Depositor Type</ng-option>
+
+                                                <ng-option *ngFor="let comd of DEPOSITORYTYPE" [value]="comd.iteM_ID">
+                                                    {{comd.iteM_NAME}}</ng-option>
+                                            </ng-select>
+                                            <div *ngIf="rebsubmited && reb.RebateDepositortype.errors" class="invalid-feedback">
+                                                <div *ngIf="reb.RebateDepositortype.errors.required">
+                                                    Depositor Type is required</div>
+                                            </div>
+                                        </div>
+
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Rebate Percentage<a
+                                                    triggers="mouseenter:mouseleave" popover="Enter Rebate Percentage"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="Rebatepercentage" digitsOnly [ngClass]="{ 'is-invalid': rebsubmited && reb.Rebatepercentage.errors }">
+                                            <div *ngIf="rebsubmited && reb.Rebatepercentage.errors" class="invalid-feedback">
+                                                <div *ngIf="reb.Rebatepercentage.errors.required">Rebate Percentage is required
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Remarks<a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Remarks" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="2000" class="form-control" formControlName="Rebateremarks" [ngClass]="{ 'is-invalid': rebsubmited && reb.Rebateremarks.errors }">
+                                            <div *ngIf="rebsubmited && reb.Rebateremarks.errors" class="invalid-feedback">
+                                                <div *ngIf="reb.Rebateremarks.errors.required">Remarks are required
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+                                    <div class="col-sm-12 text-center">
+                                        <button type="submit " class="btn btn-primary" (click)="Rebateaddclick()"><i
+                                                _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Add</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div bsModal #editcommoditypriceModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="dialog-child-name" class="modal-title pull-left">Edit Commodity price /
+                            <span class="telugu-text f-15 telugu-heading">సరుకు ధర సవరణ</span></h4>
+                        <button type="button" class="close pull-right" aria-label="Close" (click)="hideeditcommodityModal()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <form [formGroup]="CommodityPriceEDITForm">
+                                    <div class="form-row">
+                                        <div class="col-md-4 form-group">
+
+                                            <label for="exampleFormControlSelect1 ">Commodity Group Type<a
+                                                    triggers="mouseenter:mouseleave" popover="Commodity GroupType"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="editCommGroupname" disabled='true'>
+
+                                        </div>
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Commodity id<a
+                                                    triggers="mouseenter:mouseleave" popover="Commodity GroupId"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="editCommoditpid" disabled='true'>
+
+                                        </div>
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Commodity name<a
+                                                    triggers="mouseenter:mouseleave" popover="Commodity GroupName"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="editCommoditypGroupname" disabled='true'>
+
+                                        </div>
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Invoice Name<a
+                                                    triggers="mouseenter:mouseleave" popover="Invoice Name"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="Invoicecompname" disabled='true'>
+
+                                        </div>
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Price<a triggers="mouseenter:mouseleave"
+                                                    popover="Price" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="editprice" disabled='true'>
+
+                                        </div>
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Applicable StartDate<a
+                                                    triggers="mouseenter:mouseleave" popover="Applicable startdate"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="comptranstdate" disabled='true'>
+                                        </div>
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Applicable End date<a
+                                                    triggers="mouseenter:mouseleave" popover="Applicable End date"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="editTransenddate" disabled='true'>
+
+                                        </div>
+
+
+
+                                        <div class="form-group col-sm-4">
+                                            <div class="form-check-inline">
+
+                                                <label class="form-check-label">
+                                                    <input type="radio" value="1" name="comdeditactive"
+                                                        formControlName="comdeditactive"
+                                                        [ngClass]="{ 'is-invalid': comdEDITsubmitted && comdity1.comdeditactive.errors }">Active</label>
+                                            </div>
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <input type="radio" value="0" name="comdeditactive"
+                                                        formControlName="comdeditactive"
+                                                        [ngClass]="{ 'is-invalid': comdEDITsubmitted && comdity1.comdeditactive.errors }">Inactive
+                                                </label>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Active/Inactive" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </div>
+
+                                            <div *ngIf="comdEDITsubmitted && comdity1.comdeditactive.invalid" class="alert alert-danger">
+                                                <div *ngIf="comdity1.comdeditactive.errors.required">Please Select Active/Inactive
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group col-sm-4">
+                                            <label for="exampleInputEmail1 "> Remarks<a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Remarks" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="2000" class="form-control" formControlName="commdpEDITremarks" [ngClass]="{ 'is-invalid': comdEDITsubmitted && comdity1.commdpEDITremarks.errors }">
+
+                                            <div *ngIf="comdEDITsubmitted && comdity1.commdpEDITremarks.errors" class="invalid-feedback">
+                                                <div *ngIf="comdity1.commdpEDITremarks.errors.required">Remarks are required
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 text-center">
+                                        <button type="submit " class="btn btn-primary" (click)="CommoditypriceEDITclick()"><i _ngcontent-ofk-c236=""
+                                                class="fa fa-paper-plane"></i> Update</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div bsModal #editOverandaboveModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="dialog-child-name" class="modal-title pull-left">Edit Over And Above /
+                            <span class="telugu-text f-15 telugu-heading">ఓవర్ మరియు ఎబోవ్ సవరణ</span></h4>
+                        <button type="button" class="close pull-right" aria-label="Close" (click)="hideeditcommodityModal()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <form [formGroup]="overandaboveEDITForm">
+                                    <div class="form-row">
+                                        <div class="col-md-4 form-group">
+
+                                            <label for="exampleFormControlSelect1 ">Commodity Group Type<a
+                                                    triggers="mouseenter:mouseleave" popover="Commodity GroupType"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="editovabGroupname" disabled='true'>
+
+                                        </div>
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Commodity id<a
+                                                    triggers="mouseenter:mouseleave" popover="Commodity GroupId"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="editovabitpid" disabled='true'>
+
+                                        </div>
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Commodity name<a
+                                                    triggers="mouseenter:mouseleave" popover="Commodity Name"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="editonabGroupname" disabled='true'>
+
+                                        </div>
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Week<a triggers="mouseenter:mouseleave"
+                                                    popover="Week" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="ovabweek" disabled='true'>
+
+                                        </div>
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Applicable to<a
+                                                    triggers="mouseenter:mouseleave" popover="After Month/Within Month"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="editovabapplicable" disabled='true'>
+
+                                        </div>
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Percentage<a
+                                                    triggers="mouseenter:mouseleave" popover="Percentage"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="editovabperc" disabled='true'>
+
+                                        </div>
+
+
+
+                                        <div class="form-group col-sm-4">
+                                            <div class="form-check-inline">
+
+                                                <label class="form-check-label">
+                                                    <input type="radio" value="1" name="ovabeditactive"
+                                                        formControlName="ovabeditactive"
+                                                        [ngClass]="{ 'is-invalid': ovabEDITsubmitted && ovandab1.ovabeditactive.errors }">Active</label>
+                                            </div>
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <input type="radio" value="0" name="ovabeditactive"
+                                                        formControlName="ovabeditactive"
+                                                        [ngClass]="{ 'is-invalid': ovabEDITsubmitted && ovandab1.ovabeditactive.errors }">Inactive
+                                                </label>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Active/Inactive" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </div>
+
+                                            <div *ngIf="ovabEDITsubmitted && ovandab1.ovabeditactive.invalid" class="alert alert-danger">
+                                                <div *ngIf="ovandab1.ovabeditactive.errors.required">Please Select Active/Inactive
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group col-sm-4">
+                                            <label for="exampleInputEmail1 "> Remarks<a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Remarks" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="2000" class="form-control" formControlName="ovabEDITremarks" [ngClass]="{ 'is-invalid': ovabEDITsubmitted && ovandab1.ovabEDITremarks.errors }">
+
+                                            <div *ngIf="ovabEDITsubmitted && ovandab1.ovabEDITremarks.errors" class="invalid-feedback">
+                                                <div *ngIf="ovandab1.ovabEDITremarks.errors.required">Remarks are required
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 text-center">
+                                        <button type="submit " class="btn btn-primary" (click)="overandaboveEDITclick()"><i _ngcontent-ofk-c236=""
+                                                class="fa fa-paper-plane"></i> Update</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div bsModal #editRebateModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="dialog-child-name" class="modal-title pull-left">Edit Rebate /
+                            <span class="telugu-text f-15 telugu-heading">రాయితీ సవరణ</span></h4>
+                        <button type="button" class="close pull-right" aria-label="Close" (click)="hideeditcommodityModal()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <form [formGroup]="RebateEDITForm">
+                                    <div class="form-row">
+                                        <div class="col-md-4 form-group">
+
+                                            <label for="exampleFormControlSelect1 ">Commodity Group Type<a
+                                                    triggers="mouseenter:mouseleave" popover="Commodity GroupType"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="RebateeditCommGroupname" disabled='true'>
+
+                                        </div>
+
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Commodity id<a
+                                                    triggers="mouseenter:mouseleave" popover="Commodity GroupId"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="rebateeditCommoditpid" disabled='true'>
+
+                                        </div>
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Commodity name<a
+                                                    triggers="mouseenter:mouseleave" popover="Commodity GroupName"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="reabeteditCommoditypGroupname" disabled='true'>
+
+                                        </div>
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Depositor Type<a
+                                                    triggers="mouseenter:mouseleave" popover="Depositor Type"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="Rebatedepositor" disabled='true'>
+
+                                        </div>
+
+
+                                        <div class="form-group col-sm-4 ">
+                                            <label for="exampleInputEmail1 ">Rebate Percentage<a
+                                                    triggers="mouseenter:mouseleave" popover="Rebate Percentage"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="200" class="form-control" formControlName="rebateeditper" disabled='true'>
+
+                                        </div>
+
+
+
+                                        <div class="form-group">
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <input type="radio" value="1" name="rebateact"
+                                                        formControlName="rebateact"
+                                                        [ngClass]="{ 'is-invalid': rebEDITsubmitted && reb1.rebateact.errors }">Active</label>
+                                            </div>
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <input type="radio" value="0" name="rebateact"
+                                                        formControlName="rebateact"
+                                                        [ngClass]="{ 'is-invalid': rebEDITsubmitted && reb1.rebateact.errors }">Inactive
+                                                </label>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Active/Inactive" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </div>
+
+                                            <div *ngIf="rebEDITsubmitted && reb1.rebateact.invalid" class="alert alert-danger">
+                                                <div *ngIf="reb1.rebateact.errors.required">Please Select Active/Inactive
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group col-sm-4">
+                                            <label for="exampleInputEmail1 "> Remarks<a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Remarks" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="2000" class="form-control" formControlName="RebateEDITremarks" [ngClass]="{ 'is-invalid': rebEDITsubmitted && reb1.RebateEDITremarks.errors }">
+
+                                            <div *ngIf="rebEDITsubmitted && reb1.RebateEDITremarks.errors" class="invalid-feedback">
+                                                <div *ngIf="reb1.RebateEDITremarks.errors.required">Remarks are required
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 text-center">
+                                        <button type="submit " class="btn btn-primary" (click)="RebateEDITclick()"><i
+                                                _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Update</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div bsModal #addHMServiceModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="dialog-child-name" class="modal-title pull-left">{{heading}}</h4>
+                        <button type="button" class="close pull-right" aria-label="Close" (click)="addHMServiceModal.hide()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <form [formGroup]="HMServiceform">
+
+                                    <input type="hidden" formControlName="ServiceCode" />
+                                    <div class="form-group">
+                                        <label for="ItemNo">Item No<a triggers="mouseenter:mouseleave"
+                                                popover="Enter Item No" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" alphaNumbers [readonly]="isHMEdit" maxlength="100" class="form-control" formControlName="ItemNo" [ngClass]="{ 'is-invalid': isHMSubmit && h.ItemNo.errors }">
+                                        <div *ngIf="isHMSubmit && h.ItemNo.errors" class="invalid-feedback">
+                                            <div *ngIf="h.ItemNo.errors.required">Item No is required</div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ServiceName">Service Name<a triggers="mouseenter:mouseleave"
+                                                popover="Enter Service Name" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <textarea rows="3"   maxlength="2000" class="form-control" formControlName="ServiceName" [ngClass]="{ 'is-invalid': isHMSubmit && h.ServiceName.errors }"></textarea>
+                                        <div *ngIf="isHMSubmit && h.ServiceName.errors" class="invalid-feedback">
+                                            <div *ngIf="h.ServiceName.errors.required">Service Name is required</div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ServiceType">Service Type<a triggers="mouseenter:mouseleave"
+                                                popover="Enter Service Type" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <ng-select   class="" formControlName="ServiceType" placeholder="Select Service Type" [ngClass]="{ 'is-invalid': isHMSubmit && h.ServiceType.errors}">
+                                            <ng-option value="Inward">Inward</ng-option>
+                                            <ng-option value="Outward">Outward</ng-option>
+                                        </ng-select>
+                                        <div *ngIf="isHMSubmit && h.ServiceType.errors" class="invalid-feedback">
+                                            <div *ngIf="h.ServiceType.errors.required">Service Type is required</div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="ServiceCategory">Service Category<a triggers="mouseenter:mouseleave"
+                                                popover="Enter Service Category" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <ng-select   class="" formControlName="ServiceCategory" placeholder="Select Service Category" [ngClass]="{ 'is-invalid': isHMSubmit && h.ServiceCategory.errors}">
+                                            <ng-option value="1">Hamalies</ng-option>
+                                            <ng-option value="2">Transport</ng-option>
+                                        </ng-select>
+                                        <div *ngIf="isHMSubmit && h.ServiceCategory.errors" class="invalid-feedback">
+                                            <div *ngIf="h.ServiceCategory.errors.required">Service Category is required</div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1 ">Rate<a triggers="mouseenter:mouseleave"
+                                                popover="Enter Rate" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" maxlength="200" class="form-control" formControlName="rate" digitsOnly [ngClass]="{ 'is-invalid': isHMSubmit && h.rate.errors }">
+                                        <div *ngIf="isHMSubmit && h.rate.errors" class="invalid-feedback">
+                                            <div *ngIf="h.rate.errors.required">Rate is required
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="uptomt">Up to/More than<a triggers="mouseenter:mouseleave"
+                                                popover="Select Up to/More than" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <ng-select  class="" formControlName="uptomt" placeholder="Select Up to/More than" [ngClass]="{ 'is-invalid': isHMSubmit && h.uptomt.errors}">
+                                            <ng-option value="Up to">Up to</ng-option>
+                                            <ng-option value="More than">More than</ng-option>
+                                        </ng-select>
+                                        <div *ngIf="isHMSubmit && h.uptomt.errors" class="invalid-feedback">
+                                            <div *ngIf="h.uptomt.errors.required">Up to/More than is required</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="exampleInputEmail1 "> Kg<a triggers="mouseenter:mouseleave"
+                                                popover="Enter  Kg" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" placeholder="KGs" maxlength="200" class="form-control" formControlName="uptokg" digitsOnly [ngClass]="{ 'is-invalid': isHMSubmit && h.uptokg.errors }">
+                                        <div *ngIf="isHMSubmit && h.uptokg.errors" class="invalid-feedback">
+                                            <div *ngIf="h.uptokg.errors.required">Upto Kg is required
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group" *ngIf="isHMEdit">
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" value="1" name="HMActive"
+                                                    formControlName="HMActive"
+                                                    [ngClass]="{ 'is-invalid': isHMSubmit && h.HMActive.errors }">Active</label>
+                                        </div>
+                                        <div class="form-check-inline">
+                                            <label class="form-check-label">
+                                                <input type="radio" value="0" name="HMActive"
+                                                    formControlName="HMActive"
+                                                    [ngClass]="{ 'is-invalid': isHMSubmit && h.HMActive.errors }">Inactive
+                                            </label>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Active/Inactive" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </div>
+
+                                        <div *ngIf="isHMSubmit && h.HMActive.invalid" class="alert alert-danger">
+                                            <div *ngIf="h.HMActive.errors.required">Please Select Active/Inactive
+                                            </div>
+                                        </div>
+                                    </div>
+                               
+                                    <div class="form-group ">
+                                        <label for="exampleInputEmail1 ">Remarks<a triggers="mouseenter:mouseleave"
+                                                popover="Enter Remarks" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" maxlength="2000" class="form-control" formControlName="Moderemarks" [ngClass]="{ 'is-invalid': isHMSubmit && h.Moderemarks.errors }">
+
+                                        <div *ngIf="isHMSubmit && h.Moderemarks.errors" class="invalid-feedback">
+                                            <div *ngIf="h.Moderemarks.errors.required">Remarks are required
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <button type="button " *ngIf="!isHMEdit" class="btn btn-primary" (click)="HMServicesAddClick()"><i
+                                            _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Add</button>
+                                    <button type="button " *ngIf="isHMEdit" class="btn btn-primary" (click)="HMServicesEditClick()"><i
+                                                _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Update</button>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+
+
+
+<div bsModal #addInvoiceCodeModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left">Add Invoice Code /
+                    <span class="telugu-text f-15 telugu-heading">*</span></h4>
+
+                <button type="button" class="close pull-right" aria-label="Close" (click)="addInvoiceCodeModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <form [formGroup]="InvoiceMasterCodeForm">
+
+                            <div class="form-row">
+                                <div class="col-md-12 form-group">
+                                    <label for="exampleFormControlSelect1 ">Invoice Code<a
+                                            triggers="mouseenter:mouseleave"
+                                            popover="Select Invoice Code" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select class="" placeholder="Invoice Code" formControlName="InvCode"
+                                     [ngClass]="{ 'is-invalid':isubmited && in.InvCode.errors}">
+                                        
+                                     <ng-option *ngFor="let inv of Invoicecodes" [value]="inv.iteM_ID">{{inv.iteM_ID}}</ng-option>
+                                    </ng-select>
+                                   
+                                </div>
+
+
+                                <div class="form-group col-sm-12 ">
+                                    <label for="exampleInputEmail1 ">IGST<a triggers="mouseenter:mouseleave"
+                                            popover="Enter Remarks" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <input type="text" maxlength="2" placeholder="IGST" class="form-control" formControlName="IGST" 
+                                    [ngClass]="{ 'is-invalid': isubmited && in.IGST.errors }">
+                                   
+                                </div>
+
+
+
+
+                               
+                                <div class="form-group col-sm-12 ">
+                                    <label for="exampleInputEmail1 ">CGST<a triggers="mouseenter:mouseleave"
+                                            popover="Enter CGST" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <input type="text" maxlength="2"  placeholder="CGST" class="form-control" formControlName="CGST" 
+                                    [ngClass]="{ 'is-invalid': isubmited && in.CGST.errors }">
+                                   
+                                </div>
+
+
+                                <div class="form-group col-sm-12 ">
+                                    <label for="exampleInputEmail1 ">SGST<a triggers="mouseenter:mouseleave"
+                                            popover="Enter SGST" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <input type="text" maxlength="2"  placeholder="SGST" class="form-control"
+                                     formControlName="SGST" [ngClass]="{ 'is-invalid': isubmited && in.SGST.errors }">
+                                   
+                                </div>
+
+
+
+
+
+
+                            </div>
+                            <div class="col-sm-12 text-center">
+                                <button type="submit " class="btn btn-primary" (click)="InvoiceCodeaddclick()"><i
+                                        _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Add</button>
+                            </div>
+                        </form>
+                    </div>  
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,1287 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+
+
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Goods Out Request / <span
+                        class="telugu-text f-15 telugu-heading">వస్తువులు వెళ్ళుటకు అభ్యర్థన</span></h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Warehouse</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Depositor Receipt Out</a>
+                        </li>
+                        <li class="breadcrumb-item active">Goods Out Request
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+
+                        <div class="card-content">
+
+                            <div class="content-body">
+                                <!-- card actions section start -->
+
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h4 class="card-title">Goods Out Request / <span
+                                                        class="telugu-text f-15 telugu-heading">వస్తువులు వెళ్ళుటకు
+                                                        అభ్యర్థన</span></h4>
+                                                <a class="heading-elements-toggle"><i
+                                                        class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                                <div>
+                                                    <button class="btn btn-warning btn-md ml-1" type="button"
+                                                        (click)="ROReg()">
+                                                        Release Order(RO) Register</button>
+                                                    <button class="btn btn-secondary btn-md ml-1" type="button"
+                                                        (click)="AddRO();"><i class="fa fa-plus-circle"></i>
+                                                        Add Release Order</button>
+
+                                                </div>
+                                            </div>
+                                            <div class="card-body wizard-body">
+
+                                                <div class="content-card">
+                                                    <div class="card-body">
+
+                                                        <!-- fieldsets -->
+                                                        <fieldset>
+                                                            <div class="row mt-2">
+                                                                <div class="col-md-12">
+                                                                    <div class="ag-theme-alpine">
+                                                                        <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                                            [columnDefs]="columnDefs"
+                                                                            [defaultColDef]="defaultColDef"
+                                                                            (gridReady)="BindData($event)"
+                                                                            [pagination]="true"
+                                                                            [paginationPageSize]="20"
+                                                                            [frameworkComponents]="frameworkComponents"
+                                                                            rowSelection="multiple"
+                                                                            [components]="components">
+                                                                        </ag-grid-angular>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+
+                                                            <div id="accordionWrap1" role="tablist"
+                                                                aria-multiselectable="false">
+                                                                <div
+                                                                    class="card accordion collapse-icon accordion-icon-rotate">
+                                                                    <div id="general11" class="card-header primary"
+                                                                        data-toggle="collapse" href="#general"
+                                                                        aria-expanded="false" aria-controls="general">
+                                                                        <a class="card-title lead">Stacking Details /
+                                                                            <span
+                                                                                class="telugu-text f-15 telugu-heading">స్టాకింగ్
+                                                                                వివరాలు</span></a>
+
+                                                                    </div>
+                                                                    <div id="general" role="tabpanel"
+                                                                        data-parent="#accordionWrap1"
+                                                                        aria-labelledby="general11" class="collapse"
+                                                                        aria-expanded="false">
+
+                                                                        <div class="row mt-2">
+                                                                            <div class="col-md-12">
+                                                                                <div class="ag-theme-alpine">
+                                                                                    <ag-grid-angular #agGrid
+                                                                                        class="ag-theme-alpine"
+                                                                                        [columnDefs]="columnDefsT"
+                                                                                        [defaultColDef]="defaultColDef"
+                                                                                        (gridReady)="BindData1($event)"
+                                                                                        [pagination]="true"
+                                                                                        [paginationPageSize]="20"
+                                                                                        [frameworkComponents]="frameworkComponents"
+                                                                                        rowSelection="multiple"
+                                                                                        [components]="components">
+                                                                                    </ag-grid-angular>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                            <form [formGroup]="DepForm">
+
+                                                                <div class="form-card bg-blue bg-lighten-5 pb-1"
+                                                                    *ngIf="IsPerAdd == '1'">
+                                                                    <h2 class="fs-title text-center"></h2>
+                                                                    <div class="row justify-content-center">
+                                                                        <input type="hidden"
+                                                                            formControlName="DocPath" />
+
+
+                                                                        <div class="col-md-4">
+                                                                            <div class="form-group">
+                                                                                <label>Goods Out Request Date/<br>
+                                                                                    <span
+                                                                                        class="telugu-text f-10">వస్తువులు
+                                                                                        వెళ్ళుటకు అభ్యర్థన
+                                                                                        తేదీ</span> <span
+                                                                                        class="text-danger">*</span>
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Yes or No"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <div class="form-group mb-0">
+                                                                                    <div
+                                                                                        class="custom-control custom-radio custom-control-inline">
+                                                                                        <input type="radio" value="0"
+                                                                                            id="radio-one"
+                                                                                            (change)="reqapp('0')"
+                                                                                            formControlName="radname"
+                                                                                            name="radname"
+                                                                                            class="custom-control-input">
+                                                                                        <label
+                                                                                            class="custom-control-label"
+                                                                                            for="radio-one">Previous</label>
+                                                                                    </div>
+                                                                                    <div
+                                                                                        class="custom-control custom-radio custom-control-inline">
+                                                                                        <input type="radio" value="1"
+                                                                                            id="radio-two"
+                                                                                            name="radname"
+                                                                                            (change)="reqapp('0')"
+                                                                                            formControlName="radname"
+                                                                                            class="custom-control-input"
+                                                                                            checked>
+                                                                                        <label
+                                                                                            class="custom-control-label"
+                                                                                            for="radio-two">Today</label>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+
+
+                                                                        <div class="col-md-3"
+                                                                            *ngIf="dep.radname.value == '0'">
+                                                                            <div class="form-group">
+                                                                                <label for="sectionname">Goods Out
+                                                                                    Request Date/<br>
+                                                                                    <span
+                                                                                        class="telugu-text f-10">వస్తువులు
+                                                                                        వెళ్ళుటకు అభ్యర్థన
+                                                                                        తేదీ</span> <span
+                                                                                        class="text-danger">*</span> <a
+                                                                                        triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Reservation End Date"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a></label>
+                                                                                <div class="input-group">
+                                                                                    <!-- <input class="form-control"
+                                                                                        type="date"
+                                                                                        
+                                                                                        placeholder="YYYY-MM-DD"
+                                                                                        name="girdate" ngbDatepicker
+                                                                                        #d1="ngbDatepicker" readonly
+                                                                                        (click)="d1.toggle()"
+                                                                                        formControlName="girdate"  [minDate]="NgbDateStruct" [maxDate]="{year:currentyear,month:currentmonth,day:currentday}" /> -->
+                                                                                    <!-- <input class="form-control"
+                                                                                        type="date"
+                                                                                        placeholder="DD-MM-YYYY"
+                                                                                        name="girdate" ngbDatepicker
+                                                                                        #d1="ngbDatepicker"
+                                                                                        formControlName="girdate" /> -->
+
+
+                                                                                    <input class="form-control"
+                                                                                        type="date"
+                                                                                        placeholder="DD-MM-YYYY"
+                                                                                        name="Date" ngbDatepicker
+                                                                                        #cafdddf="ngbDatepicker"
+                                                                                        formControlName="girdate"
+                                                                                        
+                                                                                        [max]="maxDate" [min]="minDate"/>
+                                                                                        
+                                                                                    <!-- <div class="input-group-append">
+                                                                                        <button
+                                                                                            class="btn btn-outline-secondary calendar"
+                                                                                            type="button"
+                                                                                            (click)="d1.toggle()"
+                                                                                            type="button"><i
+                                                                                                class="ficon feather icon-calendar"></i></button>
+                                                                                    </div> -->
+
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="col-md-3">
+                                                                            <div class="form-group">
+                                                                                <label>Is It Book Transfer/<br>
+                                                                                    <span class="telugu-text f-10">బుక్
+                                                                                        ట్రాన్స్ఫర్ కదా
+                                                                                    </span> <span
+                                                                                        class="text-danger">*</span>
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Yes or No"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <div class="form-group mb-0">
+                                                                                    <div
+                                                                                        class="custom-control custom-radio custom-control-inline">
+                                                                                        <input type="radio" value="1"
+                                                                                            id="radio1"
+                                                                                            formControlName="radtrans"
+                                                                                            name="radtrans"
+                                                                                            class="custom-control-input">
+                                                                                        <label
+                                                                                            class="custom-control-label"
+                                                                                            for="radio1">Yes</label>
+                                                                                    </div>
+                                                                                    <div
+                                                                                        class="custom-control custom-radio custom-control-inline">
+                                                                                        <input type="radio" value="0"
+                                                                                            id="radio2" name="radtrans"
+                                                                                            formControlName="radtrans"
+                                                                                            class="custom-control-input">
+                                                                                        <label
+                                                                                            class="custom-control-label"
+                                                                                            for="radio2">No</label>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="col-md-3"
+                                                                            *ngIf="dep.radtrans.value == '1'">
+                                                                            <div class="form-group">
+                                                                                <label>Depositor(book transferred
+                                                                                    depositor)/<br>
+                                                                                    <span class="telugu-text f-10">
+                                                                                        డిపాజిటర్ (బుక్ ట్రాన్స్ ఫర్
+                                                                                        డిపాజిటర్)
+                                                                                    </span> <span
+                                                                                        class="text-danger">*</span> <a
+                                                                                        triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Depositor"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a></label>
+
+                                                                                <!-- <ng-select formControlName="DepositorName"  (change)="ReservationLoad();"
+                                                                                    placeholder="Select Depositor Name" [ngClass]="{ 'is-invalid': rrSubmit && rr.DepositorName.errors }">
+                                                                                    <ng-option *ngFor="let dist of DeposiList" value="{{dist.registratioN_ID}}">
+                                                                                        {{dist.name}}
+                                                                                    </ng-option>
+                                                                                </ng-select> -->
+
+                                                                                <ng-select
+                                                                                    formControlName="DepositorName"
+                                                                                    (change)="ReservationLoad();"
+                                                                                    [ngClass]="{ 'is-invalid': rrSubmit && rr.DepositorName.errors }"
+                                                                                    placeholder="Select Depositor">
+                                                                                    <ng-option
+                                                                                        *ngFor="let dl of Deposlist"
+                                                                                        [value]="dl.registereD_ID">
+                                                                                        {{dl.registratioN_NAME}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+
+
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-3"
+                                                                            *ngIf="dep.radtrans.value == '1'">
+                                                                            <div class="form-group">
+                                                                                <label for="ResId">Reservation
+                                                                                    /<br>
+                                                                                    <span class="telugu-text f-10">
+                                                                                        రిజర్వేషన్
+                                                                                    </span> <span
+                                                                                        class="text-danger">*</span>
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Reservation"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a></label><br />
+                                                                                <ng-select formControlName="ResId"
+                                                                                    placeholder="Select reservation">
+                                                                                    <ng-option
+                                                                                        *ngFor="let res of Reslist"
+                                                                                        [value]="res.bookinG_ID">
+                                                                                        {{res.bookinG_ID}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+                                                                            </div>
+                                                                        </div>
+
+
+
+
+
+                                                                        <div class="col-md-3" *ngIf="fer">
+                                                                            <div class="form-group">
+                                                                                <label for="Insuname">DD/RO Number /<br>
+                                                                                    <span class="telugu-text f-10">
+                                                                                        DD/RO నంబర్</span> <span
+                                                                                        class="text-danger">*</span> <a
+                                                                                        triggers="mouseenter:mouseleave"
+                                                                                        popover="Select DD/RO Number"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a></label>
+                                                                                <input type="text" class="form-control"
+                                                                                    placeholder="Enter DD/RO Number"
+                                                                                    formControlName="FERronumber" />
+
+                                                                            </div>
+                                                                        </div>
+
+
+
+                                                                        <div class="col-md-3" *ngIf="fer">
+                                                                            <div class="form-group">
+                                                                                <label for="sectionname">Release Order
+                                                                                    Date/<br>
+                                                                                    <span
+                                                                                        class="telugu-text f-10">వస్తువులు
+                                                                                        వెళ్ళుటకు అభ్యర్థన
+                                                                                        తేదీ</span> <span
+                                                                                        class="text-danger">*</span> <a
+                                                                                        triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Release Order Date"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a></label>
+                                                                                <div class="input-group">
+                                                                                    <input class="form-control"
+                                                                                        type="date"
+                                                                                        placeholder="YYYY-MM-DD"
+                                                                                        name="FERrrdate" ngbDatepicker
+                                                                                        #d2="ngbDatepicker" readonly
+                                                                                        (click)="d2.toggle()"
+                                                                                        formControlName="FERrrdate" />
+
+                                                                                    <div class="input-group-append">
+                                                                                        <button
+                                                                                            class="btn btn-outline-secondary calendar"
+                                                                                            type="button"
+                                                                                            (click)="d2.toggle()"
+                                                                                            type="button"><i
+                                                                                                class="ficon feather icon-calendar"></i></button>
+                                                                                    </div>
+
+
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="col-md-3" *ngIf="fer">
+                                                                            <div class="form-group">
+                                                                                <label for="Insuname">Release Order
+                                                                                    Quantity(MTs) /<br>
+                                                                                    <span class="telugu-text f-10">
+                                                                                        విడుదల ఆర్డర్ పరిమాణం (MTs)
+                                                                                    </span> <span
+                                                                                        class="text-danger">*</span> <a
+                                                                                        triggers="mouseenter:mouseleave"
+                                                                                        popover="Select  Release Order Quantity(MTs)"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a></label>
+                                                                                <input type="text" class="form-control"
+                                                                                    placeholder="Enter Release Order Quantity(MTs) "
+                                                                                    digitsOnly
+                                                                                    formControlName="FERroquantity" />
+
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="col-md-3" *ngIf="fer">
+                                                                            <div class="form-group">
+                                                                                <label for="Insuname">Name Of The
+                                                                                    Party/Buyer Name /<br>
+                                                                                    <span class="telugu-text f-10">
+
+                                                                                        పార్టీ పేరు/కొనుగోలుదారు
+                                                                                        పేరు</span> <span
+                                                                                        class="text-danger">*</span> <a
+                                                                                        triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Name Of The Party/Buyer Name"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a></label>
+                                                                                <input type="text" class="form-control"
+                                                                                    placeholder="Enter Name Of The Party/Buyer Name"
+                                                                                    formControlName="FERpartyname" />
+
+                                                                            </div>
+                                                                        </div>
+
+
+
+                                                                        <div class="col-md-3">
+                                                                            <div class="form-group">
+                                                                                <label for="Variety">Commodity Variety
+                                                                                    /<br>
+                                                                                    <span class="telugu-text f-10">సరుకు
+                                                                                        రకం</span><span
+                                                                                        class="text-danger">*</span> <a
+                                                                                        triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Commodity Variety"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a></label>
+                                                                                <ng-select formControlName="Variety"
+                                                                                    placeholder="Select Variety "
+                                                                                    (change)="LoadVarietGrade('GRADE')">
+                                                                                    <ng-option
+                                                                                        style=" word-wrap: break-word;"
+                                                                                        *ngFor="let c of Fcomd_vartylist"
+                                                                                        value="{{c.varietY_ID}}:{{c.varietY_NAME}}">
+                                                                                        {{c.varietY_NAME}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+
+
+                                                                            </div>
+
+                                                                        </div>
+
+                                                                        <div class="col-md-3">
+                                                                            <div class="form-group">
+                                                                                <label for="grade">Grade /<br>
+                                                                                    <span
+                                                                                        class="telugu-text f-10">గ్రేడ్</span><span
+                                                                                        class="text-danger">*</span> <a
+                                                                                        triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Commodity Grade"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a></label>
+                                                                                <ng-select formControlName="grade"
+                                                                                    placeholder="Select Grade"
+                                                                                    (change)="GradeChange()">
+                                                                                    <ng-option
+                                                                                        *ngFor="let c of gradelist"
+                                                                                        value="{{c.grade_id}}:{{c.grade_name}}">
+                                                                                        {{c.grade_name}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+
+
+                                                                            </div>
+
+                                                                        </div>
+
+                                                                        <div class="col-md-3">
+                                                                            <div class="form-group">
+                                                                                <label for="CropYear">Crop Year /<br>
+                                                                                    <span class="telugu-text f-10">
+                                                                                        పంట సంవత్సరం
+                                                                                    </span><span
+                                                                                        class="text-danger">*</span> <a
+                                                                                        triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Crop Year"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a></label>
+                                                                                <ng-select formControlName="CropYear"
+                                                                                    (change)="CropChange()"
+                                                                                    placeholder="Select Crop Year">
+                                                                                    <!-- <ng-option *ngFor="let dist of cropyearlist" value="{{dist.iteM_ID}}">
+                                                                                        {{dist.iteM_NAME}}
+                                                                                    </ng-option> -->
+
+                                                                                    <ng-option
+                                                                                        *ngFor="let dist of insurancelist"
+                                                                                        value="{{dist.croP_YEAR}}">
+                                                                                        {{dist.croP_YEAR_NAME}}({{dist.insurancE_VALUE}})
+                                                                                    </ng-option>
+                                                                                </ng-select>
+
+                                                                            </div>
+                                                                        </div>
+
+
+                                                                        <div class="col-md-3" *ngIf="!fer">
+                                                                            <div class="form-group">
+                                                                                <label for="ronumber">RO/DD Number/<br>
+                                                                                    <span class="telugu-text f-10">సరుకు
+                                                                                        రకం</span><span
+                                                                                        class="text-danger">*</span> <a
+                                                                                        triggers="mouseenter:mouseleave"
+                                                                                        popover="Select RO/DD Number"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a></label>
+                                                                                <ng-select formControlName="ronumber"
+                                                                                    (change)="rrchange()"
+                                                                                    placeholder="Select RO/DD Number">
+                                                                                    <ng-option *ngFor="let c of rolistd"
+                                                                                        value="{{c.deliverY_ORDER_NUM}}:{{c.weight}}">
+                                                                                        {{c.deliverY_ORDER_NUM}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+
+
+                                                                            </div>
+
+                                                                        </div>
+
+                                                                        <div class="col-md-3" *ngIf="!fer">
+                                                                            <label for="grswght">RO Remaining
+                                                                                Quantity/<br>
+                                                                                <span class="telugu-text f-10">RO
+                                                                                    మిగిలిన పరిమాణం
+                                                                                </span><a
+                                                                                    triggers="mouseenter:mouseleave"
+                                                                                    popover="RO Remaining  Quantity"
+                                                                                    placement="right">
+                                                                                    <i class="fa fa-info-circle"></i>
+                                                                                </a></label>
+                                                                            <h5 class="text-dark"><b>{{rqty}}</b>
+                                                                            </h5>
+                                                                        </div>
+
+                                                                        <div class="col-md-3" *ngIf="ctype">
+                                                                            <div class="form-group">
+                                                                                <label for="SPrice">Commodity Type /<br>
+                                                                                    <span class="telugu-text f-10">
+                                                                                        కమోడిటీ రకం</span> <span
+                                                                                        class="text-danger">*</span> <a
+                                                                                        triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Commodity Type"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a></label>
+                                                                                <ng-select formControlName="centype"
+                                                                                    placeholder="Select Commodity Type">
+                                                                                    <ng-option value="AGRO">
+                                                                                        AGRO
+                                                                                    </ng-option>
+                                                                                    <ng-option value="NON-AGRO">
+                                                                                        NON-AGRO
+                                                                                    </ng-option>
+                                                                                </ng-select>
+
+                                                                            </div>
+                                                                        </div>
+
+
+                                                                        <div class="input-group col-md-8 mt-1 ml-2">
+                                                                            <div class="col-sm-6 pr-0">
+                                                                                <div class="custom-file">
+                                                                                    <input type="file"
+                                                                                        formControlName="RegDoc" #file
+                                                                                        placeholder="Upload Document"
+                                                                                        (change)="uploadFile($event,'DOC')"
+                                                                                        class="form-control"
+                                                                                        id="inputGroupFile04">
+                                                                                    <label class="custom-file-label"
+                                                                                        for="inputGroupFile04">Upload
+                                                                                        Documnet </label>
+
+                                                                                </div>
+                                                                                <div *ngIf="dep.DocPath.errors"
+                                                                                    class="invalid-feedback">
+                                                                                    <div
+                                                                                        *ngIf="dep.DocPath.errors.required">
+                                                                                        Upload Documnet is required
+                                                                                    </div>
+
+                                                                                </div>
+
+                                                                                <div class="input-group-append ml-2 mt-1"
+                                                                                    style="color: green;">
+                                                                                    <span class="upload"
+                                                                                        *ngIf="progress > 0">
+                                                                                        {{progress}}%
+                                                                                    </span>
+                                                                                    <span class="upload ml-2"
+                                                                                        *ngIf="message">
+                                                                                        {{message}}
+                                                                                    </span>
+                                                                                </div>
+                                                                                <div class="invalid-feedback"
+                                                                                    style="display: block !important;">
+                                                                                    <div> * File size upto 2 MB ,
+                                                                                        allowed files jpg,jpeg,png & pdf
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="digi-locker-btn col-sm-6 pl-0">
+                                                                                <b>or </b>
+                                                                                <button type="button"
+                                                                                    class="btn btn-primary"
+                                                                                    (click)="CallDigilock();">
+                                                                                    <img src="assets/web-styles/images/digi-locker.svg"
+                                                                                        width="30" height="30"> Fetch
+                                                                                    from DigiLocker
+                                                                                </button>
+                                                                                <a [href]="hrefdata" target="_blank"
+                                                                                    class="btn btn-success btn-md ml-1 text-white"
+                                                                                    style="padding: 8px;"
+                                                                                    *ngIf="Authstatus=='1'">
+                                                                                    <i aria-hidden="true"
+                                                                                        class="fa fa-eye"></i>
+                                                                                    {{viewbtnname}}
+                                                                                </a>
+
+                                                                                <a class="btn btn-success btn-md ml-1 text-white"
+                                                                                    style="padding: 8px; display: none;"
+                                                                                    *ngIf="Authstatus=='1'"
+                                                                                    (click)="GetDetails(uri);">
+                                                                                    <i aria-hidden="true"
+                                                                                        class="fa fa-eye"></i> Get
+                                                                                    Details
+                                                                                </a>
+
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="input-group col-md-3"
+                                                                            *ngIf="seldoctype == 'IMAGE'">
+                                                                            <img [src]="seldocpath"
+                                                                                (click)="Docpriview(seldocpath)"
+                                                                                style="height: 100px;width: 100px;">
+                                                                        </div>
+
+                                                                        <div class="input-group col-md-3 mt-2"
+                                                                            *ngIf="seldoctype == 'PDF'">
+                                                                            <a [href]="seldocpath"
+                                                                                target="_blank">View</a>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="form-card bg-blue bg-lighten-5 mt-1">
+                                                                        <div class="col-md-12 text-center">
+                                                                            <button class="btn btn-primary"
+                                                                                type="button"
+                                                                                (click)="ReceiptOutRequest();">Generate
+                                                                                Goods Out Token</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+
+                                                            </form>
+                                                        </fieldset>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END: Page Main-->
+</div>
+<!-- File Preview -->
+<div class="modal fade" id="previewModal" bsModal #previewModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="previewModalLabel">File Preview / <span
+                        class="telugu-text f-15 telugu-heading">ఫైల్ ప్రివ్యూ</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="previewModal.hide()"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <img [src]="preview" width="100%" height="550px" />
+                <!-- <iframe class="e2e-iframe-trusted-src" [src]="preview" width="100%" height="550px" ></iframe> -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="previewModal.hide()"
+                    data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div bsModal #FilesList="bs-modal" class="modal fade" tabindex="-1" [config]="{backdrop: 'static'}" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog digilocker-dialog modal-md">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header bg-secondary">
+                <h5 class="modal-title text-white">
+                    DigiLocker
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="hideFilesList()" aria-label="Close">
+                    <span class="text-white" aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body dl-doc-body">
+                <img src="assets/web-styles/images/digi-locker-logo.png" class="img-fluid w-50 mb-2">
+
+                <ul class="nav nav-pills nav-fill mb-1 dl-tabs" id="pills-tab" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="pills-issued-doc-tab" (click)="DocDivClick(true)"
+                            data-toggle="pill" href="#pills-issued-doc" role="tab" aria-controls="pills-issued-doc"
+                            aria-selected="true">Issued Documents</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="pills-uploaded-doc-tab" (click)="DocDivClick(false)" data-toggle="pill"
+                            href="#pills-uploaded-doc" role="tab" aria-controls="pills-uploaded-doc"
+                            aria-selected="false">Uploaded Documents</a>
+                    </li>
+                </ul>
+
+                <div class="tab-pane fade show active" id="pills-issued-doc" role="tabpanel"
+                    aria-labelledby="pills-issued-doc-tab">
+                    <div class="list-group dl-doc-list" *ngIf="IssuedDocView">
+                        <a class="list-group-item list-group-item-action" *ngFor="let FDD of FilesDD"
+                            (click)="ShowFiles(FDD.uri,FDD.mime,1,FDD.description)">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-file-text-o fa-2x mr-2" aria-hidden="true"></i>
+                                <div>
+                                    <h4 class="text-secondary">{{FDD.description}}</h4>
+                                    <h6 class="mb-0">{{FDD.issuer}}</h6>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pills-uploaded-doc" role="tabpanel"
+                    aria-labelledby="pills-uploaded-doc-tab">
+                    <div class="list-group dl-doc-list" *ngIf="!IssuedDocView">
+                        <a class="list-group-item list-group-item-action" *ngFor="let UDD of UploadFilesDD"
+                            (click)="ShowFiles(UDD.uri,UDD.mime,2,UDD.description)">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-file-text-o fa-2x mr-2" aria-hidden="true"></i>
+                                <div>
+                                    <h4 class="text-secondary">{{UDD.description}}</h4>
+                                    <h6 class="mb-0">{{UDD.issuer}}</h6>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+
+<!-- Edit Section Modal -->
+<div class="modal fade" id="millermodel" bsModal #millermodel="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="editSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editSectionLabel">Release Order Details / <span
+                        class="telugu-text f-15 telugu-heading">ఆర్డర్ విడుదల
+                        వివరాలు</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="this.millermodel.hide();"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="ROForm">
+
+
+                    <div class="card spr-card">
+                        <div class="card-body">
+                            <div class="form-body">
+                                <h4 class="form-section"><img src="assets/web-styles/images/commodity.svg" width="25">
+                                    Release Order Details / <span class="telugu-text f-15 telugu-heading">ఆర్డర్ విడుదల
+                                        వివరాలు</span></h4>
+                                <div class="card bg-success bg-accent-1">
+                                    <div class="card-body py-1">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine" style="min-height: 30vh;">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine_ins"
+                                                        [columnDefs]="columnDefsR" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindDataR($event)" [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row mt-1">
+
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Insuname">DD/RO Number /<br>
+                                                        <span class="telugu-text f-10">
+                                                            DD/RO నంబర్</span> <span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select DD/RO Number" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="Enter DD/RO Number" formControlName="ronumber"
+                                                        [ngClass]="{ 'is-invalid': rrSubmit && rr.ronumber.errors }" />
+                                                    <div *ngIf="rrSubmit && rr.ronumber.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="rr.ronumber.errors.required">DD/RO Number is
+                                                            required</div>
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Release Order Date/<br>
+                                                        <span class="telugu-text f-10">వస్తువులు వెళ్ళుటకు అభ్యర్థన
+                                                            తేదీ</span> <span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Release Order Date" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" type="date" placeholder="YYYY-MM-DD"
+                                                            name="rrdate" ngbDatepicker #d1="ngbDatepicker" readonly
+                                                            (click)="d1.toggle()" formControlName="rrdate"
+                                                            [ngClass]="{ 'is-invalid': rrSubmit && rr.rrdate.errors }" />
+
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar"
+                                                                type="button" (click)="d1.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                        <div *ngIf="rrSubmit && rr.rrdate.errors"
+                                                            class="invalid-feedback">
+                                                            <div *ngIf="rr.rrdate.errors.required">Release Order is
+                                                                required</div>
+
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Insuname">Release Order Quantity(MTs) /<br>
+                                                        <span class="telugu-text f-10">
+                                                            విడుదల ఆర్డర్ పరిమాణం (MTs) </span> <span
+                                                            class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select  Release Order Quantity(MTs)"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="Enter Release Order Quantity(MTs) " digitsOnly
+                                                        formControlName="roquantity"
+                                                        [ngClass]="{ 'is-invalid': rrSubmit && rr.roquantity.errors }" />
+                                                    <div *ngIf="rrSubmit && rr.roquantity.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="rr.roquantity.errors.required">Release Order
+                                                            Quantity(MTs) is required</div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="DepositorName">Depositor Name /<br> <span
+                                                            class="telugu-text f-10">
+                                                            డిపాజిటర్ పేరు
+                                                        </span><span class="text-danger"> * </span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Depositor Name" placement="right">
+                                                            <i class="fa fa-info-circle"></i> </a></label>
+                                                    <ng-select formControlName="DepositorName"
+                                                        (change)="LoadCommodities('Commodity')"
+                                                        placeholder="Select Depositor Name"
+                                                        [ngClass]="{ 'is-invalid': rrSubmit && rr.DepositorName.errors }">
+                                                        <ng-option *ngFor="let dist of DeposiList"
+                                                            value="{{dist.registratioN_ID}}">
+                                                            {{dist.name}}
+                                                        </ng-option>
+                                                    </ng-select>
+
+                                                    <div *ngIf="rrSubmit && rr.DepositorName.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="rr.DepositorName.errors.required">
+                                                            Depositor Name is required
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Insuname">Name Of The Party/Buyer Name /<br>
+                                                        <span class="telugu-text f-10">
+
+                                                            పార్టీ పేరు/కొనుగోలుదారు పేరు</span> <span
+                                                            class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Name Of The Party/Buyer Name"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="Enter Name Of The Party/Buyer Name"
+                                                        formControlName="partyname"
+                                                        [ngClass]="{ 'is-invalid': rrSubmit && rr.partyname.errors }" />
+                                                    <div *ngIf="rrSubmit && rr.partyname.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="rr.partyname.errors.required">Name Of The
+                                                            Party/Buyer Name is
+                                                            required</div>
+
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="commoditygroup">Commodity Group /<br>
+                                                        <span class="telugu-text f-10">సరుకు రకం</span> <span
+                                                            class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Commodity Group" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <ng-select formControlName="commoditygroup"
+                                                        placeholder="Select Commodity Group" (change)="LoadCommodity()"
+                                                        [ngClass]="{ 'is-invalid': rrSubmit &&  rr.commoditygroup.errors }">
+                                                        <ng-option *ngFor="let c of Commoditygrouplist"
+                                                            value="{{c.storagE_TYPE_CODE}}:{{c.storagE_TYPE}}">
+                                                            {{c.storagE_TYPE}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="rrSubmit && rr.commoditygroup.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="rr.commoditygroup.errors.required">
+                                                            Commodity Group is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Commodity Name /<br>
+                                                        <span class="telugu-text f-10">సరుకు పేరు</span> <span
+                                                            class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Commodity Name" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+
+                                                    <ng-select [items]="Commoditylist"
+                                                        placeholder="Select Commodity Name" bindLabel="commodity"
+                                                        formControlName="commodity" bindValue="BindingValue"
+                                                        (change)="loadvarieties()"
+                                                        [ngClass]="{ 'is-invalid': rrSubmit &&  rr.commodity.errors }">
+                                                        <ng-template ng-option-tmp let-item="item">
+                                                            <div title="{{item.commodity}}">
+                                                                {{item.commodity}}
+                                                            </div>
+                                                        </ng-template>
+                                                    </ng-select>
+
+
+                                                    <div *ngIf="rrSubmit && rr.commodity.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="rr.commodity.errors.required">
+                                                            Commodity is required </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="Variety">Commodity Variety /<br>
+                                                        <span class="telugu-text f-10">సరుకు రకం</span><span
+                                                            class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Commodity Variety" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <ng-select formControlName="Variety" placeholder="Select Variety "
+                                                        [ngClass]="{ 'is-invalid': rrSubmit &&  rr.Variety.errors }">
+                                                        <ng-option style="white-space: break-spaces;"
+                                                            *ngFor="let c of comd_vartylist"
+                                                            value="{{c.varietY_ID}}:{{c.varietY_NAME}}">
+                                                            {{c.varietY_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="rrSubmit && rr.Variety.errors" class="invalid-feedback">
+                                                        <div *ngIf="rr.Variety.errors.required">
+                                                            Commodity Variety is required</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Buyer GST
+                                                        No /<br>
+                                                        <span class="telugu-text f-10">
+                                                            కొనుగోలుదారు GST
+                                                            నంబర్</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Buyer GST Number" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+
+                                                    </label>
+                                                    <input type="text" alphaNumbers class="form-control"
+                                                        placeholder="GST No" formControlName="GST"
+                                                        oninput="this.value=this.value.toUpperCase()" minlength="15"
+                                                        maxlength="15"
+                                                        [ngClass]="{ 'is-invalid': rrSubmit && rr.GST.errors }" />
+                                                    <div *ngIf="rrSubmit && rr.GST.errors" class="invalid-feedback">
+                                                        <div *ngIf="rr.GST.errors.required">
+                                                            Buyer GST No is required</div>
+                                                        <div *ngIf="rr.GST.errors.minlength">
+                                                            Buyer GST No Must Be 15 Digits
+                                                        </div>
+                                                        <div *ngIf="rr.GST.errors.pattern">
+                                                            Buyer GST Number Format
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="input-group col-md-6 mt-1 ml-2">
+                                                <div class="col-sm-6 pr-0">
+                                                    <div class="custom-file">
+                                                        <input type="file" formControlName="rrDocPath" #file
+                                                            placeholder="Upload Document"
+                                                            (change)="uploadFile($event,'RR')" class="form-control"
+                                                            id="inputGroupFile">
+                                                        <label class="custom-file-label" for="inputGroupFile">Upload
+                                                            Release Order
+                                                            Documnet </label>
+
+                                                    </div>
+                                                    <div *ngIf="rr.rrDocPath.errors" class="invalid-feedback">
+                                                        <div *ngIf="rr.rrDocPath.errors.required">
+                                                            Upload Release Order Documnet is required
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="input-group-append ml-2 mt-1" style="color: green;">
+                                                        <span class="upload" *ngIf="progressrr > 0">
+                                                            {{progressrr}}%
+                                                        </span>
+                                                        <span class="upload ml-2" *ngIf="message">
+                                                            {{messagerr}}
+                                                        </span>
+                                                    </div>
+                                                    <div class="invalid-feedback" style="display: block !important;">
+                                                        <div> * File size upto 2 MB ,
+                                                            allowed files jpg,jpeg,png & pdf
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="input-group col-md-3" *ngIf="seldoctyperr == 'IMAGE'">
+                                                <img [src]="seldocpathrr" (click)="Docpriview(seldocpathrr)"
+                                                    style="height: 100px;width: 100px;">
+                                            </div>
+
+                                            <div class="input-group col-md-3 mt-2" *ngIf="seldoctyperr == 'PDF'">
+                                                <a [href]="seldocpathrr" target="_blank">View</a>
+                                            </div>
+
+
+                                            <div class="input-group col-md-6 mt-1 ml-2">
+                                                <div class="col-sm-6 pr-0">
+                                                    <div class="custom-file">
+                                                        <input type="file" formControlName="sgDocPath" #file
+                                                            placeholder="Upload Document"
+                                                            (change)="uploadFile($event,'SG')" class="form-control"
+                                                            id="inputGroupFile08">
+                                                        <label class="custom-file-label" for="inputGroupFile08">Upload
+                                                            Specimen Signature/Authorization Signature </label>
+
+                                                    </div>
+                                                    <div *ngIf="rr.sgDocPath.errors" class="invalid-feedback">
+                                                        <div *ngIf="rr.sgDocPath.errors.required">
+                                                            Upload Documnet is required
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="input-group-append ml-2 mt-1" style="color: green;">
+                                                        <span class="upload" *ngIf="progresssg > 0">
+                                                            {{progresssg}}%
+                                                        </span>
+                                                        <span class="upload ml-2" *ngIf="message">
+                                                            {{messagesg}}
+                                                        </span>
+                                                    </div>
+                                                    <div class="invalid-feedback" style="display: block !important;">
+                                                        <div> * File size upto 2 MB ,
+                                                            allowed files jpg,jpeg,png & pdf
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="input-group col-md-3" *ngIf="seldoctypesg == 'IMAGE'">
+                                                <img [src]="seldocpathsg" (click)="Docpriview(seldocpathsg)"
+                                                    style="height: 100px;width: 100px;">
+                                            </div>
+
+                                            <div class="input-group col-md-3 mt-2" *ngIf="seldoctypesg == 'PDF'">
+                                                <a [href]="seldocpathsg" target="_blank">View</a>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row d-block text-center mb-2">
+                        <button type="button" (click)="SubmitRODetails();" class="btn btn-primary btn-min-width ml-1"><i
+                                class="fa fa-paper-plane"></i> Submit
+                            Details</button>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Edit Section Modal -->
+<div class="modal fade" id="Regmodel" bsModal #Regmodel="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="editSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editSectionLabel">Release Order Register / <span
+                        class="telugu-text f-15 telugu-heading">రిలీజ్ ఆర్డర్ రిజిస్టర్</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="this.Regmodel.hide();"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+
+
+                    <div class="card spr-card">
+                        <div class="card-body">
+                            <div class="form-body">
+                                <h4 class="form-section"><img src="assets/web-styles/images/commodity.svg" width="25">
+                                    Release Order Register / <span class="telugu-text f-15 telugu-heading">రిలీజ్ ఆర్డర్
+                                        రిజిస్టర్</span></h4>
+                                <div class="card bg-success bg-accent-1">
+                                    <div class="card-body py-1">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine" style="min-height: 30vh;">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefsReg" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindDataReg($event)" [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

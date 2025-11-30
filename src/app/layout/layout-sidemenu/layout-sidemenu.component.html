@@ -1,0 +1,214 @@
+<!-- BEGIN: Main Menu-->
+
+<div class="main-menu menu-fixed menu-dark menu-accordion menu-shadow" data-scroll-to-active="true">
+    <div class="main-menu-content mt-2 pb-2 ps ps--active-y" id="style-1">
+        
+
+        <ul class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">
+
+
+            <li class=" nav-item has-sub" *ngFor="let item of mainmenulistFIRST; let mainIndex=index">
+                <a (click)="activeclick(mainIndex);"> <img src="./assets/app-assets/images/menuicons/{{item.icoN_NAME}}"
+                        class="mr-1" srcset=""> <span class="menu-title">{{item.pagE_NAME}}</span> <span
+                        class="badge badge badge-primary badge-pill float-right mr-2"></span></a>
+                <ul class="menu-content" [ngClass]="ApplyCss(mainIndex)">
+                    <li
+                        *ngFor="let submenu of menulist | filterBy: ['menU_ITEM_ID']: item.pagE_ID: true | orderBy: 'iteM_ORDER'; let subIndex=index">
+                        <a class="menu-item" [attr.href]="appendCurrentPath(submenu.routE_LINK)" 
+                            routerLinkActive="active">{{submenu.pagE_NAME}} <span
+                                class="badge badge-pill float-right mr-2"></span></a>
+                    </li>
+                </ul>
+            </li>
+
+
+
+
+
+            <li class=" nav-item has-sub" >
+                <a (click)="activeclick('w');"> <img src="./assets/app-assets/images/menuicons/warehouse-management.svg"
+                        class="mr-1" srcset=""> <span class="menu-title">Warehouse</span> <span
+                        class="badge badge badge-primary badge-pill float-right mr-2"></span></a>
+                <ul class="menu-content" [ngClass]="ApplyCss('w')">
+                    <li class=" nav-item has-sub" *ngFor="let item of mainmenulistwarehouse; let mainIndex=index">
+                        <a (click)="activeclick('w');"> <img src="./assets/app-assets/images/menuicons/{{item.icoN_NAME}}"
+                                class="mr-1" srcset=""> <span class="menu-title">{{item.pagE_NAME}}</span> <span
+                                class="badge badge badge-primary badge-pill float-right mr-2"></span></a>
+                        <ul class="menu-content" [ngClass]="ApplyCss('k')">
+                            <li
+                                *ngFor="let submenu of menulist | filterBy: ['menU_ITEM_ID']: item.pagE_ID: true | orderBy: 'iteM_ORDER'; let subIndex=index">
+                                <a class="menu-item"  [attr.href]="appendCurrentPath(submenu.routE_LINK)"
+                                    routerLinkActive="active">{{submenu.pagE_NAME}} <span
+                                        class="badge badge-pill float-right mr-2"></span></a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <li class=" nav-item has-sub" >
+                <a (click)="activeclick('m');"> <img src="./assets/app-assets/images/menuicons/reports.svg"
+                        class="mr-1" srcset=""> <span class="menu-title">MIS Reports</span> <span
+                        class="badge badge badge-primary badge-pill float-right mr-2"></span></a>
+                <ul class="menu-content" [ngClass]="ApplyCss('m')">
+                    <li class=" nav-item has-sub" *ngFor="let item of mainmenulistmis; let mainIndex=index">
+                        <a (click)="activeclick('m');"> <img src="./assets/app-assets/images/menuicons/{{item.icoN_NAME}}"
+                                class="mr-1" srcset=""> <span class="menu-title">{{item.pagE_NAME}}</span> <span
+                                class="badge badge badge-primary badge-pill float-right mr-2"></span></a>
+                        <ul class="menu-content" [ngClass]="ApplyCss('k')">
+                            <li
+                                *ngFor="let submenu of menulist | filterBy: ['menU_ITEM_ID']: item.pagE_ID: true | orderBy: 'iteM_ORDER'; let subIndex=index">
+                                <a class="menu-item"  [attr.href]="appendCurrentPath(submenu.routE_LINK)"
+                                    routerLinkActive="active">{{submenu.pagE_NAME}} <span
+                                        class="badge badge-pill float-right mr-2"></span></a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <!-- <li class=" nav-item has-sub" >
+                <a (click)="activeclick('r');"> <img src="./assets/app-assets/images/menuicons/receipt-in-others.svg"
+                        class="mr-1" srcset=""> <span class="menu-title">Receipt</span> <span
+                        class="badge badge badge-primary badge-pill float-right mr-2"></span></a>
+                <ul class="menu-content" [ngClass]="ApplyCss('r')">
+                    <li class=" nav-item has-sub" *ngFor="let item of mainmenulistreceipt; let mainIndex=index">
+                        <a (click)="activeclick('r');"> <img src="./assets/app-assets/images/menuicons/{{item.icoN_NAME}}"
+                                class="mr-1" srcset=""> <span class="menu-title">{{item.pagE_NAME}}</span> <span
+                                class="badge badge badge-primary badge-pill float-right mr-2"></span></a>
+                        <ul class="menu-content" [ngClass]="ApplyCss('l')">
+                            <li
+                                *ngFor="let submenu of menulist | filterBy: ['menU_ITEM_ID']: item.pagE_ID: true | orderBy: 'iteM_ORDER'; let subIndex=index">
+                                <a class="menu-item"  [attr.href]="appendCurrentPath(submenu.routE_LINK)"
+                                    routerLinkActive="active">{{submenu.pagE_NAME}} <span
+                                        class="badge badge-pill float-right mr-2"></span></a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li> -->
+
+            <li class=" nav-item has-sub" >
+                <a (click)="activeclick('g');"> <img src="./assets/app-assets/images/menuicons/services.svg"
+                        class="mr-1" srcset=""> <span class="menu-title">General</span> <span
+                        class="badge badge badge-primary badge-pill float-right mr-2"></span></a>
+                <ul class="menu-content" [ngClass]="ApplyCss('g')">
+                    <li class=" nav-item has-sub" *ngFor="let item of mainmenulistgeneral; let mainIndex=index">
+                        <a (click)="activeclick('g');"> <img src="./assets/app-assets/images/menuicons/{{item.icoN_NAME}}"
+                                class="mr-1" srcset=""> <span class="menu-title">{{item.pagE_NAME}}</span> <span
+                                class="badge badge badge-primary badge-pill float-right mr-2"></span></a>
+                        <ul class="menu-content" [ngClass]="ApplyCss('m')">
+                            <li
+                                *ngFor="let submenu of menulist | filterBy: ['menU_ITEM_ID']: item.pagE_ID: true | orderBy: 'iteM_ORDER'; let subIndex=index">
+                                <a class="menu-item"  [attr.href]="appendCurrentPath(submenu.routE_LINK)"
+                                    routerLinkActive="active">{{submenu.pagE_NAME}} <span
+                                        class="badge badge-pill float-right mr-2"></span></a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+
+
+
+            <li class=" nav-item has-sub" *ngFor="let item of mainmenulistLAST; let mainIndex=index">
+                <a (click)="activeclick('a'+mainIndex);"> <img src="./assets/app-assets/images/menuicons/{{item.icoN_NAME}}"
+                        class="mr-1" srcset=""> <span class="menu-title">{{item.pagE_NAME}}</span> <span
+                        class="badge badge badge-primary badge-pill float-right mr-2"></span></a>
+                <ul class="menu-content" [ngClass]="ApplyCss('a'+mainIndex)">
+                    <li
+                        *ngFor="let submenu of menulist | filterBy: ['menU_ITEM_ID']: item.pagE_ID: true | orderBy: 'iteM_ORDER'; let subIndex=index">
+                        <a class="menu-item"  [attr.href]="appendCurrentPath(submenu.routE_LINK)"
+                            routerLinkActive="active">{{submenu.pagE_NAME}} <span
+                                class="badge badge-pill float-right mr-2"></span></a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="nav-item has-sub">
+                <a  (click)="activeclick('24');"> <img src="./assets/app-assets/images/menuicons/recipt.svg"
+                    class="mr-1" srcset=""> <span class="menu-title">Mobile App</span> <span
+                    class="badge badge badge-primary badge-pill float-right mr-2"></span></a>
+                    <ul class="menu-content" [ngClass]="ApplyCss('24')">
+                        <li>
+                            <a class="menu-item" target="_blank" href="https://apswc.ap.gov.in/gowdonmap/mobileapk/apswc.apk"
+                                routerLinkActive="active">Download Mobile Apk<span
+                                    class="badge badge-pill float-right mr-2"></span></a>
+                        </li>
+                    </ul>
+            </li>
+            <li class="nav-item has-sub">
+                <a  (click)="activeclick('25');"> <img src="./assets/app-assets/images/menuicons/recipt.svg"
+                    class="mr-1" srcset=""> <span class="menu-title">User Manuals</span> <span
+                    class="badge badge badge-primary badge-pill float-right mr-2"></span></a>
+                    <ul class="menu-content" [ngClass]="ApplyCss('25')">
+                        <li>
+                            <a class="menu-item" target="_blank" (click)="DownloadFile('WUM')"
+                                routerLinkActive="active">Web User Manual Download<span
+                                    class="badge badge-pill float-right mr-2"></span></a>
+                        </li>
+                        <li>
+                            <a class="menu-item" target="_blank" (click)="DownloadFile('MUM')"
+                                routerLinkActive="active">Mobile User Manual Download<span
+                                    class="badge badge-pill float-right mr-2"></span></a>
+                        </li>
+
+                        <!-- <li>
+                            <a class="menu-item" (click)="DownloadFile('http://apswc.staging.ap.gov.in/myapswc/assets/APSWC TRAINING USER MANUAL PRODUCTION.pdf')"
+                                routerLinkActive="active">Web User Manual Download<span
+                                    class="badge badge-pill float-right mr-2"></span></a>
+                        </li>
+                        <li>
+                            <a class="menu-item" (click)="DownloadFile('http://apswc.staging.ap.gov.in/myapswc/assets/MOB APSWC TRAINING USER MANUAL PRODUCTION.pdf')"
+                                routerLinkActive="active">Mobile User Manual Download<span
+                                    class="badge badge-pill float-right mr-2"></span></a>
+                        </li> -->
+                    </ul>
+            </li>
+
+            <li class=" nav-item " *ngFor="let item of indlist">
+                <a routerLink="{{item.routE_LINK}}"> <img src="./assets/app-assets/images/menuicons/{{item.icoN_NAME}}" 
+                        class="mr-1" srcset=""><span class="menu-title">{{item.pagE_NAME}}</span> <span class="badge badge-pill float-right mr-2">9</span></a>
+            </li>
+           
+        </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <!-- <ul class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">
+            <li class=" nav-item has-sub" *ngFor="let item of mainmenulist; let mainIndex=index">
+                <a (click)="activeclick(mainIndex);" > <img src="./assets/app-assets/images/menuicons/{{item.icoN_NAME}}" class="mr-1" srcset=""> <span
+                        class="menu-title">{{item.pagE_NAME}}</span> <span class="badge badge badge-primary badge-pill float-right mr-2"></span></a>
+                <ul class="menu-content" [ngClass]="ApplyCss(mainIndex)">
+                    <li
+                        *ngFor="let submenu of menulist | filterBy: ['menU_ITEM_ID']: item.pagE_ID: true | orderBy: 'iteM_ORDER'; let subIndex=index">
+                        <a class="menu-item" routerLink="{{submenu.routE_LINK}}" routerLinkActive="active">{{submenu.pagE_NAME}} <span class="badge badge-pill float-right mr-2"></span></a>
+                    </li>
+                </ul>
+            </li>
+            <li class=" nav-item " *ngFor="let item of indlist">
+                <a routerLink="{{item.routE_LINK}}"> <img src="./assets/app-assets/images/menuicons/{{item.icoN_NAME}}" 
+                        class="mr-1" srcset=""><span class="menu-title">{{item.pagE_NAME}}</span> <span class="badge badge-pill float-right mr-2">9</span></a>
+            </li>
+           
+        </ul> -->
+    </div>
+</div>
+
+<!-- END: Main Menu-->

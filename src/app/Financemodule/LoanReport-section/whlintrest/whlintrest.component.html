@@ -1,0 +1,84 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+
+
+
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Loan Interest Details</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <!-- <li class="breadcrumb-item"><a>Engg. Maintenance</a> 
+                        </li>-->
+                        <li class="breadcrumb-item active">Loan Interest Details
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Loan Interest Details</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-body">
+
+
+                            <section class="create">
+                                <form>
+                                    <div class="row">
+
+
+                                        <div class="col-md-12 text-right  ">
+
+                                            <!-- <button class="btn btn-success mr-1" (click)="AddWHLoan();">
+                                                <i class="fa fa-plus-circle"></i>
+                                                Add</button> -->
+
+
+                                        </div>
+                                    </div>
+                                    <div class="row mt-2">
+                                                <div class="col-md-12">
+                                                    <div class="ag-theme-alpine">
+                                                        <ag-grid-angular #agGrid  class="ag-theme-alpine" 
+                                                        [columnDefs]="columnDefs"
+                                                        [floatingFilter]="true"
+                                                        (gridReady)="BindData($event)"
+                                                        [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single"
+                                                        [components]="components"
+                                                        >
+                                                    
+                                                        </ag-grid-angular>
+                                                    </div>
+                                                    
+                                                </div>
+                                            </div>
+                                </form>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

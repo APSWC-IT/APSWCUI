@@ -1,0 +1,175 @@
+<main>
+    <div class="container page-border">
+        <br>
+        <div class="row breadcum ">
+            <div class="col-sm-12">
+                <div class="">
+
+                    <h1>Board of Directors & MD</h1>
+                    <!-- <p>Home /<a> Board of Directors</a></p> -->
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row py-3 mb-2">
+            <div class="col-sm-12">
+                <div class="row justify-content-center m-0" data-aos="zoom-in" data-aos-delay="50">
+                    <div *ngFor="let ch of holist;" class="col-md-6">
+                        <div class="bod-box chairman">
+                            <img src={{ch.emP_PHOTO}} alt="">
+                            <div>
+                                <h1>{{ch.emP_NAME}}</h1>
+                                <h5>{{ch.designation}}</h5>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+  
+        <!-- <div class="row">
+            <div class="col-sm-6 p-0">
+                <h1 class="sec-title-bodname">CWC Nominated Directors</h1>
+            </div>
+            <div class="col-sm-6 p-0">
+                <h1 class="sec-title-bodname">Govt of A.P. Nominated Directors</h1>
+            </div>
+        </div> -->
+
+        <div class="container about-section">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="serviceBox">
+                        <h3 class="title" style="color: black;">CWC Nominated Directors</h3>
+
+                        <!-- <div class="col-md-12" *ngFor="let ch of boardofDirectorsList;">
+                    
+                    <div class="bod-namedisgnation" style="background: #e3f2fd;">
+                    <h2>{{ch.emP_NAME}} </h2>
+                    <p>{{ch.designation}}</p>
+                </div> -->
+
+                        <div class="col-md-8 offset-md-2  mb-lg-3 mb-2" *ngFor="let ch of boardofDirectorsList;let indexOfelement=index;">
+                            <a href="#" class="card p{{indexOfelement}} card-1">
+                                <div class="overlay"></div>
+                                <div class="p-img d-flex">
+                                    <div class="circle">
+                                        <img [src]="ch.emP_PHOTO" alt="">
+                                    </div>
+                                    <p class="text-center" style=" z-index: 1;">{{ch.emP_NAME}}<br>{{ch.designation}}</p>
+
+                                </div>
+                            </a>
+                        </div>
+
+
+
+
+
+
+
+
+
+
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="serviceBox green">
+                        <h3 class="title"  style="color: black;">Govt of A.P. Nominated Directors</h3>
+                        <div class="row">
+                            <!-- <div class="col-md-8 offset-md-2 mb-lg-3 mb-2">
+                                <a href="#" class="card p1 card-1">
+                                    <div class="overlay"></div>
+                                    <div class="p-img d-flex">
+                                        <div class="circle">
+                                            <img src="assets/web-styles/images/karimulla.jpg" alt="">
+                                        </div>
+                                        <p class="text-center"  style=" z-index: 1;">
+                                            Sri Karimulla Shaik Ameen<br>
+                                            Chairman</p>
+                                    </div>
+                                </a>
+                            </div> -->
+                            <div class="col-md-8 offset-md-2 mb-lg-3 mb-2">
+                                <a href="#" class="card p1 card-1">
+                                    <div class="overlay"></div>
+                                    <div class="p-img d-flex">
+                                        <div class="circle">
+                                            <img src="assets/web-styles/images/AMRanganath.jpg" alt="">
+                                        </div>
+                                        <p class="text-center"  style=" z-index: 1;">
+                                            Sri A M Ranganath<br>
+                                            Director</p>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-md-8 offset-md-2 mb-lg-3 mb-2">
+                                <a href="#" class="card p1 card-1">
+                                    <div class="overlay"></div>
+                                    <div class="p-img d-flex">
+                                        <div class="circle">
+                                            <img src="assets/web-styles/images/DasariSatyanarayana.jpg" alt="">
+                                        </div>
+                                        <p class="text-center" style=" z-index: 1;">
+                                            Sri Dasari Satyanarayana<br>
+                                            Director
+                                        </p>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-md-8 offset-md-2 mb-lg-3 mb-2">
+                                <a href="#" class="card p1 card-1">
+                                    <div class="overlay"></div>
+                                    <div class="p-img d-flex">
+                                        <div class="circle">
+                                            <img src="assets/web-styles/images/KapiraSrinivasulu.jpg" alt="">
+                                        </div>
+                                        <p class="text-center"  style=" z-index: 1;">
+                                            Sri Kapira Srinivasulu<br>
+                                            Director
+                                        </p>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-md-8 offset-md-2 mb-lg-3 mb-2">
+                                <a href="#" class="card p1 card-1">
+                                    <div class="overlay"></div>
+                                    <div class="p-img d-flex">
+                                        <div class="circle">
+                                            <img src="assets/web-styles/images/SridharMurikinati.jpg" alt="">
+                                        </div>
+                                        <p class="text-center"  style=" z-index: 1;">
+                                            Sri Sridhar Murikinati<br>
+                                            Director
+                                        </p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+            <!-- <div class="col-md-6">
+            <div class="col-md-12"> -->
+
+
+            <!-- <div class="bod-namedisgnation" style="background: #e3f2fd;">
+                        <h2>Sri Karimulla Shaik Ameen </h2>
+                        <p>Chairman</p>
+                    </div> -->
+
+           
+        </div>
+  
+    </div>
+</main>

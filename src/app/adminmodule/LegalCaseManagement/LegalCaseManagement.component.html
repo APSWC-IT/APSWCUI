@@ -1,0 +1,1759 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Storage Loss Management Information System (SLMIS) for APSWC</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item active">Storage Loss Management Information System (SLMIS) for APSWC
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title" style="margin-left:15%">Storage Loss Management Information System (SLMIS) for APSWC</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <div class="col-md-12 text-right">
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button" (click)="AddLegalCase();">
+                                        <i class="fa fa-plus-circle"></i>Add SLMIS</button>
+                                    <!-- <button class="btn btn-outline-secondary ml-1 btn-md" type="button" (click)="DownloadPDF();">
+                                        PDF
+                                    </button> -->
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button" (click)="ExportDataAsExcel1();">
+                                        Export To Excel
+                                    </button>
+                                               
+                                        
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <section class="create">
+                                    <div class="row mt-2">
+                                        <div class="col-md-12">
+                                            <div class="ag-theme-alpine">
+                                                <!-- <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                                    [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true"
+                                                    [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                                    [components]="components">
+                                                </ag-grid-angular> -->
+                                                <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                                    (gridReady)="BindData($event)" [pagination]="true" [paginationPageSize]="20"
+                                                    [defaultColDef]="defaultColDef" rowSelection="single" [components]="components">
+                                                </ag-grid-angular>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                                <table id="example" #table1 style="display:none;" class="table-responsive">
+                                    <tr>
+                                        <th>
+                                            S No
+                                        </th>
+                                        <th>
+                                            Case Id</th>
+                                        <th>
+                                            Section Name</th>
+                                        <th>
+                                            File No</th>
+                                        <th>
+                                            Case Type</th>
+                                        <th>
+                                            Name of the Employee</th>
+                                        <th>
+                                            Designation</th>
+                                        <th>
+                                            Emp Code</th>
+                                        <th>
+                                            Issue held at</th>
+                                        <th>
+                                            Month and Year of Loss</th>
+                                        <th>
+                                            Depositor Type</th>
+                                        <th>
+                                            Commodity Name</th>
+                                        <th>
+                                            Variety Name</th>
+                                        <th>
+                                            Qty of Storage Loss (MTs)</th>
+                                        <th>
+                                            Percentage of Loss %</th>
+                                        <th>
+                                            Period of Storage (in Days)</th>
+                                        <th>
+                                            Present Place of Working</th>
+                                        <th>
+                                            Brief Note on Case Details</th>
+                                        <th>
+                                            Loss of Amount
+                                        </th>
+                                    </tr>
+
+                                    <tr  *ngFor="let m of LegalCaseManagementList; let i=index">
+                                        <td>
+                                            {{i+1}}
+                                        </td>
+                                        <td>
+                                            {{m.casE_ID}}
+                                        </td>
+                                        <td>
+                                            {{m.sectioN_NAME}}
+                                        </td>
+                                        <td>
+                                            {{m.filE_NO}}
+                                        </td>
+                                        <td>
+                                            {{m.casE_TYPE}}
+                                        </td>
+                                        <td>
+                                            {{m.emP_NAME}}
+                                        </td>
+                                        <td>
+                                            {{m.designation}}
+                                        </td>
+                                        <td>
+                                            {{m.emP_CODE}}
+                                        </td>
+                                        <td>
+                                            {{m.issuE_HELD_AT}}
+                                        </td>
+                                        <td>
+                                            {{m.month}}
+                                        </td>
+                                        <td>
+                                            {{m.depositoR_TYPE}}
+                                        </td>
+                                        <td>
+                                            {{m.commodity}}
+                                        </td>
+                                        <td>
+                                            {{m.variety}}
+                                        </td>
+                                        <td>
+                                            {{m.qtY_STORAGE_LOSS_MTS}}
+                                        </td>
+                                        <td>
+                                            {{m.peR_LOSS}}
+                                        </td>
+                                        <td>
+                                            {{m.perioD_OF_STORAGE}}
+                                        </td>
+                                        <td>
+                                            {{m.presenT_PLACE}}
+                                        </td>
+                                        <td>
+                                            {{m.brieF_NOTE}}
+                                        </td>
+                                        <td>
+                                            {{m.losS_AMOUNT}}
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="modal fade" bsModal id="LegalCaseModal" #LegalCaseModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="LegalCaseModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl" style="height:100%">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="LegalCaseModalLabel">Storage Loss Management Information System (SLMIS) for APSWC</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="closeLegalCaseModal()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <section class="create">
+                            <form [formGroup]="LegalCaseForm">
+                                <div class="row align-items-end">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="SectionName">Name of the Section
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Name of the Section" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="SectionName" [readonly]="editBool"
+                                                placeholder="Select Section Name">
+                                                <ng-option *ngFor="let dist of WLTypeList" value="{{dist.iteM_ID}}">
+                                                    {{dist.iteM_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="FileNo">File Number
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter File No" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input class="form-control" type="text" [readonly]="editBool" placeholder="Enter File No"
+                                                formControlName="FileNo" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="CaseType">Case Type
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Case Type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input class="form-control" type="text" [readonly]="editBool" placeholder="Enter Case Type"
+                                                formControlName="CaseType" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="EmployeeName">Name of the Employee
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Employee Name" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="EmployeeName" [readonly]="editBool" (clear)="empNameClear()"
+                                                (change)="empNameChange()" placeholder="Select Employee">
+                                                <ng-option *ngFor="let dist of Emplist" value="{{dist.emP_NAME}}">
+                                                    {{dist.emP_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="Enter Employee Name" formControlName="EmployeeName"/> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Designation">Designation
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Designation" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="Designation" [readonly]="editBool" placeholder="Select Designation">
+                                                <ng-option *ngFor="let dist of Desiglist" value="{{dist.iteM_NAME}}">
+                                                    {{dist.iteM_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="Enter Designation" formControlName="Designation"/> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="EmpCode">Emp Code
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Emp Code" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input class="form-control" readonly type="text" placeholder="Enter Emp Code"
+                                                formControlName="EmpCode" />
+                                        </div>
+                                    </div>
+
+
+                                    <!-- <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="RegionName">Region
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="select region" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="RegionName" placeholder="Select Region Name">
+                                                <ng-option *ngFor="let dist of WLTypeList" value="{{dist.iteM_ID}}">
+                                                    {{dist.iteM_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div> -->
+                                    <div class="col-md-4" *ngIf="!editBool">
+                                        <div class="form-group">
+                                            <label for="WhTypeName">Warehouse Type
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="select Warehouse Type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBool" (change)="LoadWarehouses('Warehouses')"
+                                                formControlName="WhTypeName" placeholder="Select Warehouse Type">
+                                                <ng-option *ngFor="let dist of WarehouseTypeList" value="{{dist.warehousE_TYPE_CODE}}">
+                                                    {{dist.warehousE_TYPE}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Issueheldat">Issue held at
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Issue held at" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBool" formControlName="Issueheldat"
+                                                placeholder="Select Warehouse Name">
+                                                <ng-option *ngFor="let dist of WarehouseList" value="{{dist.warehousE_CODE}}">
+                                                    {{dist.warehousE_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="Enter Issue held at" formControlName="Issueheldat"/> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="MonthofLoss" *ngIf="editBool">Month and Year of Loss
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="select Month of Loss" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <label for="MonthofLoss" *ngIf="!editBool">Month of Loss
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="select Month of Loss" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="MonthofLoss" [readonly]="editBool" placeholder="Select Month">
+                                                <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                    {{c.column1}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="Enter Month and year of Loss" formControlName="MonthofLoss"/> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group" *ngIf="!editBool">
+                                            <label for="yearofLoss">Year of Loss
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="select year of Loss" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBool" formControlName="yearofLoss" placeholder="Select Year">
+                                                <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                    {{c.column1}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="select year of Loss" formControlName="yearofLoss"/> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="DepositorType">Depositor Type
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Depositor Type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBool" formControlName="DepositorType" placeholder="Select Depositor">
+                                                <ng-option *ngFor="let dist of Depositorlist" value="{{dist.name}}">
+                                                    {{dist.name}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="Enter Depositor Type" formControlName="DepositorType"/> -->
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Commodity">Commodity Name
+                                                <a triggers="mouseenter:mouseleave" popover="Select Commodity" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBool" formControlName="Commodity" placeholder="Select Commodity">
+                                                <ng-option *ngFor="let c of Commoditytypes" value="{{c.commoditY_CODE}}">
+                                                    {{c.commodity}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Variety">Variety Name <span class="text-danger">*</span> <a
+                                                    triggers="mouseenter:mouseleave" popover="Select Commodity Variety" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select [readonly]="editBool" formControlName="Variety" placeholder="Select Variety">
+                                                <ng-option *ngFor="let c of Varietytypes" value="{{c.varietY_ID}}">
+                                                    {{c.varietY_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+
+                                    <!-- <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="CommodityVariety">Commodity/Variety
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter CommodityVariety" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input  class="form-control" type="text" placeholder="Enter CommodityVariety" formControlName="CommodityVariety"/>
+                                        </div>
+                                    </div> -->
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="QtyofStorageloss">Qty of Storage Loss (MTs)
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Qty of Storage loss" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input [readonly]="editBool" class="form-control" type="text"
+                                                placeholder="Enter Qty of Storage loss" formControlName="QtyofStorageloss" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="PercentatofLoss">Percentage of Loss
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Percent at of Loss" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input [readonly]="editBool" class="form-control" type="text"
+                                                placeholder="Enter Percent at of Loss" formControlName="PercentatofLoss" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="PeriodofStorageinDays">Period of Storage (in Days)
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Period of Storage(in Days)"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input [readonly]="editBool" class="form-control" type="text"
+                                                placeholder="Enter Period of Storage(in Days)" formControlName="PeriodofStorageinDays" />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4" *ngIf="!editBool">
+                                        <div class="form-group">
+                                            <label for="WLType">Work Location Type<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Work Location Type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBool" (change)="LoadWLTypeList()" (clear)="cleardrop()"
+                                                formControlName="WLType" placeholder="Select Work Location Type">
+                                                <ng-option value="HEAD_OFFICE">Head Office</ng-option>
+                                                <ng-option value="RM_OFFICE">RM Office</ng-option>
+                                                <ng-option value="WAREHOUSE">Warehouse</ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4" *ngIf="wltype && !editBool">
+                                        <div class="form-group">
+                                            <label for="WhTypeName1">Warehouse Type
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="select Warehouse Type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBool" (change)="LoadWarehouses1('Warehouses')"
+                                                formControlName="WhTypeName1" placeholder="Select Warehouse Type">
+                                                <ng-option *ngFor="let dist of WarehouseTypeList1" value="{{dist.warehousE_TYPE_CODE}}">
+                                                    {{dist.warehousE_TYPE}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4" *ngIf="wltype || wltypeh || editBool">
+                                        <div class="form-group">
+                                            <label for="Presentplaceofworking">Present Place of Working
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Present place of working"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBool" *ngIf="wltype || editBool"
+                                                formControlName="Presentplaceofworking" placeholder="Select Place of working">
+                                                <ng-option *ngFor="let dist of WarehouseList1" value="{{dist.warehousE_CODE}}">
+                                                    {{dist.warehousE_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <ng-select [readonly]="editBool" *ngIf="wltypeh" formControlName="Presentplaceofworking"
+                                                placeholder="Select Place of working">
+                                                <ng-option *ngFor="let dist of WarehouseList1" value="{{dist.iteM_ID}}">
+                                                    {{dist.iteM_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="Enter Present place of working" formControlName="Presentplaceofworking"/> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="BriefnoteonCaseDetails">Brief Note on Case Details
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Brief note on Case Details"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input [readonly]="editBool" class="form-control" type="text"
+                                                placeholder="Enter Brief Note on Case Details" formControlName="BriefnoteonCaseDetails" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="LossofAmount">Loss of Amount (Rs)
+                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Loss of Amount" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input class="form-control" type="text" placeholder="Enter Loss of Amount"
+                                                formControlName="LossofAmount" />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4" *ngIf="!editBool">
+                                        <div class="form-group">
+                                            <label for="Upload">Upload Document
+                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                <a triggers="mouseenter:mouseleave" popover="Upload File" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input [readonly]="editBool" type="file" class="form-control" #file
+                                                placeholder="Upload Document" (change)="uploadFile($event,'LegalCaseManagement')"
+                                                formControlName="Upload" />
+                                        </div>
+                                    </div>
+
+                                    <!-- <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Upload">Upload
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Upload" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input  class="form-control" type="text" placeholder="Enter Upload" formControlName="Upload"/>
+                                        </div>
+                                    </div> -->
+                                    <div class="col-md-12" style="text-align: center;">
+                                        <button type="button" name="save" style="vertical-align: middle;text-align: center;"
+                                            (click)="SaveLegalCase();" class="btn btn-success btn-min-width"><i
+                                                class="fa fa-paper-plane"></i> Submit
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="modal fade" bsModal id="LegalCaseModalEdit" #LegalCaseModalEdit="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="LegalCaseModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl" style="height:100%">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="LegalCaseModalLabel">Storage Loss Management Information System (SLMIS) for APSWC</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="closeLegalCaseModalEdit()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <section class="create">
+                            <form [formGroup]="LegalCaseFormEdit">
+                                <div class="row align-items-end">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="SectionName">Name of the Section
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Name of the Section" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="SectionName" [readonly]="editBoolEdit"
+                                                placeholder="Select Section Name">
+                                                <ng-option *ngFor="let dist of WLTypeList" value="{{dist.iteM_ID}}">
+                                                    {{dist.iteM_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="FileNo">File Number
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter File No" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input class="form-control" type="text" [readonly]="editBoolEdit" placeholder="Enter File No"
+                                                formControlName="FileNo" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="CaseType">Case Type
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Case Type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input class="form-control" type="text" [readonly]="editBoolEdit" placeholder="Enter Case Type"
+                                                formControlName="CaseType" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="EmployeeName">Name of the Employee
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Employee Name" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="EmployeeName" [readonly]="editBoolEdit" (clear)="empNameClear()"
+                                                (change)="empNameChange()" placeholder="Select Employee">
+                                                <ng-option *ngFor="let dist of Emplist" value="{{dist.emP_NAME}}">
+                                                    {{dist.emP_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="Enter Employee Name" formControlName="EmployeeName"/> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Designation">Designation
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Designation" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="Designation" [readonly]="editBoolEdit"
+                                                placeholder="Select Designation">
+                                                <ng-option *ngFor="let dist of Desiglist" value="{{dist.iteM_NAME}}">
+                                                    {{dist.iteM_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="Enter Designation" formControlName="Designation"/> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="EmpCode">Emp Code
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Emp Code" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input class="form-control" readonly type="text" placeholder="Enter Emp Code"
+                                                formControlName="EmpCode" />
+                                        </div>
+                                    </div>
+
+
+                                    <!-- <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="RegionName">Region
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="select region" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="RegionName" placeholder="Select Region Name">
+                                                <ng-option *ngFor="let dist of WLTypeList" value="{{dist.iteM_ID}}">
+                                                    {{dist.iteM_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div> -->
+                                    <div class="col-md-4" *ngIf="!editBoolEdit">
+                                        <div class="form-group">
+                                            <label for="WhTypeName">Warehouse Type
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="select Warehouse Type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBoolEdit" (change)="LoadWarehouses('Warehouses')"
+                                                formControlName="WhTypeName" placeholder="Select Warehouse Type">
+                                                <ng-option *ngFor="let dist of WarehouseTypeList" value="{{dist.warehousE_TYPE_CODE}}">
+                                                    {{dist.warehousE_TYPE}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Issueheldat">Issue held at
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Issue held at" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBoolEdit" formControlName="Issueheldat"
+                                                placeholder="Select Warehouse Name">
+                                                <ng-option *ngFor="let dist of WarehouseList" value="{{dist.warehousE_CODE}}">
+                                                    {{dist.warehousE_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="Enter Issue held at" formControlName="Issueheldat"/> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="MonthofLoss" *ngIf="editBoolEdit">Month and Year of Loss
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="select Month of Loss" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <label for="MonthofLoss" *ngIf="!editBoolEdit">Month of Loss
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="select Month of Loss" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="MonthofLoss" [readonly]="editBoolEdit" placeholder="Select Month">
+                                                <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                    {{c.column1}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="Enter Month and year of Loss" formControlName="MonthofLoss"/> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group" *ngIf="!editBoolEdit">
+                                            <label for="yearofLoss">Year of Loss
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="select year of Loss" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBoolEdit" formControlName="yearofLoss" placeholder="Select Year">
+                                                <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                    {{c.column1}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="select year of Loss" formControlName="yearofLoss"/> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="DepositorType">Depositor Type
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Depositor Type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBoolEdit" formControlName="DepositorType"
+                                                placeholder="Select Depositor">
+                                                <ng-option *ngFor="let dist of Depositorlist" value="{{dist.name}}">
+                                                    {{dist.name}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="Enter Depositor Type" formControlName="DepositorType"/> -->
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Commodity">Commodity Name
+                                                <a triggers="mouseenter:mouseleave" popover="Select Commodity" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBoolEdit" formControlName="Commodity" placeholder="Select Commodity">
+                                                <ng-option *ngFor="let c of Commoditytypes" value="{{c.commoditY_CODE}}">
+                                                    {{c.commodity}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Variety">Variety Name <span class="text-danger">*</span> <a
+                                                    triggers="mouseenter:mouseleave" popover="Select Commodity Variety" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select [readonly]="editBoolEdit" formControlName="Variety" placeholder="Select Variety">
+                                                <ng-option *ngFor="let c of Varietytypes" value="{{c.varietY_ID}}">
+                                                    {{c.varietY_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+
+                                    <!-- <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="CommodityVariety">Commodity/Variety
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter CommodityVariety" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input  class="form-control" type="text" placeholder="Enter CommodityVariety" formControlName="CommodityVariety"/>
+                                        </div>
+                                    </div> -->
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="QtyofStorageloss">Qty of Storage Loss (MTs)
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Qty of Storage loss" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input [readonly]="editBoolEdit" class="form-control" type="text"
+                                                placeholder="Enter Qty of Storage loss" formControlName="QtyofStorageloss" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="PercentatofLoss">Percentage of Loss
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Percent at of Loss" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input [readonly]="editBoolEdit" class="form-control" type="text"
+                                                placeholder="Enter Percent at of Loss" formControlName="PercentatofLoss" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="PeriodofStorageinDays">Period of Storage (in Days)
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Period of Storage(in Days)"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input [readonly]="editBoolEdit" class="form-control" type="text"
+                                                placeholder="Enter Period of Storage(in Days)" formControlName="PeriodofStorageinDays" />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4" *ngIf="!editBoolEdit">
+                                        <div class="form-group">
+                                            <label for="WLType">Work Location Type<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Work Location Type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBoolEdit" (change)="LoadWLTypeList()" (clear)="cleardrop()"
+                                                formControlName="WLType" placeholder="Select Work Location Type">
+                                                <ng-option value="HEAD_OFFICE">Head Office</ng-option>
+                                                <ng-option value="RM_OFFICE">RM Office</ng-option>
+                                                <ng-option value="WAREHOUSE">Warehouse</ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4" *ngIf="wltype && !editBoolEdit">
+                                        <div class="form-group">
+                                            <label for="WhTypeName1">Warehouse Type
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="select Warehouse Type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBoolEdit" (change)="LoadWarehouses1('Warehouses')"
+                                                formControlName="WhTypeName1" placeholder="Select Warehouse Type">
+                                                <ng-option *ngFor="let dist of WarehouseTypeList1" value="{{dist.warehousE_TYPE_CODE}}">
+                                                    {{dist.warehousE_TYPE}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4" *ngIf="wltype || wltypeh || editBoolEdit">
+                                        <div class="form-group">
+                                            <label for="Presentplaceofworking">Present Place of Working
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Present place of working"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="editBoolEdit" *ngIf="wltype || editBoolEdit"
+                                                formControlName="Presentplaceofworking" placeholder="Select Place of working">
+                                                <ng-option *ngFor="let dist of WarehouseList1" value="{{dist.warehousE_CODE}}">
+                                                    {{dist.warehousE_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <ng-select [readonly]="editBoolEdit" *ngIf="wltypeh" formControlName="Presentplaceofworking"
+                                                placeholder="Select Place of working">
+                                                <ng-option *ngFor="let dist of WarehouseList1" value="{{dist.iteM_ID}}">
+                                                    {{dist.iteM_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input  class="form-control" type="text" placeholder="Enter Present place of working" formControlName="Presentplaceofworking"/> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="BriefnoteonCaseDetails">Brief Note on Case Details
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Brief note on Case Details"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input [readonly]="editBoolEdit" class="form-control" type="text"
+                                                placeholder="Enter Brief Note on Case Details" formControlName="BriefnoteonCaseDetails" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="LossofAmount">Loss of Amount (Rs)
+                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Loss of Amount" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input class="form-control" readonly type="text" placeholder="Enter Loss of Amount"
+                                                formControlName="LossofAmount" />
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+                            </form><br>
+
+
+                            <!-- this for new  -->
+
+                            <div class="collapse-icon accordion-icon-rotate">
+                                <div id="headingCollapse1" class="card-header primary" data-toggle="collapse" href="#collapse1"
+                                    (click)="Regionclick()" aria-expanded="false" aria-controls="collapse1">
+                                    <a class="card-title lead collapsed"> First Level Action Details </a>
+
+                                </div>
+                                <div id="collapse1" role="tabpanel" aria-labelledby="headingCollapse1" class="card collapse"
+                                    aria-expanded="false" style="height: 0px;">
+                                    <div class="card-content">
+                                        <div class="card-body">
+                                            <form [formGroup]="FirstLevelActionform">
+                                                <div class="row align-items-top">
+
+
+
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="EmployeeName">EO&PO/IO Name
+                                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Enter Employee Name"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <ng-select formControlName="EmpName" (clear)="empNameClear()" [readonly]="eO_PO_FILE_FLAG"
+                                                                (change)="empNameChange()" placeholder="Select Employee">
+                                                                <ng-option *ngFor="let EMP of Emplist" value="{{EMP.emP_NAME}}">
+                                                                    {{EMP.emP_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <!-- <input  class="form-control" type="text" placeholder="Enter Employee Name" formControlName="EmployeeName"/> -->
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="Designation"> EO&PO/IO Designation
+                                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Enter Designation"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <ng-select formControlName="Designationtype" placeholder="Select Designation"  [readonly]="eO_PO_FILE_FLAG">
+                                                                <ng-option *ngFor="let dist of Desiglist" value="{{dist.iteM_NAME}}">
+                                                                    {{dist.iteM_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <!-- <input  class="form-control" type="text" placeholder="Enter Designation" formControlName="Designation"/> -->
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-4" *ngIf="!eO_PO_FILE_FLAG">
+                                                        <div class="form-group">
+                                                            <label for="WLType">Work Location Type<span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Select Work Location Type"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <ng-select (change)="LoadWLTypeList1()" (clear)="cleardrop()"  [readonly]="eO_PO_FILE_FLAG"
+                                                                formControlName="WLType" placeholder="Select Work Location Type">
+                                                                <ng-option value="HEAD_OFFICE">Head Office</ng-option>
+                                                                <ng-option value="RM_OFFICE">RM Office</ng-option>
+                                                                <ng-option value="WAREHOUSE">Warehouse</ng-option>
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4" *ngIf="typewl && !eO_PO_FILE_FLAG">
+                                                        <div class="form-group">
+                                                            <label for="WhTypeName1">Warehouse Type
+                                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="select Warehouse Type"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <ng-select (change)="LoadWarehouses1('Warehouses')"  [readonly]="eO_PO_FILE_FLAG"
+                                                                formControlName="WhTypeName1" placeholder="Select Warehouse Type">
+                                                                <ng-option *ngFor="let dist of WarehouseTypeList1"
+                                                                    value="{{dist.warehousE_TYPE_CODE}}">
+                                                                    {{dist.warehousE_TYPE}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4" *ngIf="typewl || typehwl || eO_PO_FILE_FLAG">
+                                                        <div class="form-group">
+                                                            <label for="Presentplaceofworking">EO & PO/IO Place of Working
+                                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Enter Present place of working"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <ng-select *ngIf="typewl" formControlName="Presentofworking" 
+                                                                placeholder="Select Place of working">
+                                                                <ng-option *ngFor="let dist of WarehouseList1"
+                                                                    value="{{dist.warehousE_CODE}}">
+                                                                    {{dist.warehousE_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <ng-select *ngIf="typehwl" formControlName="Presentofworking" 
+                                                                placeholder="Select Place of working">
+                                                                <ng-option *ngFor="let dist of WarehousedataList1" value="{{dist.iteM_ID}}">
+                                                                    {{dist.iteM_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            
+                                                            <!-- <input class="form-control" type="text" *ngIf="eO_PO_FILE_FLAG" formControlName="Presentofworking"/> -->
+                                                            
+                                                            <ng-select  [readonly]="eO_PO_FILE_FLAG" formControlName="Presentofworking" *ngIf="eO_PO_FILE_FLAG">
+                                                                <ng-option *ngFor="let dist of WarehouseListfr"
+                                                                    value="{{dist.warehousE_CODE}}">
+                                                                    {{dist.warehousE_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="RDate">Date of EO&PO/IO Appointed<span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Date" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <div class="input-group">
+                                                                <input class="form-control"  *ngIf="!eO_PO_FILE_FLAG" type="date" placeholder="DD-MM-YYYY" name="Date"
+                                                                    ngbDatepicker #Rcafd="ngbDatepicker" formControlName="Date"
+                                                                    min="{{ minDate }}" [max]="getCurrentDate() | date:'yyyy-MM-dd'" />
+                                                                <input class="form-control" type="text" readonly *ngIf="eO_PO_FILE_FLAG" formControlName="Date"/>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="col-md-4"  *ngIf="!eO_PO_FILE_FLAG">
+                                                        <div class="form-group">
+                                                            <label for="Upload">EO&PO/IO Upload Document
+                                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Upload File" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <input type="file" class="form-control" #file placeholder="Upload Document"
+                                                                (change)="uploadFile($event,'LegalCaseManagement1')"
+                                                                formControlName="UploadPDF" />
+                                                        </div>
+                                                    </div>
+
+                                                    
+                                                    <div class="col-md-4" *ngIf="eO_PO_FILE_FLAG">
+                                                        <div class="form-group">
+                                                            <label for="Upload">View Document
+                                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Upload File" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <a class="btn btn-success" (click)="LegalDocClickEdit(2)">View</a>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-12"  *ngIf="!eO_PO_FILE_FLAG" style="text-align: center;">
+                                                        <button type="button" name="save" style="vertical-align: middle;text-align: center;"
+                                                            class="btn btn-success btn-min-width" (click)="submitLeveAction();"><i
+                                                                class="fa fa-paper-plane"></i> Submit
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+
+
+
+                                        </div>
+
+
+
+
+
+
+                                    </div>
+                                </div>
+                            </div><br>
+
+                            <div *ngIf="eO_PO_FILE_FLAG" class="collapse-icon accordion-icon-rotate">
+                                <div id="headingCollapse2" class="card-header primary" data-toggle="collapse" href="#collapse2"
+                                    aria-expanded="false" aria-controls="collapse2">
+                                    <a class="card-title lead collapsed"> Enquiry Details </a>
+
+                                </div>
+                                <div id="collapse2" role="tabpanel" aria-labelledby="headingCollapse2" class="card collapse"
+                                    aria-expanded="false" style="height: 0px;">
+                                    <div class="card-content">
+                                        <div class="card-body">
+                                            <form [formGroup]="EnquiryDetailsform">
+                                                <div class="row align-items-top">
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="EmployeeName">Enquiry Report Details
+                                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Enquiry Report Details"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <!-- <input class="form-control" type="text" placeholder="Enquiry Report Details"
+                                                                formControlName="EnquiryReport" /> -->
+                                                            <textarea class="form-control" [readOnly]="enquirY_DETAILS_FILE_FLAG" formControlName="EnquiryReport" rows="4"
+                                                                placeholder="Enquiry Report Details"></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="RDate">Date of Report Submission<span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Date" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <div class="input-group">
+                                                                <input class="form-control" type="date"  *ngIf="!enquirY_DETAILS_FILE_FLAG" placeholder="DD-MM-YYYY" name="Date"
+                                                                    ngbDatepicker #Rcafd="ngbDatepicker"
+                                                                    formControlName="DateReportSubmission" min="{{ minDate }}"
+                                                                    [max]="getCurrentDate() | date:'yyyy-MM-dd'" />
+                                                                <input class="form-control" type="text" readonly *ngIf="enquirY_DETAILS_FILE_FLAG" formControlName="DateReportSubmission"/>
+
+
+
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="WLType">Storage Charges Released or not<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Select Work Location Type"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <input class="form-control" type="text"  [readOnly]="enquirY_DETAILS_FILE_FLAG"
+                                                                placeholder="Storage Charges Released or not"
+                                                                formControlName="StorageCharges" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="WhTypeName1">Any Further Action Required
+                                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="select Warehouse Type"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <div class="radio-buttons">
+                                                                <input class="form-control" type="radio" id="yes" name="further_action"
+                                                                    value="Yes" (change)="FurtherAction()" formControlName="Type" />
+                                                                <label for="yes">Yes</label>
+                                                                <input class="form-control" type="radio" id="no" name="further_action"
+                                                                    value="No" (change)="FurtherAction()" formControlName="Type" />
+                                                                <label for="no">No</label>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-4" *ngIf="!furtherdata">
+                                                        <div class="form-group">
+                                                            <label for="Presentplaceofworking">If no Remarks
+                                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Enter If no Remarks"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <input class="form-control" type="text"  [readOnly]="enquirY_DETAILS_FILE_FLAG" placeholder="Enter Remarks"
+                                                                formControlName="Remarks" />
+
+
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4" *ngIf="!furtherdata && !enquirY_DETAILS_FILE_FLAG">
+                                                        <div class="form-group">
+                                                            <label for="Upload">Upload Document
+                                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Upload File" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <input type="file" class="form-control" #file placeholder="Upload Document"
+                                                                (change)="uploadFile($event,'LegalCaseManagement2')"
+                                                                formControlName="UploadERD" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4" *ngIf="enquirY_DETAILS_FILE_FLAG">
+                                                        <div class="form-group">
+                                                            <label for="Upload">View Document
+                                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Upload File" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <a class="btn btn-success" (click)="LegalDocClickEdit(3)">View</a>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <div class="col-md-12" *ngIf="!enquirY_DETAILS_FILE_FLAG" style="text-align: center;">
+                                                        <button type="button" name="save" style="vertical-align: middle;text-align: center;"
+                                                            class="btn btn-success btn-min-width" (click)=" Enquirysubmit();"><i
+                                                                class="fa fa-paper-plane"></i> Submit
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><br>
+
+                            <div *ngIf="furtherBool && enquirY_DETAILS_FILE_FLAG" class="collapse-icon accordion-icon-rotate">
+                                <div id="headingCollapse3" class="card-header primary" data-toggle="collapse" href="#collapse3"
+                                    (click)="Showcaseclick()" aria-expanded="false" aria-controls="collapse18">
+                                    <a class="card-title lead collapsed"> Showcase Notice Details </a>
+
+                                </div>
+                                <div id="collapse3" role="tabpanel" aria-labelledby="headingCollapse3" class="card collapse"
+                                    aria-expanded="false" style="height: 0px;">
+                                    <div class="card-content">
+                                        <div class="card-body">
+                                            <form [formGroup]="ShowcaseNoticeform">
+                                                <div class="row align-items-top">
+
+
+
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="EmployeeName">SC Notice Details
+                                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Enter SC Notice Details"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <!-- <input class="form-control" type="text" placeholder="Enter SC Notice Details"
+                                                                formControlName="SCNoticeDetails" /> -->
+                                                            <textarea class="form-control" [readOnly]="sC_FILE_FLAG" formControlName="SCNoticeDetails" rows="4"
+                                                                placeholder="Enter SC Notice Details here"></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="RDate">SC Notice Date<span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Date" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <div class="input-group">
+                                                                <input class="form-control" type="date" *ngIf="!sC_FILE_FLAG" placeholder="DD-MM-YYYY" name="Date"
+                                                                    ngbDatepicker #Rcafd="ngbDatepicker" formControlName="SCNoticeDate"
+                                                                    min="{{ minDate }}" [max]="getCurrentDate() | date:'yyyy-MM-dd'" />
+                                                                <input class="form-control" type="text" readonly *ngIf="sC_FILE_FLAG" formControlName="SCNoticeDate"/>
+
+
+
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+
+
+                                                    <div class="col-md-4"  *ngIf="!sC_FILE_FLAG">
+                                                        <div class="form-group">
+                                                            <label for="Upload">Upload Document
+                                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Upload File" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <input type="file" class="form-control"  #file placeholder="Upload Document"
+                                                                (change)="uploadFile($event,'LegalCaseManagement3')"
+                                                                formControlName="UploadSC" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4" *ngIf="sC_FILE_FLAG">
+                                                        <div class="form-group">
+                                                            <label for="Upload">View Document
+                                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Upload File" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <a class="btn btn-success" (click)="LegalDocClickEdit(4)">View</a>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-12"   *ngIf="!sC_FILE_FLAG" style="text-align: center;">
+                                                        <button type="button" name="save" style="vertical-align: middle;text-align: center;"
+                                                            class="btn btn-success btn-min-width" (click)="Showcasesubmit();"><i
+                                                                class="fa fa-paper-plane"></i> Submit
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+
+
+
+                                        </div>
+
+
+
+
+
+
+                                    </div>
+                                </div>
+                            </div><br>
+
+                            <div *ngIf="furtherBool && sC_FILE_FLAG" class="collapse-icon accordion-icon-rotate">
+                                <div id="headingCollapse4" class="card-header primary" data-toggle="collapse" href="#collapse4"
+                                    (click)="Explclick()" aria-expanded="false" aria-controls="collapse18">
+                                    <a class="card-title lead collapsed"> Explanation Details </a>
+
+                                </div>
+                                <div id="collapse4" role="tabpanel" aria-labelledby="headingCollapse4" class="card collapse"
+                                    aria-expanded="false" style="height: 0px;">
+                                    <div class="card-content">
+                                        <div class="card-body">
+                                            <form [formGroup]="ExplDetailsform">
+                                                <div class="row align-items-top">
+
+
+
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="EmployeeName">Expl Details
+                                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Enter Expl Details"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <!-- <input class="form-control" type="text" placeholder="Enter Expl Details"
+                                                                formControlName="ExplDetails" /> -->
+                                                            <textarea class="form-control" [readOnly]="exP_FILE_FLAG" placeholder="Enter Expl Details"
+                                                                formControlName="ExplDetails"></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="RDate">Expl Detalis Date<span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Date" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <div class="input-group">
+                                                                <input class="form-control"  *ngIf="!exP_FILE_FLAG" type="date" placeholder="DD-MM-YYYY" name="Date"
+                                                                    ngbDatepicker #Rcafd="ngbDatepicker" formControlName="ExplDetalisDate"
+                                                                    min="{{ minDate }}" [max]="getCurrentDate() | date:'yyyy-MM-dd'" />
+                                                                <input class="form-control" type="text" readonly *ngIf="exP_FILE_FLAG" formControlName="ExplDetalisDate"/>
+
+
+
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+
+
+                                                    <div class="col-md-4"  *ngIf="!exP_FILE_FLAG">
+                                                        <div class="form-group">
+                                                            <label for="Upload">Upload Document
+                                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Upload File" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <input type="file" class="form-control" #file placeholder="Upload Document"
+                                                                (change)="uploadFile($event,'LegalCaseManagement4')"
+                                                                formControlName="UploadExp" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4" *ngIf="exP_FILE_FLAG">
+                                                        <div class="form-group">
+                                                            <label for="Upload">View Document
+                                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Upload File" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <a class="btn btn-success" (click)="LegalDocClickEdit(5)">View</a>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-12"  *ngIf="!exP_FILE_FLAG" style="text-align: center;">
+                                                        <button type="button" name="save" style="vertical-align: middle;text-align: center;"
+                                                            class="btn btn-success btn-min-width" (click)="Explsubmit();"><i
+                                                                class="fa fa-paper-plane"></i> Submit
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+
+
+
+                                        </div>
+
+
+
+
+
+
+                                    </div>
+                                </div>
+                            </div><br>
+
+                            <div *ngIf="furtherBool && exP_FILE_FLAG" class="collapse-icon accordion-icon-rotate">
+                                <div id="headingCollapse5" class="card-header primary" data-toggle="collapse" href="#collapse5"
+                                    (click)="ChargeMemoclick()" aria-expanded="false" aria-controls="collapse18">
+                                    <a class="card-title lead collapsed">Charge Memo Details </a>
+
+                                </div>
+                                <div id="collapse5" role="tabpanel" aria-labelledby="headingCollapse5" class="card collapse"
+                                    aria-expanded="false" style="height: 0px;">
+                                    <div class="card-content">
+                                        <div class="card-body">
+                                            <form [formGroup]="ChargeMemoform">
+                                                <div class="row align-items-top">
+
+
+
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="EmployeeName">Charge Memo Details
+                                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Enter Charge Memo Details"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <!-- <input class="form-control" type="text" placeholder="Enter Charge Memo Details"
+                                                                formControlName="ChargeMemoDetails" /> -->
+                                                            <textarea class="form-control" type="text" [readOnly]="chargE_MEMO_FILE_FLAG" 
+                                                                placeholder="Enter Charge Memo Details"
+                                                                formControlName="ChargeMemoDetails"></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="RDate">Charge Memo Date<span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Date" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <div class="input-group">
+                                                                <input class="form-control" *ngIf="!chargE_MEMO_FILE_FLAG" type="date" placeholder="DD-MM-YYYY" name="Date"
+                                                                    ngbDatepicker #Rcafd="ngbDatepicker" formControlName="ChargeMemoDate"
+                                                                    min="{{ minDate }}" [max]="getCurrentDate() | date:'yyyy-MM-dd'" />
+                                                                <input class="form-control" type="text" readonly *ngIf="chargE_MEMO_FILE_FLAG" formControlName="ChargeMemoDate"/>
+
+
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+
+
+                                                    <div class="col-md-4" *ngIf="!chargE_MEMO_FILE_FLAG">
+                                                        <div class="form-group">
+                                                            <label for="Upload">Upload Document
+                                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Upload File" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <input type="file" class="form-control" #file placeholder="Upload Document"
+                                                                (change)="uploadFile($event,'LegalCaseManagement5')"
+                                                                formControlName="UploadCharge" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4" *ngIf="chargE_MEMO_FILE_FLAG">
+                                                        <div class="form-group">
+                                                            <label for="Upload">View Document
+                                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Upload File" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label><br>
+                                                            <a class="btn btn-success" (click)="LegalDocClickEdit(1)">View</a>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-12"  *ngIf="!chargE_MEMO_FILE_FLAG" style="text-align: center;">
+                                                        <button type="button" name="save" style="vertical-align: middle;text-align: center;"
+                                                            class="btn btn-success btn-min-width" (click)="ChargeMemosubmit();"><i
+                                                                class="fa fa-paper-plane"></i> Submit
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </form>
+
+
+
+                                        </div>
+
+
+
+
+
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

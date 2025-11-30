@@ -1,0 +1,902 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h5 class="content-header-title">Warehouse Insurance Details </h5>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Registrations</a>
+                        </li>
+                        <li class="breadcrumb-item active">Warehouse Insurance Details 
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Warehouse Insurance Details</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                           
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <section class="create">
+                                    <form>
+                                        <div class="row">
+                                            <div class="col-md-12 text-right">
+
+                                            </div>
+                                        </div>
+                                        <div class="row mt-2">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                                     [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" 
+                                                     [pagination]="true" [paginationPageSize]="20"
+                                                      (cellClicked)="dataclicked($event)" 
+                                                      [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main--> 
+
+
+ 
+<!-- Edit Section Modal -->
+<div class="modal fade" bsModal #editModal="bs-modal" [config]="{backdrop: 'static'}" id="editSection" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editSectionLabel">Warehouse Insurance Details </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="this.editModal.hide()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form [formGroup]="HTMappingForm">
+                    <div class="card-content">
+                        <div class="card-body py-0">
+                            <div class="form-body">
+
+                                <div class="card spr-card" *ngIf="Table">
+                                    <div class="card-body">
+            
+                                        <div class="form-body">
+            
+            
+                                            <h4 class="form-section"> 
+                                                Warehouse Insurance Details
+                                                </h4>
+                                            <div class="card bg-success bg-accent-1">
+                                                <div class="card-body py-1">
+                                                    <div class="">
+                                                        <table class="table table-hover table-striped table-row-repeat table-responsive" style="border: 1px solid lightblue;">
+                                                            <thead class="bg-primary text-white">
+                                                                <tr>
+                                                                    <th>Warehouse Name</th>
+                                                                    <!-- <th>Manager Name</th> -->
+                                                                    <th>Insurance Name</th>
+                                                                    <th>Insurance Policy No</th>
+                                                                    <th>Insurance Description</th> 
+                                                                    <th>Start Date</th> 
+                                                                    
+                                                                    <th>End Date</th>
+                                                                    <th>Sum Insurance <br />Amount</th>
+                                                                    <th>Premium<br /> Amount</th>
+                                                                    <th>Document</th>
+                                                                    <th>Enhancement Details</th>
+                                                                  
+                                                                    <th *ngIf="isWHManager == '1'">Add Enhancement</th>
+                                                                    
+                                                                </tr>
+                                                            </thead>
+            
+                                                            <tbody>
+                                                                <tr *ngFor="let g of GetList; let indexOfelement=index;"> 
+                                                                    <td>{{g.warehousE_NAME}}</td>
+                                                                    <!-- <td>{{g.warehousE_MANAGER_NAME}}</td> -->
+                                                                    <td>{{g.insurancE_COMPANY_NAME}}</td>
+                                                                    <td>{{g.insurancE_POLICY_NO}}</td>
+                                                                    <td>{{g.insurancE_DESCRIPTION}}</td>
+                                                                    <td>{{g.policY_FROM_DATE}}</td>
+                                                                    <td>{{g.policY_TO_DATE}}</td>
+                                                                    <td>{{g.suM_INSURANCE_AMOUNT}}</td>
+                                                                    <td>{{g.yearlY_PREMIUM_AMOUNT}}</td>
+                                                                    <td  *ngIf="g.insurancE_COV_DOC != ''"><a class="mr-1" style="color: blue;"
+                                                                        (click)="decryptFile2(g.insurancE_COV_DOC,'view')"> Download </a></td>
+
+                                                                    <td  *ngIf="g.insurancE_COV_DOC == ''">NA</td>
+                                                                    <td *ngIf="g.insurancE_DESCRIPTION == 'SFSP_Stocks'"><a class="mr-1" style="color: blue;"
+                                                                        (click)="EnhancementDetails(g.insurancE_POLICY_NO,g.insurancE_DESCRIPTION,g.warehousE_CODE,'2')"> 
+                                                                         Enhancement Details </a></td>
+
+                                                                    
+                                                                    <td *ngIf="g.insurancE_DESCRIPTION != 'SFSP_Stocks'"> NA</td>
+
+
+                                                                    <td *ngIf="g.insurancE_DESCRIPTION == 'SFSP_Stocks' && isWHManager == '1'"><a class="mr-1" style="color: blue;"
+                                                                        (click)="ADDENHA(g)">  Add Enhancement</a></td>
+
+                                                                    
+                                                                    <td *ngIf="g.insurancE_DESCRIPTION != 'SFSP_Stocks' && isWHManager == '1'"> NA</td>
+                                                                </tr>
+            
+                                                            </tbody>
+            
+                                                        </table>
+                                                    </div>
+            
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-body" *ngIf="Enhget">
+            
+            
+                                            <h4 class="form-section"> 
+                                                 Insurance Enhancement Details 
+                                                </h4>
+                                            <div class="card bg-success bg-accent-1">
+                                                <div class="card-body py-1">
+                                                    <div class="">
+                                                        <table   class="table table-hover table-striped table-row-repeat  table-responsive" >
+                                                            <thead class="bg-primary text-white">
+                                                                <tr>
+                                                                    <th>Warehouse  <br /> Name</th>
+                                                                     
+                                                                    <th>Insurance  <br />  Name</th>
+                                                                    <th>Insurance <br /> Policy No</th>
+                                                                    <th>Insurance <br /> Description</th> 
+                                                                    <th>Enhancement  <br /> Date</th>   
+                                                                     <th>Enhancement<br /> Non Hazardous Amount</th>
+                                                                    <th>Enhancement <br /> Hazardous Amount</th>
+                                                                    <th>Sum  <br /> Insurance Amount</th>
+                                                                    <th>Premium<br /> Amount</th>
+                                                                    <th>Document</th>
+                                                                    <th>B&L Section  <br />Approve Status</th>
+                                                                    <th>B&L GM  <br />Approve Status</th>
+                                                                    <!-- <th  *ngIf="logUserSectionID == '1'">Approve/Reject</th> -->
+                                                                </tr>
+                                                            </thead>
+            
+                                                            <tbody>
+                                                                <tr *ngFor="let g of EnhancementList; let indexOfelement=index;"> 
+                                                                    <td>{{g.warehousE_NAME}}</td>  
+                                                                     <td>{{g.insurancE_COMPANY_NAME}}</td>
+                                                                    <td>{{g.insurancE_POLICY_NO}}</td>
+                                                                    <td>{{g.insurancE_DESCRIPTION}}</td>
+                                                                    <td>{{g.enhancemenT_DATE}}</td>
+                                                                    <td>{{g.enhancemenT_NHAZ_AMT}}</td>
+                                                                    <td>{{g.enhancemenT_HAZ_AMT}}</td>
+                                                                    <td>{{g.suM_INSURANCE_AMT}}</td>
+                                                                    <td>{{g.yearlY_PREMIUM_AMOUNT}}</td>
+                                                                    <td  *ngIf="g.insurancE_COV_DOC != ''"><a class="mr-1" style="color: blue;"
+                                                                        (click)="decryptFile2(g.insurancE_COV_DOC,'view')"> Download</a></td>
+
+                                                                    <td  *ngIf="g.insurancE_COV_DOC == ''">NA</td>
+
+                                                                    <td *ngIf="g.sectioN_STATUS == '0' && logUserSectionID == '1'"  style="color: rgb(108, 33, 239);"><a class="mr-1" style="color: blue;"
+                                                                        (click)="ApproveReject(g)"> Approve/Reject</a></td>
+                                                                        <td  *ngIf="g.sectioN_STATUS == '0' && logUserSectionID == 'null'" style="color: rgb(225 181 14);font-weight: bold;">Pending</td>
+                                                                    <td *ngIf="g.sectioN_STATUS == '1'" style="color: green;font-weight: bold;">Approved</td>
+                                                                    <td *ngIf="g.sectioN_STATUS == '2'"  style="color: red;font-weight: bold;">Rejected</td>
+
+
+                                                                    <td  *ngIf="g.gM_STATUS == '0' && this.logUserrole != '38' && this.logUserrole != '1'" style="color: rgb(225 181 14);font-weight: bold;">Pending</td>
+                                                                    <td *ngIf="g.gM_STATUS == '0' && logUserSectionID == '1' && (this.logUserrole == '38' || this.logUserrole == '1')"   style="color: rgb(108, 33, 239);font-weight: bold;"><a class="mr-1" style="color: blue;"
+                                                                        (click)="ApproveReject(g)"> Approve/Reject</a></td>
+                                                                    <td *ngIf="g.gM_STATUS == '1'" style="color: green;font-weight: bold;">Approved</td>
+                                                                    <td *ngIf="g.gM_STATUS == '2'"  style="color: red;font-weight: bold;">Rejected</td>
+
+
+
+                                                                    <!-- <td  *ngIf="logUserSectionID == '1' && g.gM_STATUS == '0'"> <a class="mr-1" style="color: blue;"
+                                                                        (click)="ApproveReject(g)"> Approve/Reject</a></td>
+                                                                        <td  *ngIf="logUserSectionID != '1' && g.gM_STATUS != '0'">NA</td> -->
+                                                                    
+                                                                </tr>
+            
+                                                            </tbody>
+            
+                                                        </table>
+                                                    </div>
+            
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            
+                                <div class="card bg-blue bg-lighten-5" *ngIf="(isWHManager == '1' || logUserSectionID == '1') && newtag">
+                                    <div class="card-body py-1">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="NState">Insurance Company Name 
+                                                        <span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave" popover="Select Insurance Company Name "
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <ng-select formControlName="ICN" [readonly]="enhadd" [ngClass]="{ 'is-invalid': isSubmit &&  reg.ICN.errors }" 
+                                                    placeholder="Select Insurance Company Name " (change)="InsurancePolicyNumbers()">
+                                                    <ng-option *ngFor="let dist of insurancelist" [value]="dist.iteM_ID">
+                                                        {{dist.iteM_NAME}}
+                                                    </ng-option>
+                                                    </ng-select>
+
+                                                    <div *ngIf="isSubmit && reg.ICN.errors" class="invalid-feedback">
+                                                        <div *ngIf="reg.ICN.errors.required">Insurance Company Name  is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="NState">Policy Description
+                                                        <span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave" popover="Select policy description"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <ng-select formControlName="IPD" [readonly]="enhadd" (change)="InsurancePolicyNumbers()" [ngClass]="{ 'is-invalid': isSubmit &&  reg.IPD.errors }" 
+                                                    placeholder="Select policy description">
+                                                        
+                                                    <ng-option value="SFSP_Stocks">
+                                                        SFSP(Stocks)
+                                                    </ng-option>
+                                                    <ng-option value="Burglary">
+                                                        Burglary(10 % First Loss)
+                                                    </ng-option>
+                                                    <ng-option value="Fedility">
+                                                        Fedility
+                                                    </ng-option>
+                                                    <ng-option value="LWB">
+                                                        LWB
+                                                    </ng-option>
+                                                   
+                                                    <ng-option value="SFSP_GODOWN_BUILDINGS">
+                                                        SFSP for Godown Buildings
+                                                    </ng-option>
+                                                    <ng-option value="SFSP_UNDER_WIF">
+                                                        SFSP for Godown Under WIF
+                                                    </ng-option>
+                                                     <ng-option value="SFSP_OFFICE_BUILDINGS">
+                                                        SFSP for Office Buildings
+                                                    </ng-option>
+                                                    <ng-option value="SFSP_OFFICE_BUILDINGS_UNDER_WIF">
+                                                        SFSP for Office Buildings Under WIF
+                                                    </ng-option>
+
+                                                    
+                                                    </ng-select>
+
+                                                    <div *ngIf="isSubmit && reg.IPD.errors" class="invalid-feedback">
+                                                        <div *ngIf="reg.IPD.errors.required">policy description  is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                          
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Insurance policy No <span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave" popover="Enter Insurance policy No "
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <!-- <input type="text" class="form-control" placeholder="Enter Insurance policy No"
+                                                        formControlName="IPN"  
+                                                       [ngClass]="{ 'is-invalid': isSubmit && reg.IPN.errors }" /> -->
+
+                                                       <ng-select formControlName="IPN" [readonly]="enhadd"   [ngClass]="{ 'is-invalid': isSubmit &&  reg.IPN.errors }" 
+                                                       placeholder="Select Insurance policy No" (change)="IPNChange()">
+                                                           
+                                                       <ng-option *ngFor="let dist of InsurancepolicyNo" value="{{dist.insurancE_POLICY_NO}}^{{dist.insurancE_START_DATE}}^{{dist.insurancE_END_DATE}}">
+                                                        {{dist.insurancE_POLICY_NO}}
+                                                    </ng-option>
+   
+                                                       
+                                                       </ng-select>
+                                                    <div *ngIf="isSubmit && reg.IPN.errors" class="invalid-feedback">
+                                                        <div *ngIf="reg.IPN.errors.required">Insurance policy No is required</div>
+                                                        
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="StartDate">Insurance Policy Start Date  <span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave" popover="Enter Insurance Policy Start Date"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" (dateSelect)="FromDateChange()" [readonly]="disa"  type="date" placeholder="DD-MM-YYYY" name="StartDate" ngbDatepicker #d1="ngbDatepicker" [disabled]='isEdit ? true : null' readonly formControlName="StartDate" (click)="d1.toggle()"
+                                                         [ngClass]="{ 'is-invalid': isSubmit && reg.StartDate.errors }"
+                                                        />
+                                                        <div class="input-group-append">
+                                                            <button   class="btn btn-outline-secondary calendar" type="button" (click)="d1.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                        <div *ngIf="isSubmit && reg.StartDate.errors" class="invalid-feedback">
+                                                            <div *ngIf="reg.StartDate.errors.required">Insurance Policy Start Date is required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="EndDate">Insurance Policy End Date  <span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave" popover="Enter Insurance Policy End Date"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" (dateSelect)="FromDateChange()" [readonly]="disa"  type="date" placeholder="DD-MM-YYYY" name="EndDate"
+                                                         ngbDatepicker #d2="ngbDatepicker" readonly formControlName="EndDate" (click)="d2.toggle()"
+                                                          [ngClass]="{ 'is-invalid': isSubmit && reg.EndDate.errors }" />
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar" type="button" (click)="d2.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                        <div *ngIf="isSubmit && reg.EndDate.errors" class="invalid-feedback">
+                                                            <div *ngIf="reg.EndDate.errors.required">Insurance Policy End Date is required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                           
+
+
+
+
+
+
+
+
+
+ 
+
+                                            <div class="col-md-3"  *ngIf="reg.IPD.value=='SFSP_Stocks'">
+                                                <div class="form-group">
+                                                    <label for="NHPremiumAmount">Non-Hazardous Sum Insured Amount  <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Non-Hazardous Sum Insured Amount" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" digitsOnly autocomplete="off" maxlength="15"
+                                                        formControlName="NHPremiumAmount" [readonly]="enhadd"  (input)="totcal()"
+                                                        [ngClass]="{ 'is-invalid': isSubmit && reg.NHPremiumAmount.errors }"
+                                                        class="form-control" placeholder="Enter Non-Hazardous Sum Insured Amount ">
+                                                    <div *ngIf="isSubmit && reg.NHPremiumAmount.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="reg.NHPremiumAmount.errors.required">Non-Hazardous Sum Insured Amount is
+                                                            required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3"  *ngIf="reg.IPD.value=='SFSP_Stocks'">
+                                                <div class="form-group">
+                                                    <label for="PremiumAmount">Hazardous Sum Insured Amount  <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Non-Hazardous Sum Insured Amount" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" digitsOnly autocomplete="off" maxlength="15"
+                                                        formControlName="HPremiumAmount"  [readonly]="enhadd"  (input)="totcal()"
+                                                        [ngClass]="{ 'is-invalid': isSubmit && reg.HPremiumAmount.errors }"
+                                                        class="form-control" placeholder="Enter Hazardous Sum Insured Amount ">
+                                                    <div *ngIf="isSubmit && reg.HPremiumAmount.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="reg.HPremiumAmount.errors.required">Hazardous Sum Insured Amount is
+                                                            required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3"  *ngIf="reg.IPD.value=='SFSP_Stocks'">
+                                                <div class="form-group">
+                                                    <label for="BagWeight">Before Enhancement Sum Insured Amount 
+                                                        <span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Before Enhancement Sum Insured Amount "
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label><br />
+                                                    <label>{{BEAmount}}</label>
+                                                    
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-2"  *ngIf="reg.IPD.value=='SFSP_Stocks'" style="display: none;">
+                                                <div class="form-group">
+                                                    <label>Enhancement 
+                                                        <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Yes or No" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <div
+                                                            class="d-inline-block custom-control custom-radio mr-1">
+                                                            <input type="radio" formControlName="isenhancement" value="1"
+                                                                class="custom-control-input" id="istax1">
+                                                            <label class="custom-control-label"
+                                                                for="istax1">Yes</label>
+                                                        </div>
+                                                        <div class="d-inline-block custom-control custom-radio">
+                                                            <input type="radio" formControlName="isenhancement" value="0"
+                                                                class="custom-control-input" id="istax2">
+                                                            <label class="custom-control-label"
+                                                                for="istax2">No</label>
+                                                        </div>
+                                                    </div>
+                                                    <div *ngIf="isSubmit && reg.isenhancement.errors"
+                                                        class="alert text-danger p-0 small">
+                                                        <div *ngIf="reg.isenhancement.errors.required">enhancement is required
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                         
+
+                                            <div class="col-md-3"  *ngIf="reg.isenhancement.value=='1' && reg.IPD.value=='SFSP_Stocks'" style="display: none;">
+                                                <div class="form-group">
+                                                    <label for="EnhDate">Date of enhancement <span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave" popover="Select Date of enhancement"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="EnhDate"
+                                                         ngbDatepicker #d5="ngbDatepicker" readonly formControlName="EnhDate" (click)="d5.toggle()"
+                                                          [ngClass]="{ 'is-invalid': isSubmit && reg.EnhDate.errors }" />
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar" type="button" (click)="d5.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                        <div *ngIf="isSubmit && reg.EnhDate.errors" class="invalid-feedback">
+                                                            <div *ngIf="reg.EnhDate.errors.required">Date of enhancement is required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3"  *ngIf="reg.isenhancement.value=='1' && reg.IPD.value=='SFSP_Stocks'">
+                                                <div class="form-group">
+                                                    <label for="PremiumAmount">Enhanced Non-Hazardous Sum Insured Amount  <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Enhanced Non-Hazardous Sum Insured Amount" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" digitsOnly autocomplete="off" maxlength="15"
+                                                        formControlName="ENHPremiumAmount"   (input)="totcal()"
+                                                        [ngClass]="{ 'is-invalid': isSubmit && reg.ENHPremiumAmount.errors }"
+                                                        class="form-control" placeholder="Enter Enhanced Non-Hazardous Sum Insured Amount ">
+                                                    <div *ngIf="isSubmit && reg.ENHPremiumAmount.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="reg.ENHPremiumAmount.errors.required">Enhanced Non-Hazardous Sum Insured Amount is
+                                                            required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3"  *ngIf="reg.isenhancement.value=='1' && reg.IPD.value=='SFSP_Stocks'">
+                                                <div class="form-group">
+                                                    <label for="PremiumAmount">Enhanced Hazardous Sum Insured Amount  <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Enhanced Non-Hazardous Sum Insured Amount" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" digitsOnly autocomplete="off" maxlength="15"
+                                                        formControlName="EHPremiumAmount"   (input)="totcal()"
+                                                        [ngClass]="{ 'is-invalid': isSubmit && reg.EHPremiumAmount.errors }"
+                                                        class="form-control" placeholder="Enter Enhanced Hazardous Sum Insured Amount ">
+                                                    <div *ngIf="isSubmit && reg.EHPremiumAmount.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="reg.EHPremiumAmount.errors.required">Enhanced Hazardous Sum Insured Amount is
+                                                            required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                         
+
+
+                                            
+
+
+
+                                            <div class="col-md-3"  *ngIf="reg.isenhancement.value=='1' && reg.IPD.value=='SFSP_Stocks'">
+                                                <div class="form-group">
+                                                    <label for="BagWeight">Non-Hazardous Total Sum Insured Amount 
+                                                        <span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Non-Hazardous Total Sum Insured Amount "
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label><br />
+                                                    <label>{{TNHAmount}}</label>
+                                                    
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3"  *ngIf="reg.isenhancement.value=='1' && reg.IPD.value=='SFSP_Stocks'">
+                                                <div class="form-group">
+                                                    <label for="BagWeight">Hazardous Total Sum Insured Amount 
+                                                        <span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Hazardous Total Sum Insured Amount "
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label><br />
+                                                    <label>{{THAmount}}</label>
+                                                    
+                                                </div>
+                                            </div>
+ 
+                                             
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="PremiumAmount">Total Sum Insured Amount  <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Total Sum Insured Amount" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" digitsOnly autocomplete="off" maxlength="15"
+                                                        formControlName="PremiumAmount"  [readonly]="rotag"
+                                                        [ngClass]="{ 'is-invalid': isSubmit && reg.PremiumAmount.errors }"
+                                                        class="form-control" placeholder="Enter Total Sum Insured Amount ">
+                                                    <div *ngIf="isSubmit && reg.PremiumAmount.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="reg.PremiumAmount.errors.required">Total Sum Insured Amount is
+                                                            required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3" *ngIf="isWHManager != '1'">
+                                                <div class="form-group">
+                                                    <label for="YPremiumAmount">Premium Amount <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Comapny Premium Amount"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" digitsOnly autocomplete="off" maxlength="15"
+                                                        formControlName="YPremiumAmount"  
+                                                        [ngClass]="{ 'is-invalid': isSubmit && reg.YPremiumAmount.errors }"
+                                                        class="form-control" placeholder="Enter Premium Amount">
+                                                    <div *ngIf="isSubmit && reg.YPremiumAmount.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="reg.YPremiumAmount.errors.required">Premium
+                                                            Amount is
+                                                            required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            
+                                            <div class="col-md-8"  *ngIf="adden">
+                                                <div class="input-group " style="margin-top: 28px;">
+                                                    <div class="custom-file col-sm-4">
+
+
+
+                                                        <input type="file" formControlName="OutDoc" #file
+                                                            placeholder="Upload" (change)="uploadFileM($event,'E')"
+                                                            class="form-control" id="inputGroupFile04" />
+                                                        <label class="custom-file-label" for="inputGroupFile04">Upload
+                                                            Policy
+                                                            Document <span class="text-danger">*</span></label>
+                                                        <span style="color: red;"> </span>
+
+                                                    </div>
+
+                                                    <div class="input-group-append ml-2 " style="color: green;">
+                                                        <span class="upload" *ngIf="progress > 0">
+                                                            {{progress}}%
+                                                        </span>
+                                                        <span class="upload ml-2" *ngIf="message">
+                                                            {{message}}
+                                                        </span>
+                                                    </div>
+                                                    <div class="invalid-feedback" style="display: block !important;">
+                                                        <div> * File size upto 10 MB</div>
+                                                    </div>
+    
+     
+    
+                                                    <div class="col-sm-2" *ngIf="seldoctype == 'PDF'">
+                                                        <a [href]="seldocpath" target="_blank">View</a>
+                                                    </div>
+
+                                                </div>
+                                                
+                                            </div>
+
+ 
+
+                                        </div>
+                                       
+                                    </div>
+                                </div>
+ 
+                            </div>
+                        </div>
+
+                        <div class="row d-block text-center mb-2"  *ngIf="isWHManager == '1' || logUserSectionID == '1'">
+                            <button type="button" *ngIf="!enhadd && sectiontag"  (click)="SubmitOutDetails();" class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Submit
+                                Details</button>
+ 
+                                <button type="button" *ngIf="enhadd && warehoustag" (click)="SubmitEnhDetails();" class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Submit
+                                    Enhancement</button>
+                            
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- End Edit Modal -->
+
+
+
+ 
+<!-- Edit Section Modal -->
+<div class="modal fade" bsModal #AprModal="bs-modal" [config]="{backdrop: 'static'}" id="editSection1" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editSectionLabel1">Warehouse Insurance Enhancement Approve/Reject </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="AprModalClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form [formGroup]="ApprRejForm">
+                    <div class="card-content">
+                        <div class="card-body py-0">
+                            <div class="form-body">
+ 
+
+                            
+                                <div class="card bg-blue bg-lighten-5">
+                                    <div class="card-body py-1">
+                                        <div class="row">
+                                              
+
+
+
+
+
+ 
+                                            <div class="col-md-6" >
+                                                <div class="form-group">
+                                                    <label for="BagWeight">Insurance Policy Number  <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Insurance Policy Number  "
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label><br />
+                                                    <label>{{ipnumber}}</label>
+                                                    
+                                                </div>
+                                            </div>
+  
+
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Approve/Reject 
+                                                        <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Approve/Reject" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <div
+                                                            class="d-inline-block custom-control custom-radio mr-1">
+                                                            <input type="radio" formControlName="AprRej" value="1"
+                                                                class="custom-control-input" id="isapp">
+                                                            <label class="custom-control-label"
+                                                                for="isapp">Approve</label>
+                                                        </div>
+                                                        <div class="d-inline-block custom-control custom-radio">
+                                                            <input type="radio" formControlName="AprRej" value="2"
+                                                                class="custom-control-input" id="isrej">
+                                                            <label class="custom-control-label"
+                                                                for="isrej">Reject</label>
+                                                        </div>
+                                                    </div>
+                                                    <div *ngIf="isSubmit && apr.AprRej.errors"
+                                                        class="alert text-danger p-0 small">
+                                                        <div *ngIf="apr.AprRej.errors.required">Approve/Reject is required
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                         
+
+                                          
+                                         
+                                            <div class="col-md-6" *ngIf="apr.AprRej.value == '1'">
+                                                <div class="form-group">
+                                                    <label for="EnhDateC">Date of enhancement <span class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave" popover="Select Date of enhancement"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="EnhDateC"
+                                                         ngbDatepicker #d10="ngbDatepicker" readonly formControlName="EnhDateC" (click)="d10.toggle()"
+                                                          [ngClass]="{ 'is-invalid': isSubmit && apr.EnhDateC.errors }" />
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar" type="button" (click)="d10.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                        <div *ngIf="isSubmit && apr.EnhDateC.errors" class="invalid-feedback">
+                                                            <div *ngIf="apr.EnhDateC.errors.required">Date of enhancement is required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            
+
+
+
+
+                                           
+                                             
+                                            <div class="col-md-6" *ngIf="apr.AprRej.value == '2'">
+                                                <div class="form-group">
+                                                    <label for="Remarks">Remarks <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter Remarks" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text"  autocomplete="off"  
+                                                        formControlName="Remarks" 
+                                                        [ngClass]="{ 'is-invalid': isSubmit && apr.Remarks.errors }"
+                                                        class="form-control" placeholder="Enter Remarks  ">
+                                                    <div *ngIf="isSubmit && apr.Remarks.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="apr.Remarks.errors.required">Remarks Insured Amount is
+                                                            required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            
+                                            <div class="col-md-12" *ngIf="apr.AprRej.value == '1' && logUserSectionID == '1'   && this.logUserrole != '38' && this.logUserrole != '1'">
+                                                <div class="input-group " style="margin-top: 28px;">
+                                                    <div class="custom-file col-sm-6">
+
+
+
+                                                        <input type="file" formControlName="OutDoc1" #file1
+                                                            placeholder="Upload" (change)="uploadFileM($event,'A')"
+                                                            class="form-control" id="inputGroupFile05" />
+                                                        <label class="custom-file-label" for="inputGroupFile05">Upload
+                                                            Policy
+                                                            Document <span class="text-danger">*</span></label>
+                                                        <span style="color: red;"> </span>
+
+                                                    </div>
+
+                                                    <div class="input-group-append ml-2 " style="color: green;">
+                                                        <span class="upload" *ngIf="progressA > 0">
+                                                            {{progressA}}%
+                                                        </span>
+                                                        <span class="upload ml-2" *ngIf="messageA">
+                                                            {{messageA}}
+                                                        </span>
+                                                    </div>
+                                                    <div class="invalid-feedback" style="display: block !important;">
+                                                        <div> * File size upto 10 MB</div>
+                                                    </div>
+    
+     
+    
+                                                    <div class="col-sm-2" *ngIf="seldoctypeA == 'PDF'">
+                                                        <a [href]="seldocpathA" target="_blank">View</a>
+                                                    </div>
+
+                                                </div>
+                                                
+                                            </div>
+
+ 
+
+                                        </div>
+                                       
+                                    </div>
+                                </div>
+ 
+                            </div>
+                        </div>
+
+                        <div class="row d-block text-center mb-2">
+                            <button type="button"   (click)="ApproveRejectSubmit();" class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Submit
+                                Details</button>
+ 
+                                
+                            
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>

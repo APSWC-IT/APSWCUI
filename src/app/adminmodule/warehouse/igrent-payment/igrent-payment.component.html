@@ -1,0 +1,817 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Investor Godown Rent Payment </h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Registration</a>
+                        </li>
+                        <li class="breadcrumb-item active">Investor Godown Rent Payment
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Investor Godown Rent Payment </h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="IsPerAdd == '1'">
+                                <button class="btn btn-secondary btn-md ml-1" type="button" (click)="AddIGAgrement()">
+                                    Add IG Rent Details</button>
+
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="card bg-blue bg-lighten-5">
+                                    <div class="card-body py-1">
+                                        <div class="row justify-content-center">
+                                            <div class="col-md-8 text-center">
+                                                <div class="form-group mb-0">
+
+                                                    <div class="col-md-4"></div>
+
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="WHtype">Storage Charges Type
+                                                                <span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Select Storage Charges Type" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select [(ngModel)]="SCT" (change)="SCTChange()" placeholder="Storage Charges Type" >
+                                                                <ng-option value="Storage_Charges_Share">
+                                                                    Storage Charges Share
+                                                                 </ng-option>
+                                                                 <ng-option value="OAR_Storage_Charges_Share">
+                                                                    OAB Storage Charges Share
+                                                                 </ng-option>
+                                                                 <ng-option value="withHeld_5">
+                                                                     Release Of 5% With Held
+                                                                  </ng-option>
+                                                                  <ng-option value="Differential_Storage_Charges">
+                                                                     Differential Storage Charges
+                                                                  </ng-option>
+
+                                                                  <ng-option value="OAR_Differential_Storage_Charges">
+                                                                    OAB Differential Storage Charges
+                                                                 </ng-option>
+                                                               
+                                                            </ng-select>
+                                                            
+        
+                                                        </div>
+        
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <section class="create">
+                                    <form>
+
+                                        <div class="row mt-2">
+                                            <div class="col-md-12" *ngIf="SCT=='Storage_Charges_Share' || SCT=='OAR_Storage_Charges_Share'">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindData($event)" [pagination]="true"
+                                                        [paginationPageSize]="20" (cellClicked)="dataclicked($event)"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-12" *ngIf="SCT=='withHeld_5'">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs1" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindData($event)" [pagination]="true"
+                                                        [paginationPageSize]="20" (cellClicked)="dataclicked($event)"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-12" *ngIf="SCT=='Differential_Storage_Charges' || SCT=='OAR_Differential_Storage_Charges'">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs2" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindData($event)" [pagination]="true"
+                                                        [paginationPageSize]="20" (cellClicked)="dataclicked($event)"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+<!-- Add Section Modal -->
+<div class="modal fade" id="AddSection" bsModal #addModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addSectionLabel">Investor Godown Agreement </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="addModal.hide()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body py-0">
+
+                <div class="card spr-card mb-0">
+                    <div class="card-body py-0">
+                        <form>
+                            <div class="card-content">
+                                <div class="card-body py-0">
+                                    <div class="form-body">
+                                       
+
+                                        <div class="card bg-blue bg-lighten-5">
+                                            <div class="card-body py-1"  [formGroup]="IGGeneralDetails">
+
+                                                <div class="row">
+                                                    <div class="col-md-4"></div>
+                                                    <div class="col-md-4" >
+                                                        <div class="form-group">
+                                                            <label for="Whname">Storage Charges Type <span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Select Storage Charges Type" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="StorageChargesType" (change)="ChangeST();" placeholder="Select Storage Charges Type"
+                                                             [ngClass]="{ 'is-invalid': isSubmit &&  ig.StorageChargesType.errors }">
+                                                             <ng-option value="Storage_Charges_Share">
+                                                                Storage Charges Share
+                                                             </ng-option>
+                                                             <ng-option value="OAR_Storage_Charges_Share">
+                                                                OAB Storage Charges Share
+                                                             </ng-option>
+                                                             <ng-option value="withHeld_5">
+                                                                 Release Of 5% With Held
+                                                              </ng-option>
+                                                              <ng-option value="Differential_Storage_Charges">
+                                                                 Differential Storage Charges
+                                                              </ng-option>
+
+                                                              <ng-option value="OAR_Differential_Storage_Charges">
+                                                                OAB Differential Storage Charges
+                                                             </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="isSubmit && ig.StorageChargesType.errors" class="invalid-feedback">
+                                                                <div *ngIf="ig.StorageChargesType.errors.required">
+                                                                    Storage Charges Type is required</div>
+                                                            </div>         
+                                                        </div>        
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+
+                                                    
+                                                    <div class="col-md-3" >
+                                                        <div class="form-group">
+                                                            <label for="Whname">IG Godown  <span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Select Warehouse Name" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="WarehouseName" placeholder="Select WareHouse Name" (change)="LoadIGGodown();"
+                                                             [ngClass]="{ 'is-invalid': isSubmit &&  ig.WarehouseName.errors }">
+                                                                <ng-option *ngFor="let c of whlist" value="{{c.warehousE_CODE}}">
+                                                                    {{c.warehousE_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="isSubmit && ig.WarehouseName.errors" class="invalid-feedback">
+                                                                <div *ngIf="ig.WarehouseName.errors.required">
+                                                                    WareHouse Name is required</div>
+                                                            </div>         
+                                                        </div>        
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="GNO">Godown Number <span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Select Godown
+                                                                    Number" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+
+                                                            <ng-select formControlName="GNO" (change)="LoadReservationList()"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.GNO.errors }"
+                                                                placeholder="Select Godown
+                                                                Number">
+                                                                <ng-option *ngFor="let rf of oursources"
+                                                                    [value]="rf.godowN_ID">{{rf.godowN_ID}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="isSubmit && ig.GNO.errors"
+                                                                class="invalid-feedback">
+
+                                                                <div *ngIf="ig.GNO.errors.required"> Godown
+                                                                    Number
+                                                                    is
+                                                                    required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                   
+
+                                                    <div class="col-md-2">
+                                                        <div class="form-group row">
+
+                                                            <div class="col-md-12">
+                                                                <label for="ABagWeight">Depositor Name
+                                                                    <a triggers="mouseenter:mouseleave"
+                                                                        popover="Depositor Name"
+                                                                        placement="right">
+
+                                                                        <i class="fa fa-info-circle"></i>
+                                                                    </a></label>
+                                                                <h5 class="text-dark"><b> {{DepName}} </b>
+                                                                </h5>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+ 
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="Capacity">Capacity(In MTs) <span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Capacity(In MTs)" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="Capacity"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.Capacity.errors }"
+                                                                class="form-control"
+                                                                placeholder="Enter Capacity(In MTs)">
+                                                            <div *ngIf="isSubmit && ig.Capacity.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.Capacity.errors.required">Capacity(In
+                                                                    MTs) is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="rno">Receipt Number <span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Receipt Number" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text"  autocomplete="off"
+                                                                maxlength="50" formControlName="rno"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.rno.errors }"
+                                                                class="form-control"
+                                                                placeholder="Enter Receipt Number">
+                                                            <div *ngIf="isSubmit && ig.rno.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.rno.errors.required">Receipt Number is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="DOA"> Receipt Date <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Receipt Date" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <div class="input-group">
+                                                                <input class="form-control" type="date"
+                                                                    placeholder="DD-MM-YYYY" name="DOA" ngbDatepicker
+                                                                    #d4="ngbDatepicker" readonly formControlName="rdate"
+                                                                    (click)="d4.toggle()"
+                                                                    [ngClass]="{ 'is-invalid': isSubmit && ig.rdate.errors }" />
+                                                                <div class="input-group-append">
+                                                                    <button class="btn btn-outline-secondary calendar"
+                                                                        type="button" (click)="d4.toggle()"
+                                                                        type="button"><i
+                                                                            class="ficon feather icon-calendar"></i></button>
+                                                                </div>
+                                                                <div *ngIf="isSubmit && ig.rdate.errors"
+                                                                    class="invalid-feedback">
+                                                                    <div *ngIf="ig.rdate.errors.required">Receipt Date is required</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="ReservationID">Reservation ID <span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Select Reservation ID" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+
+                                                            <ng-select formControlName="ReservationID" (change)="RIDChange()"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.ReservationID.errors }"
+                                                                placeholder="Select Reservation ID">
+                                                                <ng-option *ngFor="let rf of reservationList"
+                                                                    value="{{rf.bookinG_ID}}^{{rf.starT_DATE}}">{{rf.bookinG_ID}}_{{rf.starT_DATE}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="isSubmit && ig.ReservationID.errors"
+                                                                class="invalid-feedback">
+
+                                                                <div *ngIf="ig.ReservationID.errors.required"> Reservation ID
+                                                                    is
+                                                                    required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="DOA"> Period From  <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Period From " placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <div class="input-group">
+                                                                <input class="form-control" type="date"
+                                                                    placeholder="DD-MM-YYYY" name="DOA" ngbDatepicker
+                                                                    #d1="ngbDatepicker" readonly formControlName="PeriodFrom"
+                                                                    (click)="d1.toggle()"
+                                                                    [ngClass]="{ 'is-invalid': isSubmit && ig.PeriodFrom.errors }" />
+                                                                <div class="input-group-append">
+                                                                    <button class="btn btn-outline-secondary calendar"
+                                                                        type="button" (click)="d1.toggle()"
+                                                                        type="button"><i
+                                                                            class="ficon feather icon-calendar"></i></button>
+                                                                </div>
+                                                                <div *ngIf="isSubmit && ig.PeriodFrom.errors"
+                                                                    class="invalid-feedback">
+                                                                    <div *ngIf="ig.PeriodFrom.errors.required">Period From is required</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="DOA"> Period to be paid(From)  <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Period to be paid(From) " placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <div class="input-group">
+                                                                <input class="form-control" type="date"
+                                                                    placeholder="DD-MM-YYYY" name="DOA" ngbDatepicker
+                                                                    #d2="ngbDatepicker" readonly formControlName="PeriodPaidFrom"
+                                                                    (click)="d2.toggle()"
+                                                                    [ngClass]="{ 'is-invalid': isSubmit && ig.PeriodPaidFrom.errors }" />
+                                                                <div class="input-group-append">
+                                                                    <button class="btn btn-outline-secondary calendar"
+                                                                        type="button" (click)="d2.toggle()"
+                                                                        type="button"><i
+                                                                            class="ficon feather icon-calendar"></i></button>
+                                                                </div>
+                                                                <div *ngIf="isSubmit && ig.PeriodPaidFrom.errors"
+                                                                    class="invalid-feedback">
+                                                                    <div *ngIf="ig.PeriodPaidFrom.errors.required"> Period to be paid(From) is required</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="PeriodPaidTo"> Period to be paid(To)  <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Period to be paid(To) " placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <div class="input-group">
+                                                                <input class="form-control" type="date"
+                                                                    placeholder="DD-MM-YYYY" name="PeriodPaidTo" ngbDatepicker
+                                                                    #d3="ngbDatepicker" readonly formControlName="PeriodPaidTo"
+                                                                    (click)="d3.toggle()"
+                                                                    [ngClass]="{ 'is-invalid': isSubmit && ig.PeriodPaidTo.errors }" />
+                                                                <div class="input-group-append">
+                                                                    <button class="btn btn-outline-secondary calendar"
+                                                                        type="button" (click)="d3.toggle()"
+                                                                        type="button"><i
+                                                                            class="ficon feather icon-calendar"></i></button>
+                                                                </div>
+                                                                <div *ngIf="isSubmit && ig.PeriodPaidTo.errors"
+                                                                    class="invalid-feedback">
+                                                                    <div *ngIf="ig.PeriodPaidTo.errors.required"> Period to be paid(To) is required</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                  
+                                                    <div class="col-md-3" *ngIf="ig.StorageChargesType.value == 'Storage_Charges_Share'  ||  ig.StorageChargesType.value ==  'OAR_Storage_Charges_Share'">
+                                                        <div class="form-group">
+                                                            <label for="MSCharges">{{monoar}} Monthly Storage Charges<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter {{monoar}} Monthly Storage Charges" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="MSCharges" (input)="NetValueCalculation()"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.MSCharges.errors }"
+                                                                class="form-control"
+                                                                placeholder="Enter {{monoar}} Monthly Storage Charges">
+                                                            <div *ngIf="isSubmit && ig.MSCharges.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.MSCharges.errors.required">{{monoar}} Monthly Storage Charges is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3"  *ngIf="ig.StorageChargesType.value == 'withHeld_5'">
+                                                        <div class="form-group">
+                                                            <label for="withheld">5% With Held Amount(Rs)<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" 
+                                                                    popover="Enter 5% With Held Amount(Rs)" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="withheld"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.withheld.errors }"
+                                                                class="form-control" (input)="NetValueCalculation()"
+                                                                placeholder="Enter  5% With Held Amount(Rs)">
+                                                            <div *ngIf="isSubmit && ig.withheld.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.withheld.errors.required">5% With Held Amount(Rs) is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3"  *ngIf="ig.StorageChargesType.value == 'Differential_Storage_Charges' || ig.StorageChargesType.value == 'OAR_Differential_Storage_Charges'">
+                                                        <div class="form-group">
+                                                            <label for="diffStrChar">{{monoar}} Difference Storage Charges(Rs)<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter {{monoar}} Difference Storage Charges(Rs)" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="diffStrChar"  (input)="NetValueCalculation()"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.diffStrChar.errors }"
+                                                                class="form-control"
+                                                                placeholder="Enter {{monoar}} Difference Storage Charges(Rs)">
+                                                            <div *ngIf="isSubmit && ig.diffStrChar.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.diffStrChar.errors.required">{{monoar}} Difference Storage Charges(Rs) is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="ITAXP">I.TAX Percentage<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter I.TAX Percentage" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="2" formControlName="ITAXP"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.ITAXP.errors }"
+                                                                class="form-control" 
+                                                                placeholder="Enter I.TAX Percentage">
+                                                            <div *ngIf="isSubmit && ig.ITAXP.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.ITAXP.errors.required">I.TAX Percentage is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="ITAX">I.TAX<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter I.TAX" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="ITAX"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.ITAX.errors }"
+                                                                class="form-control"  (input)="NetValueCalculation()"
+                                                                placeholder="Enter I.TAX">
+                                                            <div *ngIf="isSubmit && ig.ITAX.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.ITAX.errors.required">I.TAX is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <div class="col-md-3"  *ngIf="ig.StorageChargesType.value == 'Storage_Charges_Share' ||  ig.StorageChargesType.value ==  'OAR_Storage_Charges_Share' ||  ig.StorageChargesType.value == 'Differential_Storage_Charges' || ig.StorageChargesType.value == 'OAR_Differential_Storage_Charges'">
+                                                        <div class="form-group">
+                                                            <label for="ChemicalCost">Chemical Cost(Rs)<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Chemical Cost(Rs)" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="ChemicalCost"  (input)="NetValueCalculation()"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.ChemicalCost.errors }"
+                                                                class="form-control"
+                                                                placeholder="Enter Chemical Cost(Rs)">
+                                                            <div *ngIf="isSubmit && ig.ChemicalCost.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.ChemicalCost.errors.required">Chemical Cost(Rs) is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3"  *ngIf="ig.StorageChargesType.value == 'Storage_Charges_Share' ||  ig.StorageChargesType.value ==  'OAR_Storage_Charges_Share'  ||  ig.StorageChargesType.value == 'Differential_Storage_Charges' || ig.StorageChargesType.value == 'OAR_Differential_Storage_Charges'">
+                                                        <div class="form-group">
+                                                            <label for="PMShortFall">P&M Short Fall(Rs)<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter P&M Short Fall(Rs)" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="PMShortFall"  (input)="NetValueCalculation()"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.PMShortFall.errors }"
+                                                                class="form-control"
+                                                                placeholder="Enter P&M Short Fall(Rs)">
+                                                            <div *ngIf="isSubmit && ig.PMShortFall.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.PMShortFall.errors.required">P&M Short Fall(Rs) is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-3"  *ngIf="ig.StorageChargesType.value == 'Storage_Charges_Share' ||  ig.StorageChargesType.value ==  'OAR_Storage_Charges_Share'">
+                                                        <div class="form-group">
+                                                            <label for="StorageLoss">Storage Loss<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Storage Loss" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="StorageLoss"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.StorageLoss.errors }"
+                                                                class="form-control"  (input)="NetValueCalculation()"
+                                                                placeholder="Enter Storage Loss">
+                                                            <div *ngIf="isSubmit && ig.StorageLoss.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.StorageLoss.errors.required">Storage Loss is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-3"  *ngIf="ig.StorageChargesType.value == 'Storage_Charges_Share' ||  ig.StorageChargesType.value ==  'OAR_Storage_Charges_Share'">
+                                                        <div class="form-group">
+                                                            <label for="StorageLoss">IFC<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter IFC" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="IFC"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.IFC.errors }"
+                                                                class="form-control"  (input)="NetValueCalculation()"
+                                                                placeholder="Enter IFC">
+                                                            <div *ngIf="isSubmit && ig.IFC.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.IFC.errors.required">IFC is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-3"  *ngIf="ig.StorageChargesType.value == 'Storage_Charges_Share' ||  ig.StorageChargesType.value ==  'OAR_Storage_Charges_Share'">
+                                                        <div class="form-group">
+                                                            <label for="Percentage">With Held Percentage<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter With Held Percentage" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="2" formControlName="Percentage"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.Percentage.errors }"
+                                                                class="form-control"
+                                                                placeholder="Enter With Held Percentage">
+                                                            <div *ngIf="isSubmit && ig.Percentage.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.Percentage.errors.required">With Held Percentage is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3"  *ngIf="ig.StorageChargesType.value == 'Storage_Charges_Share' ||  ig.StorageChargesType.value ==  'OAR_Storage_Charges_Share'">
+                                                        <div class="form-group">
+                                                            <label for="PercentageAmount">With Held Percentage Amount<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter With Held Percentage Amount" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="PercentageAmount"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.PercentageAmount.errors }"
+                                                                class="form-control"  (input)="NetValueCalculation()"
+                                                                placeholder="Enter With Held Percentage Amount">
+                                                            <div *ngIf="isSubmit && ig.PercentageAmount.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.PercentageAmount.errors.required">With Held Percentage Amount is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="Others">Others<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Others" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="Others"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.Others.errors }"
+                                                                class="form-control"  (input)="NetValueCalculation()"
+                                                                placeholder="Enter Others">
+                                                            <div *ngIf="isSubmit && ig.Others.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.Others.errors.required">Others is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3"  *ngIf="ig.StorageChargesType.value == 'Storage_Charges_Share' ||  ig.StorageChargesType.value ==  'OAR_Storage_Charges_Share'">
+                                                        <div class="form-group">
+                                                            <label for="BankCharges">Bank Charges<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Bank Charges" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="BankCharges"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.BankCharges.errors }"
+                                                                class="form-control"  (input)="NetValueCalculation()"
+                                                                placeholder="Enter Bank Charges">
+                                                            <div *ngIf="isSubmit && ig.BankCharges.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.BankCharges.errors.required">Bank Charges is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="NetPayment">Net Payment(Rs)<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Net Payment(Rs)" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off" readonly
+                                                                maxlength="50" formControlName="NetPayment"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.NetPayment.errors }"
+                                                                class="form-control"
+                                                                placeholder="Enter Bank Charges">
+                                                            <div *ngIf="isSubmit && ig.NetPayment.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.NetPayment.errors.required"> Net Payment(Rs) is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row d-block text-center mb-2">
+                                <button type="button" *ngIf="!isEdit" (click)="SubmitIGAgreement();"
+                                    class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Submit
+                                    Details</button>
+
+                            </div>
+                        </form>
+                    </div>
+
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,784 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Reimbursement Approval</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Engg. Maintenance</a>
+                        </li>
+                        <li class="breadcrumb-item active">Reimbursement/Payments
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Reimbursement/Payments</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                               
+                                  
+                                <div class="form-group ">
+                                    <div class="form-check-inline">
+                                        <label class="form-check-label">
+                                            <input type="radio" value="1"   [(ngModel)]="radname" name="radname"   (change)="reqapp('1')">Request</label>
+                                      </div>
+                                      <div class="form-check-inline">
+                                        <label class="form-check-label">
+                                            <input type="radio" value="0"  name="radname" [(ngModel)]="radname" (change)="reqapp('0')">Approve/Reject                                  
+                                        </label>
+                                                                  
+        </div>
+                          </div>
+                                <!-- <button class="btn btn-secondary btn-md" type="button" (click)="Backclick()"><i
+                    class="fa fa-plus-circle"></i>
+                Back</button> -->
+
+                  <!-- <button class="btn btn-secondary btn-md" type="button" (click)="Requestclick()"><i
+                    class="fa fa-plus-circle"></i>
+                  Request</button> -->
+                            </div> 
+  
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+
+                                <section class="create">
+                                    <form>
+                                        <div class="row mt-2">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs1" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindData1($event)" [pagination]="true"
+                                                        [paginationPageSize]="20" (cellClicked)="dataclicked1($event)"
+                                                        [frameworkComponents]="frameworkComponents1"
+                                                        rowSelection="single" [components]="components1">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+<!-- Reason Modal -->
+<div bsModal #DsApprovalModal1="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left">Reimbursement Approval Details</h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="CloseEditModal()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <form [formGroup]="DeadstockApprovalform">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <label ><strong>Section Name:</strong> 
+                                    </label>
+                                    
+                                </div>
+                                <div class="col-md-2"><h5>{{secname}}</h5></div>
+                                <div class="col-md-2">
+                                    <label>
+                                        <strong>Designation:</strong>
+                                        
+                                    </label>
+                                    
+                                </div>
+                                <div class="col-md-2"><h5>{{desig}}</h5></div>
+                                <div class="col-md-2">
+                                    <label> <strong>Officer Name:</strong>
+                                    </label>
+                                   
+                                </div>
+                                <div class="col-md-2"><h5>{{offname}}</h5></div>
+                            </div>
+                            <div class="row" style="margin-top: 15px;">
+
+
+                                <div class="form-check-inline">
+            
+                                    <label class="form-check-label">
+                                        <input type="radio" value="1" name="Approverej"
+                                            formControlName="Approverej" (change)="approverejectfun1('1')"
+                                            >Approve</label>
+                                </div>
+                                <div class="form-check-inline">
+                                    <label class="form-check-label">
+                                        <input type="radio" value="0" name="Approverej"
+                                            formControlName="Approverej" (change)="approverejectfun1('0')"
+                                            >Reject
+                                    </label>
+                                </div>                             
+
+
+
+                                <div class="col-md-6" [hidden]="!forwardeddivs1">
+                                    <div class="form-group">
+                                        <label for="WorkLocType">Location Type <span
+                                                class="text-danger">*</span> <a
+                                                triggers="mouseenter:mouseleave"
+                                                popover="Select Employee Work Location Type"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <ng-select formControlName="WorkLocType" (change)="LocationChange1()"
+                                                          placeholder="Select Location Type">
+                                            <ng-option *ngFor="let dist of worklocations"
+                                                value="{{dist.worK_LOCATION}}">
+                                                {{dist.worK_LOCATION}}
+                                            </ng-option>
+                                        </ng-select>
+                              
+                                        
+                                    </div>
+                                </div>
+                              
+                              
+                              
+                                  <div class="col-12 col-sm-6" [hidden]="!forwardeddivs1" >
+                                    <div class="form-group">
+                                      <label for="SectionName">Forward To<span
+                                          class="text-danger">*</span> <a
+                                          triggers="mouseenter:mouseleave"
+                                          popover="Select Employee Work Section Name/Region Name"
+                                          placement="right">
+                                          <i class="fa fa-info-circle"></i>
+                                          
+                                      </a></label>
+                                  <ng-select formControlName="dsSectionName" placeholder="Select Section Name" (change)="sectionchange1()">
+                                   <ng-option value="" selected>Select Section/Region</ng-option>                                  
+                                      <ng-option *ngFor="let dist of sections"
+                                          [value]="dist.id">
+                                          {{dist.locatioN_NAME}}
+                                      </ng-option>
+                                  </ng-select>
+                                    </div>
+                                  </div>
+
+
+
+                                <div class="col-12 col-sm-6" [hidden]="!forwardeddivs1">
+                                    <div class="form-group">
+                                        <label for="SectionName">Desigantion<span class="text-danger">*</span> <a
+                                                triggers="mouseenter:mouseleave" popover="Select Employee Designation"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <ng-select formControlName="dsDesigName" placeholder="Select Desigantion" (change)="desigchange1()">
+                                            <ng-option value="">Select Desigantion</ng-option>
+                                            <ng-option *ngFor="let dist of Designationlist"
+                                                [value]="dist.designatioN_ID" >
+                                                {{dist.officeR_DESIGNATION}}
+                                            </ng-option>
+                                        </ng-select>
+                                    </div>
+
+                                </div>
+                                <div class="col-12 col-sm-6" [hidden]="!forwardeddivs1">
+                                    <div class="form-group">
+                                        <label for="SectionName">Officer Name<span class="text-danger">*</span> <a
+                                                triggers="mouseenter:mouseleave" popover="Select Employee Name"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <ng-select formControlName="dsOffName" placeholder="Select Name">
+                                            <ng-option value="">Select Name</ng-option>
+                                            <ng-option *ngFor="let Itemdd of Offersli" [value]="Itemdd.emP_CODE">
+                                                {{Itemdd.officeR_NAME}}
+                                              </ng-option>
+                                        </ng-select>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="OutName">Remarks<a triggers="mouseenter:mouseleave"
+                                                popover="Enter Remarks" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <textarea name="" maxlength="100" alphanumbers="" placeholder="Enter Remarks"
+                                            class="form-control" id="" cols="30" rows="2"
+                                            formControlName="dsoffremarks"></textarea>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12 text-center">
+                                    <button type="button" class="btn btn-primary" (click)="submit1()">
+                                        <i class="fa fa-paper-plane"></i> Submit Details
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="modal fade" id="ReasonModal" bsModal #ReasonModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addSectionLabel">Reject Reason</h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="hideReasonModal()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="DeadStockRejectReasonForm">
+
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="NoOfUnits">Reject Reason<span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Enter Reject Reason Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <input type="text" alphaNumbers formControlName="RejectReason" autocomplete="off"
+                                    maxlength="300"
+                                    [ngClass]="{ 'is-invalid': submittedrsn && subfrsn.RejectReason.errors}"
+                                    class="form-control" placeholder="Enter Reject Reason">
+                                <div *ngIf="submittedrsn && subfrsn.RejectReason.errors" class="invalid-feedback">
+                                    <div *ngIf="subfrsn.RejectReason.errors.required">Enter Reject Reason</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row d-block text-center mb-2">
+                        <button type="button" class="btn btn-primary" (click)="RejectAPI();">Submit</button>
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<div bsModal #historyempModal1="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-dialog modal-lg" style="width: auto;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 id="dialog-child-name" class="modal-title pull-left">History</h4>
+                    <button type="button" class="close pull-right" aria-label="Close"
+                        (click)="hidehistorymasterModal()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>S.no</th>
+                                            <th>Request Id</th>
+                                            <th>Employee Name</th>
+                                            <th>
+                                                Requested Date
+                                            </th>
+                                            <th>
+                                                Approval Date
+                                            </th>
+                                            <th>Status</th>
+
+                                        </tr>
+
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let Mastlist1 of historylist1;let i=index;">
+
+                                            <td>{{i+1}}</td>
+                                            <td>{{Mastlist1.reQ_CODE}}</td>
+                                            <td>{{Mastlist1.emP_NAME}}</td>
+                                            <td>{{Mastlist1.requesteD_DATE}}</td>
+                                            <td>{{Mastlist1.date}}</td>
+                                            <td>{{Mastlist1.requesT_STATUS}}</td>
+
+
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div bsModal #mrPreviewModal1="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left">Reimbusement Preview Details</h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="hidepreviewTaxModal()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card spr-card">
+                    <div class="card-body py-1">
+                        <form class="form" [formGroup]="DeadstockpreviewForm">
+                            <div class="form-body">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <h4 class="form-section"><img src="assets/web-styles/images/deadstock-2.svg"
+                                                width="25">
+                                            Reimbursement Approval Details</h4>
+                                        <div class="card preview-card bg-blue bg-lighten-5">
+                                            <div class="card-body py-1">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Warehouse Name</label>
+                                                        <h5>{{warehsename}}</h5>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Request Id
+                                                            </label>
+                                                            <h5>{{app.reid.value}}</h5>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Requested Amount
+                                                            </label>
+                                                            <h5>{{taxamount}}</h5>
+                                                        </div> 
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Reimbursement type
+                                                            </label>
+                                                            <h5>{{reqtpe}}</h5>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Sanctioned Amount
+                                                            </label>
+                                                            <h5>{{Sactamt}}</h5>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Sactioned Details Uploaded by
+                                                            </label>
+                                                            <h5>{{relesesec}} ({{releseoff}})</h5>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Payment Status
+                                                            </label>
+                                                            <h5>{{paytext}}</h5>
+                                                        </div>
+                                                    </div>
+                                                   
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Remarks
+                                                            </label>
+                                                             <h5>{{remarks}}</h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Status
+                                                            </label>
+                                                            <h5>{{statsu}}</h5>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h4 class="form-section"><img src="assets/web-styles/images/certificates.svg"
+                                                width="25">
+                                            Photo/Document Details</h4>
+                                        <div class="card preview-card bg-success bg-accent-1">
+                                            <div class="card-body py-1">
+                                                <div class="row">
+
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Photo
+                                                            </label>
+                                                            <h5><a class="btn btn-warning btn-sm"
+                                                                    (click)="certificates1('1')"><i
+                                                                        class="fa fa-eye"></i> View</a></h5>
+                                                        </div>
+                                                    </div>
+
+                                                 
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <h4 class="form-section"><img src="assets/web-styles/images/bank.svg"
+                                                width="25">
+                                            Bank Details</h4>
+                                        <div class="card preview-card bg-blue-grey bg-lighten-5">
+                                            <div class="card-body py-1">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Bank Holder Name
+                                                            </label>
+                                                            <h5>{{bankholname}}</h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Account Number
+                                                            </label>
+                                                            <h5>{{accno}}</h5>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>IFSC Code
+                                                            </label>
+                                                            <h5>{{ifsc}}</h5>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Bank Name
+                                                            </label>
+                                                            <h5>{{bankname}}</h5>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label>Branch Name
+                                                            </label>
+                                                            <h5>{{bankbranch}}</h5>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" [hidden]="!submitbutton1">
+                                    <div class="col-md-12">
+                                        <h4 class="form-section"><i class="fa fa-files-o text-secondary mr-0"
+                                                aria-hidden="true"></i> Upload Approval Details</h4>
+                                        <div class="card bg-success bg-accent-1">
+                                            <div class="card-body py-1">
+                                                <div class="row">
+
+
+                                                    <div class="col-md-6">
+
+                                                        <div class="form-group">
+                                                            <label for="OutName">Sactioned Amount<span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Sanctioned Amount" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" maxlength="100"
+                                                                placeholder="Enter Sanctioned Amount"
+                                                                class="form-control" digitsOnly
+                                                                formControlName="SactAmnt" />
+
+
+
+                                                        </div>
+
+
+                                                    </div>
+
+                                                    <div class="col-12 col-sm-6 col-md-6 mb-2">
+                                                        <label for="OutName">Upload Note<span
+                                                                class="text-danger">*</span><a
+                                                                triggers="mouseenter:mouseleave" popover="Upload Note"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                         <div class="row">
+                                                             <div class="col-sm-4">
+                                                                <div class="input-group">
+                                                                    <div class="custom-file">
+        
+                                                                        <input type="hidden"
+                                                                            formControlName="ApprovalDocpath" />
+        
+                                                                        <input type="file" formControlName="ApprovalRegDoc"
+                                                                            #file placeholder="Upload Receipt"
+                                                                            (change)="ApprovaluploadFile($event)"
+                                                                            class="form-control" id="inputGroupFile09">
+                                                                        <label class="custom-file-label"
+                                                                            for="inputGroupFile09">Upload
+                                                                            Document <span class="text-danger">*</span></label>
+        
+                                                                    </div>
+        
+                                                                </div>
+                                                                <div class="input-group-append ml-2 " style="color: green;"
+                                                                    [hidden]="!progressbar1">
+                                                                    <span class="upload" *ngIf="progress1 > 0">
+                                                                        {{progress1}}%
+                                                                    </span>
+                                                                    <span class="upload ml-2" *ngIf="message1">
+                                                                        {{message1}}
+                                                                    </span>
+                                                                </div>
+                                                                <div class="invalid-feedback"
+                                                                    style="display: block !important;">
+                                                                    <div> * File size upto 2 MB</div>
+                                                                </div>
+                                                             </div>
+
+                                                             <div class="digi-locker-btn col-sm-8">
+                                                                <b>or </b>
+                                                                <button class="btn btn-primary" (click)="CallDigilock1();">
+                                                                    <img src="assets/web-styles/images/digi-locker.svg" width="30" height="30"> Fetch from DigiLocker
+                                                                </button>
+                                                                <a [href]="hrefdata" target="_blank" class="btn btn-success btn-md ml-1 text-white" style="padding: 8px;"
+                                                                    *ngIf="Authstatus=='1'">
+                                                                    <i aria-hidden="true" class="fa fa-eye"></i>
+                                                                    {{viewbtnname}}
+                                                                </a>
+                                                        
+                                                                <a class="btn btn-success btn-md ml-1 text-white" style="padding: 8px; display: none;" *ngIf="Authstatus=='1'"
+                                                                    (click)="GetDetails(uri);">
+                                                                    <i aria-hidden="true" class="fa fa-eye"></i> Get Details
+                                                                </a>
+                                                        
+                                                            </div>
+                                                         </div>   
+                                                        
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12 text-center">
+                                        <button type="button" class="btn btn-primary" (click)="SubmitApprovalDetails1()">
+                                            <i class="fa fa-paper-plane"></i> Submit Details
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div bsModal #apprModal1="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+  aria-labelledby="dialog-child-name">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content shadow-lg">
+      <div class="modal-header">
+        <h4 id="dialog-child-name" class="modal-title pull-left"></h4>
+        <button type="button" class="close pull-right" aria-label="Close" (click)="hidemesgModal()">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="card mb-0 bg-blue bg-lighten-5">
+          <div class="card-body">
+            <h5>Do You wish to Continue ??</h5>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success btn-md" (click)="OKclick()">
+          <i class="fa fa-check-circle"></i> Ok
+        </button>
+        <button type="button" class="btn btn-danger btn-md ml-1" (click)="Cancelclick()">
+          <i class="fa fa-times-circle"></i> Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="viewSection" bsModal #viewModal1="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="viewSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="viewSectionLabel">View Data</h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="viewModal1.hide()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card shadow-none bg-blue bg-lighten-5">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label>Uploaded Image</label>
+                                <div class="">
+                                    <a href="{{Image}}" target="_blank">
+                                        <img [src]="Image"
+                                            class="border-secondary border-2 box-shadow-2 border-radius-3" style="width: 100%;
+                                        height: 300px;
+                                        box-shadow: 1px 1px 1px grey;">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 text-center mt-1">
+                                <a href="{{Document}}" (click)="viewPDF1(Document)" class="btn btn-secondary"> Click to
+                                    view Uploaded Document</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="viewModal.hide()" data-dismiss="modal">Close</button>
+        </div> -->
+        </div>
+    </div>
+</div>
+<div bsModal #FilesList1="bs-modal" class="modal fade" tabindex="-1" [config]="{backdrop: 'static'}" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog digilocker-dialog modal-md">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header bg-secondary">
+                <h5 class="modal-title text-white">
+                    DigiLocker
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="hideFilesList1()" aria-label="Close">
+                    <span class="text-white" aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body dl-doc-body">
+                <img src="assets/web-styles/images/digi-locker-logo.png" class="img-fluid w-50 mb-2">
+
+                <ul class="nav nav-pills nav-fill mb-1 dl-tabs" id="pills-tab" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="pills-issued-doc-tab" (click)="DocDivClick1(true)"
+                            data-toggle="pill" href="#pills-issued-doc" role="tab" aria-controls="pills-issued-doc"
+                            aria-selected="true">Issued Documents</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="pills-uploaded-doc-tab" (click)="DocDivClick1(false)" data-toggle="pill"
+                            href="#pills-uploaded-doc" role="tab" aria-controls="pills-uploaded-doc"
+                            aria-selected="false">Uploaded Documents</a>
+                    </li>
+                </ul>
+
+                <div class="tab-pane fade show active" id="pills-issued-doc" role="tabpanel"
+                    aria-labelledby="pills-issued-doc-tab">
+                    <div class="list-group dl-doc-list" *ngIf="IssuedDocView1">
+                        <a class="list-group-item list-group-item-action" *ngFor="let FDD of FilesDD"
+                            (click)="ShowFiles(FDD.uri,FDD.mime,1,FDD.description)">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-file-text-o fa-2x mr-2" aria-hidden="true"></i>
+                                <div>
+                                    <h4 class="text-secondary">{{FDD.description}}</h4>
+                                    <h6 class="mb-0">{{FDD.issuer}}</h6>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pills-uploaded-doc" role="tabpanel"
+                    aria-labelledby="pills-uploaded-doc-tab">
+                    <div class="list-group dl-doc-list" *ngIf="!IssuedDocView1">
+                        <a class="list-group-item list-group-item-action" *ngFor="let UDD of UploadFilesDD1"
+                            (click)="ShowFiles(UDD.uri,UDD.mime,2,UDD.description)">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-file-text-o fa-2x mr-2" aria-hidden="true"></i>
+                                <div>
+                                    <h4 class="text-secondary">{{UDD.description}}</h4>
+                                    <h6 class="mb-0">{{UDD.issuer}}</h6>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

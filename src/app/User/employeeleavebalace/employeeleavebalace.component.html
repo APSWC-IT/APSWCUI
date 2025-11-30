@@ -1,0 +1,410 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Employee Leave Balance / <span class="telugu-text f-15 telugu-heading">ఉద్యోగి మిగిలిఉన్న సెలవులు</span></h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>P & A Services</a>
+                        </li>
+                        <li class="breadcrumb-item active">Employee Leave Balance
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Employee Leave Balance / <span class="telugu-text f-15 telugu-heading">ఉద్యోగి మిగిలిఉన్న సెలవులు</span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="IsPerAdd == '1'">
+                                <div class="col-md-12 text-right">
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button" (click)="HistoryAll()">
+                                        <i class="fa fa-plus-circle"></i> History</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <section class="create">
+                                    <form>
+                                        <div class="row mt-2">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="dynamicheader" [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true" [paginationPageSize]="20" rowSelection="single" [components]="components" (cellClicked)="buttonrender($event)"
+                                                        refreshCells="true">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+<div bsModal #historyempModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left">History / <span class="telugu-text f-15 telugu-heading">హిస్టరీ</span></h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="historyempModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>S.no</th>
+                                    <th>Column Name</th>
+                                    <th>Event Code</th>
+                                    <th>Old Value</th>
+                                    <th>New Value</th>
+                                    <th>
+                                        Event Date
+                                    </th>
+                                    <th>
+                                        Event By
+                                    </th>
+                                </tr>
+
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let Mastlist of MasterHistlist;let i=index;">
+
+                                    <td>{{i+1}}</td>
+                                    <td>{{Mastlist.columN_NAME}}</td>
+                                    <td>{{Mastlist.evenT_CODE}}</td>
+                                    <td>{{Mastlist.olD_VALUE}}</td>
+                                    <td>{{Mastlist.neW_VALUE}}</td>
+                                    <td>{{Mastlist.loG_DATE| date: 'dd-MM-yyyy HH:mm:ss'}}</td>
+                                    <td>{{Mastlist.updateD_BY}}</td>
+
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Leave Details -->
+<div bsModal #LeaveDetailsempModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1"
+    role="dialog" aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left">Leave Details / <span
+                        class="telugu-text f-15 telugu-heading">సెలవు వివరాలు</span></h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="LeaveDetailsempModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body px-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="year">Year
+                                <a triggers="mouseenter:mouseleave" popover="Select Year" placement="right">
+                                    <i class="fa fa-info-circle"></i>
+                                </a>
+                            </label>
+                            <ng-select [(ngModel)]="year" placeholder="Select Year">
+                                <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                    {{c.column1}}
+                                </ng-option>
+                            </ng-select>
+
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group" style="padding-top:8%;">
+                            <button class="btn-success" (click)="Getyearleaves()">GO</button>
+                        </div>
+                    </div>
+                </div>
+                <h4 class="text-center">Leave Details of <strong class="text-primary">({{Emplname}})</strong> Year
+                    <strong>{{year}}</strong></h4>
+                <div class="collapse-icon accordion-icon-rotate">
+                    <div id="hlDtl" class="card-header bg-white collapsed border border-primary mt-1"
+                        data-toggle="collapse" href="#lDtl" aria-expanded="false" aria-controls="lDtl">
+                        <a class="card-title lead collapsed"> Leave Details <span
+                                class="badge badge-warning">{{leavelength}}</span> </a>
+                    </div>
+
+                    <div id="lDtl" role="tabpanel" aria-labelledby="hlDtl"
+                        class="card collapse shadow-none bg-blue bg-lighten-5 show" aria-expanded="false">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <table class="table table-striped leave-table">
+                                    <thead>
+                                        <tr>
+
+                                            <th>Leave Type</th>
+                                            <th>Leave Carry Forward</th>
+                                            <th>Leaves Credit</th>
+                                            <th>Leaves Lapse</th>
+                                            <th>Leaves Availed</th>
+                                            <th>Pending</th>
+                                            <th>Leave Balance</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <tr *ngFor="let EmpLeaveDetaile of EmpLeaveDetails;let i=index;">
+
+                                            <td>{{EmpLeaveDetaile.leavE_TYPE}}</td>
+                                            <td>{{EmpLeaveDetaile.carrY_FORWARD}}</td>
+                                            <td>{{EmpLeaveDetaile.leaveS_CREDITED}}</td>
+                                            <td>{{EmpLeaveDetaile.lapse}}</td>
+                                            <td>{{EmpLeaveDetaile.leaveS_AVAILED}}</td>
+                                            <td>{{EmpLeaveDetaile.leaveS_PENDING}}</td>
+                                            <td>{{EmpLeaveDetaile.leaveS_BALANCE}}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Total</th>
+                                            <td>{{carryforward}}</td>
+                                            <td>{{credit}}</td>
+                                            <td>
+
+                                            </td>
+                                            <td>
+
+                                            </td>
+                                            <td>
+
+                                            </td>
+                                            <td>{{leavebal}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div *ngFor="let EmpLeave of EmpLeaveDetails;let ind=index;">
+                        <div [attr.id]="'hpdclsget_'+ ind" class="card-header bg-white collapsed border border-primary mt-1"
+                            data-toggle="collapse"  [attr.href]="'#docsget_'+ ind" aria-expanded="false" (click)="Getleaves(EmpLeave.leavE_TYPE)">
+                            <a class="card-title lead collapsed"> Approved {{EmpLeave.leavE_TYPE}} Details <span
+                                    class="badge badge-warning">5</span> </a>
+                        </div>
+
+                        <div [attr.id]="'docsget_'+ ind" role="tabpanel" class="card collapse shadow-none bg-blue bg-lighten-5" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <table class="table table-striped leave-table">
+                                        <thead>
+                                            <tr>
+                                                <th>From Date</th>
+                                                <th>To Date</th>
+                                                <th>Leaves</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="3">No Data Available..</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> -->
+
+
+
+                </div>
+
+
+
+                <div class="collapse-icon accordion-icon-rotate">
+                    <div id="hlDtlA" class="card-header bg-white collapsed border border-primary mt-1"
+                        data-toggle="collapse" href="#lDtlA" aria-expanded="false" (click)="Getleaves('Approve')" aria-controls="lDtlA">
+                        <a class="card-title lead collapsed">Approved Leave Details <span
+                                class="badge badge-warning">{{appcount}}</span> </a>
+                    </div>
+
+                    <div id="lDtlA" role="tabpanel" aria-labelledby="hlDtlA"
+                        class="card collapse shadow-none bg-blue bg-lighten-5" aria-expanded="false" >
+                        <div class="card-content">
+                            <div class="card-body">
+                                <table class="table table-striped leave-table">
+                                    <thead>
+                                        <tr>
+
+                                            <th>Leave Type</th>
+                                            <th>From Date</th>
+                                            <th>To Date</th>
+                                            <th>Leaves</th>
+                                            
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <tr *ngFor="let Applv of Approve;let i=index;">
+
+                                            <td>{{Applv.leavE_TYPE1}}</td>
+                                            <td>{{Applv.froM_DATE}}</td>
+                                            <td>{{Applv.tO_DATE}}</td>
+                                            <td>{{Applv.nO_OF_LEAVES}}</td>
+                                           
+                                        </tr>
+                                     
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div *ngFor="let EmpLeave of EmpLeaveDetails;let ind=index;">
+                        <div [attr.id]="'hpdclsget_'+ ind" class="card-header bg-white collapsed border border-primary mt-1"
+                            data-toggle="collapse"  [attr.href]="'#docsget_'+ ind" aria-expanded="false" (click)="Getleaves(EmpLeave.leavE_TYPE)">
+                            <a class="card-title lead collapsed"> Approved {{EmpLeave.leavE_TYPE}} Details <span
+                                    class="badge badge-warning">5</span> </a>
+                        </div>
+
+                        <div [attr.id]="'docsget_'+ ind" role="tabpanel" class="card collapse shadow-none bg-blue bg-lighten-5" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <table class="table table-striped leave-table">
+                                        <thead>
+                                            <tr>
+                                                <th>From Date</th>
+                                                <th>To Date</th>
+                                                <th>Leaves</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="3">No Data Available..</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> -->
+
+
+
+                </div>
+
+
+
+                <div class="collapse-icon accordion-icon-rotate">
+                    <div id="hlDtlP" class="card-header bg-white collapsed border border-primary mt-1"
+                        data-toggle="collapse" href="#lDtlp" aria-expanded="false" (click)="Getleaves('Pending')" aria-controls="lDtlp">
+                        <a class="card-title lead collapsed">Pending Leave Details <span
+                                class="badge badge-warning">{{pendcnt}}</span> </a>
+                    </div>
+
+                    <div id="lDtlp" role="tabpanel" aria-labelledby="hlDtlP"
+                        class="card collapse shadow-none bg-blue bg-lighten-5" aria-expanded="false">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <table class="table table-striped leave-table">
+                                    <thead>
+                                        <tr>
+
+                                            <th>Leave Type</th>
+                                            <th>From Date</th>
+                                            <th>To Date</th>
+                                            <th>Leaves</th>
+                                            
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <tr *ngFor="let pdn of Pending;let i=index;">
+
+                                            <td>{{pdn.leavE_TYPE1}}</td>
+                                            <td>{{pdn.froM_DATE}}</td>
+                                            <td>{{pdn.tO_DATE}}</td>
+                                            <td>{{pdn.nO_OF_LEAVES}}</td>
+                                           
+                                        </tr>
+                                     
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div *ngFor="let EmpLeave of EmpLeaveDetails;let ind=index;">
+                        <div [attr.id]="'hpdclsget_'+ ind" class="card-header bg-white collapsed border border-primary mt-1"
+                            data-toggle="collapse"  [attr.href]="'#docsget_'+ ind" aria-expanded="false" (click)="Getleaves(EmpLeave.leavE_TYPE)">
+                            <a class="card-title lead collapsed"> Approved {{EmpLeave.leavE_TYPE}} Details <span
+                                    class="badge badge-warning">5</span> </a>
+                        </div>
+
+                        <div [attr.id]="'docsget_'+ ind" role="tabpanel" class="card collapse shadow-none bg-blue bg-lighten-5" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <table class="table table-striped leave-table">
+                                        <thead>
+                                            <tr>
+                                                <th>From Date</th>
+                                                <th>To Date</th>
+                                                <th>Leaves</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="3">No Data Available..</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> -->
+
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

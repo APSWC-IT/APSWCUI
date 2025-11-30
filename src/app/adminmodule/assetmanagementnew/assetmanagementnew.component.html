@@ -1,0 +1,563 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status"></div>
+</div>
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Asset Management System (AMS-IT)</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a></li>
+                        <li class="breadcrumb-item active">
+                            <a>Asset Management System (AMS-IT)</a>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Asset Management System (AMS-IT)</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="IsPerAdd == '1'">
+                                <button class="btn btn-secondary btn-md ml-1" type="button"
+                                    (click)="AddDeadStock('Asset')"><i class="fa fa-plus-circle"></i>
+                                    Add Asset</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <section class="create">
+                                    <form>
+                                        <div class="row mt-2">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindData($event)" [pagination]="true"
+                                                        [paginationPageSize]="20" (cellClicked)="dataclicked($event)"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="AddSection" bsModal #addModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header"> <!-- {{Worklocname}} -->
+                <h5 class="modal-title" id="addSectionLabel">APSWC Asset Management System (AMS-IT)</h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="hideaddModal()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body py-0">
+
+                <div class="card spr-card mb-0">
+                    <div class="card-body py-0">
+                        <form [formGroup]="AssetManagementAddForm">
+                            <!-- *ngIf="edDtl" -->
+                            <div class="row">
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="SubCategory">Asset Management Sub Category
+                                            <span class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Sub Category Here"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+
+                                        <ng-select formControlName="AddSubCategory" [readonly]="viewbool" [ngClass]="{
+                                            'is-invalid': submitted && subf.AddSubCategory.errors
+                                          }" placeholder="Select Sub Category">
+                                            <ng-option *ngFor="let SubCatdd of AssetItemList"
+                                                [value]="SubCatdd.item_id">{{
+                                                SubCatdd.item_name }}
+                                            </ng-option>
+                                        </ng-select>
+
+                                        <!-- <ng-select formControlName="AddSubCategory" [ngClass]="{
+                            'is-invalid': submitted && subf.AddSubCategory.errors
+                          }" placeholder="Select Sub Category">
+                                            <ng-option *ngFor="let SubCatdd of SubCategorydd" [value]="SubCatdd.iteM_ID">{{
+                                                SubCatdd.iteM_NAME }}
+                                            </ng-option>
+                                        </ng-select> -->
+                                        <div *ngIf="submitted && subf.AddSubCategory.errors" class="invalid-feedback">
+                                            <div *ngIf="subf.AddSubCategory.errors.required">
+                                                Sub Category is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="NoOfUnits">No. Of Units/KG's/Liters<span
+                                                class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Enter No. of Units here"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <input type="text" digitsOnly formControlName="AddNoOfUnits" [readOnly]="viewbool" autocomplete="off"
+                                            maxlength="10" [ngClass]="{
+                            'is-invalid': submitted && subf.AddNoOfUnits.errors
+                          }" class="form-control" placeholder="Enter No. of units " />
+                                        <div *ngIf="submitted && subf.AddNoOfUnits.errors" class="invalid-feedback">
+                                            <div *ngIf="subf.AddNoOfUnits.errors.required">
+                                                No. of units is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="SerialNo">Serial No/Batch No
+                                            <a triggers="mouseenter:mouseleave" popover="Enter Serial No. here"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <input type="text" formControlName="SerialNo" [readOnly]="viewbool" autocomplete="off" maxlength="30"
+                                            [ngClass]="{
+                            'is-invalid': submitted && subf.SerialNo.errors
+                          }" class="form-control" placeholder="Enter Serial No." />
+                                        <div *ngIf="submitted && subf.SerialNo.errors" class="invalid-feedback">
+                                            <div *ngIf="subf.SerialNo.errors.required">
+                                                Serial No. is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="RateUnit">Rate Per Unit/KG/Liter
+                                            <a triggers="mouseenter:mouseleave" popover="Enter Rate Per Unit here"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <input type="text" formControlName="RateUnit" [readOnly]="viewbool" digitsOnly autocomplete="off"
+                                            maxlength="30" [ngClass]="{
+                            'is-invalid': submitted && subf.RateUnit.errors
+                          }" class="form-control" placeholder="Enter Rate Per Unit" />
+                                        <div *ngIf="submitted && subf.RateUnit.errors" class="invalid-feedback">
+                                            <div *ngIf="subf.RateUnit.errors.required">
+                                                Rate Per Unit/KG/Liter is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="purchasedate">Purchased Date<span class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Purchase Date Here"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <div *ngIf="viewbool" class="input-group">
+                                            <input class="form-control" type="text" readonly formControlName="PurchasedDate"
+                                                />
+                                        </div>
+                                        <div *ngIf="!viewbool" class="input-group">
+                                            <input class="form-control" type="date" [readOnly]="viewbool" placeholder="DD-MM-YYYY"
+                                                name="PurchasedDate" ngbDatepicker #d11="ngbDatepicker"
+                                                [maxDate]="NgbDateStruct" readonly formControlName="PurchasedDate"
+                                                (click)="d11.toggle()" [ngClass]="{
+                              'is-invalid': submitted && subf.PurchasedDate.errors
+                            }" />
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d11.toggle()" type="button">
+                                                    <i class="ficon feather icon-calendar"></i>
+                                                </button>
+                                            </div>
+                                            <div *ngIf="submitted && subf.PurchasedDate.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="subf.PurchasedDate.errors.required">
+                                                    Purchased On Date is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="expirydate">Expiry Date
+                                            <a triggers="mouseenter:mouseleave" popover="Select Expiry Date Here"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <div *ngIf="viewbool" class="input-group">
+                                            <input class="form-control" type="text" readonly formControlName="ExpiryDate"
+                                                />
+                                        </div>
+                                        <div *ngIf="!viewbool" class="input-group">
+                                            <input class="form-control" [readOnly]="viewbool" type="date" placeholder="DD-MM-YYYY"
+                                                name="ExpiryDate" readonly ngbDatepicker #d2="ngbDatepicker"
+                                                formControlName="ExpiryDate" (click)="d2.toggle()" [ngClass]="{
+                              'is-invalid': submitted && subf.ExpiryDate.errors
+                            }" />
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d2.toggle()" type="button">
+                                                    <i class="ficon feather icon-calendar"></i>
+                                                </button>
+                                            </div>
+                                            <div *ngIf="submitted && subf.ExpiryDate.errors" class="invalid-feedback">
+                                                <div *ngIf="subf.ExpiryDate.errors.required">
+                                                    Expiry On Date is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3" *ngIf="Maintaindiv">
+                                    <div class="form-group">
+                                        <label for="MaintenanceAvailable">Maintenance Available<span
+                                                class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave"
+                                                popover="Select Maintenance available or not Here" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+
+                                        <ng-select formControlName="MaintenanceAvailable" [readonly]="viewbool" [ngClass]="{
+                            'is-invalid': submitted && subf.MaintenanceAvailable.errors
+                          }" placeholder="Select Maintenance Available" (change)="ChangeMaintenance($event)">
+                                            <ng-option *ngFor="let Maindd of MaintenanceAvailableList"
+                                                [value]="Maindd.MainID">
+                                                {{ Maindd.MainName }}
+                                            </ng-option>
+                                        </ng-select>
+                                        <div *ngIf="submitted && subf.MaintenanceAvailable.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="subf.MaintenanceAvailable.errors.required">
+                                                Maintenance Available status is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3" *ngIf="Maintaindiv">
+                                    <div class="form-group">
+                                        <label for="Assettype">Asset Type<span class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Asset Type"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+
+                                        <ng-select formControlName="Assettype" [readonly]="viewbool" [ngClass]="{
+                            'is-invalid': submitted && subf.Assettype.errors
+                          }" placeholder="Select Asset Type">
+                                            <ng-option value="1">
+                                                Servicable
+                                            </ng-option>
+                                            <ng-option value="0">
+                                                UnServicable
+                                            </ng-option>
+
+                                        </ng-select>
+                                        <div *ngIf="submitted && subf.Assettype.errors" class="invalid-feedback">
+                                            <div *ngIf="subf.Assettype.errors.required">
+                                                Asset Type is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3" *ngIf="showMaintenance">
+                                    <div class="form-group">
+                                        <label for="Maintenanceupto">Maintenance Upto<span class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave"
+                                                popover="Select Maintenance End Date Here" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <div *ngIf="viewbool" class="input-group">
+                                            <input class="form-control" type="text" readonly formControlName="Maintenanceupto"/>
+                                        </div>
+                                        <div *ngIf="!viewbool" class="input-group">
+                                            <input class="form-control" type="date" [readOnly]="viewbool" placeholder="DD-MM-YYYY"
+                                                name="Maintenanceupto" readonly ngbDatepicker #d3="ngbDatepicker"
+                                                formControlName="Maintenanceupto" (click)="d3.toggle()" [ngClass]="{
+                              'is-invalid': submitted && subf.Maintenanceupto.errors
+                            }" />
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d3.toggle()" type="button">
+                                                    <i class="ficon feather icon-calendar"></i>
+                                                </button>
+                                            </div>
+                                            <div *ngIf="submitted && subf.Maintenanceupto.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="subf.Maintenanceupto.errors.required">
+                                                    Expiry On Date is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="pdfDoc">Upload Reference Document
+                                            <a triggers="mouseenter:mouseleave" popover="Upload Document Here"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <br>
+                                            
+                                        <input type="file" *ngIf="!viewbool" formControlName="StockDOC" #file
+                                            placeholder="Upload Document" (change)="uploadFile($event)"
+                                            class="form-control" />
+                                            <button *ngIf="viewbool  && DOC_PATH != '' && DOC_PATH != null" type="button" name="save" style="vertical-align: middle;text-align: center;" (click)="decryptFile1('DOC')"
+                                                class="btn btn-success btn-min-width">View
+                                            </button>
+                                            <button *ngIf="viewbool && (DOC_PATH == '' || DOC_PATH == null)" type="button" name="save" style="vertical-align: middle;text-align: center;"
+                                                class="btn btn-success btn-min-width">N/A
+                                            </button>
+                                        <span *ngIf="!viewbool">* File size upto 10 MB (pdf)</span>
+                                        <div *ngIf="!viewbool">
+                                            <span class="upload" *ngIf="progress > 0">
+                                                {{ progress }}%
+                                            </span>
+                                            <span class="upload" *ngIf="message">
+                                                {{ message }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="StockIMG">Upload Reference Image
+                                            <a triggers="mouseenter:mouseleave" popover="Upload Document Here"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <br>
+                                        <input  *ngIf="!viewbool" type="file" formControlName="StockIMG" #file
+                                            placeholder="Upload Document" (change)="uploadFile1($event)"
+                                            class="form-control" />
+
+                                        <button *ngIf="viewbool && IMG_PATH != '' && IMG_PATH != null" type="button" name="save" style="vertical-align: middle;text-align: center;" (click)="decryptFile1('IMG')"
+                                            class="btn btn-success btn-min-width">View
+                                        </button>
+                                        <button *ngIf="viewbool && (IMG_PATH == '' || IMG_PATH == null)" type="button" name="save" style="vertical-align: middle;text-align: center;"
+                                            class="btn btn-success btn-min-width">N/A
+                                        </button>
+                                        <span  *ngIf="!viewbool">* File size upto 2 MB (Image)</span>
+                                        <div  *ngIf="!viewbool">
+                                            <span class="upload" *ngIf="progress > 0">
+                                                {{ progress }}%
+                                            </span>
+                                            <span class="upload" *ngIf="message">
+                                                {{ message }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card dtl-card">
+                                <div class="card-body py-0">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-body">
+                                                <h5 class="form-section">Assigned Details
+                                                </h5>
+                                                <div class="card bg-blue bg-lighten-5">
+                                                    <div class="card-body py-1">
+                                                        <div class="row">
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <label for="WorkLocType">Location Type<span
+                                                                            class="text-danger">*</span>
+                                                                        <a triggers="mouseenter:mouseleave"
+                                                                            popover="Select Employee Work Location Type"
+                                                                            placement="right">
+                                                                            <i class="fa fa-info-circle"></i>
+                                                                        </a></label>
+                                                                    <ng-select formControlName="srWorkLocType"  [readonly]="viewbool"
+                                                                        (change)="LocationChange('Approve')"
+                                                                        placeholder="Select Location Type">
+                                                                        <!-- <ng-option value="APSWC">APSWC</ng-option> -->
+                                                                        <ng-option *ngFor="let dist of worklocations"
+                                                                            value="{{dist.worK_LOCATION}}">
+                                                                            {{dist.worK_LOCATION}}
+                                                                        </ng-option>
+                                                                    </ng-select>
+                                                                </div>
+                                                            </div>
+                                                            <!-- [hidden]="!forwardeddivs"  -->
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <label for="SectionName">Location Name<span
+                                                                            class="text-danger">*</span> <a
+                                                                            triggers="mouseenter:mouseleave"
+                                                                            popover="Select Employee Work Section Name/Region Name"
+                                                                            placement="right">
+                                                                            <i class="fa fa-info-circle"></i>
+
+                                                                        </a></label>
+                                                                    <ng-select formControlName="srSectionName" [readonly]="viewbool"
+                                                                        placeholder="Select Section Name"
+                                                                        (change)="sectionchange('Approve')">
+                                                                        <ng-option value="" selected>Select
+                                                                            Section/Region</ng-option>
+
+                                                                        <ng-option *ngFor="let dist of sections"
+                                                                            [value]="dist.id">
+                                                                            {{dist.locatioN_NAME}}
+                                                                        </ng-option>
+                                                                    </ng-select>
+                                                                </div>
+                                                            </div>
+                                                            <!-- [hidden]="!forwardeddivs" -->
+                                                            <!-- <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <label for="SectionName">Employee Designation<span
+                                                                            class="text-danger">*</span> <a
+                                                                            triggers="mouseenter:mouseleave"
+                                                                            popover="Select Employee Designation"
+                                                                            placement="right">
+                                                                            <i class="fa fa-info-circle"></i>
+                                                                        </a></label>
+                                                                       
+                                                                    <ng-select formControlName="srDesigName" [readonly]="viewbool"
+                                                                        placeholder="Select Desigantion"
+                                                                        (change)="desgchange('Approve')">
+                                                                        <ng-option value="" selected>Select Desigantion
+                                                                        </ng-option>
+                                                                        <ng-option *ngFor="let dist of Designationlist"
+                                                                            [value]="dist.designatioN_ID">
+                                                                            {{dist.officeR_DESIGNATION}}
+                                                                        </ng-option>
+                                                                    </ng-select>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <label for="SectionName">Employee Name<span
+                                                                            class="text-danger">*</span> <a
+                                                                            triggers="mouseenter:mouseleave"
+                                                                            popover="Select Employee Name"
+                                                                            placement="right">
+                                                                            <i class="fa fa-info-circle"></i>
+                                                                        </a></label>
+                                                                    <ng-select formControlName="srOffName" [readonly]="viewbool"
+                                                                        placeholder="Select Name">
+                                                                        <ng-option value="" selected>Select Employee
+                                                                            Name
+                                                                        </ng-option>
+                                                                        <ng-option *ngFor="let Itemdd of Offersli"
+                                                                            [value]="Itemdd.emP_CODE">
+                                                                            {{Itemdd.officeR_NAME}}
+                                                                        </ng-option>
+                                                                    </ng-select>
+                                                                </div>
+                                                            </div> -->
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <label for="assdate">Assigned Date<span class="text-danger">*</span>
+                                                                        <a triggers="mouseenter:mouseleave" popover="Select Purchase Date Here"
+                                                                            placement="right">
+                                                                            <i class="fa fa-info-circle"></i>
+                                                                        </a>
+                                                                    </label>
+                                                                    <div *ngIf="viewbool" class="input-group">
+                                                                        <input class="form-control" type="text" readonly formControlName="assdate"
+                                                                            />
+                                                                    </div>
+                                                                    <div *ngIf="!viewbool" class="input-group">
+                                                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" [readOnly]="viewbool"
+                                                                            name="assdate" ngbDatepicker #d111="ngbDatepicker"
+                                                                            [maxDate]="NgbDateStruct" readonly formControlName="assdate"
+                                                                            (click)="d111.toggle()" [ngClass]="{
+                                                          'is-invalid': submitted && subf.assdate.errors
+                                                        }" />
+                                                                        <div class="input-group-append">
+                                                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                                                (click)="d111.toggle()" type="button">
+                                                                                <i class="ficon feather icon-calendar"></i>
+                                                                            </button>
+                                                                        </div>
+                                                                        <div *ngIf="submitted && subf.assdate.errors"
+                                                                            class="invalid-feedback">
+                                                                            <div *ngIf="subf.assdate.errors.required">
+                                                                                Assigned On Date is required
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="card bg-yellow bg-lighten-5 mt-3">
+                                                    <div class="card-body py-1">
+                                                        <div class="row justify-content-center">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <label for="OutName">Remarks<a
+                                                                            triggers="mouseenter:mouseleave"
+                                                                            popover="Enter Remarks" placement="right">
+                                                                            <i class="fa fa-info-circle"></i>
+                                                                        </a></label>
+                                                                    <textarea [readOnly]="viewbool"
+                                                                        placeholder="Enter Remarks" class="form-control"
+                                                                        id="" cols="30" rows="2"
+                                                                        formControlName="LoanRemarks"></textarea>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                        <div *ngIf="!viewbool" class="col-md-12 text-center">
+                                            <button type="button" style="margin:5px;" class="btn btn-primary"
+                                                (click)="SubmitAddDetails('2')"> Submit </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

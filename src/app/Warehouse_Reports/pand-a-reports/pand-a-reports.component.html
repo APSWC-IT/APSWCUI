@@ -1,0 +1,404 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">P & A Reports </h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>WareHouse Reports</a>
+                        </li>
+                        <li class="breadcrumb-item active">P & A Reports
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">P & A Reports </h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="pdfbtn">
+                                <button class="btn btn-warning btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                        class="fa fa-file-excel-o"></i>
+                                    Export To CSV</button>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="Downloadpdf()"><i
+                                        class="fa fa-download"></i>
+                                    Download PDF</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+
+
+
+
+
+
+                                <div class="card bg-blue bg-lighten-5">
+                                    <div class="card-body py-1">
+                                        <div class="row justify-content-center">
+                                            <div class="col-md-12">
+
+                                                <div class="card-content">
+                                                    <div class="card-body">
+                                                        <section class="create">
+
+
+
+                                                            <form [formGroup]="MonthlyConditionForm">
+
+
+                                                                <div class="row">
+
+
+                                                                    <div class="col-md-3">
+                                                                        <div class="form-group">
+                                                                            <label for="WHtype">P & A Report
+                                                                                <span class="text-danger">*</span>
+                                                                                <a triggers="mouseenter:mouseleave"
+                                                                                    popover="Select M & QC Report"
+                                                                                    placement="right">
+                                                                                    <i class="fa fa-info-circle"></i>
+                                                                                </a>
+                                                                            </label>
+                                                                            <ng-select formControlName="MQC"
+                                                                                (change)="MQCChange()"
+                                                                                placeholder="Leave Particulars of Employee Report">
+                                                                                <ng-option value="LPOE">
+                                                                                    Leave Particulars of Employee Report
+                                                                                </ng-option>
+                                                                                <ng-option value="REPP">
+                                                                                    Regular Employee Promotion
+                                                                                    Particulars Report
+                                                                                </ng-option>
+                                                                                <ng-option value="EJSC">
+                                                                                    Employees Joined in Service of
+                                                                                    Corporation
+                                                                                    On Compassionate Appointment
+
+                                                                                </ng-option>
+                                                                                <ng-option value="AIER">
+                                                                                    Annual Increment Employee Report
+
+                                                                                </ng-option>
+                                                                                <ng-option value="RERE">
+                                                                                    Details of Retired & Expired and
+                                                                                    Resigned Employees Report
+
+                                                                                </ng-option>
+                                                                                <ng-option value="EPUS">
+                                                                                    Employees Place Under Suspension
+                                                                                    Report
+
+                                                                                </ng-option>
+                                                                                <ng-option value="ERFS">
+                                                                                    Employees Revoked from Suspension
+                                                                                    Report
+
+                                                                                </ng-option>
+                                                                                <ng-option value="TEMR">
+                                                                                    Transfers Effected in the Month
+                                                                                    Report
+
+                                                                                </ng-option>
+
+
+
+                                                                            </ng-select>
+
+
+                                                                        </div>
+
+                                                                    </div>
+                                                                    <div class="col-md-3"
+                                                                        *ngIf="asset.MQC.value == 'RERE'">
+                                                                        <div class="form-group">
+                                                                            <div class="form-group">
+                                                                                <label for="INReason">Inactive Reason
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Inactive Reason"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <ng-select formControlName="INReason"
+                                                                                    placeholder="Select Inactive Reason"
+                                                                                    [ngClass]="{ 'is-invalid': isSubmit &&  asset.INReason.errors }">
+                                                                                    <ng-option
+                                                                                        *ngFor="let c of EMpInMaster"
+                                                                                        value="{{c.iteM_ID}}">
+                                                                                        {{c.iteM_NAME}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+                                                                                <div *ngIf="isSubmit && asset.INReason.errors"
+                                                                                    class="invalid-feedback">
+
+
+
+
+                                                                                    <div
+                                                                                        *ngIf="asset.INReason.errors.required">
+                                                                                        Inactive Reason is required
+                                                                                    </div>
+                                                                                </div>
+
+                                                                            </div>
+
+                                                                        </div>
+
+                                                                    </div>
+                                                                    <div class="col-md-3">
+                                                                        <div class="form-group">
+                                                                            <div class="form-group">
+                                                                                <label for="month">Month
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Month"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <ng-select formControlName="month"
+                                                                                    placeholder="Select Month"
+                                                                                    [ngClass]="{ 'is-invalid': isSubmit &&  asset.month.errors }">
+                                                                                    <ng-option
+                                                                                        *ngFor="let c of mothlist"
+                                                                                        value="{{c.column2}}">
+                                                                                        {{c.column1}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+                                                                                <div *ngIf="isSubmit && asset.month.errors"
+                                                                                    class="invalid-feedback">
+                                                                                    <div
+                                                                                        *ngIf="asset.month.errors.required">
+                                                                                        Month is required</div>
+                                                                                </div>
+
+                                                                            </div>
+
+                                                                        </div>
+
+                                                                    </div>
+                                                                    <div class="col-md-3">
+                                                                        <div class="form-group">
+                                                                            <label for="year">Year
+                                                                                <a triggers="mouseenter:mouseleave"
+                                                                                    popover="Select year"
+                                                                                    placement="right">
+                                                                                    <i class="fa fa-info-circle"></i>
+                                                                                </a>
+                                                                            </label>
+                                                                            <ng-select formControlName="year1"
+                                                                                placeholder="Select Year"
+                                                                                [ngClass]="{ 'is-invalid': isSubmit &&  asset.year1.errors }">
+                                                                                <ng-option *ngFor="let c of yearlist"
+                                                                                    value="{{c.year}}">
+                                                                                    {{c.year}}
+                                                                                </ng-option>
+                                                                            </ng-select>
+                                                                            <div *ngIf="isSubmit && asset.year1.errors"
+                                                                                class="invalid-feedback">
+                                                                                <div
+                                                                                    *ngIf="asset.year1.errors.required">
+                                                                                    Year is required</div>
+                                                                            </div>
+
+                                                                        </div> 
+
+                                                                    </div>
+                                                                    <div class="col-md-3">
+
+                                                                        <button type="button" name="next"
+                                                                            (click)="GetDetails();"
+                                                                            class="btn btn-success btn-min-width mb-2"><i
+                                                                                class="fa fa-paper-plane"></i> Get
+                                                                            Details</button>
+
+                                                                    </div>
+                                                                </div>
+
+                                                            </form>
+
+
+
+
+
+                                                        </section>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <section class="create">
+
+                                    <div class="col-md-12">
+                                        <div class="row mt-1" *ngIf="'istable' && asset.MQC.value == 'LPOE'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefsLPOE" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindDataLPOE($event)" [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="row mt-1" *ngIf="'istable' && asset.MQC.value == 'REPP'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefsREPP" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindDataREPP($event)" [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="row mt-1" *ngIf="'istable' && asset.MQC.value == 'EJSC'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefsEJSC" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindDataEJSC($event)" [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="row mt-1" *ngIf="'istable' && asset.MQC.value == 'AIER'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefsAIER" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindDataAIER($event)" [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="row mt-1" *ngIf="'istable' && asset.MQC.value == 'RERE'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefsRERE" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindDataRERE($event)" [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="row mt-1" *ngIf="'istable' && asset.MQC.value == 'EPUS'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefsEPUS" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindDataEPUS($event)" [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="row mt-1" *ngIf="'istable' && asset.MQC.value == 'ERFS'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefsERFS" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindDataERFS($event)" [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="row mt-1" *ngIf="'istable' && asset.MQC.value == 'TEMR'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefsTEMR" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindDataTEMR($event)" [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                </section>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->

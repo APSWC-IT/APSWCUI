@@ -1,0 +1,139 @@
+<div class="form-container">
+    <form (ngSubmit)="onSubmit()" >
+        <br><br><br><br><br>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label style="font-weight:bold;">To begin, we need some basic information from you.</label>
+                    <br>
+                    <i class="fa fa-lock"></i>&nbsp;<label>We will never share your personal information.</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label for="insuredYes">
+                        <input type="radio" id="typeofinfoupload" name="typeofinfo" value="upload" required> Upload a copy of your license
+                    </label>&nbsp;&nbsp;
+                    <label for="insuredNo">
+                        <input type="radio" id="typeofinfoupload" name="typeofinfo" value="manual" required> Enter your information manually
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" required >
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName"  required >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" name="address"  required>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="documentNumber">Document Number</label>
+                    <input type="text" id="documentNumber" name="documentNumber" required >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="issuanceDate">Issuance Date</label>
+                    <input type="date" id="issuanceDate" name="issuanceDate"  required >
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="expirationDate">Expiration Date</label>
+                    <input type="date" id="expirationDate" name="expirationDate"  required >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email"  required >
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob"  required >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="mobileNumber">Mobile Number</label>
+                    <select id="countrycode" name="countrycode" required >
+                        <option value="+20" selected>Egypt(+20)</option>
+                        <option value="+1">USA(+1)</option>
+                        <option value="+91">India(+91)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label for="mobileNumber">&nbsp; </label>
+                <div class="form-group">
+                    <input type="tel" id="mobileNumber" name="mobileNumber"  required >
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="governorate">Governorate</label>
+                    <input type="text" id="governorate" name="governorate" required >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <input type="text" id="gender" name="gender" required >
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" id="city" name="city" required >
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Are you currently insured?</label><br>
+                    <label for="insuredYes">
+                        <input type="radio" id="insuredYes" name="insured" value="yes" required>Yes&nbsp;
+                    </label>
+                    <label for="insuredNo">
+                        <input type="radio" id="insuredNo" name="insured" value="no" required> No
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <button class="btn btn-primary" style="float:left;">Previous</button>
+                <button class="btn btn-primary" style="float:right;">Next</button>
+            </div>
+        </div>
+    </form>
+</div>

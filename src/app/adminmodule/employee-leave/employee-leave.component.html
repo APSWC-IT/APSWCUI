@@ -1,0 +1,1817 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Employee Leave Application / <span
+                        class="telugu-text f-15 telugu-heading">ఉద్యోగి సెలవు ధరకాస్తు</span></h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>P & A Services</a>
+                        </li>
+                        <li class="breadcrumb-item active">Employee Leave Application
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Employee Leave Application / <span
+                                    class="telugu-text f-15 telugu-heading">ఉద్యోగి సెలవు ధరకాస్తు</span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <!-- *ngIf="IsPerAdd == '1'" -->
+                            <div>
+                                <div class="col-md-12 text-right">
+
+                                    <!-- *ngIf="ForfeitBool" -->
+                                    <button  class="btn btn-outline-secondary btn-md" type="button" *ngIf="ForfeitBool" (click)="ForFeit()">
+                                        <i class="fa fa-plus-circle"></i> Forfeit of CL For Late Attendance</button>
+
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="AddEmpencashment()">
+                                        <i class="fa fa-plus-circle"></i> Encashment</button>
+
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="AddEmpLeave()">
+                                        <i class="fa fa-plus-circle"></i> Apply Leave</button>
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="LeaveDetailsempModal.show()">
+                                        Leave Details</button>
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="HistoryAll()">
+                                        <i class="fa fa-plus-circle"></i> History</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="card bg-blue bg-lighten-5">
+                                    <div class="card-body py-1">
+                                        <div class="row justify-content-center">
+                                            <div class="col-md-8 text-center">
+                                                <div class="form-group mb-0">
+                                                    <div class="custom-control custom-radio custom-control-inline"
+                                                        *ngIf="IsPerAdd == '1'">
+                                                        <input type="radio" value="1" id="radio-one"
+                                                            [(ngModel)]="radname" name="radname"
+                                                            class="custom-control-input" (change)="reqapp('1')" checked>
+                                                        <label class="custom-control-label"
+                                                            for="radio-one">Requested</label>
+                                                    </div>
+                                                    <div class="custom-control custom-radio custom-control-inline">
+                                                        <input type="radio" value="0" id="radio-two" name="radname"
+                                                            class="custom-control-input" [(ngModel)]="radname"
+                                                            (change)="reqapp('0')">
+                                                        <label class="custom-control-label"
+                                                            for="radio-two">Approve/Reject Pending</label>
+                                                    </div>
+                                                    <div class="custom-control custom-radio custom-control-inline">
+                                                        <input type="radio" value="2" id="radio-three" name="radname"
+                                                            class="custom-control-input" [(ngModel)]="radname"
+                                                            (change)="reqapp('2')">
+                                                        <label class="custom-control-label"
+                                                            for="radio-three">Approve/Reject Completed</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <section class="create">
+                                    <form>
+                                        <div class="row mt-2">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindData($event)" [pagination]="true"
+                                                        [paginationPageSize]="20" (cellClicked)="dataclicked($event)"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+
+<!-- Modal -->
+<!-- Forfeit of CL For Late Attendance -->
+<div class="modal fade" bsModal #lateattendanceModal="bs-modal" [config]="{backdrop: 'static'}"
+    id="lateattendanceSection" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="lateattendanceSectionLabel">Forfeit of CL For Late Attendance /<span
+                        class="telugu-text f-15 telugu-heading">ఆలస్యంగా హాజరైనందుకు సాధారణ సెలవును రద్దు చేయడం</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="lateattendanceModal.hide()"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form [formGroup]="forfeitCLForm">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row  align-items-end">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="Date"> Date
+                                            <a triggers="mouseenter:mouseleave" popover="Select  Date"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+
+                                        <div class="input-group">
+                                            <input class="form-control" placeholder="DD-MM-YYYY" name="Date"
+                                                ngbDatepicker #d12="ngbDatepicker" (click)="d12.toggle()"
+                                                formControlName="date"
+                                                [ngClass]="{ 'is-invalid': isSubmit && forfeit.date.errors }" />
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d12.toggle()" type="button"><i
+                                                        class="ficon feather icon-calendar"></i></button>
+                                            </div>
+                                            <div *ngIf="isSubmit && forfeit.date.errors" class="invalid-feedback">
+                                                <div *ngIf="forfeit.date.errors.required">
+                                                    Date is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+
+                                    <button type="button" name="next" (click)="GetDetails();"
+                                        class="btn btn-success btn-min-width mb-2"><i class="fa fa-paper-plane"></i> Get
+                                        Details</button>
+    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+
+            </div>
+
+            <div class="row mt-1">
+                <div class="col-md-12">
+                    <div class="ag-theme-alpine">
+
+                        <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs1"
+                            (gridReady)="BindData1($event)" [pagination]="true" [paginationPageSize]="20"
+                            [defaultColDef]="defaultColDef" rowSelection="single" [components]="components">
+                        </ag-grid-angular>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+
+<!-- Edit Section Modal -->
+<div class="modal fade" bsModal #editModal="bs-modal" [config]="{backdrop: 'static'}" id="editSection" tabindex="-1"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editSectionLabel">Employee Leave Form / <span
+                        class="telugu-text f-15 telugu-heading">ఉద్యోగి సెలవు పత్రం</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="CloseEditModal()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form [formGroup]="employeeLeaveForm">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+
+                                <div class="col-md-3"  >
+                                    <div class="form-group">
+                                        <label for="sectionname">Leave Type /<br>
+                                            <span class="telugu-text f-10">సెలవు రకం</span><a
+                                                triggers="mouseenter:mouseleave" popover="Select Leave Type"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                            <select class="custom-select block selectwarehouse" formControlName="LeaveType"
+                                            (change)="LeaveTypeChangeLeave()"
+                                            [ngClass]="{ 'is-invalid': consubmitted && EmpLeaveCtrl.LeaveType.errors }">
+                                            <option value="">Select Leave Type</option>
+                                            <option *ngFor="let ltype of leavetypes" value="{{ltype.leaveS_TYPE}}">
+                                                {{ltype.iteM_NAME}}
+                                            </option>
+
+                                            <!-- <option value="Casual">Casual</option>
+                                             -->
+
+                                        </select>
+                                        <div *ngIf="consubmitted && EmpLeaveCtrl.LeaveType.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="EmpLeaveCtrl.LeaveType.errors.required">Leave Type is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="LeaveDay">Day Type /<br>
+                                            <span class="telugu-text f-10">రోజు రకం</span><a
+                                                triggers="mouseenter:mouseleave" popover="Select Day Type"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" formControlName="LeaveDay" readonly="true" *ngIf="leavetypebool" value="Full Day">
+
+                                        <select class="custom-select block selectwarehouse"  *ngIf="!leavetypebool"  [value]="" formControlName="LeaveDay"
+                                            
+                                            [ngClass]="{ 'is-invalid': consubmitted && EmpLeaveCtrl.LeaveDay.errors }">
+                                            <option value="">Select Day </option>
+                                            <option value="Full Day">Full Day</option>
+                                            <option value="First Half">First Half</option>
+                                            <option value="Second Half">Second Half</option>
+                                        </select>
+                                        <div *ngIf="consubmitted && EmpLeaveCtrl.LeaveDay.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="EmpLeaveCtrl.LeaveDay.errors.required">Day Type is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3" *ngIf="EmpLeaveCtrl.LeaveType.value == '18'">
+                                    <div class="form-group">
+                                        <label for="Haliday">Holiday /<br>
+                                            <span class="telugu-text f-10">తేదీ నుండి</span><a
+                                                triggers="mouseenter:mouseleave" popover="Select Haliday"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <select class="custom-select block selectwarehouse" formControlName="Haliday"
+                                            (change)="DDFromDateChange()"
+                                            [ngClass]="{ 'is-invalid': consubmitted && EmpLeaveCtrl.Haliday.errors }">
+                                            <option *ngFor="let ltype of OptionalDays"
+                                                value="{{ltype.holidaY_NAME}}^{{ltype.holidaY_FROM_DATE}}">
+                                                {{ltype.holidaY_NAME}}
+                                            </option>
+
+                                        </select>
+                                        <div *ngIf="consubmitted && EmpLeaveCtrl.Haliday.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="EmpLeaveCtrl.Haliday.errors.required">Haliday is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="FromDate">From Date /<br>
+                                            <span class="telugu-text f-10">తేదీ నుండి</span><a
+                                                triggers="mouseenter:mouseleave" popover="SelectFrom Date"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input class="form-control" placeholder="YYYY-DD-MM" name="FromDate"
+                                                ngbDatepicker #d="ngbDatepicker" readonly (click)="d.toggle()"
+                                                formControlName="FromDate"
+                                                [ngClass]="{ 'is-invalid': consubmitted && EmpLeaveCtrl.FromDate.errors }"
+                                                [minDate]="NgbDateStruct" [maxDate]="{year:currentyear,month:12,day:31}"
+                                                (dateSelect)="FromDateChange()" />
+
+
+
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d.toggle()" type="button"><i
+                                                        class="ficon feather icon-calendar"></i></button>
+                                            </div>
+                                            <div *ngIf="consubmitted && EmpLeaveCtrl.FromDate.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="EmpLeaveCtrl.FromDate.errors.required">From Date is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="ToDate">To Date /<br>
+                                            <span class="telugu-text f-10">తేదీ వరకు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Select To Date"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input class="form-control" placeholder="YYYY-DD-MM" name="ToDate"
+                                                ngbDatepicker #d2="ngbDatepicker" readonly formControlName="ToDate"
+                                                (click)="d2.toggle()"
+                                                [ngClass]="{ 'is-invalid': consubmitted && EmpLeaveCtrl.ToDate.errors }"
+                                                [minDate]="NgbDateStruct" [maxDate]="{year:currentyear,month:12,day:31}"
+                                                (dateSelect)="ToDateChange()" />
+
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d2.toggle()" type="button"><i
+                                                        class="ficon feather icon-calendar"></i></button>
+                                            </div>
+                                            <div *ngIf="consubmitted && EmpLeaveCtrl.ToDate.errors"
+                                                class="invalid-feedback">
+
+                                                <div *ngIf="EmpLeaveCtrl.ToDate.errors.required">To Date is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="encbalance">Balance /<br>
+                                            <span class="telugu-text f-10">మిగిలిన సెలవులు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Balance" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" readonly="true" class="form-control" placeholder="Balance"
+                                            value="0" formControlName="leavebalance"
+                                            [ngClass]="{ 'is-invalid': encconsubmitted && EmpLeaveCtrl.leavebalance.errors }" />
+                                        <div *ngIf="encconsubmitted && EmpLeaveCtrl.leavebalance.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="EmpLeaveCtrl.leavebalance.errors.required">Balance is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="NoOfdays">No.of Days /<br>
+                                            <span class="telugu-text f-10">రోజుల సంఖ్య</span><a
+                                                triggers="mouseenter:mouseleave" popover="No.Of Days" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" readonly="true" placeholder="No.of Days"
+                                            formControlName="NoOfdays"
+                                            [ngClass]="{ 'is-invalid': consubmitted && EmpLeaveCtrl.NoOfdays.errors }" />
+                                        <div *ngIf="consubmitted && EmpLeaveCtrl.NoOfdays.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="EmpLeaveCtrl.NoOfdays.errors.required">No.of Days is required
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="RptManager">Approver /<br>
+                                            <span class="telugu-text f-10">ఆమోదించు అధికారి</span><a
+                                                triggers="mouseenter:mouseleave" popover="Approver" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="hidden" formControlName="RptManagerID" />
+                                        <input type="text" readonly="true" class="form-control" maxlength="100"
+                                            placeholder="Reporting Manager" formControlName="RptManager"
+                                            [ngClass]="{ 'is-invalid': consubmitted && EmpLeaveCtrl.RptManager.errors }" />
+                                        <div *ngIf="consubmitted && EmpLeaveCtrl.RptManager.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="EmpLeaveCtrl.RptManager.errors.required">Approver is required
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+
+                                        <label for="EmgNumber"> Contact Number /<br>
+                                            <span class="telugu-text f-10">సంప్రదించు నంబర్</span><a
+                                                triggers="mouseenter:mouseleave" popover="Enter Contact Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+
+                                        <input type="text" class="form-control" numbersOnly maxlength="10"
+                                            placeholder="Emergency Contact Number" formControlName="EmgNumber"
+                                            [ngClass]="{ 'is-invalid': consubmitted && EmpLeaveCtrl.EmgNumber.errors }" />
+                                        <div *ngIf="consubmitted && EmpLeaveCtrl.EmgNumber.errors"
+                                            class="invalid-feedback">
+
+                                            <div *ngIf="EmpLeaveCtrl.EmgNumber.errors.required">Contact Number is
+                                                required</div>
+                                            <div *ngIf="EmpLeaveCtrl.EmgNumber.errors.minlength">Contact Number Must be
+                                                10 Digits </div>
+                                            <div *ngIf="EmpLeaveCtrl.EmgNumber.errors.pattern">Contact Number Starts
+                                                from 6 , 7 , 8 ,9
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="Reason">Reason /<br>
+                                            <span class="telugu-text f-10">కారణం</span><a
+                                                triggers="mouseenter:mouseleave" popover="Enter Reason"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <textarea type="text" class="form-control" maxlength="200" lettersOnly
+                                            placeholder="Reason" formControlName="Reason" rows="2" cols="50"
+                                            [ngClass]="{ 'is-invalid': consubmitted && EmpLeaveCtrl.Reason.errors }"></textarea>
+                                        <div *ngIf="consubmitted && EmpLeaveCtrl.Reason.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="EmpLeaveCtrl.Reason.errors.required">Reason is required</div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row d-block text-center">
+                                <button type="button" (click)="SubmitEmpLeave();" class="btn btn-primary">Apply
+                                    Leave</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Encashment Section Modal -->
+<div class="modal fade" bsModal #encashModal="bs-modal" [config]="{backdrop: 'static'}" id="encashSection" tabindex="-1"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="encashSectionLabel">Employee Leaves Encahment Form / <span
+                        class="telugu-text f-15 telugu-heading">ఉద్యోగి సెలవుల ఎన్కేష్మెంట్ పత్రం</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="encashModal.hide()"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form [formGroup]="employeeencashForm">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="sectionname">Leave Type /<br>
+                                            <span class="telugu-text f-10">సెలవు రకం</span><a
+                                                triggers="mouseenter:mouseleave" popover="Select Leave Type"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <select class="custom-select block selectwarehouse"
+                                            formControlName="encashLeaveType" (change)="GetBalance('encashment')"
+                                            [ngClass]="{ 'is-invalid': encconsubmitted && EmpencashCtrl.encashLeaveType.errors }">
+                                            <option value="">Select Leave Type</option>
+                                            <!-- <option *ngFor="let ltype of encleavetypes" value="{{ltype.leaveS_TYPE}}">
+                                                {{ltype.iteM_NAME}}
+                                            </option> -->
+
+                                            <option value="13">Earned Leaves</option>
+                                        </select>
+                                        <div *ngIf="encconsubmitted && EmpencashCtrl.encashLeaveType.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="EmpencashCtrl.encashLeaveType.errors.required">Leave Type is
+                                                required</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="encbalance">Balance /<br>
+                                            <span class="telugu-text f-10">మిగిలిన సెలవులు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Balance" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" readonly="true" class="form-control" placeholder="Balance"
+                                            value="0" formControlName="encbalance"
+                                            [ngClass]="{ 'is-invalid': encconsubmitted && EmpencashCtrl.encbalance.errors }" />
+                                        <div *ngIf="encconsubmitted && EmpencashCtrl.encbalance.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="EmpencashCtrl.encbalance.errors.required">Balance is required
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="NoOfdays">No.of Days /<br>
+                                            <span class="telugu-text f-10">రోజుల సంఖ్య</span><a
+                                                triggers="encNoOfdays:mouseleave" popover="No.Of Days"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" maxlength="4" digitsOnly
+                                            placeholder="No.of Days" formControlName="encNoOfdays"
+                                            [ngClass]="{ 'is-invalid': encconsubmitted && EmpencashCtrl.encNoOfdays.errors }" />
+                                        <div *ngIf="encconsubmitted && EmpencashCtrl.encNoOfdays.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="EmpencashCtrl.encNoOfdays.errors.required">No.of Days is
+                                                required</div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="FromDate">From Date /<br>
+                                            <span class="telugu-text f-10">తేదీ నుండి</span><a
+                                                triggers="mouseenter:mouseleave" popover="SelectFrom Date"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input class="form-control" placeholder="DD-MM-YYYY" name="FromDate"
+                                                ngbDatepicker #d3="ngbDatepicker" readonly (click)="d3.toggle()"
+                                                formControlName="FromDate"
+                                                [ngClass]="{ 'is-invalid': encconsubmitted && EmpencashCtrl.FromDate.errors }"
+                                                [minDate]="NgbDateStruct" (dateSelect)="EncashFromDateChange()" />
+
+
+
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d3.toggle()" type="button"><i
+                                                        class="ficon feather icon-calendar"></i></button>
+                                            </div>
+                                            <div *ngIf="encconsubmitted && EmpencashCtrl.FromDate.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="EmpencashCtrl.FromDate.errors.required">From Date is
+                                                    required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="ToDate">To Date /<br>
+                                            <span class="telugu-text f-10">తేదీ వరకు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Select To Date"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input class="form-control" placeholder="DD-MM-YYYY" name="ToDate"
+                                                ngbDatepicker #d4="ngbDatepicker" readonly formControlName="ToDate"
+                                                [ngClass]="{ 'is-invalid': encconsubmitted && EmpencashCtrl.ToDate.errors }"
+                                                [minDate]="NgbDateStruct" />
+
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    type="button"><i class="ficon feather icon-calendar"></i></button>
+                                            </div>
+                                            <div *ngIf="encconsubmitted && EmpencashCtrl.ToDate.errors"
+                                                class="invalid-feedback">
+
+                                                <div *ngIf="EmpencashCtrl.ToDate.errors.required">To Date is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- <div class="col-md-4">
+                                    <div class="form-group row">
+
+                                        <div class="col-md-12">
+                                            <label for="ABagWeight">No Of Days
+                                                <a triggers="mouseenter:mouseleave" popover="NoOfDays"
+                                                    placement="right">
+
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <h5 class="text-dark"><b> {{NoOfDays}} </b>
+                                            </h5>
+
+                                        </div>
+
+                                    </div>
+
+                                </div> -->
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="encRptManager">Approver /<br>
+                                            <span class="telugu-text f-10">ఆమోదించు అధికారి</span><a
+                                                triggers="mouseenter:mouseleave" popover="Approver" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="hidden" formControlName="encRptManagerID" />
+                                        <input type="text" readonly="true" class="form-control" maxlength="100"
+                                            placeholder="Reporting Manager" formControlName="encRptManager"
+                                            [ngClass]="{ 'is-invalid': encconsubmitted && EmpencashCtrl.encRptManager.errors }" />
+                                        <div *ngIf="encconsubmitted && EmpencashCtrl.encRptManager.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="EmpencashCtrl.encRptManager.errors.required">Approver is
+                                                required</div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+
+                                        <label for="EmgNumber"> Contact Number /<br>
+                                            <span class="telugu-text f-10">సంప్రదించు నంబర్</span><a
+                                                triggers="mouseenter:mouseleave" popover="Enter Contact Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+
+                                        <input type="text" class="form-control" numbersOnly maxlength="10"
+                                            placeholder="Emergency Contact Number" formControlName="encEmgNumber"
+                                            [ngClass]="{ 'is-invalid': encconsubmitted && EmpencashCtrl.encEmgNumber.errors }" />
+                                        <div *ngIf="encconsubmitted && EmpencashCtrl.encEmgNumber.errors"
+                                            class="invalid-feedback">
+
+                                            <div *ngIf="EmpencashCtrl.encEmgNumber.errors.required">Contact Number is
+                                                required</div>
+                                            <div *ngIf="EmpencashCtrl.encEmgNumber.errors.minlength">Contact Number Must
+                                                be 10 Digits </div>
+                                            <div *ngIf="EmpencashCtrl.encEmgNumber.errors.pattern">Contact Number Starts
+                                                from 6 , 7 , 8 ,9
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+
+
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="Reason">Reason /<br>
+                                            <span class="telugu-text f-10">కారణం</span><a
+                                                triggers="mouseenter:mouseleave" popover="Enter Reason"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <textarea type="text" class="form-control" maxlength="200" lettersOnly
+                                            placeholder="Reason" formControlName="encReason" rows="2" cols="50"
+                                            [ngClass]="{ 'is-invalid': encconsubmitted && EmpencashCtrl.encReason.errors }"></textarea>
+                                        <div *ngIf="encconsubmitted && EmpencashCtrl.encReason.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="EmpencashCtrl.encReason.errors.required">Reason is required
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row d-block text-center">
+                                <button type="button" (click)="SubmitEncahment();" class="btn btn-primary">Apply
+                                    Encashment</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Leave Details -->
+<!-- <div bsModal #LeaveDetailsempModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left">Leave Details / <span class="telugu-text f-15 telugu-heading">సెలవు వివరాలు</span></h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="LeaveDetailsempModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>S.no</th>
+                                    <th>Leave Type</th>
+                                    <th>Carry Forward</th>
+                                    <th>Leaves Credited</th>
+                                    <th>Lapse</th>
+                                    <th>Leaves Availed</th>
+                                    <th>
+                                        Leaves Pending
+                                    </th>
+                                    <th>
+                                        Leaves Balance
+                                    </th>
+                                </tr>
+
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let EmpLeaveDetaile of EmpLeaveDetails;let i=index;">
+
+                                    <td>{{i+1}}</td>
+                                    <td>{{EmpLeaveDetaile.leavE_TYPE}}</td>
+                                    <td>{{EmpLeaveDetaile.carrY_FORWARD}}</td>
+                                    <td>{{EmpLeaveDetaile.leaveS_CREDITED}}</td>
+                                    <td>{{EmpLeaveDetaile.lapse}}</td>
+                                    <td>{{EmpLeaveDetaile.leaveS_AVAILED}}</td>
+                                    <td>{{EmpLeaveDetaile.leaveS_PENDING}}</td>
+                                    <td>{{EmpLeaveDetaile.leaveS_BALANCE}}</td>
+
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<div bsModal #LeaveDetailsempModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1"
+    role="dialog" aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left">Leave Details / <span
+                        class="telugu-text f-15 telugu-heading">సెలవు వివరాలు</span></h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="LeaveDetailsempModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body px-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="year">Year
+                                <a triggers="mouseenter:mouseleave" popover="Select Year" placement="right">
+                                    <i class="fa fa-info-circle"></i>
+                                </a>
+                            </label>
+                            <ng-select [(ngModel)]="year" placeholder="Select Year">
+                                <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                    {{c.column1}}
+                                </ng-option>
+                            </ng-select>
+
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group" style="padding-top:8%;">
+                            <button class="btn-success" (click)="Getyearleaves()">GO</button>
+                        </div>
+                    </div>
+                </div>
+                <h4 class="text-center">Leave Details of <strong class="text-primary">({{Username}})</strong> Year
+                    <strong>{{year}}</strong>
+                </h4>
+                <div class="collapse-icon accordion-icon-rotate">
+                    <div id="hlDtl" class="card-header bg-white collapsed border border-primary mt-1"
+                        data-toggle="collapse" href="#lDtl" aria-expanded="false" aria-controls="lDtl">
+                        <a class="card-title lead collapsed"> Leave Details <span
+                                class="badge badge-warning">{{leavelength}}</span> </a>
+                    </div>
+
+                    <div id="lDtl" role="tabpanel" aria-labelledby="hlDtl"
+                        class="card collapse shadow-none bg-blue bg-lighten-5 show" aria-expanded="false">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <table class="table table-striped leave-table">
+                                    <thead>
+                                        <tr>
+
+                                            <th>Leave Type</th>
+                                            <th>Leave Carry Forward</th>
+                                            <th>Leaves Credit</th>
+                                            <th>Leaves Lapse</th>
+                                            <th>Leaves Availed</th>
+                                            <th>Pending</th>
+                                            <th>Leave Balance</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <tr *ngFor="let EmpLeaveDetaile of EmpLeaveDetails;let i=index;">
+
+                                            <td>{{EmpLeaveDetaile.leavE_TYPE}}</td>
+                                            <td>{{EmpLeaveDetaile.carrY_FORWARD}}</td>
+                                            <td>{{EmpLeaveDetaile.leaveS_CREDITED}}</td>
+                                            <td>{{EmpLeaveDetaile.lapse}}</td>
+                                            <td>{{EmpLeaveDetaile.leaveS_AVAILED}}</td>
+                                            <td>{{EmpLeaveDetaile.leaveS_PENDING}}</td>
+                                            <td>{{EmpLeaveDetaile.leaveS_BALANCE}}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Total</th>
+                                            <td>{{carryforward}}</td>
+                                            <td>{{credit}}</td>
+                                            <td>
+
+                                            </td>
+                                            <td>
+
+                                            </td>
+                                            <td>
+
+                                            </td>
+                                            <td>{{leavebal}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div *ngFor="let EmpLeave of EmpLeaveDetails;let ind=index;">
+                        <div [attr.id]="'hpdclsget_'+ ind" class="card-header bg-white collapsed border border-primary mt-1"
+                            data-toggle="collapse"  [attr.href]="'#docsget_'+ ind" aria-expanded="false" (click)="Getleaves(EmpLeave.leavE_TYPE)">
+                            <a class="card-title lead collapsed"> Approved {{EmpLeave.leavE_TYPE}} Details <span
+                                    class="badge badge-warning">5</span> </a>
+                        </div>
+
+                        <div [attr.id]="'docsget_'+ ind" role="tabpanel" class="card collapse shadow-none bg-blue bg-lighten-5" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <table class="table table-striped leave-table">
+                                        <thead>
+                                            <tr>
+                                                <th>From Date</th>
+                                                <th>To Date</th>
+                                                <th>Leaves</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="3">No Data Available..</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> -->
+
+
+
+                </div>
+
+
+
+                <div class="collapse-icon accordion-icon-rotate">
+                    <div id="hlDtlA" class="card-header bg-white collapsed border border-primary mt-1"
+                        data-toggle="collapse" href="#lDtlA" aria-expanded="false" (click)="Getleaves('Approve')"
+                        aria-controls="lDtlA">
+                        <a class="card-title lead collapsed">Approved Leave Details <span
+                                class="badge badge-warning">{{appcount}}</span> </a>
+                    </div>
+
+                    <div id="lDtlA" role="tabpanel" aria-labelledby="hlDtlA"
+                        class="card collapse shadow-none bg-blue bg-lighten-5" aria-expanded="false">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <table class="table table-striped leave-table">
+                                    <thead>
+                                        <tr>
+
+                                            <th>Leave Type</th>
+                                            <th>From Date</th>
+                                            <th>To Date</th>
+                                            <th>Leaves</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <tr *ngFor="let Applv of Approve;let i=index;">
+
+                                            <td>{{Applv.leavE_TYPE1}}</td>
+                                            <td>{{Applv.froM_DATE}}</td>
+                                            <td>{{Applv.tO_DATE}}</td>
+                                            <td>{{Applv.nO_OF_LEAVES}}</td>
+
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div *ngFor="let EmpLeave of EmpLeaveDetails;let ind=index;">
+                        <div [attr.id]="'hpdclsget_'+ ind" class="card-header bg-white collapsed border border-primary mt-1"
+                            data-toggle="collapse"  [attr.href]="'#docsget_'+ ind" aria-expanded="false" (click)="Getleaves(EmpLeave.leavE_TYPE)">
+                            <a class="card-title lead collapsed"> Approved {{EmpLeave.leavE_TYPE}} Details <span
+                                    class="badge badge-warning">5</span> </a>
+                        </div>
+
+                        <div [attr.id]="'docsget_'+ ind" role="tabpanel" class="card collapse shadow-none bg-blue bg-lighten-5" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <table class="table table-striped leave-table">
+                                        <thead>
+                                            <tr>
+                                                <th>From Date</th>
+                                                <th>To Date</th>
+                                                <th>Leaves</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="3">No Data Available..</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> -->
+
+
+
+                </div>
+
+
+
+                <div class="collapse-icon accordion-icon-rotate">
+                    <div id="hlDtlP" class="card-header bg-white collapsed border border-primary mt-1"
+                        data-toggle="collapse" href="#lDtlp" aria-expanded="false" (click)="Getleaves('Pending')"
+                        aria-controls="lDtlp">
+                        <a class="card-title lead collapsed">Pending Leave Details <span
+                                class="badge badge-warning">{{pendcnt}}</span> </a>
+                    </div>
+
+                    <div id="lDtlp" role="tabpanel" aria-labelledby="hlDtlP"
+                        class="card collapse shadow-none bg-blue bg-lighten-5" aria-expanded="false">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <table class="table table-striped leave-table">
+                                    <thead>
+                                        <tr>
+
+                                            <th>Leave Type</th>
+                                            <th>From Date</th>
+                                            <th>To Date</th>
+                                            <th>Leaves</th>
+
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        <tr *ngFor="let pdn of Pending;let i=index;">
+
+                                            <td>{{pdn.leavE_TYPE1}}</td>
+                                            <td>{{pdn.froM_DATE}}</td>
+                                            <td>{{pdn.tO_DATE}}</td>
+                                            <td>{{pdn.nO_OF_LEAVES}}</td>
+
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div *ngFor="let EmpLeave of EmpLeaveDetails;let ind=index;">
+                        <div [attr.id]="'hpdclsget_'+ ind" class="card-header bg-white collapsed border border-primary mt-1"
+                            data-toggle="collapse"  [attr.href]="'#docsget_'+ ind" aria-expanded="false" (click)="Getleaves(EmpLeave.leavE_TYPE)">
+                            <a class="card-title lead collapsed"> Approved {{EmpLeave.leavE_TYPE}} Details <span
+                                    class="badge badge-warning">5</span> </a>
+                        </div>
+
+                        <div [attr.id]="'docsget_'+ ind" role="tabpanel" class="card collapse shadow-none bg-blue bg-lighten-5" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <table class="table table-striped leave-table">
+                                        <thead>
+                                            <tr>
+                                                <th>From Date</th>
+                                                <th>To Date</th>
+                                                <th>Leaves</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="3">No Data Available..</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> -->
+
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div bsModal #historyempModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left">History / <span
+                        class="telugu-text f-15 telugu-heading">హిస్టరీ</span></h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="historyempModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>S.no</th>
+                                    <th>Column Name</th>
+                                    <th>Event Code</th>
+                                    <th>Old Value</th>
+                                    <th>New Value</th>
+                                    <th>
+                                        Event Date
+                                    </th>
+                                    <th>
+                                        Event By
+                                    </th>
+                                </tr>
+
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let Mastlist of MasterHistlist;let i=index;">
+
+                                    <td>{{i+1}}</td>
+                                    <td>{{Mastlist.columN_NAME}}</td>
+                                    <td>{{Mastlist.evenT_CODE}}</td>
+                                    <td>{{Mastlist.olD_VALUE}}</td>
+                                    <td>{{Mastlist.neW_VALUE}}</td>
+                                    <td>{{Mastlist.loG_DATE}}</td>
+                                    <td>{{Mastlist.updateD_BY}}</td>
+
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- View Details Modal -->
+<div class="modal fade" id="viewSection" bsModal #viewModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="viewSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center" id="viewSectionLabel">Leave Form / <span
+                        class="telugu-text f-15 telugu-heading">సెలవు పత్రం</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="viewModal.hide()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+
+                    <div class="col-sm-12">
+                        <div class="">
+                            <h3 class="text-center font-weight-bold mb-1">A.P State Warehousing Corporation</h3>
+
+                            <h5 class="mb-1">Leave Application Form - <b class="text-primary">{{Application_ID}}</b>
+                            </h5>
+
+                            <div class="card preview-card bg-yellow bg-lighten-5 h-auto shadow-none">
+                                <div class="card-body p-1">
+                                    <div class="row m-0">
+
+
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Name of the Applicant</label>
+                                                <h5>{{EmpName_VIEW}}</h5>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+
+                                            <div class="form-group">
+                                                <label>Designation</label>
+                                                <h5>{{Designation}}</h5>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Reason for Leave Application</label>
+                                                <h5>{{Reason_VIEW}}</h5>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Leave Duration (Dates)</label>
+                                                <h5> <span class="text-success">FromDate : {{FromDate_VIEW |
+                                                        date:'yyyy-MM-dd'}}</span> <br>
+                                                    <span class="text-danger">To Date : {{ToDate_VIEW |
+                                                        date:'yyyy-MM-dd'}}</span>
+                                                </h5>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>No.Of Days</label>
+                                                <h5>{{NoOfDays_VIEW}}</h5>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Encashment</label>
+                                                <h5>{{Encashment_VIEW}}</h5>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Type Of Leave : <b>CL/SL/EL</b></label>
+                                                <h5>{{LeaveType_View}}</h5>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Available Leave Balance</label>
+                                                <h5>{{Leave_Balance}}</h5>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Reporting Officer Approved Status</label>
+                                                <h5>{{apr_status}}</h5>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label>Head Office Approved Status</label>
+                                                <h5>{{ho_status}}</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <h6>Reporting Officer Approved by : <b>{{Approved_by}}</b></h6>
+                                        <!-- <h6>Approver's Signature : <b></b></h6> -->
+                                        <h6>Reporting Officer Approved Date : <b>{{ApprovedDate_VIEW}}</b></h6>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <h6>Head Office Approved by : <b>{{HOAname}}</b></h6>
+                                        <!-- <h6>Approver's Signature : <b></b></h6> -->
+                                        <h6>Head Office Approved Date : <b>{{HOADate}}</b></h6>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <h6>Emplyoee Signature : <b>{{EmpName_VIEW}}</b></h6>
+                                        <h6>Date : <b>{{currentdate | date:'yyyy-MM-dd'}}</b></h6>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" (click)="viewModal.hide()"
+                        data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<div bsModal #ApproveModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left"> Approve Leave
+                </h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="ApproveModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="AprForm">
+                    <a class="card-title lead collapsed">Additional Charge Employee Details </a>
+                    <div class="form-card bg-blue bg-lighten-5 pb-1 px-1">
+                        <h2 class="fs-title bg-light text-center"></h2>
+
+
+                        <div class="row">
+
+                            <div class="col-md-6"  *ngIf="!EarnedLeaves">
+                                <div class="form-group">
+                                    <label for="WorkLocType">Location Type <span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Employee Work Location Type"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="srWorkLocType" (change)="LocationChange('Approve')"
+                                        placeholder="Select Location Type">
+                                        <ng-option *ngFor="let dist of worklocations" value="{{dist.worK_LOCATION}}">
+                                            {{dist.worK_LOCATION}}
+                                        </ng-option>
+                                    </ng-select>
+
+
+                                </div>
+                            </div>
+
+
+                            <!-- [hidden]="!forwardeddivs"  -->
+                            <div class="col-md-6"  *ngIf="!EarnedLeaves">
+                                <div class="form-group">
+                                    <label for="SectionName">Forward To <span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave"
+                                            popover="Select Employee Work Section Name/Region Name" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+
+                                        </a></label>
+                                    <ng-select formControlName="srSectionName" placeholder="Select Section Name"
+                                        (change)="sectionchange('Approve')">
+                                        <ng-option value="" selected>Select
+                                            Section/Region</ng-option>
+                                        <ng-option *ngFor="let dist of sections" [value]="dist.id">
+                                            {{dist.locatioN_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+                                </div>
+                            </div>
+                            <!-- [hidden]="!forwardeddivs" -->
+                            <div class="col-md-6"  *ngIf="!EarnedLeaves">
+                                <div class="form-group">
+                                    <label for="SectionName">Desigantion <span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select Employee Designation"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="srDesigName" placeholder="Select Desigantion"
+                                        (change)="desgchange('Approve')">
+                                        <ng-option value="" selected>Select Desigantion
+                                        </ng-option>
+                                        <ng-option *ngFor="let dist of Designationlist" [value]="dist.designatioN_ID">
+                                            {{dist.officeR_DESIGNATION}}
+                                        </ng-option>
+                                    </ng-select>
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6"  *ngIf="!EarnedLeaves">
+                                <div class="form-group">
+                                    <label for="SectionName">Employee Name <span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select Employee Name"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="srOffName" placeholder="Select Name">
+                                        <ng-option value="" selected>Select Employee Name
+                                        </ng-option>
+                                        <ng-option *ngFor="let Itemdd of Offersli" [value]="Itemdd.emP_CODE">
+                                            {{Itemdd.officeR_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-6" *ngIf="EarnedLeaves">
+                                <div class="form-group">
+                                    <label>Approved By<br>
+
+                                        <a triggers="mouseenter:mouseleave" popover="Remarks" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input class="form-control" type="text" readonly value="{{PandAGM_NAME}}">                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="GunnyBags">Remarks/<br>
+
+                                        <a triggers="mouseenter:mouseleave" popover="Remarks" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <textarea class="form-control" maxlength="200" lettersOnly placeholder="Remarks"
+                                        formControlName="Remarks"></textarea>
+                                </div>
+                            </div>
+
+
+
+
+
+
+
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-12 text-center">
+
+                        <button type="button" name="next" (click)="ApproveSubmit();"
+                            class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i>
+                            Approve</button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- <div *ngIf="EarnedLeaves" class="modal-body">
+                <form [formGroup]="AprForm">
+                    <a class="card-title lead collapsed">Encashment Leave Approval Forward </a>
+                    <div class="form-card bg-blue bg-lighten-5 pb-1 px-1">
+                        <h2 class="fs-title bg-light text-center"></h2>
+
+
+                        <div class="row">
+
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="GunnyBags">Approved By<br>
+
+                                        <a triggers="mouseenter:mouseleave" popover="Remarks" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <textarea class="form-control" maxlength="200" lettersOnly placeholder="Remarks"
+                                        formControlName="Remarks"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="GunnyBags">Remarks/<br>
+
+                                        <a triggers="mouseenter:mouseleave" popover="Remarks" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <textarea class="form-control" maxlength="200" lettersOnly placeholder="Remarks"
+                                        formControlName="Remarks"></textarea>
+                                </div>
+                            </div>
+
+
+
+
+
+
+
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-12 text-center">
+
+                        <button type="button" name="next" (click)="ApproveSubmit();"
+                            class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i>
+                            Approve</button>
+
+                    </div>
+
+                </form>
+
+            </div> -->
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<!-- forfeit submit modal -->
+
+<div class="modal fade" bsModal #FFCLModal="bs-modal" [config]="{backdrop: 'static'}" id="FFCLModal" tabindex="-1"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="FFCLModalLabel">Forfeit of CL For Late Attendance / <span
+                        class="telugu-text f-15 telugu-heading">ఆలస్యంగా హాజరైనందుకు సాధారణ సెలవును రద్దు చేయడం</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="FFCLModal.hide()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form [formGroup]="FFCLForm">
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="sectionname">Leave Type /<br>
+                                            <span class="telugu-text f-10">సెలవు రకం</span><a
+                                                triggers="mouseenter:mouseleave" popover="Select Leave Type"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <!-- <ng-select formControlName="LeaveType"
+                                                    placeholder="Select WareHouse Name"
+                                                    [ngClass]="{ 'is-invalid': isSubmit &&  qualty.Whname.errors }">
+                                                    <ng-option *ngFor="let c of whlist"
+                                                        value="{{c.warehousE_CODE}}">
+                                                        {{c.warehousE_NAME}}
+                                                    </ng-option>
+                                                </ng-select> -->
+                                                <input formControlName="LeaveType" type="hidden">
+                                                <input type="text" class="form-control"  readonly="true" placeholder="Leave Type" formControlName="LeaveTypeText"
+                                                    [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.LeaveType.errors }" />
+                                                <!-- <select  class="custom-select block selectwarehouse" formControlName="LeaveType" placeholder="select Leave type" (change)="LeaveTypeChange()"
+                                                    [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.LeaveType.errors }">
+                                                    <option value="{{LeaveTypeValue}}">
+                                                        {{LeaveType}}
+                                                    </option>
+                                                </select> -->
+                                            </div>
+                                        <div *ngIf="forfeitsubmitted && FFCL.LeaveType.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="FFCL.LeaveType.errors.required">Leave Type is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="LeaveDay">Day Type /<br>
+                                            <span class="telugu-text f-10">రోజు రకం</span><a
+                                                triggers="mouseenter:mouseleave" popover="Select Day Type"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                            
+                                            <input type="text" readonly="true" class="form-control" maxlength="100"
+                                            placeholder="Day Type" formControlName="LeaveDay"
+                                            [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.LeaveDay.errors }" />
+                                            
+                                            
+                                            
+                                            <!-- <select class="custom-select block selectwarehouse" (change)="DayTypeChange()" formControlName="LeaveDay"
+                                                [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.LeaveDay.errors }">
+                                                <option value="">Select Leave Type</option>
+                                                <option value="Full Day">Full Day</option>
+                                                <option value="First Half">First Half</option>
+                                                <option value="Second Half">Second Half</option>
+                                            </select> -->
+
+                                            <!-- <select class="custom-select block selectwarehouse" formControlName="LeaveDay"
+                                            (change)="DayTypeChange()"
+                                            [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.LeaveDay.errors }">
+                                            <option value="">Select Day </option>
+                                            <option value="Full Day">Full Day</option>
+                                            <option value="First Half">First Half</option>
+                                            <option value="Second Half">Second Half</option>
+                                        </select> -->
+                                        <div *ngIf="forfeitsubmitted && FFCL.LeaveDay.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="FFCL.LeaveDay.errors.required">Day Type is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3" *ngIf="FFCL.LeaveType.value == '18'">
+                                    <div class="form-group">
+                                        <label for="Haliday">Holiday /<br>
+                                            <span class="telugu-text f-10">తేదీ నుండి</span><a
+                                                triggers="mouseenter:mouseleave" popover="Select Haliday"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <select class="custom-select block selectwarehouse" formControlName="Haliday"
+                                            (change)="DDFromDateChange()"
+                                            [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.Haliday.errors }">
+                                            <option *ngFor="let ltype of OptionalDays"
+                                                value="{{ltype.holidaY_NAME}}^{{ltype.holidaY_FROM_DATE}}">
+                                                {{ltype.holidaY_NAME}}
+                                            </option>
+
+                                        </select>
+                                        <div *ngIf="forfeitsubmitted && FFCL.Haliday.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="FFCL.Haliday.errors.required">Haliday is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="FromDate">From Date /<br>
+                                            <span class="telugu-text f-10">తేదీ నుండి</span><a
+                                                triggers="mouseenter:mouseleave" popover="SelectFrom Date"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input class="form-control" placeholder="YYYY-DD-MM" name="FromDate"
+                                                ngbDatepicker #d="ngbDatepicker" (click)="d.toggle()"
+                                                formControlName="FromDate"
+                                                [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.FromDate.errors }"
+                                                [minDate]="NgbDateStruct" [maxDate]="{year:currentyear,month:12,day:31}"
+                                                (dateSelect)="FromDateChange()" />
+
+
+
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d.toggle()" type="button"><i
+                                                        class="ficon feather icon-calendar"></i></button>
+                                            </div>
+                                            <div *ngIf="forfeitsubmitted && FFCL.FromDate.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="FFCL.FromDate.errors.required">From Date is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> -->
+<!-- 
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="ToDate">To Date /<br>
+                                            <span class="telugu-text f-10">తేదీ వరకు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Select To Date"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <input class="form-control" placeholder="YYYY-DD-MM" name="ToDate"
+                                                ngbDatepicker #d2="ngbDatepicker" formControlName="ToDate"
+                                                (click)="d2.toggle()"
+                                                [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.ToDate.errors }"
+                                                [minDate]="NgbDateStruct" [maxDate]="{year:currentyear,month:12,day:31}"
+                                                (dateSelect)="ToDateChange()" />
+
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d2.toggle()" type="button"><i
+                                                        class="ficon feather icon-calendar"></i></button>
+                                            </div>
+                                            <div *ngIf="forfeitsubmitted && FFCL.ToDate.errors"
+                                                class="invalid-feedback">
+
+                                                <div *ngIf="FFCL.ToDate.errors.required">To Date is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> -->
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="encbalance">Balance /<br>
+                                            <span class="telugu-text f-10">మిగిలిన సెలవులు</span><a
+                                                triggers="mouseenter:mouseleave" popover="Balance" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" readonly="true" class="form-control" placeholder="Balance"
+                                            value="0" formControlName="leavebalance"
+                                            [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.leavebalance.errors }" />
+                                        <div *ngIf="forfeitsubmitted && FFCL.leavebalance.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="FFCL.leavebalance.errors.required">Balance is required
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="NoOfdays">No.of Days /<br>
+                                            <span class="telugu-text f-10">రోజుల సంఖ్య</span><a
+                                                triggers="mouseenter:mouseleave" popover="No.Of Days" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" (input)="DayDiffernce()" placeholder="No.of Days"
+                                            formControlName="NoOfdays"
+                                            [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.NoOfdays.errors }" />
+                                        <div *ngIf="forfeitsubmitted && FFCL.NoOfdays.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="FFCL.NoOfdays.errors.required">No.of Days is required
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="RB">Remaining Balance<br><a
+                                                triggers="mouseenter:mouseleave" popover="Remaining balance" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" readonly="true" placeholder="Remaining Balance"
+                                            formControlName="RB"
+                                            [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.RB.errors }" />
+                                        <div *ngIf="forfeitsubmitted && FFCL.RB.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="FFCL.RB.errors.required">Remaining Balance is required
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="RptManager">Approver /<br>
+                                            <span class="telugu-text f-10">ఆమోదించు అధికారి</span><a
+                                                triggers="mouseenter:mouseleave" popover="Approver" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                            
+                                            <input type="hidden" formControlName="RptManagerID" />
+                                        <input type="text" readonly="true" class="form-control" maxlength="100"
+                                            placeholder="Reporting Manager" formControlName="RptManager"
+                                            [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.RptManager.errors }" />
+                                            <!-- <select class="custom-select block selectwarehouse" formControlName="RptManager"
+                                                [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.RptManager.errors }">
+                                                <option value="{{this.ApproverId}}">
+                                                    {{this.ApproverName}}
+                                                </option>
+                                            </select> -->
+                                        <!-- <input type="hidden" formControlName="RptManagerID" />
+                                        <input type="text" readonly="true" class="form-control" maxlength="100"
+                                            placeholder="Reporting Manager" formControlName="RptManager"
+                                            [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.RptManager.errors }" /> -->
+                                        <div *ngIf="forfeitsubmitted && FFCL.RptManager.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="FFCL.RptManager.errors.required">Approver is required
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                 <div class="col-md-3">
+                                    <div class="form-group">
+
+                                        <label for="EmgNumber"> Contact Number /<br>
+                                            <span class="telugu-text f-10">సంప్రదించు నంబర్</span><a
+                                                triggers="mouseenter:mouseleave" popover="Enter Contact Number"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+
+                                        <input type="text" class="form-control" numbersOnly maxlength="10"
+                                            placeholder="Emergency Contact Number" formControlName="EmgNumber"
+                                            [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.EmgNumber.errors }" />
+                                        <div *ngIf="forfeitsubmitted && FFCL.EmgNumber.errors"
+                                            class="invalid-feedback">
+
+                                            <div *ngIf="FFCL.EmgNumber.errors.required">Contact Number is
+                                                required</div>
+                                            <div *ngIf="FFCL.EmgNumber.errors.minlength">Contact Number Must be
+                                                10 Digits </div>
+                                            <div *ngIf="FFCL.EmgNumber.errors.pattern">Contact Number Starts
+                                                from 6 , 7 , 8 ,9
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="Reason">Reason /<br>
+                                            <span class="telugu-text f-10">కారణం</span><a
+                                                triggers="mouseenter:mouseleave" popover="Enter Reason"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a><span class="text-danger">*</span></label>
+                                        <textarea type="text" class="form-control" maxlength="200" lettersOnly
+                                            placeholder="Reason" formControlName="Reason" rows="2" cols="50"
+                                            [ngClass]="{ 'is-invalid': forfeitsubmitted && FFCL.Reason.errors }"></textarea>
+                                        <div *ngIf="forfeitsubmitted && FFCL.Reason.errors"
+                                            class="invalid-feedback">
+                                            <div *ngIf="FFCL.Reason.errors.required">Reason is required</div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row d-block text-center">
+                                <button type="button" (click)="SubmitEmpLeaveForfeit();" class="btn btn-primary">Submit</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,255 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<div class="container page-border px-0">
+
+
+    <div class=" login-header">
+        <img src="./assets/web-styles/images/loginlogo.svg" alt="" srcset="">
+        <a class="btn btn-success" routerLink="/Home" style="display: flex; flex-direction: column; justify-content: center;align-items: center; "> <i class="fa fa-home fa-2x"></i> <small>Home</small> </a>
+    </div>
+
+
+    <div class="row px-1  px-md-5  py-md-3 py-2 ">
+        <div class="col-sm-8 order-2 order-md-1">
+            <div class="login-left-cnt mt-2 mt-md-5">
+                <h1 class=" mb-2 mb-md-5">Golden Rules for Safe Storage of Foodgrains:</h1>
+
+                <ul class="objectives"   style="overflow-y: hidden;text-align: justify;padding-right: 10px;">
+
+                    <li>Grain should be clean & dry. Free from infestation. </li>
+                    <li>Godown should be storage worthy. Proper dunnage be used to avoid damage to bottom layer due to seepage. </li>
+                    <li> Godown should be properly cleaned and sprayed before storage of grain. </li>
+                    <li>Immediate curative treatment should be given in case of infestation and rodent control measures should be adopted, if needed. </li>
+                    <li>Periodical inspection of stock should be conducted fortnightly & regular prophylactic measures be undertaken. </li>
+                    <li>Regular aeration of food grain is necessary for control of moisture, temperature and infestation. </li>
+                    <li>Liquidation of stock should be done in First in First out basis (FIFO) </li>
+
+
+
+                </ul>
+            </div>
+        </div>
+        <div class="col-sm-4 order-1 order-md-2">
+            <div class="login-form">
+                <form [formGroup]="insertForm" (ngSubmit)="onSubmit()">
+                    <div class="loginavatar"><img src="./assets/web-styles/images/smlogo.svg" alt="" width="70" srcset=""></div>
+                    <h4 class="modal-title">Login to Your Account</h4>
+
+                    <!-- <div class="form-group">
+                        <ng-select placeholder="APSWC">
+                            <ng-option><a href="https://eoffice.ap.gov.in/cas/login?service=http%3A%2F%2Feoffice.ap.gov.in%2Flogin.php">e-Office</a></ng-option>
+                            <ng-option><a href="https://fcidepotonline.gov.in/staging1231/loginpage">FCI</a></ng-option>
+                            <ng-option><a href="https://apmarkfed.ap.gov.in/">AP MARKFED</a></ng-option>
+                            <ng-option><a href="">CSE</a></ng-option>
+                        </ng-select>
+                    </div> -->
+                    <div class="form-group">
+                    
+                    <div class="user-box">
+                        <div class="user-id">
+                            <div style="font-weight: bold;" class="user-name">
+                                APSWC
+                            </div>
+                            <div class="dropdown-arrow"></div>
+                            <div class="dropdown-menu">
+                                <ul>
+                                    <li><a style="font-weight: bold;" href="https://apswc.in/webmail">APSWC-Email</a></li>
+                                    <li><a style="font-weight: bold;" href="https://eoffice.ap.gov.in/">e-Office</a></li>
+                                    <li><a style="font-weight: bold;" href="https://fcidepotonline.gov.in/staging1231/loginpage">FCI</a></li>
+                                    <li><a style="font-weight: bold;" href="https://apmarkfed.ap.gov.in/">AP MARKFED</a></li>
+                                    <li><a style="font-weight: bold;" href="https://paddyprocurement.ap.gov.in/CSPPS/">APCSC</a></li>
+                                    <!-- <li><a style="font-weight: bold;" href="">NAFED</a></li> -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="text"   autocomplete="off" formControlName="Username" maxlength="15" class="form-control" placeholder="Username" required="required">
+                    </div>
+
+
+                    <div class="form-group">
+                        <input type="password" (change)="UChange($event);" autocomplete="off" formControlName="Password" maxlength="15" class="form-control" placeholder="Password" required="required">
+                    </div>
+
+                    <div class="form-group" style="text-align:right;">
+                        <a routerLink="/ForgotPassword">Forgot Password?</a>
+                    </div>
+
+
+                    <div class="form-group" *ngIf=mldiv>
+                        <ng-select formControlName="Wlocation" (change)="locationChange()" placeholder="Select Login Location">
+                            <ng-option value="">Select Work Location</ng-option>
+                            <ng-option *ngFor="let c of Userlocations; let i = index" [value]="i">
+                              {{ c.worK_LOCATION_TYPE }}_{{ c.worK_LOCATION }}
+                            </ng-option>
+                          </ng-select>
+                        <!-- <ng-select formControlName="Wlocation" placeholder="Select Login Location">
+                            <ng-option  value="0">
+                               Select Work Location
+                            </ng-option>
+                            <ng-option *ngFor="let c of Userlocations" value="{{c.worK_LOCATION_CODE}}">
+                                {{c.worK_LOCATION_TYPE}}_{{c.worK_LOCATION}}
+                            </ng-option>
+                          
+                        </ng-select> -->
+                    </div>
+
+                    <div class="form-group form-row">
+                        <label class="font-weight-bold col-12">Please enter captcha below in text field</label>
+                        <div class="col-8 col-sm-9">
+                            <!-- <re-captcha (resolved)="resolved($event)" formControlName="recaptchaReactive" siteKey="6Lfb2XkUAAAAAGqQ58W2ANMX1Yqm8HMOvbPlYL_N">
+                            </re-captcha> -->
+                            <img [src]="'data:image/jpg;base64,'+imageBase64" width="150" height="50" alt="" srcset="" />
+
+
+                        </div>
+                        <div class="col-4 col-sm-3">
+                            <button type="button" (click)="LoadCaptcha();" class="btn btn-primary btn-block btn-sm"> <i class="fa fa-undo" aria-hidden="true"></i> <small>Refresh</small></button>
+
+                        </div>
+                        <input type="text" class="form-control mt-1" formControlName="recaptchaReactive"  maxlength="6" autocomplete="off" placeholder="Enter above Captcha" required="required">
+                    </div>
+
+                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    <!-- START OTP verification -->
+                    <!-- <div class="col-12 col-sm-12">
+
+                    </div> -->
+                    <!-- [readonly]="mro" -->
+                            
+                    
+                    <div class="form-group" *ngIf="otpDivShow">
+                        <label for="RegMobile"> Mobile Number <span class="text-danger">
+                                *
+                            </span> <a triggers="mouseenter:mouseleave"
+                                popover="Enter  Mobile Number" placement="right">
+                                <i class="fa fa-info-circle"></i>
+                            </a></label>
+                        <div class="input-group mb-1">
+                            <input hidden type="text" readonly class="form-control"
+                                numbersOnly maxlength="10" minlength="10"
+                                placeholder="Enter Mobile No"
+                                formControlName="RegMobile" autocomplete="off" />
+                            <input type="text" readonly class="form-control"
+                                numbersOnly maxlength="10" minlength="10"
+                                placeholder="Enter Mobile No"
+                                formControlName="RegMobileView" autocomplete="off" />
+
+                            <div class="input-group-append" style="cursor: pointer">
+                                <span *ngIf="!bg" (click)="GenerateOTP();"
+                                    class="input-group-text py-0 btn-primary">Generate
+                                    OTP</span>
+
+                                <span *ngIf="gb"
+                                    class="input-group-text py-0 btn-success">
+                                    <i class="fa fa-check-circle"
+                                        aria-hidden="true"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div *ngIf="resend" class="text-muted">
+                            <div><span style="color: red;text-align: center;">If Not
+                                    Received OTP? </span> <a *ngIf="rsenable"
+                                    (click)="GenerateOTP();" style="color: blue;">
+                                    Resend OTP
+                                </a> <span *ngIf="!rsenable" style="color: blue;">
+                                    Resend OTP</span> <span style="color: green;"
+                                    *ngIf="resend1"> In {{timeLeft}} Seconds</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group" *ngIf="otpdiv&&otpDivShow">
+                        <label for="RegMobile"> OTP Number <span class="text-danger">
+                                *
+                            </span> <a triggers="mouseenter:mouseleave"
+                                popover="Enter OTP Number" placement="right">
+                                <i class="fa fa-info-circle"></i>
+                            </a></label>
+                        <div class="input-group mb-1">
+
+                            <input type="text" class="form-control" numbersOnly
+                                maxlength="6" minlength="6"
+                                placeholder="Enter OTP Number" autocomplete="off"
+                                formControlName="OTP" />
+
+                            <div class="input-group-append" style="cursor: pointer">
+                                <span (click)="VerifyOTP();"
+                                    class="input-group-text py-0 btn-primary">Verify
+                                    OTP</span>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+                        <!-- <div class="col-md-4">
+                            
+                        </div>
+                        <div class="col-md-4" *ngIf="otpdiv">
+                            
+                        </div> -->
+
+                        <!-- END OTP verification -->
+
+
+
+
+
+
+
+
+
+                    
+                    <div class="form-group small clearfix d-flex justify-content-between">
+                        <!-- <a routerLink="/Registration">User Registration</a> -->
+                        <!-- <a class="forgot-link">Forgot Password?</a> -->
+                    </div>
+                    <!-- <span class="input-group-text py-0 btn-primary"> -->
+                    <span class="btn btn-primary btn-lg" (click)="onSubmit()" style="width:100%">
+                        <i class="fa fa-sign-in" aria-hidden="true"></i>Login
+                    </span>
+                    <!-- <span class="btn-login"><input type="submit" class="btn btn-primary btn-lg" value="Login" /></span> -->
+                    <!-- <a  class="btn btn-success btn-block btn-lg mt-1" routerLink="/Registration">
+                        <i class="fa fa-user-plus" aria-hidden="true"></i>
+                         Depositor Registration</a> -->
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12 text-center bg-dark">
+            <p class="mb-0 py-2 text-white small">Copyright © 2021 Andhra Pradesh State Warehousing Corporation (APSWC) | All Rights Reserved | <a style="color: white;" href="policies"><b style="text-decoration:underline;">Website Policies</b></a></p>
+            <!-- <p class="mb-0 py-2 text-white small">Copyright © 2021 APSWC. All Rights Reserved.</p> -->
+        </div>
+    </div>
+
+</div>

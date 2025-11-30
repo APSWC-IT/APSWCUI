@@ -1,0 +1,1021 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Legal Cases Management System (LCMS)</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>P & A Services</a>
+                        </li>
+                        <li class="breadcrumb-item active">Legal Cases
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Legal Cases Management System (LCMS)</h4>
+                            <a class="heading-elements-toggle"><i class="fa]
+                                 fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <button class="btn btn-primary btn-md ml-1 " (click)="Add()"><i class="fa fa-plus"></i>ADD</button>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="Downloadpdf()"><i
+                                        class="fa fa-download"></i>
+                                    Download PDF</button>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="ag-theme-alpine">
+                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                        [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true"
+                                        [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                        [components]="components">
+
+                                    </ag-grid-angular>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> <!-- END: Page Main-->
+
+
+<div class="modal fade" bsModal id="LegalModal" #LegalModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="LegalModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h3 class="modal-title" id="LegModalLabel">Legal Cases Management System (LCMS)</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="LegalClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="card-content">
+                    <div class="card-body">
+                        <section class="create">
+                            <form [formGroup]="LegalForm">
+                                <div class="row align-items-top">
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="section">Name of the Section
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Section" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="section" [readonly]="LCEdit" placeholder="Select Section"
+                                                [ngClass]="{ 'is-invalid': isSubmit &&  leg.section.errors }">
+                                                <ng-option *ngFor="let s of Sectionlist" value="{{s.iteM_ID}}">
+                                                    {{s.iteM_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="isSubmit && leg.section.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.section.errors.required">
+                                                    Section is required</div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="CaseNo">Case No/Main Number
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Case No" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <input class="form-control" type="text" [readonly]="LCEdit" placeholder="Enter"
+                                                formControlName="CaseNo" [ngClass]="{ 'is-invalid': isSubmit && leg.CaseNo.errors }" />
+
+                                            <div *ngIf="isSubmit && leg.CaseNo.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.CaseNo.errors.required">
+                                                    Case No is required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="NameOfTheCourt">Name of the Court
+
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Name Of The Court" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <ng-select placeholder="Select Court" [readonly]="LCEdit" formControlName="NameOfTheCourt">
+                                                <ng-option value="HC of AP">HC of AP</ng-option>
+                                                <ng-option value="Supreme Court">Supreme Court</ng-option>
+                                                <ng-option value="Others">Others</ng-option>
+                                            </ng-select>
+                                            <!-- <input class="form-control" type="text"
+                                            placeholder="Enter Name Of The Court"
+                                            formControlName="NameOfTheCourt"
+                                            [ngClass]="{ 'is-invalid': isSubmit && leg.NameOfTheCourt.errors }" /> -->
+
+                                            <div *ngIf="isSubmit && leg.NameOfTheCourt.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.NameOfTheCourt.errors.required">
+                                                    Name Of The Court is Required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4" *ngIf="leg.NameOfTheCourt.value == 'Others'">
+                                        <div class="form-group">
+                                            <label for="NameOfTheCourtOther">Details, If Others
+
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Name Of The Court" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <input class="form-control" type="text" [readonly]="LCEdit"
+                                                placeholder="Enter Name Of The Court" formControlName="NameOfTheCourtOther"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.NameOfTheCourtOther.errors }" />
+
+                                            <div *ngIf="isSubmit && leg.NameOfTheCourtOther.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.NameOfTheCourtOther.errors.required">
+                                                    Name Of The Court is Required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="petitioner">Petitioner
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Petitioner" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <input class="form-control" type="text" placeholder="Enter Petitioner"
+                                                formControlName="petitioner" [readonly]="LCEdit"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.petitioner.errors }" />
+
+                                            <div *ngIf="isSubmit && leg.petitioner.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.petitioner.errors.required">
+                                                    Petitioner is Required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Respondent">Respondent
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Respondent" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <input class="form-control" type="text" placeholder="Enter Respondent"
+                                                formControlName="respondent" [readonly]="LCEdit"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.Respondent.errors }" />
+
+                                            <div *ngIf="isSubmit && leg.respondent.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.respondent.errors.required">
+                                                    Respondent is Required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="CaseCategory">Case Category
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Case Category" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <input class="form-control" type="text" placeholder="Enter Case Category"
+                                                formControlName="CaseCategory" [readonly]="LCEdit"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.CaseCategory.errors }" />
+
+                                            <div *ngIf="isSubmit && leg.CaseCategory.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.CaseCategory.errors.required">
+                                                    Case Category is Required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="FiledDate">Filed Date
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Filed Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="Date" ngbDatepicker
+                                                    #cafdddf="ngbDatepicker" (click)="cafdddf.toggle()" formControlName="FiledDate"
+                                                    [maxDate]="NgbDateStruct" [readonly]="LCEdit"
+                                                    [ngClass]="{ 'is-invalid': isSubmit && leg.FiledDate.errors }" />
+                                                <!-- <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="cafdddf.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div> -->
+                                                <div *ngIf="isSubmit && leg.FiledDate.errors" class="invalid-feedback">
+                                                    <div *ngIf="leg.FiledDate.errors.required">
+                                                        Filed Date is required</div>
+                                                </div>
+                                            </div>
+                                            <!-- <input class="form-control" type="text" placeholder="Enter Filed Date"
+                                                formControlName="FiledDate"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.FiledDate.errors }" />
+
+                                            <div *ngIf="isSubmit && leg.FiledDate.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.FiledDate.errors.required">
+                                                    Filed Date is Required</div>
+                                            </div> -->
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Subject In Brief">Brief History of Case
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Subject In Brief" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <textarea style="height:100px" class="form-control" [readonly]="LCEdit"
+                                                placeholder="Enter Subject In Brief" formControlName="SubjectInBrief"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.SubjectInBrief.errors }"></textarea>
+
+                                            <div *ngIf="isSubmit && leg.SubjectInBrief.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.SubjectInBrief.errors.required">
+                                                    Subject In Brief is Required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="orders">Order Details
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Orders" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <textarea style="height:100px" class="form-control" [readonly]="LCEdit"
+                                                placeholder="Enter Orders" formControlName="orders"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.orders.errors }"></textarea>
+
+                                            <!-- <div *ngIf="isSubmit && leg.SubjectInBrief.errors" class="invalid-feedback">
+                            <div *ngIf="leg.SubjectInBrief.errors.required">
+                                Subject In Brief is Required</div>
+                        </div> -->
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="OrderCopy"> Order Copy
+                                                <a triggers="mouseenter:mouseleave" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <input type="file" class="form-control" #file placeholder="Upload Document"
+                                                (change)="uploadFile($event,'OrderCopy')" formControlName="OrderCopy" [readonly]="LCEdit"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.OrderCopy.errors }" />
+                                            <!-- <a [href]="hrefdata" target="_blank" class="btn btn-success btn-md ml-1 text-white" style="padding: 8px;">
+                                                <i aria-hidden="true" class="fa fa-eye"></i>View
+                                            </a> -->
+
+
+
+                                            <div *ngIf="isSubmit && leg.OrderCopy.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.OrderCopy.errors.required">
+                                                    Pdf is Required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="ImperiumOrderIssuedFlag">Interim Orders issued
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+
+                                                <a triggers="mouseenter:mouseleave" popover="Select Imperium Order Issued"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="ImperiumOrderIssuedFlag" (change)="ImperiumOrderIssuedFlagyes()"
+                                                [readonly]="LCEdit" placeholder="Select Interim Orders Issued"
+                                                [ngClass]="{ 'is-invalid': isSubmit &&  leg.ImperiumOrderIssuedFlag.errors }">
+                                                <ng-option value="Yes"> Yes </ng-option>
+                                                <ng-option value="No"> No </ng-option>
+
+                                            </ng-select>
+                                            <div *ngIf="isSubmit && leg.ImperiumOrderIssuedFlag.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.ImperiumOrderIssuedFlag.errors.required">
+                                                    Interim Orders Issued is required</div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+
+                                    <div class="col-md-4" *ngIf="yes">
+                                        <div class="form-group">
+                                            <label for="ImperiumOrderIssuedDetail">Interim Orders Details
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Details" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <input class="form-control" type="text" [readonly]="LCEdit"
+                                                placeholder="Enter Imperium Order Issued Details"
+                                                formControlName="ImperiumOrderIssuedDetail"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.ImperiumOrderIssuedDetail.errors }" />
+
+
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-4" *ngIf="yes">
+                                        <div class="form-group">
+                                            <label for="ImperiumOrderIssuedDocument"> Interim Order Upload
+
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Name Of The Court" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <input type="file" class="form-control" #file placeholder="Upload Document"
+                                                (change)="uploadFile($event,'ImperiumOrderIssuedDocument')"
+                                                formControlName="ImperiumOrderIssuedDocument" [readonly]="LCEdit"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.upload.errors }" />
+                                            <!-- <a [href]="hrefdata" target="_blank" class="btn btn-success btn-md ml-1 text-white" style="padding: 8px;">
+                                                <i aria-hidden="true" class="fa fa-eye"></i>View
+                                            </a> -->
+
+
+
+                                            <div *ngIf="isSubmit && leg.ImperiumOrderIssuedDocument.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.ImperiumOrderIssuedDocument.errors.required">
+                                                    Pdf is Required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="CounterAffidavitFiledFlag">Counter Affidavit Filed
+
+                                                <a triggers="mouseenter:mouseleave" popover="Counter Affidavit Filed" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input class="form-control" type="text" [readonly]="LCEdit"
+                                                placeholder="Enter Counter Affidavit Filed" formControlName="CounterAffidavitFiledFlag"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.CounterAffidavitFiledFlag.errors }" />
+
+                                            <div *ngIf="isSubmit && leg.CounterAffidavitFiledFlag.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.CounterAffidavitFiledFlag.errors.required">
+                                                    Counter Affidavit Filed is required</div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="CounterAffidavitFiledDate">Counter Affidavit Filed Date
+                                                <a triggers="mouseenter:mouseleave" popover="Select Counter Affidavit Filed Date"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="Date" ngbDatepicker
+                                                    #cafd="ngbDatepicker" [readonly]="LCEdit" (click)="cafd.toggle()"
+                                                    formControlName="CounterAffidavitFiledDate" [maxDate]="NgbDateStruct"
+                                                    [ngClass]="{ 'is-invalid': isSubmit && leg.CounterAffidavitFiledDate.errors }" />
+                                                <!-- <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="cafd.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div> -->
+                                                <div *ngIf="isSubmit && leg.CounterAffidavitFiledDate.errors" class="invalid-feedback">
+                                                    <div *ngIf="leg.CounterAffidavitFiledDate.errors.required">
+                                                        Counter Affidavit Filed Date is required</div>
+                                                </div>
+                                            </div>
+
+
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="CounterAffidavitFiledDocument">Counter Affidavit Filed Document
+
+                                                <a triggers="mouseenter:mouseleave" popover="Upload Counter Affidavit Filed Document"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <input type="file" class="form-control" #file placeholder="Upload Document"
+                                                (change)="uploadFile($event,'CounterAffidavitFiledDocument')"
+                                                formControlName="CounterAffidavitFiledDocument" [readonly]="LCEdit"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.CounterAffidavitFiledDocument.errors }" />
+                                            <!-- <a [href]="hrefdata" target="_blank" class="btn btn-success btn-md ml-1 text-white" style="padding: 8px;">
+                                                <i aria-hidden="true" class="fa fa-eye"></i>View
+                                            </a> -->
+
+
+
+                                            <div *ngIf="isSubmit && leg.CounterAffidavitFiledDocument.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.CounterAffidavitFiledDocument.errors.required">
+                                                    Pdf is Required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="status imp">Status Of Interim Orders Implemented
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Status Of Interim Orders Implemented"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <input class="form-control" type="text" placeholder="Enter Status"
+                                                formControlName="StatusOfInteriumOrdersImplemented" [readonly]="LCEdit"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.StatusOfInteriumOrdersImplemented.errors }" />
+
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="StatusOfInteriumOrdersChallenged">Status Of Interim Orders
+                                                Challenged
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Status of Interium Orders Challenged"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <input class="form-control" type="text" [readonly]="LCEdit"
+                                                placeholder="Enter Status Of Interium Orders Challenged"
+                                                formControlName="StatusOfInteriumOrdersChallenged"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.StatusOfInteriumOrdersChallenged.errors }" />
+
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="StatusOfInteriumOrdersDocument">Status of Interim Upload
+
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Status Of Interium Orders Document"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <input type="file" class="form-control" #file placeholder="Upload Document"
+                                                (change)="uploadFile($event,'StatusOfInteriumOrdersDocument')"
+                                                formControlName="StatusOfInteriumOrdersDocument" [readonly]="LCEdit"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.StatusOfInteriumOrdersDocument.errors }" />
+
+
+
+                                            <div *ngIf="isSubmit && leg.StatusOfInteriumOrdersDocument.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.StatusOfInteriumOrdersDocument.errors.required">
+                                                    Pdf is Required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="DateOfLastPostingOfCase"> Date of last posting of case
+                                                <a triggers="mouseenter:mouseleave" popover="Date Of Last Posting Of Case"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+
+
+                                            </label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="Date" ngbDatepicker
+                                                    #d12="ngbDatepicker" (click)="d12.toggle()" formControlName="DateOfLastPostingOfCase"
+                                                    [maxDate]="NgbDateStruct" [readonly]="LCEdit"
+                                                    [ngClass]="{ 'is-invalid': isSubmit && leg.Date.errors }" />
+                                                <!-- <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="d12.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div> -->
+                                                <div *ngIf="isSubmit && leg.Date.errors" class="invalid-feedback">
+                                                    <div *ngIf="leg.Date.errors.required">
+                                                        Date is required</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="status">Status
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Status" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <textarea class="form-control" type="textarea" placeholder="Enter Status"
+                                                formControlName="status" [readonly]="LCEdit"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.status.errors }"></textarea>
+
+                                            <div *ngIf="isSubmit && leg.status.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.status.errors.required">
+                                                    Status is Required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+
+
+
+
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="GmRemarks">G.M.Remarks
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter G.M.Remarks" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <textarea class="form-control" type="textarea" [readonly]="LCEdit"
+                                                placeholder="Enter G.M.Remarks" formControlName="GmRemarks"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.GmRemarks.errors }"></textarea>
+
+                                            <div *ngIf="isSubmit && leg.GmRemarks.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.GmRemarks.errors.required">
+                                                    G.M.Remarks is Required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="AnyUpdatesRequired">Any Updates Required
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+
+                                                <a triggers="mouseenter:mouseleave" popover="Select Any Updates Required" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="AnyUpdatesRequired" [readonly]="LCEdit"
+                                                (change)="AnyUpdatesRequiredChange()" placeholder="Select Any Updates Required"
+                                                [ngClass]="{ 'is-invalid': isSubmit &&  leg.AnyUpdatesRequired.errors }">
+                                                <ng-option value="Yes"> Yes </ng-option>
+                                                <ng-option value="No"> No </ng-option>
+
+                                            </ng-select>
+                                            <div *ngIf="isSubmit && leg.AnyUpdatesRequired.errors" class="invalid-feedback">
+                                                <div *ngIf="leg.AnyUpdatesRequired.errors.required">
+                                                    Any Updates Required is required</div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="col-md-4" *ngIf='AnyUpdatesRequiredBool'>
+                                        <div class="form-group">
+                                            <label for="NexthearingDate">Next Hearing Date
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Next hearing Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="Date" ngbDatepicker
+                                                    #cafddd="ngbDatepicker" [readonly]="LCEdit" (click)="cafddd.toggle()"
+                                                    formControlName="NexthearingDate"
+                                                    [ngClass]="{ 'is-invalid': isSubmit && leg.NexthearingDate.errors }" />
+                                                <!-- <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="cafddd.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div> -->
+                                                <div *ngIf="isSubmit && leg.NexthearingDate.errors" class="invalid-feedback">
+                                                    <div *ngIf="leg.NexthearingDate.errors.required">
+                                                        Next hearing Date is required</div>
+                                                </div>
+                                            </div>
+                                            <!-- <input class="form-control" type="text"
+                                                placeholder="Enter Next hearing Date" formControlName="NexthearingDate"
+                                                [ngClass]="{ 'is-invalid': isSubmit && leg.NexthearingDate.errors }" />
+
+                                            <div *ngIf="isSubmit && leg.NexthearingDate.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="leg.NexthearingDate.errors.required">
+                                                    Next hearing Date is Required</div>
+                                            </div> -->
+
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+
+                                <div *ngIf="LCEdit && leg.AnyUpdatesRequired.value == 'Yes'" class="row align-items-top">
+                                    <div class="col-md-12">
+                                        <div class="form-card bg-blue bg-lighten-5 pb-1 px-1">
+                                            <div class="row">
+                                                <h4>&nbsp;Next Hearing Details</h4>
+                                            </div>
+                                            <div class="row align-items-top" *ngFor="let work of NexthearingArr.controls; let i = index"
+                                                [formGroup]="work">
+                                                <div class="col-md-1">
+                                                    <div class="form-group">
+                                                        <label for="Sno1">S No</label>
+                                                        <input class="form-control" formControlName="Sno1" readonly type="text"
+                                                            value='{{i+1}}' />
+                                                        <!-- <label class="form-control">{{i+1}}</label> -->
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="Status1">Status<span class="text-danger">*</span></label>
+                                                        <textarea class="form-control" type="textarea" [readOnly]="work.controls.Flag.value == '1'" placeholder="Enter status"
+                                                            formControlName="Status1"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="GmRemarks1">G.M.Remarks<span class="text-danger">*</span></label>
+                                                        <textarea class="form-control" type="textarea" [readOnly]="work.controls.Flag.value == '1'" placeholder="Enter G.M.Remarks"
+                                                            formControlName="GmRemarks1"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="AnyUpdatesRequired1">Any Updates Required<span
+                                                                class="text-danger">*</span></label>
+                                                        <ng-select [readonly]="work.controls.Flag.value == '1'" formControlName="AnyUpdatesRequired1"
+                                                            placeholder="Select Any Updates Required">
+                                                            <ng-option value="Yes"> Yes </ng-option>
+                                                            <ng-option value="No"> No </ng-option>
+
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+
+
+
+                                                <div class="col-md-2" *ngIf="work.controls.AnyUpdatesRequired1.value == 'Yes'">
+                                                    <div class="form-group">
+                                                        <label for="NexthearingDate1">Next Hearing Date</label>
+                                                        <input *ngIf="work.controls.Flag.value != '1'" [readOnly]="work.controls.Flag.value == '1'" class="form-control" type="date" placeholder="DD-MM-YYYY" name="Date"
+                                                            ngbDatepicker #NexthearingDate1="ngbDatepicker"
+                                                            (click)="NexthearingDate1.toggle()" formControlName="NexthearingDate1" />
+                                                        <input *ngIf="work.controls.Flag.value == '1'" [readOnly]="work.controls.Flag.value == '1'" class="form-control" type="text" formControlName="NexthearingDate1" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="NextHearingFile1">Upload File</label>
+                                                        <input *ngIf="work.controls.Flag.value != '1'" [readOnly]="work.controls.Flag.value == '1'" type="file" class="form-control" #file placeholder="Upload Document"
+                                                            (change)="uploadFileInArr($event,'NextHearingFile1',i)"
+                                                            formControlName="NextHearingFile1" />
+                                                        <button *ngIf="work.controls.Flag.value == '1'" type="button" name="save" style="vertical-align: middle;text-align: center;"
+                                                            (click)="LegalDocClickEdit(1)" class="btn btn-success btn-min-width">View
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                <!-- <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="Upload">View Document
+                                                            <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                            <a triggers="mouseenter:mouseleave" popover="Upload File" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a>
+                                                        </label><br>
+                                                        <a class="btn btn-success" (click)="LegalDocClickEdit(1)">View</a>
+                                                    </div>
+                                                </div> -->
+
+
+                                                <div class="col-md-1">
+                                                    <div class="col-md-1" *ngIf="i==0 && updatess != 'n'">
+                                                        <button class="btn btn-success mt-2" (click)="AddUpdate()"><i
+                                                                class="fa fa-plus-circle"></i></button>
+                                                    </div>
+                                                    <div class="col-md-1" *ngIf="i!=0 && work.controls.Flag.value != '1'">
+                                                        <button class="btn btn-danger mt-2" (click)="RemoveUpdate(i)"><i
+                                                                class="fa fa-minus-circle"></i></button>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+
+
+                                            <div *ngIf="Updatepage">
+                                                <div class="row align-items-top" *ngFor="let work of NexthearingArr.controls; let i = index"
+                                                    [formGroup]="work">
+                                                    <div class="col-md-1">
+                                                        <div class="form-group">
+                                                            <label for="Sno1">S No</label>
+                                                            <input class="form-control" formControlName="Sno1" readonly type="text"
+                                                                value='{{i+1}}' />
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <div class="form-group">
+                                                            <label for="Status1">Status<span class="text-danger">*</span></label>
+                                                            <textarea class="form-control" type="textarea" placeholder="Enter status"
+                                                                formControlName="Status1"></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <div class="form-group">
+                                                            <label for="GmRemarks1">G.M.Remarks<span class="text-danger">*</span></label>
+                                                            <textarea class="form-control" type="textarea" placeholder="Enter G.M.Remarks"
+                                                                formControlName="GmRemarks1"></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <div class="form-group">
+                                                            <label for="AnyUpdatesRequired1">Any Updates Required<span
+                                                                    class="text-danger">*</span></label>
+                                                            <ng-select formControlName="AnyUpdatesRequired1"
+                                                                placeholder="Select Any Updates Required">
+                                                                <ng-option value="Yes"> Yes </ng-option>
+                                                                <ng-option value="No"> No </ng-option>
+
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <div class="col-md-2" *ngIf="work.controls.AnyUpdatesRequired1.value == 'Yes'">
+                                                        <div class="form-group">
+                                                            <label for="NexthearingDate1">Next Hearing Date</label>
+                                                            <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="Date"
+                                                                ngbDatepicker #NexthearingDate1="ngbDatepicker"
+                                                                (click)="NexthearingDate1.toggle()" formControlName="NexthearingDate1" />
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-2">
+                                                        <div class="form-group">
+                                                            <label for="NextHearingFile1">Upload File</label>
+                                                            <input type="file" class="form-control" #file placeholder="Upload Document"
+                                                                (change)="uploadFileInArr($event,'NextHearingFile1',i)"
+                                                                formControlName="NextHearingFile1" />
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-1">
+                                                        <div class="col-md-1" *ngIf="i==0">
+                                                            <button class="btn btn-success mt-2" (click)="AddUpdate()"><i
+                                                                    class="fa fa-plus-circle"></i></button>
+                                                        </div>
+                                                        <div class="col-md-1" *ngIf="i!=0">
+                                                            <button class="btn btn-danger mt-2" (click)="RemoveUpdate(i)"><i
+                                                                    class="fa fa-minus-circle"></i></button>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12" style="text-align:center;">
+
+                                        <button *ngIf="LCEdit" type="button" name="next" (click)="Update();"
+                                            class="btn btn-success btn-min-width mb-2"><i class="fa fa-paper-plane"></i>
+                                            Update</button>
+
+                                    </div>
+                                </div>
+
+
+                                <div class="row align-items-top">
+
+
+                                    <div class="col-md-12" style="text-align:center;">
+
+                                        <button *ngIf="!LCEdit" type="button" name="next" (click)="Submit();"
+                                            class="btn btn-success btn-min-width mb-2"><i class="fa fa-paper-plane"></i>
+                                            Submit</button>
+
+                                        <!-- <button *ngIf="LCEdit" type="button" name="next" (click)="Update();"
+                                            class="btn btn-success btn-min-width mb-2"><i class="fa fa-paper-plane"></i>
+                                            Update</button> -->
+
+                                    </div>
+
+                                </div>
+
+
+
+
+                            </form>
+                        </section>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<table id="example" style="display: none;">
+
+    <tr style="text-align: center;">
+        <td colspan="13">
+            <h1>A.P.State Warehousing Corporation
+            </h1>
+        </td>
+    </tr>
+    <tr style="text-align: center;">
+        <td colspan="13">
+            <h3>
+                (A State Government Of AP Undertaking)
+            </h3>
+        </td>
+    </tr>
+    <tr style="text-align: center;">
+        <td colspan="13">
+            <h4>
+                Legal Cases
+            </h4>
+        </td>
+    </tr>
+    <tr>
+        <td>S.No</td>
+        <td>Employee ID</td>
+        <td>Employee Name</td>
+        <td>Designation</td>
+        <td>Fileno</td>
+        <td>Section Name</td>
+        <td>Subject</td>
+        <td>File/Current Received On</td>
+        <td>File Circulated On</td>
+        <td>File Circulation Type</td>
+        <td>Brief Description on file/Nature of Work</td>
+        <td>No of days taken for Circulation of File</td>
+        <td>Remarks</td>
+        <td rowspan="2">S.No</td>
+        <td rowspan="2">Name of the Section</td>
+        <td rowspan="2">Case No/Main Number</td>
+        <td rowspan="2">Name of the Court</td>
+        <td rowspan="2">Petitioner</td>
+        <td rowspan="2">Respondent</td>
+        <td rowspan="2">Case Category</td>
+        <td rowspan="2">Filed Date</td>
+        <td rowspan="2">Brief History of Case</td>
+        <td rowspan="2">Order Details</td>
+        <!-- <td rowspan="2">Order Copy</td> -->
+        <td colspan="2">Interim Orders Issued</td>
+        <td colspan="2">Counter Affidavit Filed</td>
+        <td colspan="2">Status of Interim Orders</td>
+        <td rowspan="2">Date of last posting of Case</td>
+        <td rowspan="2">Status</td>
+        <td rowspan="2">G.M.Remarks</td>
+        <td rowspan="2">Any Updates Required</td>
+        <td rowspan="2">Next hearing date</td>
+    </tr>
+    <tr>
+        <td>Yes/No</td>
+        <td>If yes,details</td>
+        <td>Yes/No</td>
+        <td>Date</td>
+        <td>Implemented</td>
+        <td>Challenged</td>
+    </tr>
+    <tr *ngFor="let data of Caselist; let i=index">
+        <td>{{i+1}}</td>
+        <td>{{data.sectioN_NAME}}</td>
+        <td>{{data.casE_NO}}</td>
+        <td>{{data.namE_OF_THE_COURT}}</td>
+        <td>{{data.petitioner}}</td>
+        <td>{{data.respondent}}</td>
+        <td>{{data.casE_CATEGORY}}</td>
+        <td>{{data.fileD_DATE}}</td>
+        <td>{{data.subjecT_IN_BRIEF}}</td>
+        <td>{{data.orders}}</td>
+        <td>{{data.interiM_OI_YES_NO}}</td>
+        <td>{{data.interiM_OI_YES_DETAILS}}</td>
+        <td>{{data.counteR_AFFIDAVIT_FILED}}</td>
+        <td>{{data.counteR_AFFIDAVIT_DATE}}</td>
+        <td>{{data.statuS_IO_IMPLEMENTED}}</td>
+        <td>{{data.statuS_IO_CHALLENGED}}</td>
+        <td>{{data.datE_LPC}}</td>
+        <td>{{data.status}}</td>
+        <td>{{data.gM_REMARKS}}</td>
+        <td>{{data.anY_UPDATES_REQUIRED}}</td>
+        <td>{{data.anY_UPDATES_REQUIRED_DATE}}</td>
+    </tr>
+</table>

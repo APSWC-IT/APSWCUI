@@ -1,0 +1,187 @@
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <form [formGroup]="DashbrdForm">
+        <div class="content-header row justify-content-between">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <div class="form-group mb-0">
+                    <ng-select placeholder="Service Request Dashboard" (change)="ChangeDashboard()" class="title-control" formControlName="Dashbordtype">
+                        <ng-option *ngFor="let d of Dashboardtypes"
+                        [value]="d.id">
+                        {{d.name}}
+                       </ng-option>                  
+                        
+                    </ng-select>
+                </div>
+            </div>
+           
+        </div>
+
+        <div class="content-body">
+            <!--stats-->
+            
+            <div class="row stats-count match-height">
+                <div class="col-xl-6 col-lg-6 col-12">
+                    <div class="card border-top-primary border-top-lighten-1">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="media">
+                                    <div class="media-body text-left w-100">
+                                        <h2>Asset Management <img src="./assets/app-assets/images/warehouse.svg"></h2>
+
+                                        <div class="row">
+                                            <div class="col-md-6 count-border" *ngFor="let d of icon1">
+                                                <div class="d-flex justify-content-between">
+                                                    <span>{{d.iteM_NAME}}</span>
+                                                    <h3 class="primary">{{d.total}}</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-sm btn-primary" (click)="MoreDetails('ASSET_MANAGEMENT_MORE_INFO','Asset Management')">More info <i class="feather icon-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-12">
+                    <div class="card border-top-info border-top-lighten-1">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="media">
+                                    <div class="media-body text-left w-100">
+                                        <h2>Service Request Details <img src="./assets/app-assets/images/emp.svg"></h2>
+                                        <div class="row">
+                                            <div class="col-md-6 space-count-border">
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Total Requests</span>
+                                                    <h3 class="info">{{Total_reqst_SR}}</h3>
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Total Completed</span>
+                                                    <h3 class="info">{{Total_Complted_SR}}</h3>
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Total Pending</span>
+                                                    <h3 class="info">{{Total_pending_SR}}</h3>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Total Rejected</span>
+                                                    <h3 class="info">{{Total_Rejctd_SR}}</h3>
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Total Cancelled</span>
+                                                    <h3 class="info">{{Total_Cancled_SR}}</h3>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                       
+                                        <button class="btn btn-sm btn-info" (click)="MoreDetails('REGION_SR_DETAILS','Service Request')">More
+                                            info
+                                            <i class="feather icon-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row match-height">
+                <!-- <div class="col-xl-5 col-lg-5 col-12">
+                    <div class="card border-top-warning border-top-lighten-1">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="media">
+                                    <div class="media-body loan-items-list text-left w-100">
+                                        <div class="d-flex">
+                                            <h2>Service Request Details <img src="./assets/app-assets/images/emp.svg"></h2>
+                                            
+                                        </div>
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item">
+                                                <span class="badge badge-pill bg-primary float-right">{{Total_reqst_SR}}</span> Total Requests
+                                            </li>
+                                            <li class="list-group-item">
+                                                <span class="badge badge-pill bg-info float-right">{{Total_Complted_SR}}</span> Total Completed
+                                            </li>
+                                            <li class="list-group-item">
+                                                <span class="badge badge-pill bg-danger float-right">{{Total_pending_SR}}</span> Total Pending
+                                            </li>
+                                            
+                                            <li class="list-group-item">
+                                                <span class="badge badge-pill bg-success float-right">{{Total_Rejctd_SR}}</span> Total Rejected
+                                            </li>
+                                            <li class="list-group-item">
+                                                <span class="badge badge-pill bg-purple bg-accent-2 float-right">{{Total_Cancled_SR}}</span> Total Cancelled
+                                            </li>
+                                        </ul>
+                                        <button class="btn btn-sm btn-info" (click)="MoreDetails('REGION_SR_DETAILS','Service Request')">More
+                                            info
+                                            <i class="feather icon-arrow-right"></i></button>
+                                    </div>                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>            -->
+               
+                <div class="col-xl-7 col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">SR Details Graph</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div class="heading-elements">
+                                <ul class="list-inline mb-0">
+                                    <li><a data-action="reload"><i class="feather icon-rotate-cw"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="p-1 bg-success bg-accent-1">
+                                    <div class="filter-inline-radio-btns">
+                                        <div class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" id="customRadioInline5" name="customRadioInline1" (change)="SRDetailsGraph('TOTAL_REQUESTED')" class="custom-control-input" checked>
+                                            <label class="custom-control-label" for="customRadioInline5">Total Requested</label>
+                                        </div>
+                                        <div class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" id="customRadioInline1" name="customRadioInline1" (change)="SRDetailsGraph('TOTAL_COMPLETED')"  class="custom-control-input">
+                                            <label class="custom-control-label" for="customRadioInline1">Total Completed</label>
+                                        </div>
+                                        <div class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" id="customRadioInline2" name="customRadioInline1" (change)="SRDetailsGraph('TOTAL_PENDING')"  class="custom-control-input">
+                                            <label class="custom-control-label" for="customRadioInline2">Total Pending</label>
+                                        </div>
+                                        <div class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" id="customRadioInline3" name="customRadioInline1" (change)="SRDetailsGraph('TOTAL_REJECTED')" class="custom-control-input">
+                                            <label class="custom-control-label" for="customRadioInline3">Total Rejected</label>
+                                        </div>
+                                        <div class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" id="customRadioInline4" name="customRadioInline1" (change)="SRDetailsGraph('TOTAL_CANCELLED')"  class="custom-control-input">
+                                            <label class="custom-control-label" for="customRadioInline4">Total Cancelled</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="empchart">
+                                    <apx-chart [series]="empChartOptions.series" [chart]="empChartOptions.chart" [dataLabels]="empChartOptions.dataLabels" [stroke]="empChartOptions.stroke" [colors]="empChartOptions.colors" [title]="empChartOptions.title" [subtitle]="empChartOptions.subtitle"
+                                        [plotOptions]="empChartOptions.plotOptions" [yaxis]="empChartOptions.yaxis" [xaxis]="empChartOptions.xaxis" [tooltip]="empChartOptions.tooltip" [responsive]="empChartOptions.responsive"></apx-chart>
+                                </div>
+                                
+                                <button class="btn btn-sm btn-blue-grey float-right" (click)="MoreDetails('REGION_SR_DETAILS','Service Request')">More info <i class="feather icon-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>   
+            </div>        
+
+        </div>
+
+    </form>
+    </div>
+</div>

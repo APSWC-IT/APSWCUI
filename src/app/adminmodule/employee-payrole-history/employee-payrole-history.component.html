@@ -1,0 +1,680 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status"></div>
+</div>
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <!-- <h3 class="content-header-title">Page Title</h3> -->
+            </div>
+            <div class="
+          content-header-right
+          breadcrumbs-right breadcrumbs-top
+          col-md-6 col-12
+        ">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a></li>
+                        <li class="breadcrumb-item"><a>P&A Services</a></li>
+                        <li class="breadcrumb-item active">Employee Payroll History</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Employee Payroll History / <span class="telugu-text f-15 telugu-heading">ఉద్యోగి పేరోల్ హిస్టరీ</span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="row justify-content-center align-items-center">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Basic">Year / <span class="telugu-text f-10">సంవత్సరం</span><span class="text-danger">*</span>
+                                          <a triggers="mouseenter:mouseleave" popover="select Year" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                          </a>
+                                        </label>
+                                            <ng-select class="" [(ngModel)]="year" (change)="Yearchange()">
+                                                <ng-option value="">Select Year</ng-option>
+
+                                                <ng-option [value]="2021">2021</ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Basic">Month / <span class="telugu-text f-10">నెల</span><span class="text-danger">*</span>
+                                          <a triggers="mouseenter:mouseleave" popover="Select Month" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                          </a>
+                                      </label>
+                                            <ng-select class="" [(ngModel)]="histMonth">
+                                                <ng-option value="">Select Month</ng-option>
+                                                <ng-option *ngFor="let mnt of months" [value]="mnt.e_MONTH">{{ mnt.e_MONTH_NAME }}</ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <button type="button" class="btn btn-primary btn-md mt-1" (click)="GetDetails()">
+                                      Get Details
+                                    </button>
+                                    </div>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-12">
+
+                                        <!-- <button type="button" class="btn btn-primary btn-md mx-1" (click)="DeputationModalpay()">
+                        Deputation
+                      </button>
+                      <button type="button" class="btn btn-primary btn-md" (click)="ContractModalpay()">
+                        Contract
+                      </button> -->
+                                    </div>
+
+                                    <div class="col-md-12" [hidden]="!istable">
+                                        <div class="ag-theme-alpine">
+                                            <ag-grid-angular style="width: 100%" #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true" [paginationPageSize]="20" (selectionChanged)="onSelectionChanged($event)"
+                                                [frameworkComponents]="frameworkComponents" rowSelection="single" [components]="components">
+                                            </ag-grid-angular>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" bsModal #RegularviewModal="bs-modal" [config]="{ backdrop: 'static' }" id="viewSection" tabindex="-1" aria-labelledby="viewSectionLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="viewSectionLabel">
+                            View Regular Payroll / <span class="telugu-text f-15 telugu-heading">రెగ్యులర్ పేరోల్ వీక్షించు</span>
+                        </h5>
+                        <!-- <button type="button" class="btn btn-success" printTitle="Employee Details" [useExistingCss]="true" printSectionId="print-section" ngxPrint >
+                      Print
+                  </button> -->
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="CloseViewModal()">
+              <span aria-hidden="true">&times;</span>
+            </button>
+                    </div>
+                    <div class="modal-body" id="print-section">
+
+                        <form>
+                            <h4 class="form-section">EARNINGS / <span class="telugu-text f-15 telugu-heading">ఆదాయాలు</span></h4>
+                            <div class="card preview-card bg-blue bg-lighten-5">
+                                <div class="card-body p-1">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>BASIC</label>
+                                                <h5>{{ basic }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>DA</label>
+                                                <h5>{{ da }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>HRA</label>
+                                                <h5>{{ hra }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>CCA</label>
+                                                <h5>{{ cca }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>CA</label>
+                                                <h5>{{ ca }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>M ALL</label>
+                                                <h5>{{ m_ALL }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>W ALL</label>
+                                                <h5>{{ w_ALL }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>SP PAY</label>
+                                                <h5>{{ sP_PAY }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>EL AMT</label>
+                                                <h5>{{ eL_AMT }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>IR</label>
+                                                <h5>{{ ir }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>PR</label>
+                                                <h5>{{ pr }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>MISC EAR</label>
+                                                <h5>{{ misC_EAR }}</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row justify-content-center">
+                                        <div class="col-md-3">
+                                            <div class="d-flex align-items-center justify-content-center mt-1">
+                                                <label class="h5 font-weight-bold">TOTAL EARNINGS :</label>
+                                                <h2 class="h4 font-weight-bold text-success ml-1">{{ toT_EARN }}</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h4 class="form-section">DEDUCTIONS / <span class="telugu-text f-15 telugu-heading">తగ్గింపులు</span></h4>
+                            <div class="card preview-card bg-success bg-accent-1">
+                                <div class="card-body p-1">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>PF</label>
+                                                <h5>{{ pf }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>VPF</label>
+                                                <h5>{{ vpf }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>LIC</label>
+                                                <h5>{{ lic }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>IT</label>
+                                                <h5>{{ it }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>P TAX</label>
+                                                <h5>{{ p_TAX }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>GIS</label>
+                                                <h5>{{ gis }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>PF IORI</label>
+                                                <h5>{{ pF_IORI }}</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row justify-content-center">
+                                        <div class="col-md-3">
+                                            <div class="d-flex align-items-center justify-content-center mt-1">
+                                                <label class="h5 font-weight-bold">TOTAL DEDUCTIONS :</label>
+                                                <h2 class="h4 font-weight-bold text-danger ml-1">{{ toT_DED }}</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <h4 class="form-section">OTHERS / <span class="telugu-text f-15 telugu-heading">ఇతరములు</span></h4>
+                            <div class="card preview-card bg-success bg-accent-1">
+                                <div class="card-body p-1">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>PF BAL</label>
+                                                <h5>{{ pF_BAL }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>VH IORI</label>
+                                                <h5>{{ vH_IORI }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>VH BAL</label>
+                                                <h5>{{ vH_BAL }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>MR IORI</label>
+                                                <h5>{{ mR_IORI }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>MR BAL</label>
+                                                <h5>{{ mR_BAL }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>HBA INST</label>
+                                                <h5>{{ hbA_INST }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>HBA BAL</label>
+                                                <h5>{{ hbA_BAL }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>HBA R IORI</label>
+                                                <h5>{{ hbA_R_IORI }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>HBA R BAL</label>
+                                                <h5>{{ hbA_R_BAL }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>HBA BANK</label>
+                                                <h5>{{ hbA_BANK }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>COMP INST</label>
+                                                <h5>{{ comP_INST }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>COMP BAL</label>
+                                                <h5>{{ comP_BAL }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>PLI</label>
+                                                <h5>{{ pli }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>CPS</label>
+                                                <h5>{{ cps }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>MISC DED</label>
+                                                <h5>{{ misC_DED }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>NET PAY</label>
+                                                <h5>{{ neT_PAY }}</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- <div class="row justify-content-center">
+                    <div class="col-md-2">
+                      <div class="form-group">
+                        <label>TOTAL DEDUCTIONS</label>
+                        <h5>{{ toT_DED }}</h5>
+                      </div>
+                    </div>
+                  </div> -->
+                                </div>
+                            </div>
+                        </form>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" (click)="CloseViewModal()" data-dismiss="modal">
+                          Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" bsModal #DeputationviewModal="bs-modal" [config]="{ backdrop: 'static' }" id="viewSection" tabindex="-1" aria-labelledby="viewSectionLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="viewSectionLabel">
+                            View Deputation PayRoll / <span class="telugu-text f-15 telugu-heading">డిప్యుటేషన్ పేరోల్ వీక్షించు</span>
+                        </h5>
+                        <!-- <button type="button" class="btn btn-success" printTitle="Employee Details" [useExistingCss]="true" printSectionId="print-section" ngxPrint >
+                  Print
+              </button> -->
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="CloseViewModal()">
+              <span aria-hidden="true">&times;</span>
+            </button>
+                    </div>
+                    <div class="modal-body" id="print-section">
+
+                        <form>
+                            <h4 class="form-section">Earnings / <span class="telugu-text f-15 telugu-heading">ఆదాయాలు</span></h4>
+                            <div class="card preview-card bg-blue bg-lighten-5">
+                                <div class="card-body p-1">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>BASIC</label>
+                                                <h5>{{ basic }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>S DA</label>
+                                                <h5>{{ da }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>S HRA</label>
+                                                <h5>{{ hra }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>CCA</label>
+                                                <h5>{{ cca }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>M_ ALLW</label>
+                                                <h5>{{ m_ALL }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>PP</label>
+                                                <h5>{{ pp }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>IR</label>
+                                                <h5>{{ ir }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label>Misc Ear</label>
+                                                <h5>{{ misC_EAR }}</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row justify-content-center">
+                                        <div class="col-md-3">
+                                            <div class="d-flex align-items-center justify-content-center mt-1">
+                                                <label class="h5 font-weight-bold">TOTAL EARNINGS :</label>
+                                                <h2 class="h4 font-weight-bold text-success ml-1">{{ toT_EARN }}</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h4 class="form-section">Deductions / <span class="telugu-text f-15 telugu-heading">తగ్గింపులు</span></h4>
+                            <div class="card preview-card bg-success bg-accent-1">
+                                <div class="card-body p-1">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>P TAX</label>
+                                                <h5>{{ p_TAX }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>IT</label>
+                                                <h5>{{ it }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>MISC DED</label>
+                                                <h5>{{ misC_DED }}</h5>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row justify-content-center">
+                                        <div class="col-md-3">
+                                            <div class="d-flex align-items-center justify-content-center mt-1">
+                                                <label class="h5 font-weight-bold">TOTAL DEDUCTIONS :</label>
+                                                <h2 class="h4 font-weight-bold text-danger ml-1">{{ toT_DED }}</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row justify-content-center">
+                                        <div class="col-md-3">
+                                            <div class="d-flex align-items-center justify-content-center mt-1">
+                                                <label class="h5 font-weight-bold">NET PAY :</label>
+                                                <h2 class="h4 font-weight-bold text-secondary ml-1">{{ neT_PAY }}</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" (click)="CloseViewModal()" data-dismiss="modal">
+                Close
+              </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" bsModal #ContarctviewModal="bs-modal" [config]="{ backdrop: 'static' }" id="viewSection" tabindex="-1" aria-labelledby="viewSectionLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="viewSectionLabel">
+                            View Contract PayRoll / <span class="telugu-text f-15 telugu-heading">కాంట్రాక్ట్ పేరోల్ వీక్షించు</span>
+                        </h5>
+                        <!-- <button type="button" class="btn btn-success" printTitle="Employee Details" [useExistingCss]="true" printSectionId="print-section" ngxPrint >
+                Print
+            </button> -->
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="CloseViewModal()">
+              <span aria-hidden="true">&times;</span>
+            </button>
+                    </div>
+                    <div class="modal-body" id="print-section">
+
+                        <form>
+                            <h4 class="form-section">Total Earnings / <span class="telugu-text f-15 telugu-heading">ఆదాయాలు</span></h4>
+                            <div class="card preview-card bg-blue bg-lighten-5">
+                                <div class="card-body p-1">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>PAY</label>
+                                                <h5>{{ basic }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>CA</label>
+                                                <h5>{{ da }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>MISC EAR</label>
+                                                <h5>{{ misC_EAR }}</h5>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row justify-content-center">
+                                        <div class="col-md-3">
+                                            <div class="d-flex align-items-center justify-content-center mt-1">
+                                                <label class="h5 font-weight-bold">TOTAL EARNINGS :</label>
+                                                <h2 class="h4 font-weight-bold text-success ml-1">{{ toT_EARN }}</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h4 class="form-section">Deductions / <span class="telugu-text f-15 telugu-heading">తగ్గింపులు</span></h4>
+                            <div class="card preview-card bg-success bg-accent-1">
+                                <div class="card-body p-1">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>PF</label>
+                                                <h5>{{ pf }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>IT</label>
+                                                <h5>{{ it }}</h5>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="form-group">
+                                                <label>MISC DED</label>
+                                                <h5>{{ misC_DED }}</h5>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row justify-content-center">
+                                        <div class="col-md-3">
+                                            <div class="d-flex align-items-center justify-content-center mt-1">
+                                                <label class="h5 font-weight-bold">TOTAL DEDUCTIONS :</label>
+                                                <h2 class="h4 font-weight-bold text-danger ml-1">{{ toT_DED }}</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row justify-content-center">
+                                        <div class="col-md-3">
+                                            <div class="d-flex align-items-center justify-content-center mt-1">
+                                                <label class="h5 font-weight-bold">NET PAY :</label>
+                                                <h2 class="h4 font-weight-bold text-secondary ml-1">{{ neT_PAY }}</h2>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" (click)="CloseViewModal()" data-dismiss="modal">
+                Close
+              </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

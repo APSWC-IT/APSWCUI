@@ -1,0 +1,1401 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Performance Appraisal Report / <span
+                        class="telugu-text f-15 telugu-heading">పనితీరు అంచనా నివేదిక</span></h3>
+            </div>
+            <div class="
+          content-header-right
+          breadcrumbs-right breadcrumbs-top
+          col-md-6 col-12
+        ">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a></li>
+                        <li class="breadcrumb-item"><a>P&A Services</a></li>
+                        <li class="breadcrumb-item active">Performance Appraisal Report</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+
+            <!-- card actions section start -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Performance Appraisal Report / <span
+                                    class="telugu-text f-15 telugu-heading">పనితీరు అంచనా నివేదిక</span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <button class="btn btn-secondary btn-md ml-1" type="button" (click)="Performanceclick()"><i
+                                        class="fa fa-plus-circle"></i>
+                                    Add</button>
+                                <!-- *ngIf="IsPerAdd == '1'  <button class="btn btn-info btn-md ml-1" (click)="Historyclick();">
+                  <i class="fa fa-clock-o"></i>
+                  History</button> -->
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="card bg-blue bg-lighten-5">
+                                    <div class="card-body py-1">
+                                        <div class="row justify-content-center">
+                                            <div class="col-md-8 text-center">
+                                                <div class="form-group mb-0">
+                                                    <!-- <div class="custom-control custom-radio custom-control-inline">
+                                                        <input type="radio" value="1" id="radio-one"
+                                                            [(ngModel)]="radname" name="radname"
+                                                            class="custom-control-input" (change)="reqapp('1')" checked>
+                                                        <label class="custom-control-label"
+                                                            for="radio-one">Requested</label>
+                                                    </div>
+                                                    <div class="custom-control custom-radio custom-control-inline">
+                                                        <input type="radio" value="0" id="radio-two" name="radname"
+                                                            class="custom-control-input" [(ngModel)]="radname"
+                                                            (change)="reqapp('0')">
+                                                        <label class="custom-control-label"
+                                                            for="radio-two">Proceed/Cancel Pending</label>
+                                                    </div>
+                                                    <div class="custom-control custom-radio custom-control-inline">
+                                                        <input type="radio" value="2" id="radio-three" name="radname"
+                                                            class="custom-control-input" [(ngModel)]="radname"
+                                                            (change)="reqapp('2')">
+                                                        <label class="custom-control-label"
+                                                            for="radio-three">Proceed/Cancel Completed</label>
+                                                    </div> -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <!-- <div class="col-md-12 text-right mb-2">
+                    <button type="button" class="btn btn-primary btn-md mr-1" (click)="Taxclick()">
+                      <i class="fa fa-plus-circle"></i> Add
+                    </button>
+                    <button type="button" class="btn btn-success btn-md" (click)="Historyclick()">
+                      <i class="fa fa-plus-circle"></i> History
+                    </button>
+                  </div> -->
+
+                                    <div class="col-md-12">
+
+
+                                        <div class="ag-theme-alpine">
+                                            <ag-grid-angular style="width: 100%;" #agGrid class="ag-theme-alpine"
+                                                [columnDefs]="columnDefs" (gridReady)="BindData($event)"
+                                                [pagination]="true" [defaultColDef]="defaultColDef"
+                                                [paginationPageSize]="20"
+                                                [frameworkComponents]="frameworkComponents"
+                                                 rowSelection="single"
+                                                [components]="components">
+                                            </ag-grid-angular>
+                                        </div>
+
+
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div bsModal #PerformanceAppraisal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1"
+            role="dialog" aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="dialog-child-name" class="modal-title pull-left">Performance Appraisal Module /
+                            <span class="telugu-text f-15 telugu-heading">పనితీరు అంచనా మాడ్యూల్</span>
+                        </h4>
+                        <button type="button" class="close pull-right" aria-label="Close" (click)="PerformanceAppraisal.hide()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body py-0">
+
+                        <div class="card spr-card">
+                            <div class="card-body py-0">
+                                <form class="form" [formGroup]="PerformanceAppraisalForm">
+                                    <div class="form-body">
+                                        <!-- <h5 class="form-section">Case Details / <span
+                                                class="telugu-text f-15 telugu-heading">కేసు వివరాలు</span></h5> -->
+                                        <div class="card bg-blue bg-lighten-5">
+                                            <div class="card-body py-1">
+                                                <div class="row">
+
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="EmpDesign">Name Of The Employee /<br>
+                                                                <span class="telugu-text f-10">ఉద్యోగి పేరు</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Name Of The Employee"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" maxlength="20"
+                                                                placeholder="Enter Name Of The Employee"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.empname.errors }"
+                                                                class="form-control" formControlName="empname" />
+
+
+
+                                                            <div *ngIf="consubmitted && contact.empname.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.empname.errors.required">Name Of The
+                                                                    Employee is required</div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Employee Type /<br>
+                                                                <span class="telugu-text f-10">ఉద్యోగి రకం</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Select Employee Type" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <ng-select formControlName="EmpType"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.EmpType.errors }"
+                                                                placeholder="Select Employee Type">
+                                                                <ng-option *ngFor="let etype of emptypes"
+                                                                    [value]="etype.id">
+                                                                    {{etype.emP_TYPE}}
+                                                                </ng-option>
+                                                            </ng-select>
+
+                                                            <div *ngIf="consubmitted && contact.EmpType.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.EmpType.errors.required">Employee
+                                                                    Type is
+                                                                    required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="EmpDesign">Designation /<br>
+                                                                <span class="telugu-text f-10">హోదా</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Select Employee Designation"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <ng-select formControlName="EmpDesign"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.EmpDesign.errors }"
+                                                                placeholder="Select Designation">
+                                                                <ng-option *ngFor="let g of desinations" [value]="g.id">
+                                                                    {{g.designation}}
+                                                                </ng-option>
+                                                            </ng-select>
+
+                                                            <div *ngIf="consubmitted && contact.EmpDesign.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.EmpDesign.errors.required">Employee
+                                                                    Designation is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="ScalePAY">Scale Of Pay/Consolidted Pay /<br>
+                                                                <span class="telugu-text f-10">పే స్కేల్/కన్సాలిడేటెడ్
+                                                                    పే</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Scale Of Pay/Consolidted Pay"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" maxlength="20"
+                                                                placeholder="Enter Scale Of Pay/Consolidted Pay"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.scalepay.errors }"
+                                                                class="form-control" formControlName="scalepay" />
+
+
+
+                                                            <div *ngIf="consubmitted && contact.scalepay.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.scalepay.errors.required">Scale Of Pay/Consolidted Pay is required</div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="PresentPlaceOfWork">Present Place Of Work /<br>
+                                                                <span class="telugu-text f-10">ప్రస్తుతం పని చేసే
+                                                                    స్థలం</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Present Place Of Work"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" maxlength="20"
+                                                                placeholder="Enter Present Place Of Work"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.persentwork.errors }"
+                                                                class="form-control" formControlName="persentwork" />
+
+                                                            <div *ngIf="consubmitted && contact.persentwork.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.persentwork.errors.required">Present Place Of Work is required</div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                    
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="PeriodUnderReport">Period Under Report/<br>
+                                                                <span class="telugu-text f-10">నివేదిక కింద
+                                                                    వ్యవధి</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Period Under Report"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" maxlength="20"
+                                                                placeholder="Enter Period Under Report"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.periodreport.errors }"
+                                                                class="form-control" formControlName="periodreport" />
+
+
+
+                                                            <div *ngIf="consubmitted && contact.periodreport.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.periodreport.errors.required">Period Under Report is required</div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                   
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="JobDescription"> Job Description/<br>
+                                                                <span class="telugu-text f-10">ఉద్యోగ వివరణ</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Job Description" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50" formControlName="jobdis"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.jobdis.errors }"
+                                                                placeholder="Enter Job Description" /> -->
+                                                            <textarea type="text" class="form-control" maxlength="200"
+                                                                placeholder="Enter  Job Description"
+                                                                formControlName="jobdis"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.jobdis.errors}"
+                                                                rows="3" cols="40"></textarea>
+
+
+
+                                                            <div *ngIf="consubmitted && contact.jobdis.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.jobdis.errors.required">Job
+                                                                    Description is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="PastServiceRecord"> Past Service Record/<br>
+                                                                <span class="telugu-text f-10">గత సర్వీస్
+                                                                    రికార్డ్</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Past Service Record"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50" formControlName="pastservice"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.pastservice.errors }"
+                                                                placeholder="Enter Past Service Record" /> -->
+                                                            <textarea type="text" class="form-control" maxlength="200"
+                                                                placeholder="Enter  Past Service Record"
+                                                                formControlName="pastservice"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.pastservice.errors}"
+                                                                rows="3" cols="40"></textarea>
+
+
+
+
+                                                            <div *ngIf="consubmitted && contact.pastservice.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.pastservice.errors.required">Past Service
+                                                                    Record is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <h5 class="form-section"><img src="assets/web-styles/images/certificates.svg"
+                                                width="18">Assessment of Performance / <span
+                                                class="telugu-text f-15 telugu-heading">
+                                                పనితీరు అంచనా</span></h5>
+                                        <div class="card bg-success bg-accent-1">
+                                            <div class="card-body py-1">
+                                                <div class="row align-items-baseline">
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="Dependability">Dependability /<br>
+                                                                <span class="telugu-text f-10">డిపెండబిలిటీ</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Dependability"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" maxlength="20"
+                                                                placeholder="Enter Dependability"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.depend.errors }"
+                                                                class="form-control" formControlName="depend" />
+
+
+
+                                                            <div *ngIf="consubmitted && contact.depend.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.depend.errors.required">Dependability is required</div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="Attendance">Attendance/ Punctuality /<br>
+                                                                <span class="telugu-text f-10">హాజరు/
+                                                                    సమయపాలన</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Attendance/ Punctuality"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" maxlength="20"
+                                                                placeholder="Enter Attendance/ Punctuality"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.attendancep.errors }"
+                                                                class="form-control" formControlName="attendancep" />
+
+
+
+                                                            <div *ngIf="consubmitted && contact.attendancep.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.attendancep.errors.required">Attendance/ Punctuality is required</div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="Leaveavailedduringtheyear">Leave availed
+                                                                during the year /<br>
+                                                                <span class="telugu-text f-10">సంవత్సరంలో సెలవులు
+                                                                    ఉపయోగించబడతాయి</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Leave availed
+                                                                    during the year"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" maxlength="20"
+                                                                placeholder="Enter Leave availed
+                                                                during the year"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.leaveyear.errors }"
+                                                                class="form-control" formControlName="leaveyear" />
+
+                                                            <div *ngIf="consubmitted && contact.leaveyear.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.leaveyear.errors.required">Leave availed
+                                                                    during the year is required</div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                   
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="Health">Health /<br>
+                                                                <span class="telugu-text f-10">ఆరోగ్యం</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Health"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" maxlength="20"
+                                                                placeholder="Enter Health"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.health.errors }"
+                                                                class="form-control" formControlName="health" />
+
+
+
+                                                            <div *ngIf="consubmitted && contact.health.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.health.errors.required">Health is required</div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                    
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for=" Volumeofwork"> Volume of work/<br>
+                                                                <span class="telugu-text f-10">పని
+                                                                    వాల్యూమ్</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter  Volume of work" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"  formControlName="volumework"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.volumework.errors }"
+                                                                placeholder="Enter  Volume of work" /> -->
+                                                            <textarea type="text" class="form-control" maxlength="500"
+                                                                placeholder="Enter  Volume of work"
+                                                                formControlName="volumework"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.volumework.errors}"
+                                                                rows="3" cols="40"></textarea>
+
+
+
+                                                            <div *ngIf="consubmitted && contact.volumework.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.volumework.errors.required">
+                                                                    Volume of work is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="Jobknowledge">Job knowledge /<br>
+                                                                <span class="telugu-text f-10">ఉద్యోగ
+                                                                    పరిజ్ఞానం</span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter  Job knowledge" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="jobknow"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.jobknow.errors }"
+                                                                    placeholder="Enter Job knowledge" /> -->
+                                                            <textarea type="text" class="form-control" maxlength="500"
+                                                                placeholder="Enter Job knowledge"
+                                                                formControlName="jobknow"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.jobknow.errors}"
+                                                                rows="3" cols="40"></textarea>
+
+
+
+
+                                                            <div *ngIf="consubmitted && contact.jobknow.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.jobknow.errors.required"> Job
+                                                                    knowledge is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                   
+                                                  
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="Attendance">Team work /<br>
+                                                                <span class="telugu-text f-10">టీమ్
+                                                                    వర్క్</span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Team work" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="teamwork"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.teamwork.errors }"
+                                                                    placeholder="Enter Team work" /> -->
+                                                            <textarea type="text" class="form-control" maxlength="500"
+                                                                placeholder="Enter Team work" formControlName="teamwork"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.teamwork.errors}"
+                                                                rows="3" cols="40"></textarea>
+
+                                                            <div *ngIf="consubmitted && contact.teamwork.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.teamwork.errors.required">Team
+                                                                    work is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="Communication">Communication /<br>
+                                                                <span class="telugu-text f-10">కమ్యూనికేషన్</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Communication" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="communicate"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.communicate.errors }"
+                                                                    placeholder="Enter Communication" /> -->
+                                                            <textarea type="text" class="form-control" maxlength="500"
+                                                                placeholder="Enter Communication"
+                                                                formControlName="communicate"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.communicate.errors}"
+                                                                rows="3" cols="40"></textarea>
+
+                                                            <div *ngIf="consubmitted && contact.communicate.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.communicate.errors.required">
+                                                                    Communication is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="Trainingprogrammesundergone ">Training
+                                                                programmes undergone /<br>
+                                                                <span class="telugu-text f-10">శిక్షణ కార్యక్రమాలు
+                                                                    జరిగాయి</span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Training programmes undergone"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="trainingpu"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.trainingpu.errors }"
+                                                                    placeholder="Enter Training programmes undergone" /> -->
+                                                            <textarea type="text" class="form-control" maxlength="200"
+                                                                placeholder="Enter Training programmes undergone"
+                                                                formControlName="trainingpu"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.trainingpu.errors}"
+                                                                rows="3" cols="40"></textarea>
+
+                                                            <div *ngIf="consubmitted && contact.trainingpu.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.trainingpu.errors.required">
+                                                                    Training programmes undergone is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="Knowledgeonotherareasofjobdescription">Knowledge
+                                                                on other areas of job description /<br>
+                                                                <span class="telugu-text f-10">ఉద్యోగ వివరణ యొక్క
+                                                                    ఇతర రంగాలపై జ్ఞానం</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Knowledge on other areas of job description"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="knowledge"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.knowledge.errors }"
+                                                                    placeholder="Enter Knowledge on other areas of job description" /> -->
+                                                            <textarea type="text" class="form-control" maxlength="500"
+                                                                placeholder="Enter Knowledge on other areas of job description"
+                                                                formControlName="knowledgearea"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.knowledgearea.errors}"
+                                                                rows="3" cols="40"></textarea>
+
+
+
+                                                            <div *ngIf="consubmitted && contact.knowledgearea.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.knowledgearea.errors.required">
+                                                                    Knowledge on other areas of job description is
+                                                                    required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                   
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="Communication">Capacity to note and draft
+                                                                /<br>
+                                                                <span class="telugu-text f-10">నోట్ మరియు డ్రాఫ్ట్
+                                                                    సామర్థ్యం</span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Capacity to note and draft"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="capacity"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.capacity.errors }"
+                                                                    placeholder="Enter Capacity to note and draft" /> -->
+                                                            <textarea type="text" class="form-control" maxlength="500"
+                                                                placeholder="Enter Capacity to note and draft"
+                                                                formControlName="capacity"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.capacity.errors}"
+                                                                rows="3" cols="40"></textarea>
+
+
+
+
+                                                            <div *ngIf="consubmitted && contact.capacity.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.capacity.errors.required">
+                                                                    Capacity to note and draft is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                   
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label
+                                                                for="Knowledgeoncomputerapplicationsandprogramming">Knowledge
+                                                                on computer applications and programming /<br>
+                                                                <span class="telugu-text f-10">కంప్యూటర్
+                                                                    అప్లికేషన్స్ మరియు ప్రోగ్రామింగ్ పై
+                                                                    నాలెడ్జ్</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Knowledge on computer applications and programming"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="knowledgecomputer"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.knowledgecomputer.errors }"
+                                                                    placeholder="Enter Knowledge on computer applications and programming" /> -->
+                                                            <textarea name="" maxlength="500" alphanumbers=""
+                                                                placeholder="Enter Knowledge on computer applications and programming"
+                                                                class="form-control" id="" cols="40" rows="3"
+                                                                formControlName="knowledgecomputer"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.knowledgecomputer.errors }"></textarea>
+
+                                                            <div *ngIf="consubmitted && contact.knowledgecomputer.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.knowledgecomputer.errors.required">
+                                                                    Knowledge on computer applications and programming is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="Abnormalstoragelosses">Abnormal storage
+                                                                losses of CSC/ FCI/other Depositors stocks during
+                                                                the period under report and any recovery made /<br>
+                                                                <span class="telugu-text f-10"> నివేదికలో ఉన్న
+                                                                    కాలంలో CSC/FCI/ఇతర డిపాజిటర్ల స్టాక్‌ల అసాధారణ
+                                                                    నిల్వ నష్టాలు మరియు ఏదైనా రికవరీ
+                                                                    జరిగింది</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Abnormal storage losses of CSC/ FCI/other Depositors  stocks during the period under report and any recovery made"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="abnormalstorageloss"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.abnormalstorageloss.errors }"
+                                                                    placeholder="Enter Abnormal storage losses of CSC/ FCI/other Depositors  stocks 
+                                                                    during the period under report and any recovery made" /> -->
+                                                            <textarea name="" maxlength="500" alphanumbers=""
+                                                                placeholder="Enter Abnormal storage losses of CSC/ FCI/other Depositors  stocks during the period under report and any recovery made"
+                                                                class="form-control" id="" cols="40" rows="3"
+                                                                formControlName="abnormalstorageloss"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.abnormalstorageloss.errors }"></textarea>
+
+
+
+                                                            <div *ngIf="consubmitted && contact.abnormalstorageloss.errors"
+                                                                class="invalid-feedback">
+                                                                <div
+                                                                    *ngIf="contact.abnormalstorageloss.errors.required">
+                                                                    Abnormal storage losses of CSC/ FCI/other
+                                                                    Depositors stocks during the period under report
+                                                                    and any recovery made is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="Communication">Any adverse remarks reported
+                                                                on quality of stocks during MIR/other by CSC/FCI/
+                                                                Other Depositors Officials /<br>
+                                                                <span class="telugu-text f-10">CSC/FCI/ ఇతర
+                                                                    డిపాజిటర్ల అధికారులు MIR/ఇతర సమయంలో స్టాక్‌ల
+                                                                    నాణ్యతపై ఏవైనా ప్రతికూల వ్యాఖ్యలు
+                                                                    నివేదించబడ్డాయి</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Any adverse remarks reported on quality of stocks during MIR/other by CSC/FCI/ Other Depositors Officials"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="anyadverseremarks"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.anyadverseremarks.errors }"
+                                                                    placeholder="Enter Any adverse remarks reported on quality of 
+                                                                    stocks during MIR/other by CSC/FCI/ Other Depositors Officials" /> -->
+                                                            <textarea name="" maxlength="500" alphanumbers=""
+                                                                placeholder="Enter Any adverse remarks reported on quality of stocks during MIR/other by CSC/FCI/ Other Depositors Officials"
+                                                                class="form-control" id="" cols="40" rows="3"
+                                                                formControlName="anyadverseremarks"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.anyadverseremarks.errors }"></textarea>
+
+                                                            <div *ngIf="consubmitted && contact.anyadverseremarks.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.anyadverseremarks.errors.required">
+                                                                    Any adverse remarks reported on quality of
+                                                                    stocks during MIR/other by CSC/FCI/ Other
+                                                                    Depositors Officials is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="MaintenanceofOfficerecords">Maintenance of
+                                                                Office records /<br>
+                                                                <span class="telugu-text f-10">కార్యాలయ రికార్డుల
+                                                                    నిర్వహణ</span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Maintenance of Office records"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="maintenancerecord"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.maintenancerecord.errors }"
+                                                                    placeholder="Enter Maintenance of Office records" /> -->
+                                                            <textarea name="" maxlength="200" alphanumbers=""
+                                                                placeholder="Enter Maintenance of Office records"
+                                                                class="form-control" id="" cols="30" rows="3"
+                                                                formControlName="maintenancerecord"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.maintenancerecord.errors }"></textarea>
+
+
+                                                            <div *ngIf="consubmitted && contact.maintenancerecord.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.maintenancerecord.errors.required">
+                                                                    Maintenance of Office records is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="WarehouseMaintenance">Warehouse Maintenance
+                                                                /<br>
+                                                                <span class="telugu-text f-10">గిడ్డంగి
+                                                                    నిర్వహణ</span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Warehouse Maintenance"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="warehousemaintenance"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.warehousemaintenance.errors }"
+                                                                    placeholder="Enter 	Warehouse Maintenance" /> -->
+                                                            <textarea name="" maxlength="500" alphanumbers=""
+                                                                placeholder="Enter Warehouse Maintenance"
+                                                                class="form-control" id="" cols="40" rows="3"
+                                                                formControlName="warehousemaintenance"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.warehousemaintenance.errors }"></textarea>
+
+
+                                                            <div *ngIf="consubmitted && contact.warehousemaintenance.errors"
+                                                                class="invalid-feedback">
+                                                                <div
+                                                                    *ngIf="contact.warehousemaintenance.errors.required">
+                                                                    Warehouse Maintenance is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label
+                                                                for="Cleanlinessandappearanceoffoodgrainsstocksandgodowns">Cleanliness
+                                                                and appearance of food grains stocks and godowns /<br>
+                                                                <span class="telugu-text f-10">ఆహార ధాన్యాల నిల్వలు
+                                                                    మరియు గోడౌన్ల పరిశుభ్రత మరియు ప్రదర్శన</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Cleanliness and appearance of food grains stocks and godowns"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="cleanlinessapper"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.cleanlinessapper.errors }"
+                                                                    placeholder="Enter Cleanliness and appearance of food grains stocks and godowns" /> -->
+                                                            <textarea name="" maxlength="500" alphanumbers=""
+                                                                placeholder="Enter Cleanliness and appearance of food grains stocks and godowns"
+                                                                class="form-control" id="" cols="40" rows="3"
+                                                                formControlName="cleanlinessapper"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.cleanlinessapper.errors }"></textarea>
+
+
+                                                            <div *ngIf="consubmitted && contact.cleanlinessapper.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.cleanlinessapper.errors.required">
+                                                                    Cleanliness and appearance of food grains stocks and
+                                                                    godowns is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="Supervision">Supervision of cleaning, sweeping,
+                                                                brushing and cleaning of Cobwebs /<br>
+                                                                <span class="telugu-text f-10">కోబ్‌వెబ్‌లను శుభ్రపరచడం,
+                                                                    స్వీపింగ్ చేయడం, బ్రష్ చేయడం మరియు శుభ్రపరచడం వంటి
+                                                                    వాటిని పర్యవేక్షించడం</span>
+                                                                <span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Supervision of cleaning, sweeping, brushing and cleaning of Cobwebs"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="supervision"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.supervision.errors }"
+                                                                    placeholder="Enter Supervision of cleaning, sweeping, brushing and cleaning of Cobwebs" /> -->
+                                                            <textarea name="" maxlength="500" alphanumbers=""
+                                                                placeholder="Enter Supervision of cleaning, sweeping, brushing and cleaning of Cobwebs"
+                                                                class="form-control" id="" cols="40" rows="3"
+                                                                formControlName="supervision"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.supervision.errors }"></textarea>
+
+
+                                                            <div *ngIf="consubmitted && contact.supervision.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.supervision.errors.required">
+                                                                    Supervision of cleaning, sweeping, brushing and
+                                                                    cleaning of Cobwebs is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="Anyotherinformation">Any other information /<br>
+                                                                <span class="telugu-text f-10">ఏదైనా ఇతర సమాచారం
+                                                                </span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Any other information"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                    formControlName="anyinformation"
+                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.anyinformation.errors }"
+                                                                    placeholder="Enter Any other information" /> -->
+                                                            <textarea name="" maxlength="500" alphanumbers=""
+                                                                placeholder="Enter Any other information"
+                                                                class="form-control" id="" cols="40" rows="3"
+                                                                formControlName="anyinformation"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.anyinformation.errors }"></textarea>
+
+                                                            <div *ngIf="consubmitted && contact.anyinformation.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.anyinformation.errors.required">
+                                                                    Any other information is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+                                            </div>
+                                        </div>
+                                        <!-- <h5 class="form-section"> Bank Details / <span
+                                                            class="telugu-text f-15 telugu-heading">బ్యాంకు వివరాలు</span></h5> -->
+                                        <div class="card bg-blue-grey bg-lighten-5">
+                                            <div class="card-body py-1">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="Generalremarks">General remarks (including the
+                                                                statement on discipline, integrity, reliability and
+                                                                other special qualifications not included above). /<br>
+                                                                <span class="telugu-text f-10">సాధారణ వ్యాఖ్యలు
+                                                                    (క్రమశిక్షణ, సమగ్రత, విశ్వసనీయత మరియు పైన చేర్చని
+                                                                    ఇతర ప్రత్యేక అర్హతలపై ప్రకటనతో సహా).
+                                                                </span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter General remarks" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <!-- <input type="text" maxlength="50"
+                                                                                    formControlName="generalremarks"
+                                                                                    [ngClass]="{ 'is-invalid': consubmitted && contact.generalremarks.errors }"
+                                                                                    placeholder="Enter General remarks" /> -->
+                                                            <textarea name="" maxlength="500" alphanumbers=""
+                                                                placeholder="Enter General remarks" class="form-control"
+                                                                id="" cols="40" rows="3"
+                                                                formControlName="generalremarks"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.generalremarks.errors }"></textarea>
+
+
+                                                            <div *ngIf="consubmitted && contact.generalremarks.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.generalremarks.errors.required">
+                                                                    General remarks is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="Communication">Remarks of the countersigning
+                                                                Officer /<br>
+                                                                <span class="telugu-text f-10">కౌంటర్సైనింగ్ అధికారి
+                                                                    యొక్క వ్యాఖ్యలు
+                                                                </span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Remarks of the countersigning Officer"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                        
+                                                            <textarea name="" maxlength="500" alphanumbers=""
+                                                                placeholder="Enter Remarks of the countersigning Officer"
+                                                                class="form-control" id="" cols="40" rows="3"
+                                                                formControlName="officerremarks"
+                                                                [ngClass]="{ 'is-invalid': consubmitted && contact.officerremarks.errors }"></textarea>
+
+
+
+                                                            <div *ngIf="consubmitted && contact.officerremarks.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="contact.officerremarks.errors.required">
+                                                                    Remarks of the countersigning Officer is required
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="row d-block text-center">
+                                            <button type="button" class="btn btn-warning" (click)="Preview()">
+                                                <i class="fa fa-eye"></i> Preview
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- View Details Modal -->
+<div class="modal fade" bsModal #viewModal="bs-modal" [config]="{backdrop: 'static'}" id="viewSection" tabindex="-1"
+    aria-labelledby="viewSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="viewSectionLabel">Performance Appraisal Module /
+                    <span class="telugu-text f-15 telugu-heading">పనితీరు అంచనా మాడ్యూల్</span>
+                </h5>
+                
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="viewModal.hide();">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" id="print-section">
+
+               
+
+                <div class="card shadow-none">
+                    <div class="card-body py-0">
+                        <form class="form">
+                            <div class="form-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        
+                                        <div class="card preview-card bg-success bg-accent-1 h-auto">
+                                            <div class="card-body p-1">
+                                                
+                                                <div class="row m-0">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Name Of The Employee
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.empname.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Employee Type
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.EmpType.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Designation
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.EmpDesign.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Scale Of Pay/Consolidted Pay
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.scalepay.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Present Place Of Work
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.persentwork.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Period Under Report
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.periodreport.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Job Description
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.jobdis.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Past Service Record
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.pastservice.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+
+                                                   
+
+                                                </div>
+                                               
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+               
+
+                <div class="card shadow-none">
+                    <div class="card-body py-0">
+                        <form class="form">
+                            <div class="form-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h4 class="form-section">  Assessment of Performance  /
+                                            <span class="telugu-text f-15 telugu-heading"> పనితీరు అంచనా</span>
+                                        </h4>
+                                        <div class="card preview-card bg-yellow bg-lighten-5 h-auto">
+                                            <div class="card-body p-1">
+                                                <div class="row m-0">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Dependability 
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.depend.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Attendance/ Punctuality
+                                                                Holder Name <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.attendancep.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Leave availed during the year 
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.leaveyear.value}} 
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Health
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.health.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Volume of work
+                                                                <span class="text-darken-2">:</span></label>
+                                                             
+                                                        </div>
+                                                    </div>
+
+                                                     <div class="col-md-12">
+                                                        <div class="form-group"> 
+                                                                <label for="sectionname" style="color:brown">  {{contact.volumework.value}}</label> 
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                     <div class="form-group">
+                                                        <div class="col-md-12">
+                                                        <label for="sectionname">Volume of work /<br>
+                                                            </label>
+                                                        </div>  <div class="col-md-12">
+ 
+                                                       <label for="sectionname" style="color:brown">  {{contact.volumework.value}}</label> 
+                                                    </div>
+                                                        
+                                                    </div>
+                                                </div>
+
+
+
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Job knowledge
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.jobknow.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Team work
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.teamwork.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Communication
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.communicate.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Training programmes undergone 
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.trainingpu.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Knowledge on other areas of job description
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.knowledgearea.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Capacity to note and draft
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.capacity.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname"> Knowledge on computer applications and programming 
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.knowledgecomputer.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Abnormal storage losses of CSC/ FCI/other Depositors stocks during the period under report and any recovery made /
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.abnormalstorageloss.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Any adverse remarks reported on quality of stocks during MIR/other by CSC/FCI/ Other Depositors Officia
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.anyadverseremarks.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Maintenance of Office records
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.maintenancerecord.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Warehouse Maintenance 
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.warehousemaintenance.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Cleanliness and appearance of food grains stocks and godowns
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.cleanlinessapper.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Supervision of cleaning, sweeping, brushing and cleaning of Cobwebs
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.supervision.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Any other information 
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.anyinformation.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">General remarks (including the statement on discipline, integrity, reliability and other special qualifications not included above)
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5 >
+                                                                {{contact.generalremarks.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Remarks of the countersigning Officer
+                                                                <span class="text-darken-2">:</span></label>
+                                                            <h5>
+                                                                {{contact.officerremarks.value}}
+                                                            </h5>
+                                                        </div>
+                                                    </div>
+
+
+                                                   
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+               
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="viewModal.hide();"
+                    data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

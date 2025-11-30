@@ -1,0 +1,237 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Business Reports</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>WareHouse Reports</a>
+                        </li>
+                        <li class="breadcrumb-item active">Business Reports
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Region Wise Capacity and Occupancy Report</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <button class="btn btn-warning btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                class="fa fa-file-excel-o"></i>
+                            Export To CSV</button>
+                           
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+
+                                <section class="create">
+                                    <form [formGroup]="BusinessReportForm">
+
+
+
+
+
+                                        <div class="row align-items-end">
+<!--
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="FromDate">From Date
+                                                        <a triggers="mouseenter:mouseleave" popover="Select From Date"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                            name="FromDate" ngbDatepicker #d12="ngbDatepicker" readonly
+                                                            (click)="d12.toggle()" formControlName="FromDate"
+                                                            [maxDate]="NgbDateStruct"
+                                                            [ngClass]="{ 'is-invalid': isSubmit && qualty.FromDate.errors }" />
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar"
+                                                                type="button" (click)="d12.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                        <div *ngIf="isSubmit && qualty.FromDate.errors"
+                                                            class="invalid-feedback">
+                                                            <div *ngIf="qualty.FromDate.errors.required">
+                                                                From Date is required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="FromDate">To Date
+                                                        <a triggers="mouseenter:mouseleave" popover="Select To Date"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                            name="ToDate" ngbDatepicker #d11="ngbDatepicker" readonly
+                                                            (click)="d11.toggle()" formControlName="ToDate"
+                                                            [maxDate]="NgbDateStruct"
+                                                            [ngClass]="{ 'is-invalid': isSubmit && qualty.ToDate.errors }" />
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar"
+                                                                type="button" (click)="d11.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                        <div *ngIf="isSubmit && qualty.ToDate.errors"
+                                                            class="invalid-feedback">
+                                                            <div *ngIf="qualty.ToDate.errors.required">
+                                                                To Date is required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>-->
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="month">Month <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Month"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="month" placeholder="Select Month"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  qualty.month.errors }">
+                                                        <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                            {{c.column1}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && qualty.month.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="qualty.month.errors.required">
+                                                            Month is required</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="year">Year<span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Year"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="year" placeholder="Select Year"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  qualty.year.errors }">
+                                                        <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                            {{c.column1}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && qualty.year.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="qualty.year.errors.required">
+                                                            Year is required</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+
+                                            <div class="col-md-2">
+
+                                                <button type="button" name="next" (click)="GetDetails();"
+                                                    class="btn btn-success btn-min-width mb-2"><i
+                                                        class="fa fa-paper-plane"></i> Get
+                                                    Details</button>
+
+                                            </div>
+
+
+                                        </div>
+
+
+
+
+
+
+
+
+
+
+
+                                       
+                                        <div class="row mt-1">
+                                            <div class="col-md-12 text-right mb-1" *ngIf="status!=1">
+                                                <button class="btn btn-secondary btn-md" (click)="Back();"><i class="fa fa-long-arrow-left"></i>Back</button>
+                                            </div>
+                                            
+                                            <div class="col-md-12" *ngIf="status==1">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs" (gridReady)="BindData($event)"
+                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                      rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="col-md-12" *ngIf="status==2">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs2" (gridReady)="BindData2($event)"
+                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                      rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-12" *ngIf="status==3">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs3" (gridReady)="BindData3($event)"
+                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                      rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                        </div> 
+                                        
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->

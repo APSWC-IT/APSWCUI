@@ -1,0 +1,76 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status"></div>
+</div>
+<main>
+    <div class="container page-border">
+        <br>
+        <div class="row breadcum ">
+            <div class="col-sm-12">
+                <div class="">
+                    <h1>Warehouse/Godown
+                        Offices Contacts</h1>
+                </div>
+            </div>
+        </div>
+        <div class="card-content">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="col-md-12">
+                            <div class="collapse-icon accordion-icon-rotate">
+                                <div id="headingCollapse3" class="card-header primary" data-toggle="collapse"
+                                    href="#collapse3" aria-expanded="true" aria-controls="collapse3">
+                                    <a class="card-title lead"><i class="fa fa-long-arrow-right"></i>
+                                        Warehouse/Godown
+                                        Offices
+                                    </a>
+                                </div>
+                                <div id="collapse3" role="tabpanel" aria-labelledby="headingCollapse3"
+                                    class="card  collapse show" aria-expanded="true">
+                                    <div class="card-content">
+                                        <div class="card-body">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>S No</th>
+                                                            <th>Name of the Region</th>
+                                                            <th>Name of the District</th>
+                                                            <th>Name of the Warehouse</th>
+                                                            <th>Capacity(MTS)</th>
+                                                            <th>Warehouse Type</th>
+                                                            <th>Employee Name</th>
+                                                            <th>Designation</th>
+                                                            <th>Email Id</th>
+                                                            <th>Mobile No</th>
+                                                            <th>Office Address</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let m of WhEmplist; let i=index">
+                                                            <td>{{i+1}}</td>
+                                                            <td>{{m.regioN_NAME}}</td>
+                                                            <td>{{m.district}}</td>
+                                                            <td>{{m.namE_OF_THE_WAREHOUSES}}</td>
+                                                            <td>{{m.capacity}}</td>
+                                                            <td>{{m.warehousE_TYPE}}</td>
+                                                            <td>{{m.employeE_NAME}}</td>
+                                                            <td>{{m.designation}}</td>
+                                                            <td>{{m.emaiL_ID}}</td>
+                                                            <td>{{m.mobilE_NUMBER}}</td>
+                                                            <td>{{m.address}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

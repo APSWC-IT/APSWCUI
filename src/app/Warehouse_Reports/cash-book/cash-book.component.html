@@ -1,0 +1,410 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Cash Book Register </h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>WareHouse Reports</a>
+                        </li>
+                        <li class="breadcrumb-item active">Cash Book Register
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Cash Book Register </h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="pdfbtn">
+                                <button class="btn btn-warning btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                    class="fa fa-file-excel-o"></i>
+                                Export To CSV</button>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="Downloadpdf()"><i
+                                        class="fa fa-download"></i>
+                                    Download PDF</button>
+
+                            </div>
+
+
+
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+                                <div class="row justify-content-center">
+                                    <div class="col-md-8 text-center">
+                                        <div class="form-group mb-0">
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" value="1" id="radio-one" [(ngModel)]="radname" name="radname"
+                                                    class="custom-control-input" (change)="reqapp('1')">
+                                                <label class="custom-control-label" for="radio-one">Cash Book Register</label>
+                                            </div>
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" value="0" id="radio-two" name="radname"
+                                                    class="custom-control-input" [(ngModel)]="radname" (change)="reqapp('0')">
+                                                <label class="custom-control-label" for="radio-two">Cash Book Statement</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <section class="create">
+                                    <form [formGroup]="DepositorForm">
+                                        <div *ngIf="CashBook" class="row align-items-end">
+
+                                            <!-- <div class="col-md-2" *ngIf="isdiv">
+                                                <div class="form-group">
+                                                    <label for="WHtype">WareHouse Type <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Warehouse Type" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="WHtype" placeholder="Select WareHouse Type" [ngClass]="{ 'is-invalid': isSubmit &&  qualty.WHtype.errors }" (change)="LoadWarehouses('Warehouses')">
+                                                        <ng-option *ngFor="let c of WHTypelist" value="{{c.warehousE_TYPE_CODE}}">
+                                                            {{c.warehousE_TYPE}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && qualty.WHtype.errors" class="invalid-feedback">
+                                                        <div *ngIf="qualty.WHtype.errors.required">
+                                                            WareHouse Type is required</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+                                            <div class="col-md-2" *ngIf="isdiv">
+                                                <div class="form-group">
+                                                    <label for="Whname">WareHouse Name <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Warehouse Name" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="Whname" placeholder="Select WareHouse Name" [ngClass]="{ 'is-invalid': isSubmit &&  qualty.Whname.errors }">
+                                                        <ng-option *ngFor="let c of whlist" value="{{c.warehousE_CODE}}">
+                                                            {{c.warehousE_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && qualty.Whname.errors" class="invalid-feedback">
+                                                        <div *ngIf="qualty.Whname.errors.required">
+                                                            WareHouse Name is required</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="FromDate">From Date <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select From Date" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="FromDate" ngbDatepicker #d12="ngbDatepicker" readonly (click)="d12.toggle()" formControlName="FromDate" [maxDate]="NgbDateStruct" [ngClass]="{ 'is-invalid': isSubmit && qualty.FromDate.errors }"
+                                                        />
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar" type="button" (click)="d12.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                        <div *ngIf="isSubmit && qualty.FromDate.errors" class="invalid-feedback">
+                                                            <div *ngIf="qualty.FromDate.errors.required">
+                                                                From Date is required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="FromDate">To Date <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select To Date" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="ToDate" ngbDatepicker #d11="ngbDatepicker" readonly (click)="d11.toggle()" formControlName="ToDate" [maxDate]="NgbDateStruct" [ngClass]="{ 'is-invalid': isSubmit && qualty.ToDate.errors }"
+                                                        />
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar" type="button" (click)="d11.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                        <div *ngIf="isSubmit && qualty.ToDate.errors" class="invalid-feedback">
+                                                            <div *ngIf="qualty.ToDate.errors.required">
+                                                                To Date is required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="col-md-2">
+
+                                                <button type="button" name="next" (click)="GetDetails();" class="btn btn-success btn-min-width mb-2"><i class="fa fa-paper-plane"></i> Get Details</button>
+
+                                            </div> -->
+
+
+                                        </div>
+
+                                        <div class="row mt-1" *ngIf="istable && CashBook">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" 
+                                                    [columnDefs]="columnDefs" [defaultColDef]="defaultColDef" 
+                                                    (gridReady)="BindData($event)" [pagination]="true"
+                                                     [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" 
+                                                     rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row mt-1" *ngIf="CashRegister">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs1" 
+                                                        [defaultColDef]="defaultColDef" (gridReady)="BindDataNew($event)" 
+                                                        [pagination]="true" [paginationPageSize]="20" [suppressExcelExport]="true" 
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+
+
+
+
+
+
+
+
+
+<div class="modal fade" id="SaveLevelModal" bsModal #SaveLevelModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="editSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editSectionLabel">Invoice</h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="this.SaveLevelModal.hide();" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="InsLevel">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="form-section">Invoice</h4>
+                            <div class="row align-items-end">
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="LR_FER">Not Settled Number<br>
+                                            <a triggers="mouseenter:mouseleave" popover="enter Left Rebate Fertilizers" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" class="form-control" placeholder="enter Left Rebate Fertilizers"
+                                            formControlName="LR_FER"
+                                            [ngClass]="{ 'is-invalid': isSubmit &&  IL.LR_FER.errors }">
+                                        <div *ngIf="IL.LR_FER.errors" class="invalid-feedback">
+                                            <div *ngIf="IL.LR_FER.errors.required">
+                                                Left Rebate Fertilizers is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="LR_FAR_TDS">Left Rebate Foodgrains Farmers/Traders<br>
+                                            <a triggers="mouseenter:mouseleave" popover="enter Left Rebate Foodgrains Farmers/Traders" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" class="form-control" placeholder="enter Left Rebate Foodgrains Farmers/Traders"
+                                            formControlName="LR_FAR_TDS"
+                                            [ngClass]="{ 'is-invalid': isSubmit &&  IL.LR_FAR_TDS.errors }">
+                                        <div *ngIf="IL.LR_FAR_TDS.errors" class="invalid-feedback">
+                                            <div *ngIf="IL.LR_FAR_TDS.errors.required">
+                                                Left Rebate Foodgrains Farmers/Traders is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="DEPOSITORS_T_F">Depositor-Traders/Farmers<br>
+                                            <a triggers="mouseenter:mouseleave" popover="enter Depositor-Traders/Farmers" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" class="form-control" placeholder="enter Depositor-Traders/Farmers"
+                                            formControlName="DEPOSITORS_T_F"
+                                            [ngClass]="{ 'is-invalid': isSubmit &&  IL.DEPOSITORS_T_F.errors }">
+                                        <div *ngIf="IL.DEPOSITORS_T_F.errors" class="invalid-feedback">
+                                            <div *ngIf="IL.DEPOSITORS_T_F.errors.required">
+                                                Depositor-Traders/Farmers is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="GODOWN_RENT">Godown rent & allowed for monopoly godowns<br>
+                                            <a triggers="mouseenter:mouseleave" popover="enter Godown rent & allowed for monopoly godowns" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" class="form-control" placeholder="enter Godown rent & allowed for monopoly godowns"
+                                            formControlName="GODOWN_RENT"
+                                            [ngClass]="{ 'is-invalid': isSubmit &&  IL.GODOWN_RENT.errors }">
+                                        <div *ngIf="IL.GODOWN_RENT.errors" class="invalid-feedback">
+                                            <div *ngIf="IL.GODOWN_RENT.errors.required">
+                                                Godown rent & allowed for monopoly godowns is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="EXP_MET_REVENUES">Exp-Met from revenues<br>
+                                            <a triggers="mouseenter:mouseleave" popover="enter Exp-Met from revenues if any" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" class="form-control" placeholder="enter Exp-Met from revenues if any"
+                                            formControlName="EXP_MET_REVENUES"
+                                            [ngClass]="{ 'is-invalid': isSubmit &&  IL.EXP_MET_REVENUES.errors }">
+                                        <div *ngIf="IL.EXP_MET_REVENUES.errors" class="invalid-feedback">
+                                            <div *ngIf="IL.EXP_MET_REVENUES.errors.required">
+                                                Exp-Met from revenues is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="NET_COLLECTIONS">Net Collections<br>
+                                            <a triggers="mouseenter:mouseleave" popover="Enter Net Collections" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" class="form-control" placeholder="Enter Net Collections"
+                                            formControlName="NET_COLLECTIONS"
+                                            [ngClass]="{ 'is-invalid': isSubmit &&  IL.NET_COLLECTIONS.errors }">
+                                        <div *ngIf="IL.NET_COLLECTIONS.errors" class="invalid-feedback">
+                                            <div *ngIf="IL.NET_COLLECTIONS.errors.required">
+                                                Net Collections is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="REMIITANCES_OTHER_THAN_REVENUES">Remiittances other than revenues<br>
+                                            <a triggers="mouseenter:mouseleave" popover="Enter Remiittances other than revenues" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <input type="text" class="form-control" placeholder="Enter Remiittances other than revenues"
+                                            formControlName="REMIITANCES_OTHER_THAN_REVENUES"
+                                            [ngClass]="{ 'is-invalid': isSubmit &&  IL.TDS.errors }">
+                                        <div *ngIf="IL.REMIITANCES_OTHER_THAN_REVENUES.errors" class="invalid-feedback">
+                                            <div *ngIf="IL.REMIITANCES_OTHER_THAN_REVENUES.errors.required">
+                                                Remiittances other than revenues is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="TOTAL_AMOUNT_SENT_H_O">Total amount sent to H.O<br>
+                                            <a triggers="mouseenter:mouseleave" popover="Enter total amount sent to H.O" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" class="form-control" placeholder="Enter total amount sent to H.O"
+                                            formControlName="TOTAL_AMOUNT_SENT_H_O"
+                                            [ngClass]="{ 'is-invalid': isSubmit &&  IL.TOTAL_AMOUNT_SENT_H_O.errors }">
+                                        <div *ngIf="IL.TOTAL_AMOUNT_SENT_H_O.errors" class="invalid-feedback">
+                                            <div *ngIf="IL.TOTAL_AMOUNT_SENT_H_O.errors.required">
+                                                Out Standing is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="TOTAL_AMOUNT_SENT_DATE">Total amount sent to H.O date<br>
+                                            <a triggers="mouseenter:mouseleave" popover="select Date" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <div class="input-group">
+                                            <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="TOTAL_AMOUNT_SENT_DATE" ngbDatepicker #d01="ngbDatepicker" (click)="d01.toggle()" formControlName="TOTAL_AMOUNT_SENT_DATE" [ngClass]="{ 'is-invalid': isSubmit && IL.TOTAL_AMOUNT_SENT_DATE.errors }"
+                                            />
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button" (click)="d01.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                            </div>
+                                            <div *ngIf="isSubmit && IL.TOTAL_AMOUNT_SENT_DATE.errors" class="invalid-feedback">
+                                                <div *ngIf="IL.TOTAL_AMOUNT_SENT_DATE.errors.required">
+                                                    date is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="REMARKS">Remarks<br>
+                                            <a triggers="mouseenter:mouseleave" popover="enter remarks" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" class="form-control" placeholder="enter remarks" formControlName="REMARKS"
+                                            [ngClass]="{ 'is-invalid': IL.REMARKS.errors }">
+                                        <div *ngIf="IL.REMARKS.errors" class="invalid-feedback">
+                                            <div *ngIf="IL.REMARKS.errors.required">
+                                                Remarks is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row d-block text-center mb-2">
+                        <button type="button"  (click)="SaveLevel()"
+                            class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Submit
+                            Details</button>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

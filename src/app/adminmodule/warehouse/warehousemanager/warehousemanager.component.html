@@ -1,0 +1,2324 @@
+<!-- class 'hidden' for display none -->
+
+<div [hidden]="!showloader" class="preloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <form [formGroup]="DashbrdForm">
+            <!-- <div class="content-header row justify-content-between">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <div class="form-group mb-0"> -->
+            <!-- <button class="btn btn-success" (click)="ChangeDashboardPage('1')" style="padding: 10px 10px;width: 180px;box-shadow: 0 8px 16px 0 rgba(0.6,0.6,0.6,0.6), 0 6px 20px 0 rgba(0.6,0.6,0.6,0.6);">Warehouse Dashboard</button>&nbsp;
+                    <button class="btn btn-primary" (click)="ChangeDashboardPage('2')" style="padding: 10px 10px;width: 180px;">HR Dashboard</button> -->
+
+            <!-- <ng-select placeholder="Warehouse Dashboard" (change)="ChangeDashboard()" class="title-control" formControlName="Dashbordtype">
+                        <ng-option *ngFor="let d of Dashboardtypes"
+                            [value]="d.id">
+                            {{d.name}}
+                        </ng-option>
+                    </ng-select> -->
+            <!-- <ng-option value="1">Warehouse Dahboard</ng-option> 
+                        <ng-option value="2">HR Dashboard</ng-option>
+                        <ng-option value="3">Finance Dashboard</ng-option> -->
+            <!-- </div>
+            </div> -->
+            <!--<div class="content-header-right col-md-4 col-12">
+                <div class="list-group filter-list-group">
+                    <span class="user-name"><b>Counts Updatedtime:</b>{{last_count_updatedtime}}</span>
+                     <a href="#" class="list-group-item list-group-item-action active">Day</a>
+                    <a href="#" class="list-group-item list-group-item-action">Week</a>
+                    <a href="#" class="list-group-item list-group-item-action">Month</a>
+                    <a href="#" class="list-group-item list-group-item-action">Year</a> 
+                </div>
+            </div> -->
+            <!-- </div> -->
+
+            <div class="content-header row">
+                <div class="content-header-left col-md-6 col-12 mb-1">
+                    <h3 class="content-header-title">{{headerVal}}</h3>
+                </div>
+                <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                    <div class="breadcrumb-wrapper col-12">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a>Home</a>
+                            </li>
+                            <li class="breadcrumb-item me-3"><a>Dashboards</a>
+                            </li>
+                            <li>
+                                &nbsp;<button *ngIf="selectedOption != 'GENERAL'" class="btn btn-secondary btn-sm"
+                                    (click)="CurrentRoute()"><i class="fa fa-long-arrow-left">&nbsp;Back</i></button>
+                            </li>
+
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-body">
+
+                <!--stats-->
+
+                <div class="row stats-count match-height" *ngIf="selectedOption == 'GENERAL'">
+
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card divis1 mb-2">
+                            <div class="card-content">
+                                <div class="card-body text-center" style="padding: 80px;">
+                                    <h1 style="text-decoration: underline;color: white;font-weight: bold;">
+                                        <a (click)="Loaddata('BL')">B & L Section</a>
+                                    </h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card divis2 mb-2">
+                            <div class="card-content">
+                                <div class="card-body  text-center" style="padding: 80px;">
+
+                                    <h1 style="text-decoration: underline;color: white;font-weight: bold;">
+                                        <a (click)="Loaddata('PA')">P & A Section</a>
+                                    </h1>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row stats-count match-height" *ngIf="selectedOption == 'GENERAL'">
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card divis3 mb-2">
+                            <div class="card-content">
+                                <div class="card-body  text-center margin-top:10px success1" style="padding: 80px;">
+
+                                    <h1 style="text-decoration: underline;color: white;font-weight: bold;">
+                                        <a (click)="Loaddata('MQC')">M & QC Section</a>
+                                    </h1>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card divis4 mb-2">
+                            <div class="card-content">
+                                <div class="card-body  text-center success1" style="padding: 80px;">
+
+                                    <h1 style="text-decoration: underline;color: white;font-weight: bold;">
+                                        <a (click)="Loaddata('FA')">F & A Section</a>
+                                    </h1>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row stats-count match-height" *ngIf="selectedOption == 'GENERAL'">
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card divis5 mb-2">
+                            <div class="card-content">
+                                <div class="card-body  text-center success1" style="padding: 80px;">
+
+                                    <h1 style="text-decoration: underline;color: white;font-weight: bold;">
+                                        <a (click)="Loaddata('CS')">Conference Section</a>
+                                    </h1>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card divis6 mb-2">
+                            <div class="card-content">
+                                <div class="card-body  text-center success1" style="padding: 80px;">
+
+                                    <h1 style="text-decoration: underline;color: white;font-weight: bold;">
+                                        <a (click)="Loaddata('ES')">Engineering Section</a>
+                                    </h1>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+
+                <div class="row stats-count match-height" *ngIf="selectedOption == 'BL'">
+
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card custom-bottom-border" style="border-bottom: 3px solid #007bff !important;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-primary" style="padding: 12px;font-size:17px;">Category of Warehouse
+                                                <img src="./assets/app-assets/images/warehouse.svg">
+                                            </h2>
+                                            <br><br>
+                                            <div class="row">
+                                                <div class="col-md-6 count-border" *ngFor="let d of icon1; let i = index">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>{{d.iteM_NAME}}</span>
+                                                        <h3 style="text-decoration: underline;" class="primary">
+                                                            <a (click)="GetWHDashBoard(i)">
+                                                                {{d.totaL_COUNT}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- <button class="btn btn-sm btn-primary" (click)="MoreDetails('WAREHOUSE_DETAILS_MORE_INFO','Warehouse')">More info <i class="feather icon-arrow-right"></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card border- bottom-info border- bottom-lighten-1"
+                            style="border-bottom: 3px solid #28a745  !important;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-success" style="padding: 12px; font-size:17px;">Space Reservation <img
+                                                    src="./assets/app-assets/images/space-reserve.svg"></h2>
+                                            <br><br>
+                                            <div class="row">
+                                                <div class="col-md-6 space-count-border">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Total Capacity</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="SpaceReservation('TOTAL_CAPACITY')">
+                                                                {{Totl_Capcty_SR}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Total Reserved</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="SpaceReservation('TOTAL_CAPACITY')">
+                                                                {{Totl_Resrvd_SR}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Reserved & Used</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="SpaceReservation('TOTAL_CAPACITY')">
+                                                                {{Resrvdandused_SR}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Reserved & Vacant</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="SpaceReservation('TOTAL_CAPACITY')">
+                                                                {{Resrvdandvacant_SR}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <!-- <span>Total Unreserved Capacity</span> -->
+                                                        <span>Vacant Space</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="SpaceReservation('TOTAL_CAPACITY')">
+                                                                {{Totl_UnresrvedCapcty_SR}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Occupied Percentage</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="SpaceReservation('TOTAL_CAPACITY')">
+                                                                {{Occupied_Percentage}}%
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- <button class="btn btn-sm btn-info" (click)="MoreDetails('SR_STATE_LEVEL_MORE_INFO','Space Reservation')">More info <i class="feather icon-arrow-right"></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="col-xl-3 col-lg-6 col-12" *ngIf="o">
+                        <div class="card border- bottom-success border- bottom-lighten-1" style="min-height: 200px;"
+                            style="border-bottom: 3px solid #28a745 !important;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-success">APSWC Own Godowns<br> Reservation<img
+                                                    src="./assets/app-assets/images/warehouse.svg"></h2>
+                                            <br><br>
+                                            <div class="d-flex justify-content-between">
+                                                <span>No Of Warehouses</span>
+                                                <h3 style="text-decoration: underline;" class="success">
+                                                    <a (click)="SpaceReservation('OWN_CAPACITY')">
+                                                        {{onow}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Total Capacity</span>
+                                                <h3 style="text-decoration: underline;" class="success">
+                                                    <a (click)="SpaceReservation('OWN_CAPACITY')">
+                                                        {{otc}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Occupied</span>
+                                                <h3 style="text-decoration: underline;" class="success">
+                                                    <a (click)="SpaceReservation('OWN_CAPACITY')">
+                                                        {{oto}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Vacant Space</span>
+                                                <h3 style="text-decoration: underline;" class="success">
+                                                    <a (click)="SpaceReservation('OWN_CAPACITY')">
+                                                        {{otu}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Occupied Percentage</span>
+                                                <h3 style="text-decoration: underline;" class="success">
+                                                    <a (click)="SpaceReservation('OWN_CAPACITY')">
+                                                        {{oop}}%
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <br>
+                                            <!-- <button class="btn btn-sm btn-success" (click)="MoreDetails('SR_STATE_LEVEL_MORE_INFO','Space Reservation')">More info <i class="feather icon-arrow-right"></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-6 col-12" *ngIf="i">
+                        <div class="card border- bottom-warning border- bottom-lighten-1" style="min-height: 200px;"
+                            style="border-bottom: 3px solid #ffc107 !important;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-warning">Investors Godowns<br> Reservation<img
+                                                    src="./assets/app-assets/images/warehouse.svg"></h2><br><br>
+                                            <div class="d-flex justify-content-between">
+                                                <span>No Of Warehouses</span>
+                                                <h3 style="text-decoration: underline;" class="warning">
+                                                    <a (click)="SpaceReservation('IG_CAPACITY')">
+                                                        {{inow}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Total Capacity</span>
+                                                <h3 style="text-decoration: underline;" class="warning">
+                                                    <a (click)="SpaceReservation('IG_CAPACITY')">
+                                                        {{itc}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Occupied</span>
+                                                <h3 style="text-decoration: underline;" class="warning">
+                                                    <a (click)="SpaceReservation('IG_CAPACITY')">
+                                                        {{ito}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Vacant Space</span>
+                                                <h3 style="text-decoration: underline;" class="warning">
+                                                    <a (click)="SpaceReservation('IG_CAPACITY')">
+                                                        {{itu}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Occupied Percentage</span>
+                                                <h3 style="text-decoration: underline;" class="warning">
+                                                    <a (click)="SpaceReservation('IG_CAPACITY')">
+                                                        {{iop}}%
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <br>
+                                            <!-- <button class="btn btn-sm btn-warning" (click)="MoreDetails('SR_STATE_LEVEL_MORE_INFO','Space Reservation')">More info <i class="feather icon-arrow-right"></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-6 col-12" *ngIf="h">
+                        <div class="card border- bottom-danger border- bottom-lighten-1" style="min-height: 200px;"
+                            style="border-bottom: 3px solid #dc3545 !important;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-danger">Hired Godowns<br> Reservation<img
+                                                    src="./assets/app-assets/images/warehouse.svg"></h2><br><br>
+                                            <div class="d-flex justify-content-between">
+                                                <span>No Of Warehouses</span>
+                                                <h3 style="text-decoration: underline;" class="danger">
+                                                    <a (click)="SpaceReservation('HIRED_CAPACITY')">
+                                                        {{hnow}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Total Capacity</span>
+                                                <h3 style="text-decoration: underline;" class="danger">
+                                                    <a (click)="SpaceReservation('HIRED_CAPACITY')">
+                                                        {{htc}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Occupied</span>
+                                                <h3 style="text-decoration: underline;" class="danger">
+                                                    <a (click)="SpaceReservation('HIRED_CAPACITY')">
+                                                        {{hto}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Vacant Space</span>
+                                                <h3 style="text-decoration: underline;" class="danger">
+                                                    <a (click)="SpaceReservation('HIRED_CAPACITY')">
+                                                        {{htu}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Occupied Percentage</span>
+                                                <h3 style="text-decoration: underline;" class="danger">
+                                                    <a (click)="SpaceReservation('HIRED_CAPACITY')">
+                                                        {{hop}}%
+                                                    </a>
+                                                </h3>
+                                            </div>
+                                            <br>
+                                            <!-- <button class="btn btn-sm btn-danger" (click)="MoreDetails('SR_STATE_LEVEL_MORE_INFO','Space Reservation')">More info <i class="feather icon-arrow-right"></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-6 col-12" *ngIf="p">
+                        <div class="card border- bottom-blue border- bottom-lighten-1" style="min-height: 200px;"
+                            style="border-bottom: 3px solid blue!important;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-blue;">PEG Godowns Reservation<img
+                                                    src="./assets/app-assets/images/warehouse.svg"></h2><br><br>
+                                            <div class="d-flex justify-content-between">
+                                                <span>No Of Warehouses</span>
+                                                <h3 class="blue">{{pnow}}</h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Total Capacity</span>
+                                                <h3 class="blue">{{ptc}}</h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Occupied</span>
+                                                <h3 class="blue">{{pto}}</h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Vacant Space</span>
+                                                <h3 class="blue">{{ptu}}</h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Occupied Percentage</span>
+                                                <h3 class="blue">{{pop}}%</h3>
+                                            </div>
+                                            <br>
+                                            <!-- <button class="btn btn-sm btn-blue" (click)="MoreDetails('SR_STATE_LEVEL_MORE_INFO','Space Reservation')">More info <i class="feather icon-arrow-right"></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-6 col-12">
+                        <div 
+                        class="card border- bottom-danger border- bottom-lighten-1"
+                            style="border-bottom: 3px solid #007bff !important; min-height:203px;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-primary">Token <br> Transactions <img
+                                                    src="./assets/app-assets/images/depositor.svg"></h2><br><br>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Receipts</span>
+                                                <h3 style="text-decoration: underline;" class="primary">
+                                                    <a (click)="TransactionClick()">
+                                                        {{ReceiptTokens}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                <span>Issues</span>
+                                                <h3 style="text-decoration: underline;" class="primary">
+                                                    <a (click)="TransactionClick()">
+                                                        {{IssueTokens}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                <span>Total</span>
+                                                <h3 style="text-decoration: underline;" class="primary">
+                                                    <a (click)="TransactionClick()">
+                                                        {{TotalTokens}}
+                                                    </a>
+                                                </h3>
+                                            </div>
+
+                                            <!-- <button class="btn btn-sm btn-danger" (click)="MoreDetails('WH_DEPOSITER_STATE_MINFO','Depositor')">More info <i class="feather icon-arrow-right"></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card border- bottom-primary border- bottom-lighten-1"
+                            style="border-bottom: 3px solid #007bff !important;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-primary" style="padding: 12px;font-size:17px;">Warehouse Layout
+                                                Details<img src="./assets/app-assets/images/warehouse.svg"></h2><br><br>
+
+                                            <div class="row">
+                                                <div class="col-md-6 count-border" *ngFor="let d of icon5">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Total Warehouses</span>
+                                                        <h3 style="text-decoration: underline;" class="primary">
+                                                            <a (click)="WarehouseLayoutRedirect()">
+                                                                {{d.totaL_WAREHOUSE}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 count-border" *ngFor="let d of icon5">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Layout Created Warehouses</span>
+                                                        <h3 style="text-decoration: underline;" class="primary">
+                                                            <a (click)="WarehouseLayoutRedirect()">
+                                                                {{d.totaL_LAYOUT_CREATED_WH}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 count-border" *ngFor="let d of icon5">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Warehouse Manager Approved Warehouses</span>
+                                                        <h3 style="text-decoration: underline;" class="primary">
+                                                            <a (click)="WarehouseLayoutRedirect()">
+                                                                {{d.iS_WM_APPROVED}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-6 count-border" *ngFor="let d of icon5">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Regional Manager Approved Warehouses</span>
+                                                        <h3 style="text-decoration: underline;" class="primary">
+                                                            <a (click)="WarehouseLayoutRedirect()">
+                                                                {{d.iS_RM_APPROVED}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <!-- <button class="btn btn-sm btn-primary" (click)="MoreDetails('LD_STATE_LEVEL_MORE_INFO','Warehouse_Layout')">More info <i class="feather icon-arrow-right"></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-6 col-12" style="display: none;">
+                        <div class="card border- bottom-success border- bottom-lighten-1 "
+                            style="border-bottom: 3px solid #28a745 !important;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-success">Periodic Quality Examination(Disinfection) <img
+                                                    src="./assets/app-assets/images/quality-examination.svg"></h2><br><br>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Scheduled</span>
+                                                <h3 class="success">{{Totl_Scheduled_PQE}}</h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Completed</span>
+                                                <h3 class="success">{{Totl_cmplted_PQE}}</h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span> Pending</span>
+                                                <h3 class="success">{{Totl_Pending_PQE}}</h3>
+                                            </div>
+                                            <!-- <button class="btn btn-sm btn-success" (click)="MoreDetails('PD_STATE_LEVEL_MORE_INFO','Periodic Quality Examination(Disinfection)')">More info <i class="feather icon-arrow-right"></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-6 col-12" style="display: none;">
+                        <div class="card border- bottom-blue border- bottom-lighten-1"
+                            style="border-bottom: 3px solid rgb(201, 56, 75) !important;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-blue">Finance<img src="./assets/app-assets/images/FA.svg"></h2>
+                                            <br><br>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Total Amount Collected</span>
+                                                <h3 class="blue">{{Total_amut_collctd}} <small class="success"><i
+                                                            class="feather icon-trending-up"></i></small></h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Expenditure</span>
+                                                <h3 class="danger">{{Expenditure}} <small class="danger"><i
+                                                            class="feather icon-trending-down"></i></small></h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Outstanding Amount</span>
+                                                <h3 class="warning">{{Outstand_amount}} <small class="success"><i
+                                                            class="feather icon-trending-up"></i></small></h3>
+                                            </div>
+                                            <!-- <button class="btn btn-sm btn-blue">More info <i class="feather icon-arrow-right"></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-6 col-12" style="display: none;">
+                        <div class="card border- bottom-danger border- bottom-lighten-1"
+                            style="border-bottom: 3px solid rgb(201, 56, 75) !important; ">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-danger" style="padding: 12px;font-size:17px;">Depositor <img
+                                                    src="./assets/app-assets/images/depositor.svg"></h2><br><br>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Register Depositor</span>
+                                                <h3 class="danger">{{reg_Depositr}}</h3>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                <span>Live Depositor</span>
+                                                <h3 class="danger">{{live_Depositr}}</h3>
+                                            </div>
+
+                                            <!-- <button class="btn btn-sm btn-danger" (click)="MoreDetails('WH_DEPOSITER_STATE_MINFO','Depositor')">More info <i class="feather icon-arrow-right"></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card border- bottom-primary border- bottom-lighten-1"
+                            style="border-bottom: 3px solid #ffc107 !important;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-warning" style="padding: 12px; font-size:17px;">Warehouse Expiry Dates
+                                                <img src="./assets/app-assets/images/space-reserve.svg">
+                                            </h2>
+                                            <br><br>
+                                            <div class="row">
+                                                <div class="col-md-6 space-count-border">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Warehouse Licence Expired</span>
+                                                        <h3 style="text-decoration: underline;" class="warning">
+                                                            <a (click)="WarehouseExpiry('EXPIRY_DATE')">
+                                                                {{EXPIRY_DATE}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Pro Weight Due</span>
+                                                        <h3 style="text-decoration: underline;" class="warning">
+                                                            <a (click)="WarehouseExpiry('PRO_WEIGHT')">
+                                                                {{PRO_WEIGHT}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Electronic Weighing Scale Due</span>
+                                                        <h3 style="text-decoration: underline;" class="warning">
+                                                            <a (click)="WarehouseExpiry('WEIGHING_SCALE')">
+                                                                {{WEIGHING_SCALE}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Food Licence Due</span>
+                                                        <h3 style="text-decoration: underline;" class="warning">
+                                                            <a (click)="WarehouseExpiry('FOOD_DATE')">
+                                                                {{FOOD_DATE}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                    <div class="d-flex justify-content-between">
+                                                        <!-- <span>Total Unreserved Capacity</span> -->
+                                                        <span>WDRA Registration Due</span>
+                                                        <h3 style="text-decoration: underline;" class="warning">
+                                                            <a (click)="WarehouseExpiry('WDRA_DATE')">
+                                                                {{WDRA_DATE}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                                    <div class="d-flex justify-content-between">
+                                                        <span>Fire Extinguisher Due</span>
+                                                        <h3 style="text-decoration: underline;" class="warning">
+                                                            <a (click)="WarehouseExpiry('FIRE_DATE')">
+                                                                {{FIRE_DATE}}
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- <button class="btn btn-sm btn-info" (click)="MoreDetails('SR_STATE_LEVEL_MORE_INFO','Space Reservation')">More info <i class="feather icon-arrow-right"></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-2 col-lg-6 col-12" style="display: none;">
+                        <div class="card border-top-warning border-top-lighten-1">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2>Receipt <img src="./assets/app-assets/images/warehouse-reciept.svg"></h2>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Generated</span>
+                                                <h3 class="warning">{{Receipt_Gen}}</h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Pending</span>
+                                                <h3 class="warning">{{Receipt_Pending}}</h3>
+                                            </div>
+                                            <button class="btn btn-sm btn-warning"
+                                                (click)="MoreDetails('WH_RECEIPTS_STATE_MORE_INFO','Receipt')">More info <i
+                                                    class="feather icon-arrow-right"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-2 col-lg-6 col-12" style="display: none;">
+                        <div class="card border-top-pink border-top-lighten-1">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2>Invoices <img src="./assets/app-assets/images/invoice.svg"></h2>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Invoice Generated</span>
+                                                <h3 class="pink">{{Invoice_Gen}}</h3>
+                                            </div>
+                                            <div class="d-flex justify-content-between">
+                                                <span>Invoice Pending</span>
+                                                <h3 class="pink">{{Invoice_Pending}}</h3>
+                                            </div>
+                                            <button class="btn btn-sm btn-pink"
+                                                (click)="MoreDetails('WH_SINVOICE_STATE_MINFO','Invoices')">More info <i
+                                                    class="feather icon-arrow-right"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+                </div>
+
+
+                <div class="row match-height" *ngIf="stockTbl && selectedOption == 'BL'">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">DAILY STOCK POSITION REPORT</h4>
+                                <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                <div class="heading-elements">
+                                    <ul class="list-inline mb-0">
+                                        <li><a data-action="reload"><i class="feather icon-rotate-cw"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered" style="border-spacing: 1px;">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>SNo</th>
+                                                    <th>Depositor Name</th>
+                                                    <th>Commodity/Variety</th>
+
+                                                    <th>Opening Balance <br> Bags</th>
+                                                    <th>Opening Balance <br> Weight</th>
+
+                                                    <th>Receipts <br> GC</th>
+                                                    <th>Receipts <br> Bags</th>
+                                                    <th>Receipts <br> Weight</th>
+
+                                                    <th>Issues <br> GR</th>
+                                                    <th>Issues <br> Bags</th>
+                                                    <th>Issues <br> Weight</th>
+
+                                                    <th>Closing Balance <br> Bags</th>
+                                                    <th>Closing Balance <br> Weight</th>
+                                                    <th>Gain/Loss</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let grad of StockDetails;let indexOfelement=index;">
+                                                    <td>{{indexOfelement + 1}}</td>
+                                                    <td>{{grad.name_of_party}}</td>
+                                                    <td>{{grad.commodity}}</td>
+
+                                                    <td>{{grad.openinG_BALANCE_BAGS}}</td>
+                                                    <td>{{grad.openinG_BALANCE_WEIGHT}}</td>
+
+                                                    <td>{{grad.gc}}</td>
+                                                    <td>{{grad.stacK_IN_BAGS}}</td>
+                                                    <td>{{grad.stacK_IN_WEIGHT}}</td>
+
+                                                    <td>{{grad.gr}}</td>
+                                                    <td>{{grad.stacK_OUT_BAGS}}</td>
+                                                    <td>{{grad.stacK_OUT_WEIGHT}}</td>
+
+                                                    <td>{{grad.closinG_BALANCE_BAGS}}</td>
+                                                    <td>{{grad.closinG_BALANCE_WEIGHT}}</td>
+                                                    <td>{{grad.diff_WEIGHT_LEFTOVER}}</td>
+
+
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+                <!--/stats-->
+
+
+                <div class="row match-height" *ngIf="selectedOption == 'BL'">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Monthly/Daily Valuation of Stock for Insurance Report</h4>
+                                <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                <div class="heading-elements">
+                                    <ul class="list-inline mb-0">
+                                        <li>
+                                            <a class="btn-success" style="color: white;" (click)="DownloadEnhancement()">Export To Excel</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <form [formGroup]="DailyValuationForm">
+                                            <table class="table table-bordered" style="border-spacing: 1px;">
+                                                <thead class="bg-primary text-white">
+                                                    <tr>
+                                                        <th style="text-align: center;" colspan="4">Type</th>
+                                                        <th style="text-align: center;" colspan="3">
+                                                            <ng-select formControlName="Type" (clear)="clear()" placeholder="Select Type"
+                                                                (change)="MonthTypeChange()"
+                                                                [ngClass]="{ 'is-invalid': isSubmit &&  DailyValuation.Type.errors }">
+                                                                <ng-option value="month">
+                                                                    Month Wise
+                                                                </ng-option>
+                                                                <ng-option value="date">
+                                                                    Date Wise
+                                                                </ng-option>
+                                                            </ng-select>
+                                                        </th>
+                                                        <th style="text-align: center;" colspan="3"></th>
+
+                                                    </tr>
+                                                    <tr>
+                                                        <th style="text-align: center;" colspan="10">
+                                                            Monthly/Daily Valuation of Stock for Insurance
+                                                        </th>
+                                                    </tr>
+                                                    <tr *ngIf="!monthdate">
+                                                        <th style="text-align: center;">Period</th>
+                                                        <th style="text-align: center;">From Date</th>
+                                                        <th style="text-align: center;" colspan="2">
+                                                            <input class="form-control" (change)="LoadDaySumDetails()" type="date" placeholder="DD-MM-YYYY"
+                                                                name="FromDateIns" formControlName="FromDateIns" [max]="getCurrentDate()" />
+                                                        </th>
+                                                        <th style="text-align: center;">To Date</th>
+                                                        <th style="text-align: center;" colspan="2">
+                                                            <input class="form-control" (change)="LoadDaySumDetails()" type="date" placeholder="DD-MM-YYYY"
+                                                                name="ToDateIns" formControlName="ToDateIns"  [max]="getCurrentDate()" />
+                                                        </th>
+
+                                                        <th style="text-align: center;" colspan="3"></th>
+                                                    </tr>
+                                                    <tr *ngIf="monthdate">
+                                                        <th style="text-align: center;">Period</th>
+                                                        <th style="text-align: center;">Month</th>
+                                                        <th style="text-align: center;" colspan="4">
+                                                            <ng-select formControlName="month" (change)="LoadDailySumDetails()" placeholder="Select Month"
+                                                                [ngClass]="{ 'is-invalid': isSubmit &&  DailyValuation.month.errors }">
+                                                                <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                                    {{c.column1}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                        </th>
+                                                        <th style="text-align: center;">Year
+                                                        <th style="text-align: center;" colspan="2">
+                                                            <ng-select formControlName="year" (change)="LoadDailySumDetails()" placeholder="Select Year"
+                                                                [ngClass]="{ 'is-invalid': isSubmit &&  DailyValuation.year.errors }">
+                                                                <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                                    {{c.column1}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                        </th>
+
+                                                        <th style="text-align: center;"></th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th rowspan="2" style="text-align: center;vertical-align: middle;">Region Name
+                                                        </th>
+                                                        <th style="text-align: center;" colspan="3">Closing Balance (in MTs)</th>
+                                                        <th style="text-align: center;" colspan="3">Total Value(in Rs)</th>
+                                                        <th style="text-align: center;" colspan="3">Avg Total Value(in Rs)</th>
+                                                        <!-- <th rowspan="2" style="text-align: center;vertical-align: middle;">Average Total Sum
+                                                            Value</th> -->
+                                                    </tr>
+                                                    <tr>
+                                                        <th>Non- Hazardous.</th>
+                                                        <th>Hazardous</th>
+                                                        <th>Total</th>
+                                                        <th>Non- Hazardous.</th>
+                                                        <th>Hazardous</th>
+                                                        <th>Total</th>
+                                                        <th>Avg Non- Hazardous.</th>
+                                                        <th>Avg Hazardous</th>
+                                                        <th>Avg Total Sum Value</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let grad of DailyStockIns;let indexOfelement=index;">
+                                                        <td style="text-align: left;text-decoration: underline;color:blue ;font-weight: bold;"><a (click)="NavigateToEnh()">{{grad.regioN_NAME}}</a></td>
+                                                        <td style="text-align: center;font-weight: bold;">{{grad.csB_NON_HAZ_MTS}}</td>
+                                                        <td style="text-align: center;font-weight: bold;">{{grad.csB_HAZ_MTS}}</td>
+                                                        <td style="text-align: center;font-weight: bold;">{{grad.csB_TOTAL}}</td>
+                                                        <td style="text-align: center;font-weight: bold;">{{grad.valuE_NON_HAZ}}</td>
+                                                        <td style="text-align: center;font-weight: bold;">{{grad.valuE_HAZ}}</td>
+                                                        <td style="text-align: center;font-weight: bold;">{{grad.totaL_SUM_VALUE}}</td>
+
+                                                        
+                                                        <td style="text-align: center;font-weight: bold;">{{grad.avG_VALUE_NON_HAZ}}</td>
+                                                        <td style="text-align: center;font-weight: bold;">{{grad.avG_VALUE_HAZ}}</td>
+
+                                                        <td style="text-align: center;font-weight: bold;">{{grad.avG_TOTAL_SUM_VALUE}}</td>
+                                                    </tr>
+                                                </tbody>
+
+                                            </table>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+                <div class="row match-height" *ngIf="selectedOption == 'BL'">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Depositor Wise Utilisation</h4>
+                                <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                <div class="heading-elements">
+                                    <ul class="list-inline mb-0">
+                                        <li>
+                                            <!-- <a data-action="reload"><i class="feather icon-rotate-cw"></i></a> -->
+                                            <a class="btn-success" style="color: white;" (click)="DownloadDepositor()">Export To Excel</a>
+
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <button (click)="LevelBack()" *ngIf="regionWiseFlag == true || warehouseWiseFlag == true"
+                                        class="btn btn-sm btn-blue-grey float-right">Back</button>
+                                    <div *ngIf="regionWiseFlag == false && warehouseWiseFlag == false" class="table-responsive">
+                                        <table class="table table-bordered" style="border-spacing: 1px;" id="depWise">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>SNo</th>
+                                                    <th>Depositor Name</th>
+                                                    <th style="text-align: center;">Occupancy</th>
+                                                    <th style="text-align: center;">Own</th>
+                                                    <th style="text-align: center;">IG</th>
+                                                    <th style="text-align: center;">Hired</th>
+                                                    <th style="text-align: center;">PEG</th>
+
+
+
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let grad of depositerwiese;let indexOfelement=index;">
+                                                    <td>{{indexOfelement + 1}}</td>
+                                                    <td><a style="text-decoration: underline;color:blue;"
+                                                            (click)="DepositorRegioWiseGet(grad.registratioN_NAME,'','REGION')">{{grad.registratioN_NAME}}</a>
+                                                    </td>
+                                                    <td style="text-align: center;">{{grad.occupancy}}</td>
+                                                    <td style="text-align: center;">{{grad.own}}</td>
+                                                    <td style="text-align: center;">{{grad.ig}}</td>
+                                                    <td style="text-align: center;">{{grad.hired}}</td>
+                                                    <td style="text-align: center;">{{grad.peg}}</td>
+
+                                                </tr>
+
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <div *ngIf="regionWiseFlag" class="table-responsive">
+                                        <table class="table table-bordered" style="border-spacing: 1px;" id="regWise">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>SNo</th>
+                                                    <th>Region</th>
+                                                    <th>Depositor Name</th>
+                                                    <th>Occupancy</th>
+                                                    <th>Own</th>
+                                                    <th>IG</th>
+                                                    <th>Hired</th>
+                                                    <th>PEG</th>
+
+
+
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let grad of resionWiseDepositor;let indexOfelement=index;">
+                                                    <td>{{indexOfelement + 1}}</td>
+                                                    <td><a style="text-decoration: underline;color:blue;"
+                                                            (click)="DepositorRegioWiseGet(grad.registratioN_NAME,grad.regioN_NAME,'WAREHOUSE')">{{grad.regioN_NAME}}</a>
+                                                    </td>
+                                                    <td>{{grad.registratioN_NAME}}</td>
+                                                    <td>{{grad.occupancy}}</td>
+                                                    <td>{{grad.own}}</td>
+                                                    <td>{{grad.ig}}</td>
+                                                    <td>{{grad.hired}}</td>
+                                                    <td>{{grad.peg}}</td>
+
+
+
+
+
+                                                </tr>
+
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <div *ngIf="warehouseWiseFlag" class="table-responsive">
+                                        <table class="table table-bordered" style="border-spacing: 1px;" id="whWise">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>SNo</th>
+                                                    <th>Warehouse</th>
+                                                    <th>Depositor Name</th>
+                                                    <th>Occupancy</th>
+                                                    <th>Own</th>
+                                                    <th>IG</th>
+                                                    <th>Hired</th>
+                                                    <th>PEG</th>
+
+
+
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let grad of warehouseWiseDepositor;let indexOfelement=index;">
+                                                    <td>{{indexOfelement + 1}}</td>
+                                                    <td>{{grad.warehousE_NAME}}</td>
+                                                    <td>{{grad.registratioN_NAME}}</td>
+                                                    <td>{{grad.occupancy}}</td>
+                                                    <td>{{grad.own}}</td>
+                                                    <td>{{grad.ig}}</td>
+                                                    <td>{{grad.hired}}</td>
+                                                    <td>{{grad.peg}}</td>
+
+                                                </tr>
+
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <!-- <div class="table-responsive">
+                                    <table class="table table-bordered" style="border-spacing: 1px;">
+                                        <thead class="bg-dark text-white">
+                                            <tr>
+                                                <th>SNo</th>
+                                                <th>Depositor Name</th>
+                                                <th>Own</th>
+                                                <th>IG</th>
+                                                <th>Hired</th>
+                                                <th>PEG</th>
+                                                <th>Occupancy</th>
+                                               
+ 
+     
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let grad of depositerwiese;let indexOfelement=index;">
+                                                <td>{{indexOfelement + 1}}</td>
+                                                <td><a (click)="DepositorRegioWiseGet(grad.registratioN_NAME,'','REGION')">{{grad.registratioN_NAME}}</a></td>
+                                                <td>{{grad.own}}</td>
+                                                <td>{{grad.ig}}</td>
+                                                <td>{{grad.hired}}</td>
+                                                <td>{{grad.peg}}</td>
+                                                <td>{{grad.occupancy}}</td>
+                                             
+                                            </tr>
+    
+    
+                                        </tbody>
+                                    </table>
+                                </div> -->
+
+
+
+                                    <!-- <button class="btn btn-sm btn-blue-grey float-right"  (click)="MoreDetails('SR_STATE_LEVEL_MORE_INFO','Space Reservation')">More info <i class="feather icon-arrow-right"></i></button> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+                <!--Capacity Details -->
+
+
+                <div class="row match-height" *ngIf="selectedOption == 'BL'">
+
+
+
+
+
+                    <div class="col-xl-3 col-lg-12" style="display: none;">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">State Transaction </h4>
+                                <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                <div class="heading-elements">
+                                    <ul class="list-inline mb-0">
+                                        <li><a data-action="reload"><i class="feather icon-rotate-cw"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="p-1 bg-success bg-accent-1">
+                                        <div class="filter-inline-radio-btns">
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="RdbToday" (change)="StateTrans('0')" name="RdbSt"
+                                                    class="custom-control-input" checked>
+                                                <label class="custom-control-label" for="RdbToday">ToDay</label>
+                                            </div>
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="RdbMonth" (change)="StateTrans('1')" name="RdbSt"
+                                                    class="custom-control-input">
+                                                <label class="custom-control-label" for="RdbMonth">Month</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="columnchart1">
+                                        <apx-chart [series]="stateOpt.series" [chart]="stateOpt.chart" [dataLabels]="stateOpt.dataLabels"
+                                            [plotOptions]="stateOpt.plotOptions" [xaxis]="stateOpt.xaxis"></apx-chart>
+                                    </div>
+                                    <button class="btn btn-sm btn-blue-grey float-right" (click)="MoreStTrans()">More info <i
+                                            class="feather icon-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- <div class="col-xl-3 col-lg-12" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">State Transaction </h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div class="heading-elements">
+                                <ul class="list-inline mb-0">
+                                    <li><a data-action="reload"><i class="feather icon-rotate-cw"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="p-1 bg-success bg-accent-1">
+                                    <div class="filter-inline-radio-btns">
+                                        <div class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" id="RdbToday" (change)="StateTrans('0')" name="RdbSt" class="custom-control-input" checked>
+                                            <label class="custom-control-label" for="RdbToday">ToDay</label>
+                                        </div>
+                                        <div class="custom-control custom-radio custom-control-inline">
+                                            <input type="radio" id="RdbMonth" (change)="StateTrans('1')" name="RdbSt" class="custom-control-input" >
+                                            <label class="custom-control-label" for="RdbMonth">Month</label>
+                                        </div>                                    
+                                    </div>
+                                </div>
+                                <div id="columnchart1">
+                                    <apx-chart [series]="stateOpt.series" [chart]="stateOpt.chart" [dataLabels]="stateOpt.dataLabels" [plotOptions]="stateOpt.plotOptions" [xaxis]="stateOpt.xaxis"></apx-chart>
+                                </div>
+                                <button class="btn btn-sm btn-blue-grey float-right" (click)="MoreStTrans()">More info <i class="feather icon-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+
+                    <div class="col-xl-3 col-lg-12" style="display: none;">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Warehouse Details</h4>
+                                <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                <div class="heading-elements">
+                                    <ul class="list-inline mb-0">
+                                        <li><a data-action="reload"><i class="feather icon-rotate-cw"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div id="chart5">
+                                        <apx-chart [series]="chartOptions5.series" [chart]="chartOptions5.chart"
+                                            [dataLabels]="chartOptions5.dataLabels" [plotOptions]="chartOptions5.plotOptions"
+                                            [xaxis]="chartOptions5.xaxis"></apx-chart>
+                                    </div>
+                                    <button class="btn btn-sm btn-blue-grey float-right">More info <i
+                                            class="feather icon-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-12" style="display: none;">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Warehouse Insepction</h4>
+                                <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                <div class="heading-elements">
+                                    <ul class="list-inline mb-0">
+                                        <li><a data-action="reload"><i class="feather icon-rotate-cw"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="p-1 bg-success bg-accent-1">
+                                        <div class="filter-inline-radio-btns">
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="customRadioInline5" (change)="WHInsepectionData('MONTH')"
+                                                    name="customRadioInline1" class="custom-control-input" checked>
+                                                <label class="custom-control-label" for="customRadioInline5">Month</label>
+                                            </div>
+                                            <div class="custom-control custom-radio custom-control-inline">
+                                                <input type="radio" id="customRadioInline1" (change)="WHInsepectionData('YEAR')"
+                                                    name="customRadioInline1" class="custom-control-input">
+                                                <label class="custom-control-label" for="customRadioInline1">Year</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div id="columnchart">
+                                        <apx-chart [series]="whinsepction.series" [chart]="whinsepction.chart"
+                                            [dataLabels]="whinsepction.dataLabels" [plotOptions]="whinsepction.plotOptions"
+                                            [xaxis]="whinsepction.xaxis"></apx-chart>
+                                    </div>
+                                    <button class="btn btn-sm btn-blue-grey float-right"
+                                        (click)="MoreDetails('WH_INSPECTION_STATE','Warehouse Insepction')">More info <i
+                                            class="feather icon-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="col-xl-3 col-lg-12" style="display: none;">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Warehouse Expiry Dates</h4>
+                                <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                <div class="heading-elements">
+                                    <ul class="list-inline mb-0">
+                                        <li><a data-action="reload"><i class="feather icon-rotate-cw"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div id="columnchartExpirydates">
+                                        <apx-chart [series]="whexpirydates.series" [chart]="whexpirydates.chart"
+                                            [dataLabels]="whexpirydates.dataLabels" [plotOptions]="whexpirydates.plotOptions"
+                                            [xaxis]="whexpirydates.xaxis"></apx-chart>
+                                    </div>
+                                    <button class="btn btn-sm btn-blue-grey float-right">More info <i
+                                            class="feather icon-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-12" style="display: none;">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Capacity Occupancy </h4>
+                                <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                <div class="heading-elements">
+                                    <ul class="list-inline mb-0">
+                                        <li><a data-action="reload"><i class="feather icon-rotate-cw"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div id="chart">
+                                        <apx-chart [series]="chartOptions.series" [chart]="chartOptions.chart"
+                                            [plotOptions]="chartOptions.plotOptions" [labels]="chartOptions.labels"
+                                            [fill]="chartOptions.fill">
+                                        </apx-chart>
+                                    </div>
+                                    <button class="btn btn-sm btn-blue-grey float-right"
+                                        (click)="MoreDetails('WC_STATE_LEVEL_MINFO','Capacity Occupancy Details')">More info <i
+                                            class="feather icon-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--/ Capacity Details -->
+
+                <!--Capacity Details -->
+                <!-- <div class="row match-height" *ngIf="selectedOption == 'MQC'">
+
+                    <div class="col-xl-4 col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Chemical Consumption</h4>
+                                <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                <div class="heading-elements">
+                                    <ul class="list-inline mb-0">
+                                        <li><a data-action="reload"><i class="feather icon-rotate-cw"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div id="ploarchart">
+                                        <apx-chart [series]="polarChartOptions.series" [legend]="polarChartOptions.legend"
+                                            [chart]="polarChartOptions.chart" [labels]="polarChartOptions.labels"
+                                            [fill]="polarChartOptions.fill" [stroke]="polarChartOptions.stroke"
+                                            [responsive]="polarChartOptions.responsive"></apx-chart>
+                                    </div>
+                                    <button class="btn btn-sm btn-blue-grey float-right"
+                                        (click)="MoreDetails('CG_STATE_LEVEL_MORE_INFO','Chemical Consumption')">More info <i
+                                            class="feather icon-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div> -->
+                
+                    <!-- <div class="col-xl-4 col-lg-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Depositor Details</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div class="heading-elements">
+                                <ul class="list-inline mb-0">
+                                    <li><a data-action="reload"><i class="feather icon-rotate-cw"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div id="chart2">
+                                    <apx-chart [series]="DepositorDetails.series" [chart]="DepositorDetails.chart" [labels]="DepositorDetails.labels" [legend]="DepositorDetails.legend" [responsive]="DepositorDetails.responsive"></apx-chart>
+                                </div>
+                                <button class="btn btn-sm btn-blue-grey float-right" (click)="MoreDetails('WH_DEPOSITER_STATE_MINFO','Depositor')">More info <i class="feather icon-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                    <!-- <div class="col-xl-4 col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Commodity Wise Details</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div class="heading-elements">
+                                <ul class="list-inline mb-0">
+                                    <li><a data-action="reload"><i class="feather icon-rotate-cw"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div id="chart3">
+                                    <apx-chart [series]="chartOptions3.series" [chart]="chartOptions3.chart" [labels]="chartOptions3.labels" [legend]="chartOptions3.legend" [responsive]="chartOptions3.responsive"></apx-chart>
+                                </div>
+                                <button class="btn btn-sm btn-blue-grey float-right">More info <i class="feather icon-arrow-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+
+                <!--/ Capacity Details -->
+
+              
+
+                <!--changes made by praveen begin-->
+                  <!-- f&a section  starts-->
+                <div class="row stats-count match-height" *ngIf="selectedOption == 'FA'">
+
+                      <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card border- bottom-danger border- bottom-lighten-1"
+                            style="border-bottom: 3px solid #007bff !important; min-height:203px;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-primary"  style="padding: 12px; font-size:17px;"> No of Invoice Recevied <img
+                                                    src="./assets/app-assets/images/depositor.svg"></h2><br><br>
+                                            <div class="d-flex justify-content-between">
+                                                        <span>Rejected</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="ChangeDashboardNew('INVOICES')">{{REJECTED_COUNT}}</a>
+                                                        </h3>
+                                                    </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                        <span>Pending for Approval</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="ChangeDashboardNew('INVOICES')">{{PENDING_COUNT}}</a>
+                                                        </h3>
+                                                    </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                        <span>Approved</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="ChangeDashboardNew('INVOICES')">{{APPROVED_COUNT}}</a>
+                                                        </h3>
+                                                    </div>
+
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card border- bottom-danger border- bottom-lighten-1"
+                            style="border-bottom: 3px solid  #ffc107 !important; min-height:203px;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-warning "  style="padding: 12px; font-size:17px;"> No of Income & Expenditure Request<img
+                                                    src="./assets/app-assets/images/depositor.svg"></h2><br><br>
+                                            <div class="d-flex justify-content-between">
+                                                        <span>Rejected</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="ChangeDashboardNew('IANDE')">{{IEREJECTED_COUNT}}</a>
+                                                        </h3>
+                                                    </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                        <span>Pending for Approval</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="ChangeDashboardNew('IANDE')">{{IEPENDING_COUNT}}</a>
+                                                        </h3>
+                                                    </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                        <span>Approved</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="ChangeDashboardNew('IANDE')">{{IEAPPROVED_COUNT}}</a>
+                                                        </h3>
+                                                    </div>
+
+                                            <!-- <button class="btn btn-sm btn-danger" (click)="MoreDetails('WH_DEPOSITER_STATE_MINFO','Depositor')">More info <i class="feather icon-arrow-right"></i></button> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+               
+                </div>
+                <!-- f&a section  ends-->
+                <!-- m&qc dashboard start -->
+                <div class="row stats-count match-height" *ngIf="selectedOption == 'MQC'">
+                   <div class="col-xl-4 col-lg-6 col-12">
+                        <div class="card border- bottom-danger border- bottom-lighten-1"
+                            style="border-bottom: 3px solid #007bff !important; min-height:203px;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-primary"  style="padding: 12px; font-size:17px;"> Malathion<img
+                                                    src="./assets/app-assets/images/depositor.svg"></h2><br><br>
+                                           <div class="d-flex justify-content-between">
+                                                        <span>Total Supplied</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="ChangeDashboardNew('CHEMICALS')">{{SUPPLIED_MALATHION}}</a>
+                                                        </h3>
+                                                    </div>
+
+                                              <div class="d-flex justify-content-between">
+                                                        <span> Used/consumption</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="ChangeDashboardNew('CHEMICALS')">{{UTILIZED_MALATHION}}</a>
+                                                        </h3>
+                                                    </div>
+
+                                          
+
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xl-4 col-lg-6 col-12">
+                        <div class="card border- bottom-danger border- bottom-lighten-1"
+                            style="border-bottom: 3px solid  #ffc107 !important; min-height:203px;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-warning"  style="padding: 12px; font-size:17px;">   Aluminium Phosphide<img
+                                                    src="./assets/app-assets/images/depositor.svg"></h2><br><br>
+                                           <div class="d-flex justify-content-between">
+                                                        <span>Total Supplied</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="ChangeDashboardNew('CHEMICALS')">{{SUPPLIED_ALUMINIUM_PHOSPHIDE}}</a>
+                                                        </h3>
+                                                    </div>
+
+                                              <div class="d-flex justify-content-between">
+                                                        <span> Used/consumption</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="ChangeDashboardNew('CHEMICALS')">{{UTILIZED_ALUMINIUM_PHOSPHIDE}}</a>
+                                                        </h3>
+                                                    </div>
+
+                                          
+
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                      <div class="col-xl-4 col-lg-6 col-12">
+                        <div class="card border- bottom-danger border- bottom-lighten-1"
+                            style="border-bottom: 3px solid  #dc3545   !important; min-height:203px;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-danger"  style="padding: 12px; font-size:17px;">Deltamethrin<img
+                                                    src="./assets/app-assets/images/depositor.svg"></h2><br><br>
+                                           <div class="d-flex justify-content-between">
+                                                        <span>Total Supplied</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="ChangeDashboardNew('CHEMICALS')">{{SUPPLIED_DELTAMETHRIN}}</a>
+                                                        </h3>
+                                                    </div>
+
+                                              <div class="d-flex justify-content-between">
+                                                        <span> Used/consumption</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a (click)="ChangeDashboardNew('CHEMICALS')">{{UTILIZED_DELTAMETHRIN}}</a>
+                                                        </h3>
+                                                    </div>
+
+                                          
+
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    
+
+
+                   
+                </div>
+                <!-- m&qc dashboard ends -->
+                <!-- engineering dashboard start -->
+                <div class="row stats-count match-height" *ngIf="selectedOption == 'ES'">
+                    
+
+                        <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card border- bottom-danger border- bottom-lighten-1"
+                            style="border-bottom: 3px solid #007bff !important; min-height:203px;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-primary"  style="padding: 12px; font-size:17px;"> Service Request <img
+                                                    src="./assets/app-assets/images/depositor.svg"></h2><br><br>
+
+                                           <div class="d-flex justify-content-between">
+                                                        <span>Requested</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a>0
+
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                        <span>Approve/Reject Pending</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a>0
+
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                             <div class="d-flex justify-content-between">
+                                                        <span>Approve/Reject Completed</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a>0
+
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><br><br><br>
+
+                      <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card border- bottom-danger border- bottom-lighten-1"
+                            style="border-bottom: 3px solid #28a745 !important; min-height:203px;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm  btn-success"  style="padding: 12px; font-size:17px;">New Construction Request <img
+                                                    src="./assets/app-assets/images/depositor.svg"></h2><br><br>
+
+                                           <div class="d-flex justify-content-between">
+                                                        <span>Requested</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a>0
+
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                        <span>Approve/Reject Pending</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a>0
+
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                             <div class="d-flex justify-content-between">
+                                                        <span>Approve/Reject Completed</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a>0
+
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                     
+
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card border- bottom-danger border- bottom-lighten-1"
+                            style="border-bottom: 3px solid   #ffc107  !important; min-height:203px;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-warning"  style="padding: 12px; font-size:17px;">Asset Management/<br> Deadstock <img
+                                                    src="./assets/app-assets/images/depositor.svg"></h2><br><br>
+
+                                           <div class="d-flex justify-content-between">
+                                                        <span>Requested</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a>0
+
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                        <span>Approve/Reject Pending</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a>0
+
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                             <div class="d-flex justify-content-between">
+                                                        <span>Approve/Reject Completed</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a>0
+
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> <br><br>
+
+                    <div class="col-xl-6 col-lg-6 col-12">
+                        <div class="card border- bottom-danger border- bottom-lighten-1"
+                            style="border-bottom: 3px solid   blue   !important; min-height:203px;">
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="media">
+                                        <div class="media-body text-left w-100">
+                                            <h2 class="btn btn-sm btn-blue"  style="padding: 12px; font-size:17px;">Reimbursement/Income <img
+                                                    src="./assets/app-assets/images/depositor.svg"></h2><br><br>
+
+                                           <div class="d-flex justify-content-between">
+                                                        <span>Requested</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a>0
+
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                            <div class="d-flex justify-content-between">
+                                                        <span>Approve/Reject Pending</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a>0
+
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                             <div class="d-flex justify-content-between">
+                                                        <span>Approve/Reject Completed</span>
+                                                        <h3 style="text-decoration: underline;" class="success">
+                                                            <a>0
+
+                                                            </a>
+                                                        </h3>
+                                                    </div>
+
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- engineering dashboard ends -->
+                <!--Changes made by praveen end-->
+
+            </div>
+        </form>
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- More Details Warehouse Modal -->
+<div class="modal fade" id="AddMember" bsModal #WHMoreDetails="bs-modal" [config]="{ backdrop: 'static' }" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    WareHouse Details
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="hideWHMoreDetails()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <section class="create table-small">
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-12 text-right mb-1" *ngIf="level!=1">
+                                        <button class="btn btn-secondary btn-md" (click)="Back('level');"><i
+                                                class="fa fa-long-arrow-left"></i>Back</button>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="ag-theme-alpine">
+                                            <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="dynamicheader"
+                                                [defaultColDef]="defaultColDef" [pagination]="true" [paginationPageSize]="20"
+                                                [pivotMode]="true" [suppressExpandablePivotGroups]="true"
+                                                [frameworkComponents]="frameworkComponents" rowSelection="single" [components]="components"
+                                                [autoGroupColumnDef]="autoGroupColumnDef" [rowData]="rowData"
+                                                (gridReady)="onGridReady($event)">
+
+                                            </ag-grid-angular>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--Warehouse Details Modal -->
+<div class="modal fade" id="WHDetailModal" bsModal #WHDetailModal="bs-modal" [config]="{ backdrop: 'static' }" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <!-- <div class="modal-dialog modal-lg"> -->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    WareHouse Details
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="WhClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <section class="create table-small">
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <button (click)="DownloadExcelN()" style="margin-bottom:10px;"
+                                            class="btn btn-success float-right">Export To Excel</button>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="ag-theme-alpine">
+                                            <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                                (gridReady)="BindDataWH($event)" [pagination]="true" [paginationPageSize]="20"
+                                                [defaultColDef]="defaultColDef" rowSelection="single" [components]="components">
+                                            </ag-grid-angular>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<ngx-spinner size="medium" type="ball-fussion"></ngx-spinner>
+
+
+
+
+
+<!--Total Capacity Details Modal -->
+<div class="modal fade" id="TotalCapacityModal" bsModal #TotalCapacityModal="bs-modal" [config]="{ backdrop: 'static' }" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <!-- <div class="modal-dialog modal-lg"> -->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    {{SRLabel}}
+                    <!-- Space Reservation Details -->
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="SrClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <button (click)="DownloadExcel()" style="margin-bottom:10px;" class="btn btn-success float-right">Export To
+                            Excel</button>
+                    </div>
+                    <div class="col-12">
+                        <section class="create table-small">
+                            <form>
+                                <div class="row" *ngIf="Tot">
+                                    <div class="col-md-12">
+                                        <div class="ag-theme-alpine">
+                                            <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsSR"
+                                                (gridReady)="BindDataSR($event)" [pagination]="true" [paginationPageSize]="20"
+                                                [defaultColDef]="defaultColDef" rowSelection="single" [components]="components">
+                                            </ag-grid-angular>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" *ngIf="!Tot">
+                                    <div class="col-md-12">
+                                        <div class="ag-theme-alpine">
+                                            <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsSRU"
+                                                (gridReady)="BindDataSR($event)" [pagination]="true" [paginationPageSize]="20"
+                                                [defaultColDef]="defaultColDef" rowSelection="single" [components]="components">
+                                            </ag-grid-angular>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--Token Transaction Details Modal -->
+<div class="modal fade" id="TTDetailModal" bsModal #TTDetailModal="bs-modal" [config]="{ backdrop: 'static' }" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+        <!-- <div class="modal-dialog modal-lg"> -->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Token Transaction Details
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="TTClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="AttendanceForm">
+                    <div class="row">
+
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="FromDate"> Date
+                                    <a triggers="mouseenter:mouseleave" popover="Select From Date" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a>
+                                </label>
+                                <div class="input-group">
+                                    <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="FromDate" ngbDatepicker #d11="ngbDatepicker" formControlName="FromDate" [maxDate]="maxDate"  [ngClass]="{ 'is-invalid':issumbit && att.FromDate.errors }" 
+                                    [max]="getCurrentDate() | date:'yyyy-MM-dd'" min="{{ minDate }}"
+                                    />
+
+
+                                    <!-- <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="FromDate" ngbDatepicker
+                                        #d12="ngbDatepicker" formControlName="FromDate"
+                                        [ngClass]="{ 'is-invalid':issumbit && att.FromDate.errors }"[max]="maxDate" [min]="minDate" /> -->
+                                    <!-- <div class="input-group-append">
+                                        <button class="btn btn-outline-secondary calendar" type="button" (click)="d12.toggle()"
+                                            type="button"><i class="ficon feather icon-calendar"></i></button>
+                                    </div>
+                                    <div *ngIf="att.FromDate.errors" class="invalid-feedback">
+                                        <div *ngIf="issumbit && att.FromDate.errors.required">
+                                            From Date is required</div>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+
+                        <div class="col-md-4">
+                            <button type="button" (click)="TransactionClick();" class="btn btn-success btn-min-width ml-1">
+                                <i class="fa fa-paper-plane"></i> Get Details</button>
+                        </div>
+
+                        <!-- <div class="col-md-2">
+                            <button class="btn btn-warning btn-md ml-1" *ngIf="pdfbtn" type="button"
+                                (click)="ExportToExcel()">
+                                <i class="fa fa-file-excel-o"></i>
+                                Download </button>
+
+
+                        </div> -->
+                    </div>
+                </form>
+
+
+
+                <div class="row">
+                    <div class="col-12">
+                        <section class="create table-small">
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="ag-theme-alpine">
+                                            <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsTT"
+                                                (gridReady)="BindDataTT($event)" [pagination]="true" [paginationPageSize]="20"
+                                                [defaultColDef]="defaultColDef" rowSelection="single" [components]="components">
+                                            </ag-grid-angular>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!--Token Warehouse Transaction Details Modal -->
+<div class="modal fade" id="TTWHDetailModal" bsModal #TTWHDetailModal="bs-modal" [config]="{ backdrop: 'static' }" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg">
+        <!-- <div class="modal-dialog modal-lg"> -->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Warehosue Wise Token Transaction Details
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="TTWHClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <section class="create table-small">
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="ag-theme-alpine">
+                                            <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsTTWH"
+                                                (gridReady)="BindDataTTWH($event)" [pagination]="true" [paginationPageSize]="20"
+                                                [defaultColDef]="defaultColDef" rowSelection="single" [components]="components">
+                                            </ag-grid-angular>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!--Tokens Details Modal -->
+<div class="modal fade" id="TTWHDetailModalT" bsModal #TTWHDetailModalT="bs-modal" [config]="{ backdrop: 'static' }" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <!-- <div class="modal-dialog modal-lg"> -->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    Token Transaction Details
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="TTWHCloseT()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <section class="create table-small">
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="ag-theme-alpine">
+                                            <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsTTWHT"
+                                                (gridReady)="BindDataTTWHT($event)" [pagination]="true" [paginationPageSize]="20"
+                                                [defaultColDef]="defaultColDef" rowSelection="single" [components]="components">
+                                            </ag-grid-angular>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--Warehouse Expiry Details Modal -->
+<div class="modal fade" id="WarehouseExpiryModal" bsModal #WarehouseExpiryModal="bs-modal" [config]="{ backdrop: 'static' }" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    {{WELabel}}
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="WEClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <button (click)="DownloadExcelExp()" style="margin-bottom:10px;" class="btn btn-success float-right">Export To
+                            Excel</button>
+                    </div>
+                    <div class="col-12">
+                        <section class="create table-small">
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="ag-theme-alpine">
+                                            <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsWE"
+                                                (gridReady)="BindDataWE($event)" [pagination]="true" [paginationPageSize]="20"
+                                                [defaultColDef]="defaultColDef" rowSelection="single" [components]="components">
+                                            </ag-grid-angular>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

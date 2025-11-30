@@ -1,0 +1,43 @@
+<main>
+    <div class="container page-border">
+        <div class="row breadcum ">
+            <div class="col-sm-12">
+                <div class="">
+                    <h1>P&A Proformas</h1>
+                    <p>Home / <a>P&A Proformas</a></p>
+                </div>
+            </div>
+        </div>
+        <div class="row pb-5 px-5">
+            <div class="col-sm-12  text-center py-4 px-5">
+                <div class="table">
+                    <table class="table table-responsive table-bordered">
+                        <thead>
+                            <tr>
+                                <th>S No</th> 
+                               
+                                <th>Proforma Subject</th>
+                                <th>Proforma Subject Type</th>
+                             
+                                <th style="width: 100px;">File</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let m of getpandalist; let i=index">
+                                <td>{{i+1}}</td> 
+                                <td style="text-align: left;">{{m.subjecT_TYPE}}</td>
+                                <td style="text-align: left;">{{m.subject}}</td>
+                              
+                                <td>
+                                    <a style="color:blue"
+                                        (click)="CircularView(m.uploaD_DOC)">View</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

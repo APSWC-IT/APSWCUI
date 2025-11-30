@@ -1,0 +1,759 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+   <div class="spinner-border text-info spinner-border-lg" role="status">
+   </div>
+</div>
+
+<main>
+   <div class="container page-border">
+      <div class="row breadcum">
+         <div class="col-sm-12">
+            <div class="">
+               <h1>Contact Us</h1>
+               <p>Home /<a> Contact Us</a></p>
+            </div>
+         </div>
+      </div>
+      <div class="row p-md-5 p-2">
+         <div class="col-sm-6">
+            <h1 class="text-uppercase font-weight-bold"> APSWC</h1>
+            <p>
+               Stalin Corporate Building, 2nd Floor, <br> D.no. 55-17-3, C-13, Auto Nagar, Vijayawada -520 007
+            </p>
+            <div class="contact-numbers">
+               <div style="border-right: 1px solid #dcddcb; margin-right: 13px;">
+               </div>
+               <div>
+                  <h1><img src="./assets/web-styles/images/landline.svg" alt="phone   " srcset=""><b>Office :</b> 0866
+                     2556244</h1>
+                  <h1> <img src="./assets/web-styles/images/email.svg" alt="phone   " srcset=""><b>Email :</b>
+                     md[at]apswhc[dot]com </h1>
+               </div>
+            </div>
+         </div>
+         <div class="col-sm-6">
+            <div class="Contactmap">
+               <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.654974360139!2d80.67025071481352!3d16.492999188620423!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a35fade6e854843%3A0x61a3544ff46e95ee!2sStalin%20Corporate!5e0!3m2!1sen!2sin!4v1614076659405!5m2!1sen!2sin"
+                  integrity="sha256-GFdlmQ9pvihRI1LN9LtJoS2NgrwC/Jt2sgEPhvHOWSU=" crossorigin="anonymous"
+                  width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+         </div>
+      </div>
+
+   </div>
+   <div class="row px-5 py-3 bg-blue bg-lighten-5">
+      <div class="col-sm-12">
+         <h3 class="text-center mb-5 pb-2 text-muted font-weight-bold">Head Office Details</h3>
+      </div>
+      <div class="col-sm-12">
+         <div class="conact-regional-bx conact-manager-bx">
+            <div *ngFor="let ch of sectionslist;" class="flex-sm-row flex-column">
+               <!-- <span *ngIf="ch.emP_CODE==='APSWC0037'"> -->
+                  <span>
+                  <img src={{ch.emP_PHOTO}} alt="">
+                  <h5 class="font-weight-bold text-primary">{{ch.emP_NAME}}</h5>
+                  <h6 class="font-weight-bold text-danger">{{ch.designation}}</h6>
+                  <p class="font-weight-normal text-dark">{{ch.sectioN_NAME}}</p>
+               </span>
+               <!-- <span *ngIf="ch.emP_CODE==='APSWC0033'">
+                  <img src={{ch.emP_PHOTO}} alt="">
+                  <h5 class="font-weight-bold text-primary">{{ch.emP_NAME}}</h5>
+                  <h6 class="font-weight-bold text-danger">{{ch.designation}}</h6>
+                  <p class="font-weight-normal text-dark">{{ch.sectioN_NAME}}</p>
+               </span>
+               <span *ngIf="ch.emP_CODE==='APSWC0013'">
+                  <img src={{ch.emP_PHOTO}} alt="">
+                  <h5 class="font-weight-bold text-primary">{{ch.emP_NAME}}</h5>
+                  <h6 class="font-weight-bold text-danger">{{ch.designation}}</h6>
+                  <p class="font-weight-normal text-dark">{{ch.sectioN_NAME}}</p>
+               </span>
+               <span *ngIf="ch.emP_CODE==='APSWC0018'">
+                  <img src={{ch.emP_PHOTO}} alt="">
+                  <h5 class="font-weight-bold text-primary">{{ch.emP_NAME}}</h5>
+                  <h6 class="font-weight-bold text-danger">{{ch.designation}}</h6>
+                  <p class="font-weight-normal text-dark">{{ch.sectioN_NAME}}</p>
+               </span>
+			   <span *ngIf="ch.emP_CODE==='APSWC0234'">
+                  <img src={{ch.emP_PHOTO}} alt="">
+                  <h5 class="font-weight-bold text-primary">{{ch.emP_NAME}}</h5>
+                  <h6 class="font-weight-bold text-danger">{{ch.designation}}</h6>
+                  <p class="font-weight-normal text-dark">{{ch.sectioN_NAME}}</p>
+               </span>
+               <span *ngIf="ch.emP_CODE==='APSWC0019'">
+                  <img src={{ch.emP_PHOTO}} alt="">
+                  <h5 class="font-weight-bold text-primary">{{ch.emP_NAME}}</h5>
+                  <h6 class="font-weight-bold text-danger">{{ch.designation}}</h6>
+                   <p class="font-weight-normal text-dark">{{ch.sectioN_NAME}}</p> 
+               </span> -->
+
+            </div>
+
+
+         </div>
+      </div>
+
+      <div class="row px-5 py-3" style="background: #fafafa;">
+         <div class="col-sm-12">
+            <h3 class="text-center mb-5 pb-2 text-muted font-weight-bold"> Regional offices & Warehouse address details
+            </h3>
+         </div>
+         <div class="col-sm-12">
+            <div class="conact-regional-bx">
+               <div class="flex-sm-row flex-column" *ngFor="let r of RegionalOfffices; let RowIndex = index">
+                  <img src={{r.imagepath}} alt="">
+                  <h2>{{r.regionalname}}</h2>
+                  <p>#{{r.Address}}</p>
+
+                  <button class="btn btn-contact" data-toggle="modal"
+                     [attr.data-target]="'#contact'+r.rcode | lowercase"
+                     (click)="getcontactDetails(r.rcode);">View Contact Details</button>
+
+               </div>
+            </div>
+            <!-- <div class="conact-regional-bx">
+            <div class="flex-sm-row flex-column">
+               <img src="./assets/web-styles/images/contact/Ellipse 33.png" alt="">
+               <h2>VIZIANAGARAM</h2>
+               <p># 8-30-9A, Plot No.24, Sai Nagar, Near Gayathri College, Thotapalem, Vizianagaram Dist 535001.</p>
+               <button class="btn btn-contact" data-toggle="modal" data-target="#contactvizianagaram">View contact details</button>
+            </div>
+            <div class="flex-sm-row flex-column">
+               <img src="./assets/web-styles/images/contact/Ellipse 37.png" alt="">
+               <h2>KAKINADA</h2>
+               <p># 67-3-3/1,MSN Junior College Lane Kakinada , Ashok Nagar, E.G. Dist.533003</p>
+               <button class="btn btn-contact" data-toggle="modal" data-target="#contactkakinada">View contact details</button>
+            </div>
+            <div class="flex-sm-row flex-column">
+                
+               <img src="./assets/web-styles/images/contact/Ellipse 36.png" alt="">
+               <h2>TADEPALLIGUDEM</h2>
+               <p>Plot No.7,D.No.1-56-8/4, FCI Colony, Road no.4, opp.3rd water Tank, T.P.Gudem, WG.Distt 534101</p>
+               <button class="btn btn-contact"  data-toggle="modal" data-target="#contacttadepalli">View contact details</button>
+            </div>
+            <div class="flex-sm-row flex-column">
+               <img src="./assets/web-styles/images/contact/Ellipse 34.png" alt="">
+               <h2>VIJAYAWADA</h2>
+               <p># 11-97/1, 5th floor, Ashok Nagar, Beside Time Hospital, Kanur, Vijayawada -520007</p>
+               <button class="btn btn-contact" data-toggle="modal" data-target="#contactvijayawada">View contact details</button>
+            </div>
+            <div class="flex-sm-row flex-column">
+               <img src="./assets/web-styles/images/contact/Ellipse 35.png" alt="">
+               <h2>KADAPA</h2>
+               <p># 1/292 (Upstairs ) Haritha Hotel, Near TV 9 Office ,YSR KADAPA , DIST 516021.</p>
+               <button class="btn btn-contact" data-toggle="modal" data-target="#contactkadapa">View contact details</button>
+            </div>
+         </div> -->
+         </div>
+      </div>
+   </div>
+</main> 
+
+
+<div id="contactr0001" class="modal fade" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+   <div class="modal-dialog  modal-lg">
+      <div class="modal-content">
+         <div class="modal-body">
+            <button type="button" class="close cross" data-dismiss="modal" aria-label="Close">
+               <span aria-hidden="true">&times;</span>
+            </button>
+            <div class="table-responsive">
+               <table class="table  table-bordered webtable-contactdetails step1">
+                  <thead>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th class="text-center">Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of InvestorGodowsList; let i=index">
+                     <tr >
+                        <td>{{i+1}}</td>
+                        <td>{{whm.designation}}</td>
+                        <td>{{whm.emP_NAME}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NUMBER}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">Own GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of OwnGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">HIRED/AMC GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of HiredGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">IG GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of IGGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+
+          
+
+         </div>
+      </div>
+   </div>
+</div>
+<div id="contactr0002" class="modal fade" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+   <div class="modal-dialog  modal-lg">
+      <div class="modal-content">
+         <div class="modal-body">
+            <button type="button" class="close cross" data-dismiss="modal" aria-label="Close">
+               <span aria-hidden="true">&times;</span>
+            </button>
+            <div class="table-responsive">
+               <table class="table  table-bordered webtable-contactdetails step1">
+                  <thead>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th class="text-center">Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of InvestorGodowsList; let i=index">
+                     <tr >
+                        <td>{{i+1}}</td>
+                        <td>{{whm.designation}}</td>
+                        <td>{{whm.emP_NAME}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NUMBER}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">Own GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of OwnGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">HIRED/AMC GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of HiredGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">IG GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of IGGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+
+           
+
+         </div>
+      </div>
+   </div>
+</div>
+<div id="contactr0003" class="modal fade" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+   <div class="modal-dialog  modal-lg">
+      <div class="modal-content">
+         <div class="modal-body">
+            <button type="button" class="close cross" data-dismiss="modal" aria-label="Close">
+               <span aria-hidden="true">&times;</span>
+            </button>
+            <div class="table-responsive">
+               <table class="table  table-bordered webtable-contactdetails step1">
+                  <thead>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th class="text-center">Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of InvestorGodowsList; let i=index">
+                     <tr >
+                        <td>{{i+1}}</td>
+                        <td>{{whm.designation}}</td>
+                        <td>{{whm.emP_NAME}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NUMBER}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">Own GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of OwnGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">HIRED/AMC GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of HiredGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">IG GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of IGGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+
+           
+
+         </div>
+      </div>
+   </div>
+</div>
+<div id="contactr0004" class="modal fade" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+   <div class="modal-dialog  modal-lg">
+      <div class="modal-content">
+         <div class="modal-body">
+            <button type="button" class="close cross" data-dismiss="modal" aria-label="Close">
+               <span aria-hidden="true">&times;</span>
+            </button>
+            <div class="table-responsive">
+               <table class="table  table-bordered webtable-contactdetails step1">
+                  <thead>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th class="text-center">Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of InvestorGodowsList; let i=index">
+                     <tr >
+                        <td>{{i+1}}</td>
+                        <td>{{whm.designation}}</td>
+                        <td>{{whm.emP_NAME}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NUMBER}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">Own GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of OwnGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">HIRED/AMC GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of HiredGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">IG GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of IGGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+           
+
+         </div>
+      </div>
+   </div>
+</div>
+<div id="contactr0005" class="modal fade" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+   <div class="modal-dialog  modal-lg">
+      <div class="modal-content">
+         <div class="modal-body">
+            <button type="button" class="close cross" data-dismiss="modal" aria-label="Close">
+               <span aria-hidden="true">&times;</span>
+            </button>
+            <div class="table-responsive">
+               <table class="table  table-bordered webtable-contactdetails step1">
+                  <thead>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th class="text-center">Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of InvestorGodowsList; let i=index">
+                     <tr >
+                        <td>{{i+1}}</td>
+                        <td>{{whm.designation}}</td>
+                        <td>{{whm.emP_NAME}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NUMBER}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">Own GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of OwnGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">HIRED/AMC GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of HiredGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+
+            <div class="table-responsive">
+               <table class="table table-bordered webtable-contactdetails step2">
+                  <thead>
+                     <tr>
+                        <td colspan="6" class="text-center table-title">IG GODOWNS </td>
+                     </tr>
+                     <tr>
+                        <th>Sno</th>
+                        <th>Name of the Warehouse </th>
+                        <th>Capacity (MTS)</th>
+                        <th>Name of the Warehouse Manager </th>
+                        <th>Telephone No.</th>
+                        <th>Mobile No.</th>
+                     </tr>
+                  </thead>
+                  <tbody *ngFor="let whm of IGGodowsList; let i=index">
+                     <tr>
+                        <td>{{i+1}}</td>
+                        <td>{{whm.warehousE_NAME}}</td>
+                        <td>{{whm.capacity}}
+                        <td>{{whm.namE_OF_THE_WAREHOUSE_MANAGER}}</td>
+                        <td>{{whm.telephonE_NO}}</td>
+                        <td>{{whm.mobilE_NO}}</td>
+                     </tr>
+                  </tbody>
+               </table>
+            </div>
+
+
+           
+
+         </div>
+      </div>
+   </div>
+</div>

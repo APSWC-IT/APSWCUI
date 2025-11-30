@@ -1,0 +1,148 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">P&A Proformas / <span
+                        class="telugu-text f-15 telugu-heading">P&A ప్రోఫార్మాలు
+                    </span></h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Service Register</a>
+                        </li>
+                        <li class="breadcrumb-item active">P&A Proformas
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">P&A Proformas/ <span
+                                    class="telugu-text f-15 telugu-heading">P&A ప్రోఫార్మాలు
+                                </span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                           
+
+
+
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+
+                                <section class="create">
+                                    <form [formGroup]="DepositorForm">
+                                        <div class="row justify-content-center">
+
+                                            <div class="col-4">
+                                                <label for="ProSubjectType">Proforma Subject <span
+                                                        class="text-danger">*</span></label>
+
+                                                <ng-select formControlName="ProSubjectType"
+                                                    placeholder="Select Mail Domain">
+                                                    <ng-option *ngFor="let s of Subjecttypelist" [value]="s.subjecT_ID">
+                                                        {{s.subjecT_TYPE}}
+                                                    </ng-option>
+                                                </ng-select>
+
+
+                                            </div>
+
+
+                                            <div class="row  justify-content-center">
+                                                <div class="col-md-12"  style="padding-top:30px">
+                                                    <button type="submit" class="btn btn-primary mr-2"
+                                                        (click)="GetData()">Get Details</button>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+
+
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div class="form-card p-0">
+                                                    <div class="col-md-12 px-0">
+
+
+                                                        <div class="">
+                                                            <table
+                                                                class="table table-hover table-striped table-row-repeat"
+                                                                style="border: 1px solid lightblue;">
+                                                                <thead class="bg-primary text-white">
+
+                                                                    <tr>
+                                                                        <th>Sno</th>
+                                                                       
+                                                                        <th>Proforma Subject</th>
+                                                                        <th>Proforma Subject Type</th>
+                                                                        <th>Date</th>
+                                                                       
+                                                                        <th>File</th>
+                                                                       
+
+                                                                    </tr>
+
+                                                                </thead>
+
+                                                                <tbody>
+                                                                    <tr *ngFor="let m of getpandalist; let i=index">
+                                                                        <td>{{i+1}}</td>
+                                                                        
+                                                                        <td>{{m.subject}}</td>
+                                                                        <td>{{m.subjecT_TYPE}}</td>
+                                                                        <td>{{m.inserteD_ON}}</td>
+                                                                       
+                                                                        <td>
+                                                                            <a style="color:blue"
+                                                                                (click)="CircularView(m.uploaD_DOC)">View</a>
+                                                                        </td>
+
+                                                                    </tr>
+                                                                </tbody>
+
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->

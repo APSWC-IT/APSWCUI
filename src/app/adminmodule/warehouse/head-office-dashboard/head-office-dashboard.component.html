@@ -1,0 +1,547 @@
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper dashboard" style="background-color: black;">
+
+        <div class="container">
+
+
+            <div class="row service_row">
+                <div class="col-md-4 col-sm-6  mt-4">
+                    <div class="serviceBox5">
+                        <div class="service-icon">
+                            <img src="./assets/web-styles/images/HO/noun-production-capacity-2827298.svg" alt=""
+                                class="w-100">
+                        </div>
+                        <h3 class="title">Capacity </h3>
+                        <div class="description">
+
+                            <li class="d-flex justify-content-between">
+                                
+                                <span> Own</span>
+                                <h3 class="success"><a   (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','1')">{{Cown}}</a></h3> </li>
+                            <li class="d-flex justify-content-between">
+                                <span> IG</span>
+                                <h3 class="success"><a   (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','4')">{{Cig}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> Hired</span>
+                                <h3 class="success" ><a   (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','3')">{{Chired}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> PEG</span>
+                                <h3 class="success"><a   (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','5')">{{Cpeg}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> Total</span>
+                                <h3 class="success" ><a   (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','ALL')">{{Ctotal}}</a></h3>
+                            </li>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6 mt-4">
+                    <div class="serviceBox5">
+                        <div class="service-icon">
+                            <img src="./assets/web-styles/images/HO/noun-occupancy-3394653.svg" alt="" class="w-100">
+                        </div>
+                        <h3 class="title">Occupancy </h3>
+                        <div class="description">
+
+                            <li class="d-flex justify-content-between">
+                                <span> Own</span>
+                                <h3 class="success"><a (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','1')">{{Oown}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> IG</span>
+                                <h3 class="success"><a (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','4')">{{Oig}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> Hired</span>
+                                <h3 class="success"> <a   (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','3')">{{Ohired}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> PEG</span>
+                                <h3 class="success"><a  (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','5')">{{Opeg}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> Total</span>
+                                <h3 class="success"><a  (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','ALL')">{{Ototal}}</a></h3>
+                            </li>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-6 mt-4">
+                    <div class="serviceBox5">
+                        <div class="service-icon si">
+                            <img src="./assets/web-styles/images/HO/vacancy-sign-svgrepo-com.svg" alt="" class="w-100">
+                        </div>
+                        <h3 class="title">Vacant </h3>
+                        <div class="description">
+
+                            <li class="d-flex justify-content-between">
+                                <span> Own</span>
+                                <h3 class="success"><a   (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','1')">{{Vown}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> IG</span>
+                                <h3 class="success"><a (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','4')">{{Vig}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> Hired</span>
+                                <h3 class="success"><a (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','3')">{{Vhired}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> PEG</span>
+                                <h3 class="success"><a (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','5')">{{Vpeg}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> Total</span>
+                                <h3 class="success"><a (click)="MoreInfo('Space Reservation','SR_STATE_LEVEL_MORE_INFO','ALL')">{{Vtotal}}</a></h3>
+                            </li>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6 mt-4">
+                    <div class="serviceBox5">
+                        <div class="service-icon">
+                            <span><img src="./assets/web-styles/images/HO/fd9e78fa8aabea03a8c72e7c448cac6f.svg" alt=""
+                                    class="w-100"></span>
+                        </div>
+                        <h3 class="title">Depositor Wise Utilization </h3>
+                        <div class="description">
+                            <li class="d-flex justify-content-between">
+                                <span>APMARKFED </span>
+                                <h3 class="success"> <a   (click)="MoreInfo('APMARKFED','DEPOSITOR_REGION_MORE_INFO','markfed')">{{Dapmark}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> APSCSCL </span>
+                                <h3 class="success">  <a   (click)="MoreInfo('APSCSCL','DEPOSITOR_REGION_MORE_INFO','csc')">{{Dapscscl}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span>FARMER,FERTILIZERS,PRIVATE</span>
+                                <h3 class="success"> <a   (click)="MoreInfo('FARMER,FERTILIZERS,PRIVATE','DEPOSITOR_REGION_MORE_INFO','fertilisers')">{{Dfarmer}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> FCI</span>
+                                <h3 class="success"><a (click)="MoreInfo('FCI','DEPOSITOR_REGION_MORE_INFO','fci')">{{Dfci}}</a></h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> NAFED </span>
+                                <h3 class="success"><a (click)="MoreInfo('NAFED','DEPOSITOR_REGION_MORE_INFO','nafed')">{{Dnafed}}</a></h3>
+                            </li>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6 mt-4">
+                    <div class="serviceBox5">
+                        <div class="service-icon">
+                            <span><img src="./assets/web-styles/images/HO/noun-staff-2690314.svg" alt=""
+                                    class="w-100"></span>
+                        </div>
+                        <h3 class="title">Staff Details </h3>
+                        <div class="description">
+
+                            <li class="d-flex justify-content-between" *ngFor="let d of SDetails" >
+                                <span> {{d.iteM_NAME}} </span>
+                                <h3 class="success"><a   (click)="MoreInfo('Employee Details','TOTAL_EMP_DETAILS',d.iteM_ID)">{{d.iteM_COUNT}}</a></h3>
+                            </li>
+
+                           
+                            <!-- <li class="d-flex justify-content-between">
+                                <span>Outsourcing</span>
+                                <h3 class="success">{{Sos}}</h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> Contracted</span>
+                                <h3 class="success">{{Scont}}</h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> Deputation </span>
+                                <h3 class="success">{{Sdep}}</h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span> labour </span>
+                                <h3 class="success">{{Slab}}</h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span>Total Employees </span>
+                                <h3 class="success">{{Ste}}</h3>
+                            </li> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6 mt-4">
+                    <div class="serviceBox5">
+                        <div class="service-icon">
+                            <span><img src="./assets/web-styles/images/HO/noun-chemical-1386100.svg" alt=""
+                                    class="w-100"></span>
+                        </div>
+                        <h3 class="title">Chemical Stock Position </h3>
+                        <div class="description">
+                            <li class="d-flex justify-content-between" *ngFor="let d of CDetails" >
+                                <span> {{d.chemicaL_NAME}} </span>
+                                <h3 class="success"><a   (click)="MoreInfo2('Chemical Stock Position ','CHEMICALS_REPORT',d.subcategory)">{{d.count}}</a></h3>
+                            </li>
+
+                            
+                            
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="col-md-6 col-sm-12 mt-4">
+                    <div class="serviceBox5">
+                        <div class="service-icon">
+                            <span><img src="./assets/web-styles/images/HO/noun-trowel-bricks-works-2687849.svg" alt=""
+                                    class="w-100"></span>
+                        </div>
+                        <h3 class="title">Works</h3>
+                        <div class="description">
+                            <li class="d-flex justify-content-between" *ngFor="let d of WDetails" >
+                                <span> {{d.workS_CATEGORY}} </span>
+                                <h3 class="success"><a   (click)="MoreInfo2('Engineering Works','',d.iteM_ID)">{{d.count}}</a></h3>
+                            </li>
+                            <!-- <li class="d-flex justify-content-between">
+                                <span>New Works</span>
+                                <h3 class="success">{{Wnw}}</h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span>R & M </span>
+                                <h3 class="success">{{Wrm}}</h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span>Ancillary Works </span>
+                                <h3 class="success">{{Waw}}</h3>
+                            </li> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12 mt-4">
+                    <div class="serviceBox5">
+                        <div class="service-icon">
+                            <span><img src="./assets/web-styles/images/HO/fa4f54db1491e66988acb3c2bd167a21.svg" alt=""
+                                    class="w-100"></span>
+                        </div>
+                        <h3 class="title">Funds Flow </h3>
+                        <div class="description">
+                            <li class="d-flex justify-content-between" *ngFor="let d of FFDetails" >
+                                <span> {{d.fundS_FLOW_CATEGORY}} </span>
+                                <h3 class="success">{{d.amount}}</h3>
+                            </li>
+                            <!-- <li class="d-flex justify-content-between">
+                                <span>Total Receipts</span>
+                                <h3 class="success">{{FFtr}}</h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span>Total Payments </span>
+                                <h3 class="success">{{FFtp}}</h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span>Closing Balance </span>
+                                <h3 class="success">{{FFcb}}</h3>
+                            </li>
+                            <li class="d-flex justify-content-between">
+                                <span>Fixed Deposit </span>
+                                <h3 class="success">{{FFfd}}</h3>
+                            </li> -->
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+<!-- Edit Section Modal -->
+<div class="modal fade" bsModal #MoreinfoModal="bs-modal" [config]="{backdrop: 'static'}" id="editSection" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editSectionLabel">{{iconname}} More Info Details </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="this.MoreinfoModal.hide()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+              
+                    <div class="card-content">
+                       
+
+                        <div class="content-body">
+                            <!-- card actions section start -->
+                
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h4 class="card-title"> {{iconname}} More Info Details 
+
+                                            </h4>
+                                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                            
+                                                
+                                                <div>
+                                                    
+                                                    <button class="btn btn-warning btn-md ml-1"  *ngIf="pdfbtn" type="button"
+                                                        (click)="ExportToExcel()"><i class="fa fa-file-excel-o"></i>
+                                                        Export To CSV</button>
+                                                </div>
+                
+                                            
+                                        </div>
+                
+                                        <div class="card-content">
+                                            <div class="card-body">
+                
+                
+                                                <div class="card bg-blue bg-lighten-5" *ngIf="formtag">
+                                                    <div class="card-body py-1">
+                                                        <div class="row justify-content-center">
+                                                            <div class="col-md-12 text-center">
+                                                                <div class="form-group mb-0">
+                                                                    <form [formGroup]="DashboardForm">
+                                                                        <div class="row">
+                <div class="col-md-4"></div>
+                                                                            <div class="col-md-4" *ngIf="dc.WHtype.value != null">
+                                                                                <div class="form-group">
+                                                                                    <label for="WHtype">WareHouse Type  <span class="text-danger">*</span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Select Warehouse Type"
+                                                                                            placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label>
+                                                                                    <ng-select formControlName="WHtype" [readonly]="Tag"
+                                                                                        placeholder="Select WareHouse Type"
+                                                                                        [ngClass]="{ 'is-invalid': isSubmit &&  dc.WHtype.errors }"
+                                                                                        (change)="Change()">
+                                                                                        <ng-option value="ALL">
+                                                                                            ALL
+                                                                                        </ng-option>
+                                                                                        <ng-option value="markfed">
+                                                                                            markfed
+                                                                                        </ng-option>
+                                                                                        <ng-option value="csc">
+                                                                                            csc
+                                                                                        </ng-option>
+                                                                                        <ng-option value="fertilisers">
+                                                                                            fertilisers
+                                                                                        </ng-option>
+                                                                                        <ng-option value="fci">
+                                                                                            fci
+                                                                                        </ng-option>
+                                                                                        <ng-option value="nafed">
+                                                                                            nafed
+                                                                                        </ng-option>
+                                                                                        
+                                                                                        <ng-option *ngFor="let c of WHTypelist"
+                                                                                            value="{{c.warehousE_TYPE_CODE}}">
+                                                                                            {{c.warehousE_TYPE}}
+                                                                                        </ng-option>
+                                                                                    </ng-select>
+                                                                                    <div *ngIf="isSubmit && dc.WHtype.errors"
+                                                                                        class="invalid-feedback">
+                                                                                        <div *ngIf="dc.WHtype.errors.required">
+                                                                                            WareHouse Type is required</div>
+                                                                                    </div>
+                
+                                                                                </div>
+                
+                                                                            </div>
+
+                                                                            <div class="col-md-4"  *ngIf="dc.emptype.value != null">
+                                                                                <div class="form-group">
+                                                                                    <label for="employeename">Employee Type <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Employee Type" placement="right">
+                                                                                        <i class="fa fa-info-circle"></i>
+                                                                                      </a>
+                                                                                    </label><br>
+                                                                                    <ng-select class="" style="width: 250px;"  [readonly]="Tag" formControlName="emptype" placeholder="Select Employee Type" 
+                                                                                    [ngClass]="{ 'is-invalid': isSubmit &&  dc.emptype.errors }"  (change)="Change()">
+                                                                                      <ng-option value="ALL">ALL</ng-option>
+                                                                                      <ng-option *ngFor="let emp of emptypes" [value]="emp.iteM_ID">{{emp.iteM_NAME}}</ng-option>
+                                                                                    </ng-select>
+                                                                                    <div *ngIf="isSubmit && dc.emptype.errors" class="invalid-feedback">
+                                                                                        <div *ngIf="dc.emptype.errors.required">
+                                                                                            Employee Type is required</div>
+                                                                                    </div>
+                                
+                                                                                </div>
+                                
+                                                                            </div>
+                
+                
+                
+                
+                
+                
+                                                                        </div>
+                                                                    </form>
+                
+                
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                
+                
+                                                <section class="create">
+                                                   
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-right mb-1" *ngIf="level!=1">
+                                                                <button class="btn btn-secondary btn-md" (click)="Back();"><i
+                                                                        class="fa fa-long-arrow-left"></i>Back</button>
+                                                            </div>
+                                                            <div class="col-md-12">
+                                                                <div class="ag-theme-alpine">
+                                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                                        [columnDefs]="dynamicheader" [defaultColDef]="defaultColDef"
+                                                                        (gridReady)="BindData($event)" [pagination]="true"
+                                                                        [paginationPageSize]="20"
+                                                                        [frameworkComponents]="frameworkComponents"
+                                                                        rowSelection="single" [components]="components">
+                                                                    </ag-grid-angular>
+                                                                </div>
+                
+                                                            </div>
+                                                        </div>
+                                                    
+                                                </section>
+                                            </div>
+                                        </div>
+                
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                 
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- End Edit Modal -->
+
+
+
+
+
+
+
+<!-- Edit Section Modal -->
+<div class="modal fade" bsModal #MoreinfoSingleModal="bs-modal" [config]="{backdrop: 'static'}" id="editSection" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editSectionLabel">{{iconname1}} More Info Details </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="this.MoreinfoSingleModal.hide()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+              
+                    <div class="card-content">
+                       
+
+                        <div class="content-body">
+                            <!-- card actions section start -->
+                
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h4 class="card-title"> {{iconname1}} More Info Details 
+
+                                            </h4>
+                                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                            
+                                                
+                                                <div>
+                                                    
+                                                    <button class="btn btn-warning btn-md ml-1" type="button"
+                                                        (click)="ExportToExcel2()"><i class="fa fa-file-excel-o"></i>
+                                                        Export To CSV</button>
+                                                </div>
+                
+                                            
+                                        </div>
+                
+                                        <div class="card-content">
+                                            <div class="card-body">
+                
+                
+                                             
+                
+                                                <section class="create">
+                                                   
+                                                        <div class="row">
+                                                            <div class="col-md-12 text-right mb-1" *ngIf="status!=1">
+                                                                <button class="btn btn-secondary btn-md" (click)="Back2();"><i
+                                                                        class="fa fa-long-arrow-left"></i>Back</button>
+                                                            </div>
+                                                            <div class="col-md-12"  *ngIf="status == 1 && WOrks != 'WORKS'">
+                                                                <div class="ag-theme-alpine">
+                                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs" (gridReady)="BindDataCH($event)"
+                                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                                      rowSelection="single" [components]="components">                
+                                                                    </ag-grid-angular>
+                                                                </div>
+                
+                                                            </div>
+
+                                                            <div class="col-md-12" *ngIf="status == 2 && WOrks != 'WORKS'">
+                                                                <div class="ag-theme-alpine">
+                                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs1" (gridReady)="BindDataCHD($event)"
+                                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                                      rowSelection="single" [components]="components">                
+                                                                    </ag-grid-angular>
+                                                                </div>
+                
+                                                            </div>
+
+                                                            <div class="col-md-12" *ngIf="WOrks == 'WORKS'">
+                                                                <div class="ag-theme-alpine">
+                                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsWorks" (gridReady)="BindDataWorks($event)"
+                                                                     [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef"  
+                                                                      rowSelection="single" [components]="components">                
+                                                                    </ag-grid-angular>
+                                                                </div>
+                
+                                                            </div>
+                                                        </div>
+                                                    
+                                                </section>
+                                            </div>
+                                        </div>
+                
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                 
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- End Edit Modal -->

@@ -1,0 +1,150 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status"></div>
+</div>
+<main>
+    <div class="container page-border">
+        <br>
+        <div class="row breadcum ">
+            <div class="col-sm-12">
+                <div class="">
+                    <h1>Storage Status</h1>
+                </div>
+            </div>
+        </div>
+        <div class="card-content">
+            <div class="card-body">
+                                <!-- <div class="row">
+                                    <div class="col-sm-12">
+                                        <div class="table-responsive" style="height: 400px;overflow: scroll;">
+                                            <table id="example" 
+                                                class="table table-striped table-bordered webtable-data">
+                                                <thead>
+                                                    <tr>
+                                                        <th>S No</th>
+                                                        <th>Region Name</th>
+                                                        <th>WH Type</th>
+                                                        <th>Warehouse Name</th>
+                                                        <th>District</th>
+                                                        <th>Capacity</th>
+                                                        <th>Occupancy</th>
+                                                        <th>Vacancy</th>
+                                                        <th>Address</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let m of Whslist; let i=index">
+                                                        <td style="text-align: center;">{{i+1}}</td>
+                                                        <td>{{m.region}}</td>
+                                                        <td>{{m.wH_TYPE}}</td>
+                                                        <td>{{m.warehouses}}</td>
+                                                        <td>{{m.district}}</td>
+                                                        <td>{{m.capacity}}</td>
+                                                        <td>{{m.occupancy}}</td>
+                                                        <td>{{m.vacancy}}</td>
+                                                        <td>{{m.address}}</td>
+                                                        <td>{{m.status}}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br><br> -->
+                                <!-- <div class="row">
+                                    <div class="col-sm-12">
+                                        <h2 class="text-center mb-2 font-weight-bold">Total Capacity</h2>
+                                        <br>
+                                        <div class="col-md-12" style="padding-left: 20px;">
+                                            <div class="row">
+                                                <div class="col-md-10">
+                        
+                                                    <div class="dashboard-count clr1 text-center " data-aos="zoom-in" data-aos-duration="1000" data-aos-delay="50"
+                                                        style="margin-right: -74px;
+                            margin-left: 7px;">
+                                                        <div class="d-flex justify-content-start align-items-center flex-column" *ngIf="dashboardval">
+                                                            <h1 style="text-transform: none"> TOTAL CAPACITY (MTs)</h1>
+                                                            <div class="justify-content-center">
+                                                                <h3 class='numscroller' data-min='1' data-max='1000' data-delay='10' data-increment='4'>
+                                                                    {{dashboardval.totaL_SPACE}} </h3>
+                                                            </div>
+                                                        </div>
+                        
+                                                        <circle-progress [percent]="100" [radius]="60" [outerStrokeWidth]="5" [innerStrokeWidth]="1" [space]="0"
+                                                            [outerStrokeColor]="'#2ab8e2'" [innerStrokeColor]="'#2ab8e2'" [animation]="true"
+                                                            [animationDuration]="2000" [unitsColor]="'#ffffff'">
+                                                        </circle-progress>
+                        
+                        
+                                                    </div>
+                        
+                        
+                                                </div>
+                                            </div>
+                        
+                        
+                                            <div class="row">
+                                                <div class="col-md-10">
+                                                    <div class="dashboard-count clr2" style="margin-right: -74px;
+                            margin-left: 7px;">
+                                                        <div class="d-flex justify-content-start align-items-center flex-column" *ngIf="dashboardval">
+                                                            <h1 style="text-transform: none"> OCCUPIED SPACE (MTs)</h1>
+                                                            <div>
+                                                                <h3 class='numscroller' data-min='1' data-max='540' data-delay='10' data-increment='4'>
+                                                                    {{dashboardval.occupieD_SPACE}} </h3>
+                        
+                                                            </div>
+                                                        </div>
+                                                        <div class="d-flex justify-content-start align-items-center flex-column">
+                        
+                                                            <circle-progress [percent]="occupiedper" [space]="0" [backgroundColor]="'#d2813d'" [radius]="60"
+                                                                [outerStrokeWidth]="5" [innerStrokeWidth]="1" [outerStrokeColor]="'#d2813d'"
+                                                                [innerStrokeColor]="'#d2813d'" [animation]="true" [animationDuration]="2000">
+                                                            </circle-progress>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                        
+                                            <div class="row">
+                                                <div class="col-md-10">
+                                                    <div class="dashboard-count clr3" style="margin-right: -74px;
+                            margin-left: 7px;">
+                                                        <div class="d-flex justify-content-start align-items-center flex-column" *ngIf="dashboardval">
+                                                            <h1 style="text-transform: none">AVAILABLE SPACE (MTs)</h1>
+                                                            <div>
+                                                                <h3 class='numscroller' data-min='1' data-max='380' data-delay='10' data-increment='4'>
+                                                                    {{dashboardval.availablE_SPACE}} </h3>
+                                                            </div>
+                                                        </div>
+                                                        <div class="d-flex justify-content-start align-items-center flex-column">
+                                                            <circle-progress [percent]="availbleper" [space]="0" [backgroundColor]="'#88c32b'" [radius]="60"
+                                                                [outerStrokeWidth]="5" [innerStrokeWidth]="1" [outerStrokeColor]="'#88c32b'"
+                                                                [innerStrokeColor]="'#88c32b'" [animation]="true" [animationDuration]="2000">
+                                                            </circle-progress>
+                                                        </div>
+                        
+                        
+                                                    </div>
+                                                </div>
+                                            </div>
+                        
+                                        </div>
+                                    </div>
+                                </div>
+                                <br><br> -->
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <!-- <h2 class="text-center mb-2 font-weight-bold">Storage Status</h2> -->
+                                        <canvas baseChart height="80" [datasets]="lineChartData" [labels]="lineChartLabels" [options]="lineChartOptions"
+                                            [colors]="lineChartColors" [legend]="lineChartLegend" [chartType]="lineChartType"
+                                            [plugins]="lineChartPlugins">
+                                        </canvas>
+                                    </div>
+                                </div>
+                                
+                          
+            </div>
+        </div>
+    </div>
+</main>

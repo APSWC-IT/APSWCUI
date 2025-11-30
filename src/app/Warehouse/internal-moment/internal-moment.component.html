@@ -1,0 +1,214 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+
+
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Internal Movement/ <span class="telugu-text f-15 telugu-heading">అంతర్గత కదలిక</span></h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Warehouse </a>
+                        </li>
+                        <li class="breadcrumb-item active">Internal Movement
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Internal Movement / <span class="telugu-text f-15 telugu-heading">అంతర్గత కదలిక</span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                        </div>
+                        <div class="card-body wizard-body">
+                            <div class="content-card">
+                                <div class="card-body">
+                                    <form id="msform">
+                                        <!-- fieldsets -->
+                                        <fieldset>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <div class="ag-theme-alpine">
+                                                        <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true" [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" (rowSelected)="makeCellClicked($event)" rowSelection="single" [components]="components">
+                                                        </ag-grid-angular>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <form [formGroup]="DepForm">
+                                                <div class="form-card bg-blue bg-lighten-5 pb-1 px-1"
+                                                    *ngIf="isTable && IsPerAdd == '1'">
+
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <div class="row">
+                                                                
+                                                                <div class="col-md-3">
+                                                                    <div class="form-group">
+                                                                        <label for="Remarks">Remarks /<br>
+                                                                            <span class="telugu-text f-10">వ్యాఖ్యలు</span><span class="text-danger">*</span>
+                                                                            <a triggers="mouseenter:mouseleave"
+                                                                                popover="Enter Remarks Here" placement="right">
+                                                                                <i class="fa fa-info-circle"></i>
+                                                                            </a></label>
+                                                                      
+                                                                        <input type="text" formControlName="AddRemarks" autocomplete="off" maxlength="200" [ngClass]="{ 'is-invalid': isSubmit && dep.AddRemarks.errors}" class="form-control" placeholder="Enter Remarks ">
+                                                                        <div *ngIf="isSubmit && dep.AddRemarks.errors" class="invalid-feedback">
+                                                                            <div *ngIf="dep.AddRemarks.errors.required">Remarks is required
+                                                                            </div>
+                                                                        </div>     
+                                                                    </div>
+                                                                </div>
+
+                                                               
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <h5 class="font-weight-bold mb-1 mt-2 text-dark">Stacking Details /<br>
+                                                        <span class="telugu-text f-10">స్టాకింగ్ వివరాలు</span>
+                                                    </h5>
+                                                    <hr />
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <div class="form-card p-0">
+                                                                <div class="col-md-12 px-0">
+                                                                    <div class="">
+                                                                        <table class="table table-hover table-striped table-row-repeat" style="border: 1px solid lightblue;">
+                                                                            <thead class="bg-primary text-white">
+                                                                                <tr>
+                                                                                    <th>Godown</th>
+                                                                                    <th>Compartment</th>
+                                                                                    <th>Stack</th>
+                                                                                    <!-- <th>Stack Type</th> -->
+                                                                                    <th>No of Bags/Units</th>
+                                                                                    <th>Weight(MT's)</th>
+                                                                                  
+                                                                                </tr>
+                                                                            </thead>
+
+                                                                            <tbody>
+                                                                                <tr *ngFor="let stack of s.controls; let i = index" [formGroup]="stack">
+                                                                                    <td>
+                                                                                        <ng-select formControlName="GodownName" (change)="GetCompartmentInfo($event,i)" [ngClass]="{ 'is-invalid': isSubmit &&  stack.controls.GodownName.errors }" placeholder="Select Godown">
+                                                                                            <ng-option *ngFor="let dist of godowns" [value]="dist.godowN_ID">
+                                                                                                {{dist.godowN_NAME}}
+                                                                                            </ng-option>
+                                                                                        </ng-select>
+
+                                                                                        <div *ngIf="isSubmit && stack.controls.GodownName.errors" class="invalid-feedback">
+                                                                                            <div *ngIf="stack.controls.GodownName.errors.required">
+                                                                                                Godown is required</div>
+                                                                                        </div>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <ng-select formControlName="CompartmentName" (change)="GetStacksInfo($event,i)" [ngClass]="{ 'is-invalid': isSubmit &&  stack.controls.CompartmentName.errors }" placeholder="Select Compartment">
+                                                                                            <ng-option *ngFor="let dist of comartments" [value]="dist.compartmenT_ID">
+                                                                                                {{dist.compartmenT_NAME}}
+                                                                                            </ng-option>
+                                                                                        </ng-select>
+
+                                                                                        <div *ngIf="isSubmit && stack.controls.CompartmentName.errors" class="invalid-feedback">
+                                                                                            <div *ngIf="stack.controls.CompartmentName.errors.required">
+                                                                                                Compartment is required</div>
+                                                                                        </div>
+
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <ng-select formControlName="StackName" [ngClass]="{ 'is-invalid': isSubmit &&  stack.controls.StackName.errors }" placeholder="Select Stack">
+                                                                                            <ng-option *ngFor="let dist of stacks" [value]="dist.stacK_ID">
+                                                                                                {{dist.stacK_NAME}}
+                                                                                            </ng-option>
+                                                                                        </ng-select>
+
+                                                                                        <div *ngIf="isSubmit && stack.controls.StackName.errors" class="invalid-feedback">
+                                                                                            <div *ngIf="stack.controls.StackName.errors.required">
+                                                                                                Stack is required</div>
+                                                                                        </div>
+
+                                                                                    </td>
+                                                                                    <!-- <td>
+                                                                                        <ng-select formControlName="StackType" [ngClass]="{ 'is-invalid': isSubmit &&  stack.controls.StackType.errors }" placeholder="Select Stack Type">
+                                                                                            <ng-option *ngFor="let dist of stacktypes" [value]="dist.id">
+                                                                                                {{dist.stacK_TYPE}}
+                                                                                            </ng-option>
+                                                                                        </ng-select>
+
+                                                                                        <div *ngIf="isSubmit && stack.controls.StackType.errors" class="invalid-feedback">
+                                                                                            <div *ngIf="stack.controls.StackType.errors.required">
+                                                                                                Stack Type is required</div>
+                                                                                        </div>
+                                                                                    </td> -->
+                                                                                    <!-- <td>
+                                                                                        <div class="form-group">
+                                                                                            <input type="text" numbersOnly maxlength="10"  class="form-control" placeholder="Bags/Units" formControlName="BagsCnt" [ngClass]="{ 'is-invalid': isSubmit &&  stack.controls.BagsCnt.errors }">
+                                                                                            <div *ngIf="isSubmit && stack.controls.BagsCnt.errors" class="invalid-feedback">
+                                                                                                <div *ngIf="stack.controls.BagsCnt.errors.required">
+                                                                                                    Bags/Units is required</div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </td> -->
+
+                                                                                    <td>
+                                                                                        <label>{{stack.controls.BagsCnt.value}}</label>
+                                                                                       
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <label>{{stack.controls.VWeight.value}}</label>
+                                                                                       
+                                                                                    </td>
+                                                                                    <td *ngIf="i==0" style="display: none;">
+                                                                                        <button type="button" (click)="AddStack()" class="btn btn-success btn-sm mt-0"><i
+                                                                                                class="fa fa-plus-circle"></i></button>
+                                                                                    </td>
+                                                                                    <td *ngIf="i!=0"  style="display: none;">
+                                                                                        <button type="button" (click)="RemoveStack(i)" class="btn btn-danger btn-sm mt-0"><i
+                                                                                                class="fa fa-minus-circle"></i></button>
+                                                                                    </td>
+                                                                                </tr>
+
+                                                                            </tbody>
+
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row d-block text-center mb-2">
+                                                        <button type="button" (click)="SaveStacking();" class="btn btn-primary btn-min-width ml-1"><i
+                                                                class="fa fa-paper-plane"></i>
+                                                           Save Internal Movement</button>
+                                                    </div>
+
+                                                </div>
+                                            </form>
+                                        </fieldset>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->

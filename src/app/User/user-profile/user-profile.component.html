@@ -1,0 +1,2150 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-2">
+                <h3 class="content-header-title mb-0">User Profile / <span class="telugu-text f-15 telugu-heading">వినియోగదారు వివరాలు</span></h3>
+                <div class="row breadcrumbs-top">
+                    <div class="breadcrumb-wrapper col-12">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a>Home</a>
+                            </li>
+                            <li class="breadcrumb-item"><a>Section</a>
+                            </li>
+                            <li class="breadcrumb-item active">User Profile
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="content-header-right text-md-right col-md-6 col-12">
+                <div class="form-group">
+                    <button class="btn-icon btn btn-secondary btn-round" type="button"><i
+                            class="feather icon-bell"></i></button>
+                    <button class="btn-icon btn btn-secondary btn-round" type="button"><i
+                            class="feather icon-life-buoy"></i></button>
+                    <button class="btn-icon btn btn-secondary btn-round" type="button"><i
+                            class="feather icon-settings"></i></button>
+                </div>
+            </div> -->
+        </div>
+
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">User Profile / <span class="telugu-text f-15 telugu-heading">వినియోగదారు వివరాలు</span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <!-- <div class="heading-elements">
+                                <ul class="list-inline mb-0">
+                                    <li><a data-action="collapse"><i class="feather icon-minus"></i></a></li>
+                                    <li><a data-action="reload"><i class="feather icon-rotate-cw"></i></a></li>
+                                    <li><a data-action="expand"><i class="feather icon-maximize"></i></a></li>
+
+                                </ul>
+                            </div> -->
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="card">
+                                    <div class="card-body p-0">
+                                        <form class="form">
+                                            <div class="form-body">
+                                                <div class="row">
+                                                    <img [src]="vempphoto" class="border-secondary border-2 box-shadow-2 border-radius-3" style="width: 70px;height:100px;position: absolute;right: 50px;top: -70px; z-index: 2;">
+                                                    <div class="col-md-12">
+                                                        <h4 class="form-section"><img src="assets/web-styles/images/emp.svg" width="25"> Personal Details /
+                                                            <span class="telugu-text f-15 telugu-heading">వ్యక్తిగత వివరాలు</span></h4>
+                                                        <div class="card preview-card bg-blue bg-lighten-5">
+                                                            <div class="card-body p-1">
+                                                                <div class="row m-0">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeeid">Employee
+                                                                                Aadhaar</label>
+                                                                            <h5>
+                                                                                {{vaadhaar}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Employee ID
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vempid}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Employee
+                                                                                Type <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vemptype}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Employee
+                                                                                Name <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vempname}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Designation
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vdesignation}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Gender <span
+                                                                                    class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vgender}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Date of
+                                                                                Birth <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vdob | date:'dd-MM-yyyy'}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Date of
+                                                                                Joining <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vdoj | date:'dd-MM-yyyy'}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Education
+                                                                                Qualification <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{veducation}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Blood Group
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vbloodgrp}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Email <span
+                                                                                    class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vemail}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Mobile No
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vmobile}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Emergency
+                                                                                Contact No <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vecno}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Experience
+                                                                                Years <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vexpears}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6" style="display: none;">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Experience
+                                                                                Months <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vexmonths}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Nationality
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vnationality}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Religion
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vreligion}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Community
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vcommunity}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Marital
+                                                                                Status <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vmstatus}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Spouse Name
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vspouname}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Anniversary
+                                                                                Date <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vanaadate | date:'dd-MM-yyyy'}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <div class="card-body p-0">
+                                        <form class="form">
+                                            <div class="form-body">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <h4 class="form-section"><img src="assets/web-styles/images/communication.svg" width="25"> Communication Details / <span class="telugu-text f-15 telugu-heading">సమాచారం అందించు వివరాలు</span></h4>
+                                                        <div class="card preview-card bg-success bg-accent-1">
+                                                            <div class="card-body p-1">
+                                                                <h4 class="form-section border-0 bg-white border-radius-sm p-0 pl-1 mb-1">Present Address /
+                                                                    <span class="telugu-text f-15 telugu-heading">ప్రస్తుత చిరునామా</span></h4>
+                                                                <div class="row m-0">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">District
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vpdistrict}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Area <span
+                                                                                    class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vpru}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Municipal/Mandal <span
+                                                                                    class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vpmandal}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Village
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vpvillage}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">House No
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vphno}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Street Name
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vpstreett}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Landmark
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vplanmark}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Pincode <span
+                                                                                    class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vppincode}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                                <h4 class="form-section border-0 bg-white border-radius-sm p-0 pl-1 mb-1">Permanent Address /
+                                                                    <span class="telugu-text f-15 telugu-heading">శాశ్వత చిరునామా</span></h4>
+                                                                <div class="row m-0">
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">District
+                                                    <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vpedistrict}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Area <span
+                                                        class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vperu}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Municipal/Mandal <span
+                                                        class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vpemandal}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Village
+                                                    <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vpevillage}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">House No
+                                                    <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vpehno}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Street Name
+                                                    <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vpestreett}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Landmark
+                                                    <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vpelanmark}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Pincode <span
+                                                        class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vpepincode}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+
+                                                                <h4 class="form-section border-0 bg-white border-radius-sm p-0 pl-1 mb-1" style="display: none;">Native Address /
+                                                                    <span class="telugu-text f-15 telugu-heading" >స్థానిక చిరునామా</span></h4>
+                                                                <div class="row m-0"  style="display: none;">
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">State <span
+                                                        class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vnstate}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">District
+                                                    <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vndistrict}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Area <span
+                                                        class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vnru}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Municipal/Mandal <span
+                                                        class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vnmandal}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Village
+                                                    <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vnvillage}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">House No
+                                                    <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vnhno}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Street Name
+                                                    <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vnstreett}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Landmark
+                                                    <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vnlanmark}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Pincode <span
+                                                        class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vnpincode}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <div class="card-body p-0">
+                                        <form class="form">
+                                            <div class="form-body">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <h4 class="form-section"><img src="assets/web-styles/images/location.svg" width="25"> Working Location /
+                                                            <span class="telugu-text f-15 telugu-heading">పనిచేయు ప్రదేశం</span></h4>
+                                                        <div class="card preview-card bg-blue-grey bg-lighten-5"  *ngFor="let w of Worklocationlist; let i = index">
+                                                            <div class="card-body p-1">
+                                                                <div class="row m-0">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Location Type
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{w.worK_LOCATION_TYPE}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Location
+                                                                                Name<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{w.worK_LOCATION}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6" *ngIf="logUserSectionIDtag">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Section
+                                                                                Name<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{w.section}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Reporting
+                                                                                Officer <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{w.reportinG_OFFICER_NAME}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Reporting
+                                                                                Officer Designation <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{w.reportinG_OFFICER_DESIGNATION}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Status <span
+                                                                                    class="text-darken-2">:</span></label>
+                                                                            <h5 *ngIf="vastatus == 'Y'">
+                                                                                <i class="fa fa-circle text-success"></i> Active
+                                                                                <!-- <i class="fa fa-circle text-danger"></i> Inactive -->
+                                                                            </h5>
+                                                                            <h5 *ngIf="vastatus == 'N'">
+                                                                                <i class="fa fa-circle text-success"></i> Inactive
+                                                                                <!-- <i class="fa fa-circle text-danger"></i> Inactive -->
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <div class="card-body p-0">
+                                        <form class="form">
+                                            <div class="form-body">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <h4 class="form-section"><img src="assets/web-styles/images/bank.svg" width="25"> Bank Details /
+                                                            <span class="telugu-text f-15 telugu-heading">బ్యాంకు వివరాలు</span></h4>
+                                                        <div class="card preview-card bg-yellow bg-lighten-5">
+                                                            <div class="card-body p-1">
+                                                                <div class="row m-0">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">IFSC Code
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vifsccode}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Account
+                                                                                Holder Name <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vaccname}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Account No
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vaccno}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Bank Name
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vbankname}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Bank Branch
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{vbranch}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <div class="card-body p-0">
+                                        <form class="form">
+                                            <div class="form-body">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <h4 class="form-section"><img src="assets/web-styles/images/family.svg" width="25"> Family Details /
+                                                            <span class="telugu-text f-15 telugu-heading">కుటుంబ వివరాలు</span></h4>
+                                                        <div class="card preview-card bg-purple bg-lighten-5">
+                                                            <div class="card-body p-1">
+                                                                <div class="row m-0" *ngFor="let f of familylist; let i = index">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Aadhaar no
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{f.familY_AADHARNO}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+
+                                                                            <label for="sectionname">Family
+                                                                                Member<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{f.fM_NAME}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Date of Birth
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{f.fM_DOB | date:'dd-MM-yyyy'}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Relation
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{f.relation}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Nominee <span
+                                                                                    class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{f.fM_IS_NOMINEE == 'Y' ? 'YES' : 'NO'}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="card"  style="display: none;">
+                                    <div class="card-body p-0">
+                                        <form class="form">
+                                            <div class="form-body">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <h4 class="form-section"><img src="assets/web-styles/images/invoice.svg" width="25"> Provident Fund Details /
+                                                            <span class="telugu-text f-15 telugu-heading">భవిష్య మూలధన వివరాలు</span></h4>
+                                                        <div class="card preview-card bg-warning bg-accent-1">
+                                                            <div class="card-body p-1">
+                                                                <div class="row m-0">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">UAN No<span
+                                                                                    class="text-darken-2">:</span></label>
+                                                                            <h5 class="col-md-6">
+                                                                                {{vuanno}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Provident
+                                                                                Fund No <span class="text-darken-2">:</span></label>
+                                                                            <h5 class="col-md-6">
+                                                                                {{vpfno}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Provident
+                                                                                Fund Date <span class="text-darken-2">:</span></label>
+                                                                            <h5 class="col-md-6">
+                                                                                {{vpfdate | date:'dd-MM-yyyy'}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Provident
+                                                                                Fund Office <span class="text-darken-2">:</span></label>
+                                                                            <h5 class="col-md-6">
+                                                                                {{vpfoffice}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Provident
+                                                                                Fund Account No <span class="text-darken-2">:</span></label>
+                                                                            <h5 class="col-md-6">
+                                                                                {{vpfaccno}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">PAN No <span
+                                                                                    class="text-darken-2">:</span></label>
+                                                                            <h5 class="col-md-6">
+                                                                                {{vpanno}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="row d-block text-center">
+                                    <button type="button" (click)="UpdateProfile();" class="btn btn-primary">Update
+                                        Profile</button>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+<div class="modal fade" bsModal #editModal="bs-modal" [config]="{backdrop: 'static'}" id="editSection" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editSectionLabel">Update Profile / <span class="telugu-text f-15 telugu-heading">నవీకరించు వివరాలు</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="CloseEditModal()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <div id="accordionWrap1" role="tablist" aria-multiselectable="true">
+                    <div class="card accordion collapse-icon accordion-icon-rotate">
+                        <div id="general11" class="card-header primary" data-toggle="collapse" href="#general" aria-expanded="true" aria-controls="general">
+                            <a class="card-title lead">General / <span class="telugu-text f-15 telugu-heading">సాధారణ వివరాలు</span></a>
+
+                            <img *ngIf="contactcomple" src="./assets/web-styles/images/check.png" class="" style="width: 15px;height:15px;margin-left: 5px; margin-top: -5px;">
+                        </div>
+                        <div id="general" role="tabpanel" data-parent="#accordionWrap1" aria-labelledby="general11" class="collapse show">
+                            <form [formGroup]="employeeContactForm">
+                                <div class="card-content">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <input type="hidden" formControlName="EMPCODE" />
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Employee Aadhaar /<br>
+                                                        <span class="telugu-text f-10">ఉద్యోగి ఆధార్</span></label>
+                                                    <input [disabled]="true" maxlength="12" mask="XXXXXXXX0000" [hiddenInput]="true" readonly class="form-control" type="text" formControlName="EmpAadhaar" />
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Employee ID /<br>
+                                                        <span class="telugu-text f-10">ఉద్యోగి ఐడి</span></label>
+                                                    <input readonly maxlength="50" type="text" alphaNumbers class="form-control" placeholder="Enter Employee ID" formControlName="EmpId" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Employee Type /<br>
+                                                        <span class="telugu-text f-10">ఉద్యోగి రకం</span></label>
+                                                    <input readonly class="form-control" formControlName="EmpType" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeename">Employee Name /<br>
+                                                        <span class="telugu-text f-10">ఉద్యోగి పేరు</span></label>
+                                                    <input readonly type="text" class="form-control" formControlName="EmpName" />
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="employeename">Employee Father Name /<br>
+                                                        <span class="telugu-text f-10">ఉద్యోగి తండ్రి పేరు</span><span
+                                                            class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Enter Employee Father Name" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    
+                                                    <input  type="text" maxlength="100"  
+                                                        class="form-control" placeholder="Enter Employee Father Name"
+                                                        formControlName="EmpFName" />
+                                                    
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeename">Designation /<br>
+                                                        <span class="telugu-text f-10">హోదా</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <input readonly class="form-control" formControlName="EmpDesign" />
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Gender /<br>
+                                                        <span class="telugu-text f-10">లింగం</span></label>
+                                                    <input readonly class="form-control" formControlName="EmpGender" />
+
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="dob">Date of Birth /<br>
+                                                        <span class="telugu-text f-10">పుట్టిన తేదీ</span></label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" placeholder="DD-MM-YYYY" name="dob" ngbDatepicker #d="ngbDatepicker" readonly formControlName="EmpDOB" />
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="ddlcaste">Physically Handicapped/<br>
+                                                        <span class="telugu-text f-10"> శారీరక వికలాంగులు </span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Physically Handicapped"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                        <span class="text-danger">*</span>
+                                                    </label>
+                                                    <div class="input-group">
+                                                    
+
+
+                                                    <div class="custom-control custom-radio custom-control-inline">
+                                                        <!-- <input type="radio" name="IsPhyHC" id="IsPhyHC1" value="1"
+                                                            formControlName="IsPhyHC" class="custom-control-input">
+                                                        <label class="custom-control-label" for="IsPhyHC1">Yes</label> -->
+
+                                                        <label class="form-check-label">
+                                                            <input type="radio" value="1" name="IsPhyHC" formControlName="IsPhyHC" >Yes</label>
+                                                    </div>
+                                                    <div class="custom-control custom-radio custom-control-inline">
+                                                        <!-- <input type="radio"  name="IsPhyHC" id="IsPhyHC2" value="0"
+                                                            formControlName="IsPhyHC" class="custom-control-input">
+                                                        <label class="custom-control-label" for="IsPhyHC2">No</label> -->
+
+                                                        <label class="form-check-label">
+                                                            <input type="radio" value="0" name="IsPhyHC" formControlName="IsPhyHC" >No</label>
+                                                    </div>
+                                                </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3" *ngIf="contact.IsPhyHC.value == '1'">
+                                                <div class="form-group">
+                                                    <label for="pdfCasteDoc">Sadarem Document /<br>
+                                                        <span class="telugu-text f-10">సదరం పత్రం</span>
+            
+                                                    </label>
+                                                    <input type="file" formControlName="PHDoc" #file
+                                                        placeholder="Upload Document" (change)="uploadFileP($event,'P')"
+                                                        class="form-control">
+            
+                                                    <span class="small">* File size upto 10 MB (pdf)</span>
+            
+                                                    <div class="row"  *ngIf="doc_change">
+                                                        <div class="col-md-8">
+                                                            <span class="upload" *ngIf="progressP > 0">
+                                                                {{progressP}}%
+                                                            </span>
+                                                            <span class="upload" *ngIf="messageP">
+            
+                                                                {{messageP}}
+                                                            </span>
+                                                        </div>
+                                                        <div class="col-md-4">
+                                                            <!-- <div *ngIf="preview_PhyHCdoc!=null"
+                                                                class="position-absolute top-0 start-0">
+                                                                 <a [href]="preview_PhyHCdoc"
+                                                                    class="btn btn-success btn-md" target="_blank"><i
+                                                                        class="fa fa-view"></i> View
+                                                                    Document</a>
+                                                            </div> -->
+
+                                                            <div class="input-group col-md-3 mt-2 ml-2" *ngIf="preview_PhyHCdoc != null">
+                                                                <a [href]="preview_PhyHCdoc" target="_blank">View</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+            
+                                                </div>
+                                            </div>
+
+
+
+
+
+
+
+
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="doj">Date of Joining /<br>
+                                                        <span class="telugu-text f-10">చేరిన తేదీ</span></label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" placeholder="DD-MM-YYYY" name="doj" ngbDatepicker #d2="ngbDatepicker" readonly formControlName="EmpDOJ" />
+
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Education Qualification /<br>
+                                                        <span class="telugu-text f-10">విద్య అర్హత</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="EmpEdu" [ngClass]="{ 'is-invalid': consubmitted && contact.EmpEdu.errors }">
+                                                        <option value="">Select Highest Education </option>
+                                                        <option *ngFor="let e of educations" value="{{e.id}}">{{e.edu}}
+                                                        </option>
+                                                    </select>
+                                                    <div *ngIf="consubmitted && contact.EmpEdu.errors" class="invalid-feedback">
+                                                        <div *ngIf="contact.EmpEdu.errors.required">Education Qualification is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeename">Blood Group /<br>
+                                                        <span class="telugu-text f-10">రక్తపు గ్రూపు</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="BloodGroup" [ngClass]="{ 'is-invalid': consubmitted && contact.BloodGroup.errors }">
+                                                        <option value="">Select Blood Group </option>
+                                                        <option *ngFor="let e of bloodgroups" value="{{e.id}}">
+                                                            {{e.bloodgroup}}</option>
+                                                    </select>
+                                                    <div *ngIf="consubmitted && contact.BloodGroup.errors" class="invalid-feedback">
+                                                        <div *ngIf="contact.BloodGroup.errors.required">Blood Group is required</div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Email ID /<br>
+                                                        <span class="telugu-text f-10">ఇమెయిల్</span></label>
+                                                    <input type="text" class="form-control" maxlength="100" placeholder="Enter Email" formControlName="EmpEmail" [ngClass]="{ 'is-invalid': consubmitted && contact.EmpEmail.errors }" />
+                                                    <div *ngIf="consubmitted && contact.EmpEmail.errors" class="invalid-feedback">
+                                                        <div *ngIf="contact.EmpEmail.errors.required">Email ID is required</div>
+                                                        <div *ngIf="contact.EmpEmail.errors.email">Invalid Email address
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Mobile No /<br>
+                                                        <span class="telugu-text f-10">సంప్రదింపు నంబర్</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" numbersOnly maxlength="10" minlength="10" placeholder="Enter Mobile No" formControlName="EmpMobile" (change)="mob_uid_validate($event.target.value)" [ngClass]="{ 'is-invalid': consubmitted && contact.EmpMobile.errors }"
+                                                    />
+                                                    <div *ngIf="consubmitted && contact.EmpMobile.errors" class="invalid-feedback">
+                                                        <div *ngIf="contact.EmpMobile.errors.required">Mobile No is required</div>
+
+                                                        <div *ngIf="contact.EmpMobile.errors.minlength">Mobile Number Must be 10 Digits </div>
+                                                        <div *ngIf="contact.EmpMobile.errors.pattern">Mobile Number Starts from 6 , 7 , 8 ,9
+                                                        </div>
+                                                    </div>
+                                                    <div *ngIf="!Emp_mob_isvalid" class="text-danger">Invalid Mobile Number
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeename">Emergency Contact No /<br>
+                                                        <span class="telugu-text f-10">అత్యవసర సంప్రదింపు నంబర్</span></label>
+                                                    <input type="text" class="form-control" numbersOnly minlength="10" maxlength="10" placeholder="Enter Emergency Contact" formControlName="EmpCMobile" (change)="mob_emr_validate($event.target.value)" [ngClass]="{ 'is-invalid': consubmitted && contact.EmpCMobile.errors }"
+                                                    />
+                                                    <div *ngIf="consubmitted && contact.EmpCMobile.errors" class="invalid-feedback">
+                                                        <div *ngIf="contact.EmpCMobile.errors.required">Emergency Contact No is required</div>
+                                                        <div *ngIf="contact.EmpCMobile.errors.minlength">Mobile Number Must be 10 Digits </div>
+                                                        <div *ngIf="contact.EmpCMobile.errors.pattern">Mobile Number Starts from 6 , 7 , 8 ,9
+                                                        </div>
+                                                    </div>
+                                                    <div *ngIf="!Emp_Emergencymob_isvalid" class="text-danger">Invalid Mobile Number
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeename">Experience Years /<br>
+                                                        <span class="telugu-text f-10">సంవత్సరాల అనుభవం</span></label>
+                                                    <input readonly class="form-control" formControlName="EmpExpYears" />
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeename">Experience Months /<br>
+                                                        <span class="telugu-text f-10">నెలల అనుభవం</span></label>
+                                                    <input readonly class="form-control" formControlName="EmpExpMonths" />
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeename">Nationality /<br>
+                                                        <span class="telugu-text f-10">జాతీయత</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="EmpNationality" [ngClass]="{ 'is-invalid': consubmitted && contact.EmpNationality.errors }">
+                                                        <option value="">Select Nationality </option>
+                                                        <!-- <option *ngFor="let e of nationalites"
+                                                            value="{{e.districT_CODE}}">{{e.districT_NAME_ENG}}
+                                                        </option> -->
+                                                        <option value="Indian">Indian</option>
+                                                    </select>
+                                                    <div *ngIf="consubmitted && contact.EmpNationality.errors" class="invalid-feedback">
+                                                        <div *ngIf="contact.EmpNationality.errors.required">Nationality is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeename">Religion /<br>
+                                                        <span class="telugu-text f-10">మతం</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="EmpReligion" [ngClass]="{ 'is-invalid': consubmitted && contact.EmpReligion.errors }">
+                                                        <option value="">Select Religion </option>
+                                                        <option *ngFor="let e of religions" value="{{e.id}}">
+                                                            {{e.religion}}</option>
+                                                    </select>
+                                                    <div *ngIf="consubmitted && contact.EmpReligion.errors" class="invalid-feedback">
+                                                        <div *ngIf="contact.EmpReligion.errors.required">Religion is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeename">Category /<br>
+                                                        <span class="telugu-text f-10">వర్గం</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="EmpCommunity"
+                                                     [ngClass]="{ 'is-invalid': consubmitted && contact.EmpCommunity.errors }">
+                                                        <option value="">Select Category </option>
+                                                        <option *ngFor="let e of communities" value="{{e.id}}">
+                                                            {{e.community}}
+                                                        </option>
+                                                    </select>
+                                                    <div *ngIf="consubmitted && contact.EmpCommunity.errors" class="invalid-feedback">
+                                                        <div *ngIf="contact.EmpCommunity.errors.required">Category is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-2"  *ngIf="contact.EmpCommunity.value == '2'">
+                                                <div class="form-group">
+                                                    <label for="EmpCommunity">Sub Category /<br>
+                                                        <span class="telugu-text f-10">వర్గం</span><a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Employee Sub Category" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <ng-select formControlName="EmpSCommunity"
+                                                        [ngClass]="{ 'is-invalid': consubmitted && contact.EmpSCommunity.errors }"
+                                                        placeholder="Select Category">
+                                                        <ng-option *ngFor="let g of scom" value="{{g.iteM_ID}}">
+                                                            {{g.iteM_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+
+                                                    
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeename">Marital Status /<br>
+                                                        <span class="telugu-text f-10">వైవాహిక స్థితి</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="EmpMStatus" [ngClass]="{ 'is-invalid': consubmitted && contact.EmpMStatus.errors }">
+                                                        <option value="">Select Marital Status </option>
+                                                        <option *ngFor="let e of mstatus" value="{{e.id}}">
+                                                            {{e.maritaL_STATUS}}</option>
+                                                    </select>
+                                                    <div *ngIf="consubmitted && contact.EmpMStatus.errors" class="invalid-feedback">
+                                                        <div *ngIf="contact.EmpMStatus.errors.required">Marital Status is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3" *ngIf="contact.EmpMStatus.value!='1'">
+                                                <div class="form-group">
+                                                    <label for="employeename">Spouse Name /<br>
+                                                        <span class="telugu-text f-10">జీవిత భాగస్వామి పేరు</span></label>
+                                                    <input type="text" class="form-control" placeholder="Enter Spouse Name" lettersOnly formControlName="EmpSpouseName" [ngClass]="{ 'is-invalid': contact.EmpMStatus.value!='1' &&  consubmitted && contact.EmpSpouseName.errors }" />
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3" *ngIf="contact.EmpMStatus.value!='1'">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Anniversary Date /<br>
+                                                        <span class="telugu-text f-10">వార్షికోత్సవ తేదీ</span></label>
+                                                    <div class="input-group">
+                                                        <input class="form-control" placeholder="DD-MM-YYYY" name="doj" ngbDatepicker #d4="ngbDatepicker" formControlName="EmpADate" [maxDate]="NgbDateStruct" readonly (click)="d4.toggle()" [ngClass]="{ 'is-invalid': contact.EmpMStatus.value!='1' && consubmitted && contact.EmpADate.errors }"
+                                                        />
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar" type="button" (click)="d4.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <input type="hidden" formControlName="Base64Image" />
+                                                    <label for="employeename">Photo  /<br>
+                                                        <span class="telugu-text f-10">ఫోటో</span></label>
+                                                    <input type="file" formControlName="ImagePath" class="form-control" placeholder="Attach Photo" (change)="onSelectFile($event,'photo')" />
+                                                    <span>* File size upto 2 MB (jpg,png...etc)</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row d-block text-center mb-2">
+                                        <button type="button" (click)="UpdateContactDetails();" class="btn btn-primary">Update General Details</button>
+                                    </div>
+                                </div>
+                            </form>
+
+                        </div>
+
+
+                        <div id="communication112" class="card-header primary" data-toggle="collapse" href="#communication12" aria-expanded="false" aria-controls="communication12">
+                            <a class="card-title lead collapsed">Communication Details / 
+                                <span class="telugu-text f-15 telugu-heading">సమాచారం అందించు వివరాలు</span></a>
+                            <img *ngIf="commcomple" src="./assets/web-styles/images/check.png" class="" style="width: 15px;height:15px;margin-left: 5px; margin-top: -5px;">
+                        </div>
+
+                        <div id="communication12" role="tabpanel" data-parent="#accordionWrap1" aria-labelledby="communication112" class="collapse" aria-expanded="false">
+                            <form [formGroup]="employeeCommuForm">
+                                <div class="card-content">
+                                    <div class="card-body">
+                                        <h5 class="font-weight-bold mb-2">Present Address /
+                                            <span class="telugu-text f-15 telugu-heading">ప్రస్తుత చిరునామా</span></h5>
+                                        <div class="row">
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Pincode /<br>
+                                                        <span class="telugu-text f-10">పిన్ కోడ్</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" numbersOnly minlength="6" (change)="PincodeDetails('P')" maxlength="6" placeholder="Enter Pincode" formControlName="PPincode" [ngClass]="{ 'is-invalid': commsubmi && commu.PPincode.errors }" />
+                                                    <div *ngIf="commsubmi && commu.PPincode.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PPincode.errors.required">Present Pincode is required</div>
+                                                        <div *ngIf="commu.PPincode.errors.minlength">Present Pincode Must be 6 numbers</div>
+                                                        <!-- <div *ngIf="commu.PPincode.errors.pattern">Invalid Pincode</div> -->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">District /<br>
+                                                        <span class="telugu-text f-10">జిల్లా</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="PDistrict" (change)="DistrictChange('P')" [ngClass]="{ 'is-invalid': commsubmi && commu.PDistrict.errors }">
+                                                        <option value="">Select District</option>
+                                                        <option *ngFor="let dist of districts"
+                                                            value="{{dist.districT_CODE}}">
+                                                            {{dist.districT_NAME_ENG}}
+                                                        </option>
+                                                    </select>
+                                                    <div *ngIf="commsubmi && commu.PDistrict.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PDistrict.errors.required">Present District is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Area /<br>
+                                                        <span class="telugu-text f-10">ప్రాంతం</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="PArea" (change)="DistrictChange('P')" [ngClass]="{ 'is-invalid': commsubmi && commu.PArea.errors }">
+                                                        <option value="">Select Area</option>
+                                                        <option *ngFor="let area of urlist" value="{{area.id}}">
+                                                            {{area.urbaN_RURAL}}</option>
+                                                    </select>
+                                                    <div *ngIf="commsubmi && commu.PDistrict.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PDistrict.errors.required">Present Area is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Municipal/Mandal /<br>
+                                                        <span class="telugu-text f-10">మున్సిపల్/మండల్</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="PMandal" (change)="MandalChange('P')" [ngClass]="{ 'is-invalid': commsubmi && commu.PMandal.errors }">
+                                                        <option value="">Select Municipal/Mandal</option>
+                                                        <option *ngFor="let dist of pmandals" value="{{dist.mmC_CODE}}">
+                                                            {{dist.mmC_NAME}}
+                                                        </option>
+                                                    </select>
+                                                    <div *ngIf="commsubmi && commu.PArea.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PArea.errors.required">Present Municipal/Mandal is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3" *ngIf="commu.PArea.value == 'R'">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Village /<br>
+                                                        <span class="telugu-text f-10">గ్రామం</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="PVillage" [ngClass]="{ 'is-invalid': commsubmi && commu.PVillage.errors }">
+                                                        <option value="">Select Village </option>
+                                                        <option *ngFor="let dist of pvillages"
+                                                            value="{{dist.warD_VILLAGE_CODE}}">
+                                                            {{dist.warD_VILLAGE_NAME}}
+                                                        </option>
+                                                    </select>
+                                                    <div *ngIf="commsubmi && commu.PVillage.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PVillage.errors.required">Present Village is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">House No /<br>
+                                                        <span class="telugu-text f-10">ఇంటి నంబర్</span></label>
+                                                    <input type="text" alphaNumbers maxlength="50" class="form-control" placeholder="Enter House No " formControlName="PHNO" [ngClass]="{ 'is-invalid': commsubmi && commu.PHNO.errors }" />
+                                                    <div *ngIf="commsubmi && commu.PHNO.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PHNO.errors.required">Present House No is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Street Name /<br>
+                                                        <span class="telugu-text f-10">వీధి పేరు</span></label>
+                                                    <input type="text" maxlength="100" alphaNumbers class="form-control" placeholder="Enter Street" formControlName="PStrName" [ngClass]="{ 'is-invalid': commsubmi && commu.PStrName.errors }" />
+                                                    <div *ngIf="commsubmi && commu.PStrName.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PStrName.errors.required">Present Street Name is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Landmark /<br>
+                                                        <span class="telugu-text f-10">ల్యాండ్ మార్క్</span></label>
+                                                    <input type="text" maxlength="100" alphaNumbers class="form-control" placeholder="Enter Landmark" formControlName="PLandmark" />
+                                                </div>
+                                            </div>
+
+
+
+
+
+                                        </div>
+
+                                        <div class="row" style="margin-left: 0px !important;">
+                                            <h5 class="font-weight-bold mb-2">Permanent Address /
+                                                <span class="telugu-text f-15 telugu-heading">శాశ్వత చిరునామా</span></h5>
+                                            <input type="checkbox" style="margin: 5px;" (change)='PresentAsPerminentChange();' class="checkbox" formControlName="PasPerAddr"> Permanent Address same as Present Address
+
+                                        </div>
+
+                                        <div class="row" [hidden]="commu.PasPerAddr.value">
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Pincode /<br>
+                                                        <span class="telugu-text f-10">పిన్ కోడ్</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" (change)="PincodeDetails('PE')" placeholder="Enter Pincode" numbersOnly minlength="6" maxlength="6" formControlName="PEPincode" [ngClass]="{ 'is-invalid': commsubmi && commu.PEPincode.errors }" />
+                                                    <div *ngIf="commsubmi && commu.PEPincode.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PEPincode.errors.required">Permanent Pincode is required</div>
+                                                        <div *ngIf="commu.PEPincode.errors.minlength">Permanent Pincode must be 6 numbers</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">District /<br>
+                                                        <span class="telugu-text f-10">జిల్లా</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="PEDistrict" (change)="DistrictChange('PE')" [ngClass]="{ 'is-invalid': commsubmi && commu.PEDistrict.errors }">
+                                                        <option value="">Select District</option>
+                                                        <option *ngFor="let dist of districtsPE"
+                                                            value="{{dist.districT_CODE}}">
+                                                            {{dist.districT_NAME_ENG}}
+                                                        </option>
+                                                    </select>
+                                                    <div *ngIf="commsubmi && commu.PEDistrict.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PEDistrict.errors.required">Permanent District is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Area /<br>
+                                                        <span class="telugu-text f-10">ప్రాంతం</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="PEArea" (change)="DistrictChange('PE')" [ngClass]="{ 'is-invalid': commsubmi && commu.PEArea.errors }">
+                                                        <option value="">Select Area</option>
+                                                        <option *ngFor="let area of urlist" value="{{area.id}}">
+                                                            {{area.urbaN_RURAL}}</option>
+                                                    </select>
+                                                    <div *ngIf="commsubmi && commu.PEArea.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PEArea.errors.required">Permanent Area is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Municipal/Mandal /<br>
+                                                        <span class="telugu-text f-10">మున్సిపల్/మండల్</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="PEMandal" (change)="MandalChange('PE')" [ngClass]="{ 'is-invalid': commsubmi && commu.PEMandal.errors }">
+                                                        <option value="">Select Municipal/Mandal</option>
+                                                        <option *ngFor="let dist of pemandals"
+                                                            value="{{dist.mmC_CODE}}">
+                                                            {{dist.mmC_NAME}}
+                                                        </option>
+                                                    </select>
+                                                    <div *ngIf="commsubmi && commu.PEMandal.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PEMandal.errors.required">Permanent Municipal/Mandal is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3" *ngIf="commu.PEArea.value == 'R'">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Village /<br>
+                                                        <span class="telugu-text f-10">గ్రామం</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="PEVillage" [ngClass]="{ 'is-invalid': commsubmi && commu.PEVillage.errors }">
+                                                        <option value="">Select Village</option>
+                                                        <option *ngFor="let dist of pevillages"
+                                                            value="{{dist.warD_VILLAGE_CODE}}">
+                                                            {{dist.warD_VILLAGE_NAME}}
+                                                        </option>
+                                                    </select>
+                                                    <div *ngIf="commsubmi && commu.PEVillage.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PEVillage.errors.required">Permanent Village is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">House No /<br>
+                                                        <span class="telugu-text f-10">ఇంటి నంబర్</span></label>
+                                                    <input type="text" class="form-control" alphaNumbers placeholder="Enter House No " maxlength="50" formControlName="PEHNO" [ngClass]="{ 'is-invalid': commsubmi && commu.PEHNO.errors }" />
+                                                    <div *ngIf="commsubmi && commu.PEHNO.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PEHNO.errors.required">Permanent House No is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Street Name /<br>
+                                                        <span class="telugu-text f-10">వీధి పేరు</span></label>
+                                                    <input type="text" alphaNumbers maxlength="100" class="form-control" placeholder="Enter Street" formControlName="PEStrName" [ngClass]="{ 'is-invalid': commsubmi && commu.PEStrName.errors }" />
+                                                    <div *ngIf="commsubmi && commu.PEStrName.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.PEStrName.errors.required">Permanent Street Name is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Landmark /<br>
+                                                        <span class="telugu-text f-10">ల్యాండ్ మార్క్</span></label>
+                                                    <input type="text" alphaNumbers maxlength="100" class="form-control" placeholder="Enter Landmark" formControlName="PELandmark" />
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+
+                                        <div class="row" style="margin-left: 0px !important; display: none;">
+                                            <h5 class="font-weight-bold mb-2">Native Address /
+                                                <span class="telugu-text f-15 telugu-heading">స్థానిక చిరునామా</span></h5>
+                                            <input type="radio" class="form-radio-input" style="margin: 5px;" class="radio" id="present" value="present" name="nativesameas" formControlName="nativesameas">
+                                            <label for="present">Native Address same as Present Address</label>
+
+                                            <input type="radio" class="form-radio-input" style="margin: 5px;" class="radio" id="permanent" value="permanent" name="nativesameas" formControlName="nativesameas">
+                                            <label for="permanent">Native Address same as Permanent Address</label>
+
+                                        </div>
+                                        <!-- <h5 class="font-weight-bold mb-2"></h5>  -->
+                                        <div class="row" style="display: none;" *ngIf="commu.nativesameas.value != 'present' && commu.nativesameas.value != 'permanent'">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">State /<br>
+                                                        <span class="telugu-text f-10">రాష్ట్రం</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="NState" [ngClass]="{ 'is-invalid': commsubmi && commu.NState.errors }">
+                                                        <option value="">Select State</option>
+                                                        <option *ngFor="let dist of states" value="{{dist.id}}">
+                                                            {{dist.states}}
+                                                        </option>
+                                                    </select>
+                                                    <div *ngIf="commsubmi && commu.NState.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.NState.errors.required">Native State is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Pincode /<br>
+                                                        <span class="telugu-text f-10">పిన్ కోడ్</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" (change)="PincodeDetails('N')" placeholder="Enter Pincode" numbersOnly minlength="6" maxlength="6" formControlName="NPincode" [ngClass]="{ 'is-invalid': commsubmi && commu.NPincode.errors }" />
+                                                    <div *ngIf="commsubmi && commu.NPincode.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.NPincode.errors.required">Native Pincode is required</div>
+                                                        <div *ngIf="commu.NPincode.errors.minlength">Native Pincode must be 6 numbers</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">District /<br>
+                                                        <span class="telugu-text f-10">జిల్లా</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="NDistrict" (change)="DistrictChange('N')" [ngClass]="{ 'is-invalid': commsubmi && commu.NDistrict.errors }">
+                                                        <option value="">Select District</option>
+                                                        <option *ngFor="let dist of districtsN"
+                                                            value="{{dist.districT_CODE}}">
+                                                            {{dist.districT_NAME_ENG}}
+                                                        </option>
+                                                    </select>
+                                                    <div *ngIf="commsubmi && commu.NDistrict.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.NDistrict.errors.required">Native District is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Area /<br>
+                                                        <span class="telugu-text f-10">ప్రాంతం</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="NArea" (change)="DistrictChange('N')" [ngClass]="{ 'is-invalid': commsubmi && commu.NArea.errors }">
+                                                        <option value="">Select Area</option>
+                                                        <option *ngFor="let area of urlist" value="{{area.id}}">
+                                                            {{area.urbaN_RURAL}}</option>
+                                                    </select>
+                                                    <div *ngIf="commsubmi && commu.NArea.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.NArea.errors.required">Native Area is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Municipal/Mandal /<br>
+                                                        <span class="telugu-text f-10">మున్సిపల్/మండల్</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="NMandal" (change)="MandalChange('N')" [ngClass]="{ 'is-invalid': commsubmi && commu.NMandal.errors }">
+                                                        <option value="">Select Municipal/Mandal</option>
+                                                        <option *ngFor="let dist of nmandals" value="{{dist.mmC_CODE}}">
+                                                            {{dist.mmC_NAME}}
+                                                        </option>
+                                                    </select>
+                                                    <div *ngIf="commsubmi && commu.NMandal.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.NMandal.errors.required">Native Municipal/Mandal is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3" *ngIf="commu.NArea.value == 'R'">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Village /<br>
+                                                        <span class="telugu-text f-10">గ్రామం</span></label>
+                                                    <select class="custom-select block selectwarehouse" formControlName="NVillage" [ngClass]="{ 'is-invalid': commsubmi && commu.NVillage.errors }">
+                                                        <option value="">Select Village</option>
+                                                        <option *ngFor="let dist of nvillages"
+                                                            value="{{dist.warD_VILLAGE_CODE}}">
+                                                            {{dist.warD_VILLAGE_NAME}}
+                                                        </option>
+                                                    </select>
+                                                    <div *ngIf="commsubmi && commu.NVillage.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.NVillage.errors.required">Native Village is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">House No /<br>
+                                                        <span class="telugu-text f-10">ఇంటి నంబర్</span></label>
+                                                    <input type="text" class="form-control" alphaNumbers placeholder="Enter House No " maxlength="50" formControlName="NHNO" [ngClass]="{ 'is-invalid': commsubmi && commu.NHNO.errors }" />
+                                                    <div *ngIf="commsubmi && commu.NHNO.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.NHNO.errors.required">Native House No is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Street Name /<br>
+                                                        <span class="telugu-text f-10">వీధి పేరు</span></label>
+                                                    <input type="text" alphaNumbers maxlength="100" class="form-control" placeholder="Enter Street" formControlName="NStrName" [ngClass]="{ 'is-invalid': commsubmi && commu.NStrName.errors }" />
+                                                    <div *ngIf="commsubmi && commu.NStrName.errors" class="invalid-feedback">
+                                                        <div *ngIf="commu.NStrName.errors.required">Native Street Name is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="employeeid">Landmark /<br>
+                                                        <span class="telugu-text f-10">ల్యాండ్ మార్క్</span></label>
+                                                    <input type="text" alphaNumbers maxlength="100" class="form-control" placeholder="Enter Landmark" formControlName="NLandmark">
+                                                </div>
+                                            </div>
+
+
+
+                                        </div>
+                                        <div class="row d-block text-center">
+                                            <button type="button" (click)="SubmitCommuDetails();" class="btn btn-primary">Submit
+                                                Communication Details</button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </form>
+                        </div>
+
+                        <div id="heading13" class="card-header primary" style="display: none;" data-toggle="collapse" href="#workinglocation" aria-expanded="false" aria-controls="workinglocation">
+                            <a class="card-title lead collapsed">Working Location / 
+                                <span class="telugu-text f-15 telugu-heading">పనిచేయు ప్రదేశం</span>
+                            </a>
+                            <img *ngIf="workcomple" src="./assets/web-styles/images/check.png" class="" style="width: 15px;height:15px;margin-left: 5px; margin-top: -5px;">
+                        </div>
+
+                        <div id="workinglocation" role="tabpanel" style="display: none;" data-parent="#accordionWrap1" aria-labelledby="heading13" class="collapse" aria-expanded="false">
+                            <form [formGroup]="employeeWorkForm">
+                                <div class="card-content">
+                                    <div class="card-body">
+                                        <div class="row">
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="WorkLocType">Location Type /<br>
+                                                        <span class="telugu-text f-10">ప్రదేశం రకం</span><span
+                                                            class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Employee Work Location Type"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <ng-select formControlName="WorkLocType" (change)="LocationChange()" [ngClass]="{ 'is-invalid': worksubmi && work.WorkLocType.errors }" placeholder="Select Location Type">
+                                                        <ng-option *ngFor="let dist of worklocations" value="{{dist.id}}:{{dist.worK_LOCATION}}">
+                                                            {{dist.worK_LOCATION}}
+                                                        </ng-option>
+                                                    </ng-select>
+
+                                                    <div *ngIf="worksubmi && work.WorkLocType.errors" class="invalid-feedback">
+                                                        <div *ngIf="work.WorkLocType.errors.required">Location Type is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="LocationName">Location Name /<br>
+                                                        <span class="telugu-text f-10">ప్రదేశం పేరు</span><span
+                                                            class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Employee Work Location Name"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <ng-select formControlName="LocationName" [ngClass]="{ 'is-invalid': worksubmi && work.LocationName.errors }" placeholder="Select Location Name">
+                                                        <ng-option *ngFor="let dist of locations" value="{{dist.id}}:{{dist.location}}">
+                                                            {{dist.location}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="worksubmi && work.LocationName.errors" class="invalid-feedback">
+                                                        <div *ngIf="work.LocationName.errors.required">Location Name is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3" *ngIf="locationtypeid =='1'">
+                                                <div class="form-group">
+                                                    <label for="SectionName">Section Name /<br>
+                                                        <span class="telugu-text f-10">విభాగం పేరు</span><span
+                                                            class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Employee Work Section Name"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <ng-select formControlName="SectionName" [ngClass]="{ 'is-invalid': worksubmi &&  work.SectionName.errors }" placeholder="Select Section Name">
+                                                        <ng-option *ngFor="let dist of sections" [value]="dist.sectioN_CODE">
+                                                            {{dist.section}}
+                                                        </ng-option>
+                                                    </ng-select>
+
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Reporting Manager /<br>
+                                                        <span class="telugu-text f-10">రిపోర్టింగ్ మేనేజర్</span><span
+                                                            class="text-danger">*</span> <a
+                                                            triggers="mouseenter:mouseleave"
+                                                            popover="Select Employee Work Reporting Manager"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <ng-select formControlName="ReportManager" [ngClass]="{ 'is-invalid': worksubmi && work.ReportManager.errors }" placeholder="Select Reporting Manager">
+                                                        <ng-option *ngFor="let dist of rmanagers" [value]="dist.emP_CODE">{{dist.emP_NAME}} ({{dist.emP_CODE}})
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="worksubmi && work.ReportManager.errors" class="invalid-feedback">
+                                                        <div *ngIf="work.ReportManager.errors.required">Reporting Manager is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="row my-1" style="display: none;">
+                                            <div class="col-md-12 text-center">
+                                                <div class="custom-control custom-radio custom-control-inline">
+                                                    <input type="radio" name="IsEmpActive" id="IsEmpActive1" value="1" formControlName="IsEmpActive" class="custom-control-input">
+                                                    <label class="custom-control-label" for="IsEmpActive1">Active</label>
+                                                </div>
+                                                <div *ngIf="isEdit" class="custom-control custom-radio custom-control-inline">
+                                                    <input type="radio" name="IsEmpActive" id="IsEmpActive2" value="0" formControlName="IsEmpActive" class="custom-control-input">
+                                                    <label class="custom-control-label" for="IsEmpActive2">Inactive</label>
+                                                </div>
+                                                <div *ngIf="work.IsEmpActive.value == '0' && isEdit" class="col-md-3">
+                                                    <label for="EmpRemarks">Remarks /<br>
+                                                        <span class="telugu-text f-10">వ్యాఖ్యలు</span><span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Employee Remarks" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <input type="text" class="form-control" placeholder="Enter Remarks" lettersOnly maxlength="100" formControlName="EmpRemarks" [ngClass]="{ 'is-invalid': worksubmi && work.EmpRemarks.errors }" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-3">
+
+                                            </div>
+                                        </div>
+                                        <div class="row d-block text-center"  style="display: none;">
+                                            <button type="button" (click)="SubmitWorkDetails();"  style="display: none;" class="btn btn-primary btn-min-width ml-1"><i
+                                                    class="fa fa-paper-plane"></i> Submit Work Location Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div id="heading14" class="card-header primary" data-toggle="collapse" href="#bankdetails" aria-expanded="false" aria-controls="bankdetails">
+                            <a class="card-title lead collapsed">Bank Details / <span class="telugu-text f-15 telugu-heading">బ్యాంకు వివరాలు</span></a>
+                            <img *ngIf="bankcomple" src="./assets/web-styles/images/check.png" class="" style="width: 15px;height:15px;margin-left: 5px; margin-top: -5px;">
+                        </div>
+                        <div id="bankdetails" role="tabpanel" data-parent="#accordionWrap1" aria-labelledby="heading14" class="collapse" aria-expanded="false" style="height: 0px;">
+                            <form [formGroup]="employeeBankForm">
+                                <div class="card-content">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <input type="hidden" formControlName="AccLength" />
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">IFSC Code /<br>
+                                                        <span class="telugu-text f-10">IFSC కోడ్</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <input type="text" alphaNumbers minlength="11" maxlength="11" class="form-control" placeholder="IFSC Code" formControlName="IFSCCode" [ngClass]="{ 'is-invalid': banksubmi && bank.IFSCCode.errors }" (input)="GetIFSCDetails();" oninput="this.value=this.value.toUpperCase()"
+                                                    />
+                                                    <div *ngIf="banksubmi && bank.IFSCCode.errors" class="invalid-feedback">
+                                                        <div *ngIf="bank.IFSCCode.errors.required">IFSC Code is required</div>
+                                                        <div *ngIf="bank.IFSCCode.errors.minlength">IFSC Code Must be 11 Digits</div>
+                                                        <div *ngIf="bank.IFSCCode.errors.pattern">Invalid IFSC Code Format
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Account Holder Name /<br>
+                                                        <span class="telugu-text f-10">ఖాతాదారుని పేరు</span><span
+                                                            class="text-danger">*</span></label>
+
+                                                    <input type="text" lettersOnly maxlength="100" class="form-control" placeholder="Account Holder Name" formControlName="AccountHName" [ngClass]="{ 'is-invalid': banksubmi && bank.AccountHName.errors }" />
+                                                    <div *ngIf="banksubmi && bank.AccountHName.errors" class="invalid-feedback">
+                                                        <div *ngIf="bank.AccountHName.errors.required">Account Holder Name is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Account Number /<br>
+                                                        <span class="telugu-text f-10">ఖాతా నంబర్</span><span
+                                                            class="text-danger">*</span></label>
+
+                                                    <input type="password" numbersOnly maxlength="50" class="form-control" placeholder="Account Number" formControlName="AccountNumber" [ngClass]="{ 'is-invalid': banksubmi && bank.AccountNumber.errors }" />
+                                                    <div *ngIf="banksubmi && bank.AccountNumber.errors" class="invalid-feedback">
+                                                        <div *ngIf="bank.AccountNumber.errors.required">Account Number is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Confirm Account Number /<br>
+                                                        <span class="telugu-text f-10">ఖాతా నంబర్ నిర్ధారణ</span><span
+                                                            class="text-danger">*</span></label>
+
+                                                    <input type="text" numbersOnly maxlength="50" class="form-control" placeholder="Account Number" formControlName="ConfirmAccountNumber" [ngClass]="{ 'is-invalid': banksubmi && bank.ConfirmAccountNumber.errors }" />
+                                                    <div *ngIf="banksubmi && bank.ConfirmAccountNumber.errors" class="invalid-feedback">
+                                                        <div *ngIf="bank.ConfirmAccountNumber.errors.required">Confirm Account Number is required</div>
+                                                        <div *ngIf="bank.ConfirmAccountNumber.errors.mustMatch">Account Number & Confirm Account Number Must Match</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Bank Name /<br>
+                                                        <span class="telugu-text f-10">బ్యాంకు పేరు</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" placeholder="Bank Name" formControlName="BankName" readonly [ngClass]="{ 'is-invalid': banksubmi && bank.BankName.errors }" />
+                                                    <div *ngIf="banksubmi && bank.BankName.errors" class="invalid-feedback">
+                                                        <div *ngIf="bank.BankName.errors.required">Bank Name is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Bank Branch /<br>
+                                                        <span class="telugu-text f-10">బ్యాంకు శాఖ</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" placeholder="Bank Branch" formControlName="BranchName" readonly [ngClass]="{ 'is-invalid': banksubmi && bank.BranchName.errors }" />
+                                                    <div *ngIf="banksubmi && bank.BranchName.errors" class="invalid-feedback">
+                                                        <div *ngIf="bank.BranchName.errors.required">Bank Branch is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="row d-block text-center">
+                                            <button type="button" (click)="SubmitBankDetails();" class="btn btn-primary">Submit Bank Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div id="heading15" class="card-header primary" data-toggle="collapse" href="#familydetails" aria-expanded="false" aria-controls="familydetails">
+                            <a class="card-title lead collapsed">Family Details / <span class="telugu-text f-15 telugu-heading">కుటుంబ వివరాలు</span></a>
+                            <img *ngIf="familycomple" src="./assets/web-styles/images/check.png" class="" style="width: 15px;height:15px;margin-left: 5px; margin-top: -5px;">
+                        </div>
+                        <div id="familydetails" role="tabpanel" data-parent="#accordionWrap1" aria-labelledby="heading15" class="collapse" aria-expanded="false" style="height: 0px;">
+                            <form [formGroup]="employeeFamilyForm">
+                                <div class="card-content">
+                                    <div class="card-body">
+                                        <!-- <input type="hidden" formControlName="FamilyCount" /> -->
+                                        <div *ngFor="let fam of f.controls; let i = index">
+                                            <div [formGroup]="fam" class="form-row">
+
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="employeeid">Aadhaar no  /<br>
+                                                            <span class="telugu-text f-10">ఆధార్ నంబర్</span>
+                                                            <!-- <span class="telugu-text f-10">ఉద్యోగి ఆధార్</span>--><span 
+                                                                class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave"
+                                                                popover="Enter Employee Aadhaar" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                        <input minlength="12" maxlength="12" type="text" class="form-control" placeholder="Enter Family Member Aadhaar" (change)="uidvalidate1($event.target.value,i)" (focusout)="IsEmployeeExist($event.target.value)" [hiddenInput]="true" mask="XXXXXXXX0000" formControlName="FmyAadhaar"
+                                                            [ngClass]="{ 'is-invalid': familysubmi && fam.controls.FmyAadhaar.errors }" />
+                                                        <div *ngIf="familysubmi && fam.controls.FmyAadhaar.errors" class="invalid-feedback">
+                                                            <div *ngIf="familysubmi && fam.controls.FmyAadhaar.errors.required">Aadhaar is required</div>
+                                                            <div *ngIf="familysubmi && fam.controls.FmyAadhaar.errors.minlength">Aadhaar must be 12 numbers </div>
+                                                        </div>
+                                                        <!-- <div *ngIf="!uidstatus1 || !uid_isvalid" class="text-danger">Invalid Aadhaar Number
+                                                        </div> -->
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="sectionname">Name /<br>
+                                                            <span class="telugu-text f-10">పేరు</span><span
+                                                                class="text-danger">*</span></label>
+                                                        <input type="text" maxlength="100" lettersOnly class="form-control" placeholder="Name" formControlName="fname" [ngClass]="{ 'is-invalid': familysubmi && fam.controls.fname.errors }" />
+                                                        <div *ngIf="familysubmi && fam.controls.fname.errors" class="invalid-feedback">
+                                                            <div *ngIf="fam.controls.fname.errors.required">Name is required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="sectionname">Date of Birth /<br>
+                                                            <span class="telugu-text f-10">పుట్టిన తేదీ</span><span
+                                                                class="text-danger">*</span></label>
+                                                        <div class="input-group">
+                                                            <input class="form-control" placeholder="DD-MM-YYYY" name="fdob" ngbDatepicker #d5="ngbDatepicker" readonly [maxDate]="NgbDateStruct" formControlName="fdob" (click)="d5.toggle()" [ngClass]="{ 'is-invalid': familysubmi && fam.controls.fdob.errors }" />
+                                                            <div class="input-group-append">
+                                                                <button class="btn btn-outline-secondary calendar" type="button" (click)="d5.toggle()" type="button"><i
+                                                                        class="ficon feather icon-calendar"></i></button>
+                                                            </div>
+                                                            <div *ngIf="familysubmi && fam.controls.fdob.errors" class="invalid-feedback">
+                                                                <div *ngIf="fam.controls.fdob.errors.required">Date of Birth is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="sectionname">Relation /<br>
+                                                            <span class="telugu-text f-10">సంబంధం</span><span
+                                                                class="text-danger">*</span></label>
+                                                        <select class="custom-select block selectwarehouse" name="sectionname" formControlName="frelation" [ngClass]="{ 'is-invalid': familysubmi && fam.controls.frelation.errors }">
+                                                            <option value="">Select Relation</option>
+                                                            <option *ngFor="let dist of relations" value="{{dist.id}}">
+                                                                {{dist.relation}}
+                                                            </option>
+                                                        </select>
+                                                        <div *ngIf="familysubmi && fam.controls.frelation.errors" class="invalid-feedback">
+                                                            <div *ngIf="fam.controls.frelation.errors.required">Relation is required</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-2" style="margin-top: 35px;">
+                                                    <div class="form-check">
+                                                        <label for="sectionname label-check">Nominee /<br>
+                                                            <span class="telugu-text f-10">నామినీ</span></label>
+                                                        <input class="form-check-input" type="radio" name="isnominee" id="exampleRadios1" value="1" formControlName="isnominee" style="margin-left: 16px;" />
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-1" *ngIf="i==0">
+                                                    <button class="btn btn-success btn-sm mt-3" (click)="AddFalimy()"><i
+                                                            class="fa fa-plus-circle"></i></button>
+                                                </div>
+                                                <div class="col-md-1" *ngIf="i!=0">
+                                                    <button class="btn btn-danger btn-sm mt-3" (click)="RemoveFalimy(i)"><i
+                                                            class="fa fa-minus-circle"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row d-block text-center">
+                                            <button type="button" (click)="SubmitFamilyDetails();" class="btn btn-primary">Submit Family Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div id="heading16" class="card-header primary" data-toggle="collapse" style="display: none;" href="#pfdetails" aria-expanded="false" aria-controls="pfdetails">
+                            <a class="card-title lead collapsed">Provident Fund Details / <span class="telugu-text f-15 telugu-heading">భవిష్య మూలధన వివరాలు</span></a>
+                            <span *ngIf="pfcomple">
+                                <img src="./assets/web-styles/images/check.png" class=""
+                                    style="width: 15px;height:15px;margin-left: 5px; margin-top: -5px;">
+                            </span>
+
+                        </div>
+                        <div id="pfdetails" role="tabpanel"  style="display: none;" data-parent="#accordionWrap1" aria-labelledby="heading16" class="collapse" aria-expanded="false" style="height: 0px;">
+                            <form [formGroup]="employeePFForm">
+                                <div class="card-content">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">UAN No /<br>
+                                                        <span class="telugu-text f-10">యూ.ఎ.న్ నంబర్ </span></label>
+                                                    <input type="text" maxlength="12" numbersOnly class="form-control" placeholder="UAN No" formControlName="UANNo" />
+
+                                                </div>
+                                            </div>
+
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+
+                                                    <label for="sectionname">Provident Fund No /<br>
+                                                        <span class="telugu-text f-10">భవిష్య మూలధన నంబర్</span></label>
+                                                    <input type="text" maxlength="30" alphaNumbers class="form-control" placeholder="Provident Fund No" formControlName="PFNo" />
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Provident Fund Date /<br>
+                                                        <span class="telugu-text f-10">భవిష్య మూలధన తేదీ</span></label>
+                                                    <div class="input-group">
+
+                                                        <input class="form-control" alphaNumbers placeholder="DD-MM-YYYY" name="PFData" ngbDatepicker #d6="ngbDatepicker" readonly [maxDate]="NgbDateStruct" (focusin)="d6.toggle()" (focusout)="d6.toggle()" (click)="d6.toggle()" formControlName="PFData" />
+                                                        <div class="input-group-append">
+                                                            <button class="btn btn-outline-secondary calendar" type="button" (click)="d6.toggle()" type="button"><i
+                                                                    class="ficon feather icon-calendar"></i></button>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Provident Fund Office /<br>
+                                                        <span class="telugu-text f-10">భవిష్య మూలధన కార్యాలయం</span></label>
+                                                    <input type="text" maxlength="100" alphaNumbers class="form-control" placeholder="PF Office" formControlName="PFOffice" />
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">Provident Fund Account No /<br>
+                                                        <span class="telugu-text f-10">భవిష్య మూలధన ఖాతా నంబర్</span></label>
+                                                    <input type="text" maxlength="50" alphaNUmbers class="form-control" placeholder="PF Account No" formControlName="PFAccNo" />
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="sectionname">PAN No /<br>
+                                                        <span class="telugu-text f-10">పాన్ నంబర్</span><span
+                                                            class="text-danger">*</span></label>
+                                                    <input type="text" class="form-control" placeholder="PAN No" formControlName="PANNo" oninput="this.value=this.value.toUpperCase()" minlength="10" maxlength="10" [ngClass]="{ 'is-invalid': pfsubmi && pf.PANNo.errors }" mask="AAAAAXXXXA" [hiddenInput]="true" />
+                                                    <div *ngIf="pfsubmi && pf.PANNo.errors" class="invalid-feedback">
+                                                        <div *ngIf="pf.PANNo.errors.required">PAN No is required</div>
+                                                        <div *ngIf="pf.PANNo.errors.minlength">PAN No Must Be 10 Digits</div>
+                                                        <div *ngIf="pf.PANNo.errors.pattern">
+                                                            Invalid PAN Number Format
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row d-block text-center">
+                                            <button type="button" (click)="SubmitPFDetails();" class="btn btn-primary">Submit Provident Fund Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

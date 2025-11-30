@@ -1,0 +1,544 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">FD Details</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <!-- <li class="breadcrumb-item"><a>Engg. Maintenance</a> 
+                        </li>-->
+                        <li class="breadcrumb-item active">FD Details
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">FD Details</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-body">
+
+
+                            <section class="create">
+                                <form>
+                                    <div class="row">
+
+
+                                        <div class="col-md-12 text-right  ">
+
+                                            <button class="btn btn-success mr-1" *ngIf="Addshow" (click)="AddWHLoan();">
+                                                <i class="fa fa-plus-circle"></i>
+                                                Add</button>
+                                            &nbsp;&nbsp;
+                                            <button class="btn btn-danger mr-1" (click)="BackWHLoan();">
+                                                <i class="fa fa-plus-circle"></i>
+                                                Back</button>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-2">
+                                        <div class="col-md-12">
+                                            <div class="ag-theme-alpine">
+                                                <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                    [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                                                    [floatingFilter]="true" (gridReady)="BindData($event)"
+                                                    [pagination]="true" [paginationPageSize]="20"
+                                                    (cellClicked)="dataclicked($event)"
+                                                    [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                                    [components]="components">
+                                                </ag-grid-angular>
+                                            </div>
+                                            <!-- (cellClicked)="dataclicked($event)" -->
+                                        </div>
+                                    </div>
+                                </form>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Add Section Modal -->
+<div class="modal fade" id="AddSection" bsModal #addModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="addSectionLabel"><strong>FD Details</strong></h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="Closemodal()" aria-label="Close">
+                    <!--  -->
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="WHFDAddForm">
+                    <div class="row">
+                        <div class="col-md-3">
+
+                            <div class="form-group">
+                                <label for="sectionname">Debit Date <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Select Debit Date here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <div class="input-group">
+                                    <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="WHDebitDate"
+                                        ngbDatepicker #d7="ngbDatepicker" readonly [maxDate]="NgbDateStruct"
+                                        formControlName="WHDebitDate" (click)="d7.toggle()"
+                                        [ngClass]="{ 'is-invalid': submitted && WHCF.WHDebitDate.errors }" />
+                                    <div class="input-group-append">
+                                        <button class="btn btn-outline-secondary calendar" type="button"
+                                            (click)="d7.toggle()" type="button"><i
+                                                class="ficon feather icon-calendar"></i></button>
+                                    </div>
+                                    <div *ngIf="submitted && WHCF.WHDebitDate.errors" class="invalid-feedback">
+                                        <div *ngIf="WHCF.WHDebitDate.errors.required">Debit Date
+                                            is required</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ItemType">From Bank <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Select From Bank Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <ng-select formControlName="FrombkName"
+                                    [ngClass]="{ 'is-invalid': submitted && WHCF.FrombkName.errors }"
+                                    placeholder="Select From Bank" (change)="Frombkch()">
+                                    <ng-option value="" selected>Select From Bank</ng-option>
+                                    <ng-option *ngFor="let Itemdd of frombankli" [value]="Itemdd.uniquE_ID">
+                                        {{Itemdd.banK_DETAILS}}
+                                    </ng-option>
+                                </ng-select>
+                                <!-- <input type="text" formControlName="WHCLWHName" autocomplete="off" class="form-control"
+                                    placeholder="Enter Warehouse Name"> -->
+
+                                <div *ngIf="submitted && WHCF.FrombkName.errors" class="invalid-feedback">
+                                    <div *ngIf="WHCF.FrombkName.errors.required"> From Bank is required</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ItemType">To Bank <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Select To Bank Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <ng-select formControlName="TobkName"
+                                    [ngClass]="{ 'is-invalid': submitted && WHCF.TobkName.errors }"
+                                    placeholder="Select To Bank">
+                                    <ng-option value="" selected>Select To Bank</ng-option>
+                                    <ng-option *ngFor="let Itemdd of tobankli" [value]="Itemdd.uniquE_ID">
+                                        {{Itemdd.banK_DETAILS}}
+                                    </ng-option>
+                                </ng-select>
+                                <!-- <input type="text" formControlName="WHCLWHName" autocomplete="off" class="form-control"
+                                    placeholder="Enter Warehouse Name"> -->
+
+                                <div *ngIf="submitted && WHCF.TobkName.errors" class="invalid-feedback">
+                                    <div *ngIf="WHCF.TobkName.errors.required"> To Bank is required</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ItemType">FDR Number <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Enter FDR Number here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+                                <input type="text" formControlName="WHFDRNUM" autocomplete="off" class="form-control"
+                                    placeholder="Enter FDR Number"
+                                    [ngClass]="{ 'is-invalid': submitted && WHCF.WHFDRNUM.errors }">
+
+                                <div *ngIf="submitted && WHCF.WHFDRNUM.errors" class="invalid-feedback">
+                                    <div *ngIf="WHCF.WHFDRNUM.errors.required">FDR Number is required</div>
+                                    <div *ngIf="WHCF.WHFDRNUM.errors.pattern">invalid Format FDR Number
+                                    </div>
+                                    <div *ngIf="WHCF.WHFDRNUM.errors.maxLength"> FDR Number maxlength exceeded
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ItemType">Amount (Fixed Deposit)<span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Enter Amount Amount"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+                                <input type="text" formControlName="WHAmount" autocomplete="off" class="form-control"
+                                    placeholder="Enter Amount"
+                                    [ngClass]="{ 'is-invalid': submitted && WHCF.WHAmount.errors }">
+
+                                <div *ngIf="submitted && WHCF.WHAmount.errors" class="invalid-feedback">
+                                    <div *ngIf="WHCF.WHAmount.errors.required">Amount is required</div>
+                                    <div *ngIf="WHCF.WHAmount.errors.pattern">invalid Format Amount
+                                    </div>
+                                    <div *ngIf="WHCF.WHAmount.errors.maxLength">Format Amount maxlength exceeded
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ItemType">Maturity Period (in Months) <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Enter Maturity Period here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+                                <input type="text" formControlName="WHMPINM" autocomplete="off" class="form-control"
+                                    placeholder="Enter Maturity Period"
+                                    [ngClass]="{ 'is-invalid': submitted && WHCF.WHMPINM.errors }">
+
+                                <div *ngIf="submitted && WHCF.WHMPINM.errors" class="invalid-feedback">
+                                    <div *ngIf="WHCF.WHMPINM.errors.required">Maturity Period is required</div>
+                                    <div *ngIf="WHCF.WHMPINM.errors.pattern">invalid Format Maturity Period
+                                    </div>
+                                    <div *ngIf="WHCF.WHMPINM.errors.maxLength">Maturity Period maxlength exceeded
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ItemType">Maturity Amount<span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Enter Maturity Amount here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+                                    <input type="text" formControlName="WHMPAMOUNT" autocomplete="off" class="form-control"
+                                    placeholder="Enter Maturity Amount"
+                                    [ngClass]="{ 'is-invalid': submitted && WHCF.WHMPAMOUNT.errors }">
+
+                                <div *ngIf="submitted && WHCF.WHMPAMOUNT.errors" class="invalid-feedback">
+                                    <div *ngIf="WHCF.WHMPAMOUNT.errors.required">Maturity Amount is required</div>
+                                    <div *ngIf="WHCF.WHMPAMOUNT.errors.pattern">invalid Format Maturity Amount
+                                    </div>
+                                    <div *ngIf="WHCF.WHMPAMOUNT.errors.maxLength">Maturity Amount maxlength exceeded
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                     -->
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="Section">Remarks <span class="text-danger">*</span>
+                                    <a triggers="mouseenter:mouseleave" popover="Enter Remarks Here" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a>
+                                </label>
+
+
+                                <input type="text" formControlName="FDWHRemarks" autocomplete="off" class="form-control"
+                                    placeholder="Enter Remarks"
+                                    [ngClass]="{ 'is-invalid': submitted && WHCF.FDWHRemarks.errors }">
+
+                                <div *ngIf="submitted && WHCF.FDWHRemarks.errors" class="invalid-feedback">
+                                    <div *ngIf="WHCF.FDWHRemarks.errors.required">Remarks is required
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- <div class="col-md-12">
+                            <h4><strong> Loan Agreement Document</strong> </h4>
+                            <hr /><br />
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+
+                                <label for="pdfDoc">Upload Agreement Document <a triggers="mouseenter:mouseleave"
+                                        popover="Enter Agreement Document Here" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a>
+                                </label>
+                                <input type="file" formControlName="WHLADOC" #file placeholder="Upload Document"
+                                    (change)="uploadFile($event)" class="form-control">
+
+                                <span>* File size upto 10 MB (pdf)</span>
+                                <div>
+                                    <span class="upload" *ngIf="progress > 0">
+                                        {{progress}}%
+                                    </span>
+                                    <span class="upload" *ngIf="message">
+                                        {{message}}
+                                    </span>
+                                </div>
+                            </div>
+                        </div> -->
+
+
+
+                    </div>
+                    <div class="row d-block text-center mb-2">
+                        <button type="button" class="btn btn-primary" (click)="SubmitAddDetails()">Submit</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Add Section Modal -->
+<div class="modal fade" id="AddSection1" bsModal #UPDModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="addSectionLabel1"><strong>FD Details</strong></h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="UClosemodal()" aria-label="Close">
+                    <!--  -->
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="WHFDUPDForm">
+                    <div class="row">
+                        <input type="hidden" formControlName="FDREFNUM">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="sectionname"><strong> Pre Closure</strong> <span
+                                        class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                        popover="Select Pre Closure here" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>&nbsp;&nbsp;
+
+                                <input type="radio" formControlName="WHLPRECLOSURE" value="Yes"
+                                    (change)="Preclosechg()">Yes
+
+                                <input type="radio" formControlName="WHLPRECLOSURE" value="No"
+                                    (change)="Preclosechg()">No
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="sectionname">Debit Date <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Select Debit Date here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+                                <input class="form-control" type="text" placeholder="DD-MM-YYYY" name="FDDebitDate"
+                                    readonly formControlName="FDDebitDate"
+                                    [ngClass]="{ 'is-invalid': usubmitted && UHCF.FDDebitDate.errors }" />
+                                <div *ngIf="usubmitted && UHCF.FDDebitDate.errors" class="invalid-feedback">
+                                    <div *ngIf="UHCF.FDDebitDate.errors.required">Debit Date
+                                        is required</div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ItemType">From Bank <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Enter From Bank Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+                                <input class="form-control" type="text" placeholder="DD-MM-YYYY" name="FDFBANK" readonly
+                                    formControlName="FDFBANK"
+                                    [ngClass]="{ 'is-invalid': usubmitted && UHCF.FDFBANK.errors }" />
+                                <div *ngIf="usubmitted && UHCF.FDFBANK.errors" class="invalid-feedback">
+                                    <div *ngIf="UHCF.FDFBANK.errors.required">From Bank
+                                        is required</div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ItemType">To Bank <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Enter To Bank Here" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+                                <input class="form-control" type="text" placeholder="TO Bank" name="FDTOBANK" readonly
+                                    formControlName="FDTOBANK"
+                                    [ngClass]="{ 'is-invalid': usubmitted && UHCF.FDTOBANK.errors }" />
+                                <div *ngIf="usubmitted && UHCF.FDTOBANK.errors" class="invalid-feedback">
+                                    <div *ngIf="UHCF.FDTOBANK.errors.required">To Bank
+                                        is required</div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ItemType">FDR Number <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Enter FDR Number here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+                                <input class="form-control" type="text" placeholder="FDR Number" name="FDFDRNUM"
+                                    readonly formControlName="FDFDRNUM"
+                                    [ngClass]="{ 'is-invalid': usubmitted && UHCF.FDFDRNUM.errors }" />
+                                <div *ngIf="usubmitted && UHCF.FDFDRNUM.errors" class="invalid-feedback">
+                                    <div *ngIf="UHCF.FDFDRNUM.errors.required">FDR Number
+                                        is required</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ItemType">Amount (Fixed Deposit) <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Enter Amount Amount"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+                                <input class="form-control" type="text" placeholder="Amount" name="FDAMOUNT" readonly
+                                    formControlName="FDAMOUNT"
+                                    [ngClass]="{ 'is-invalid': usubmitted && UHCF.FDAMOUNT.errors }" />
+                                <div *ngIf="usubmitted && UHCF.FDAMOUNT.errors" class="invalid-feedback">
+                                    <div *ngIf="UHCF.FDAMOUNT.errors.required">Amount
+                                        is required</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ItemType">Maturity Period (in Months) <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Enter Maturity Period here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+                                <input class="form-control" type="text" placeholder="Maturity Period" name="FDMAPERIOD"
+                                    readonly formControlName="FDMAPERIOD"
+                                    [ngClass]="{ 'is-invalid': usubmitted && UHCF.FDMAPERIOD.errors }" />
+                                <div *ngIf="usubmitted && UHCF.FDMAPERIOD.errors" class="invalid-feedback">
+                                    <div *ngIf="UHCF.FDMAPERIOD.errors.required">Maturity Period
+                                        is required</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3" *ngIf="MAMTSH">
+                            <div class="form-group">
+                                <label for="ItemType">Maturity Amount<span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Enter Maturity Amount here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+                                <input type="text" formControlName="WHMPAMOUNT" autocomplete="off" class="form-control"
+                                    placeholder="Enter Maturity Amount"
+                                    [ngClass]="{ 'is-invalid': usubmitted && UHCF.WHMPAMOUNT.errors }">
+
+                                <div *ngIf="usubmitted && UHCF.WHMPAMOUNT.errors" class="invalid-feedback">
+                                    <div *ngIf="UHCF.WHMPAMOUNT.errors.required">Maturity Amount is required</div>
+                                    <div *ngIf="UHCF.WHMPAMOUNT.errors.pattern">invalid Format Maturity Amount
+                                    </div>
+                                    <div *ngIf="UHCF.WHMPAMOUNT.errors.maxLength">Maturity Amount maxlength exceeded
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="Section">Remarks <span class="text-danger">*</span>
+                                    <a triggers="mouseenter:mouseleave" popover="Enter Remarks Here" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a>
+                                </label>
+                                <input type="text" formControlName="FDRemarks" autocomplete="off" class="form-control"
+                                    placeholder="Enter Remarks"
+                                    [ngClass]="{ 'is-invalid': usubmitted && UHCF.FDRemarks.errors }">
+                                <div *ngIf="usubmitted && UHCF.FDRemarks.errors" class="invalid-feedback">
+                                    <div *ngIf="UHCF.FDRemarks.errors.required">Remarks is required
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row d-block text-center mb-2" *ngIf="MAMTSH">
+                        <button type="button" class="btn btn-primary" (click)="UPDDetails()">Submit</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="modal fade" id="AddSection2" bsModal #PREModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="addSectionLabel2"><strong>FD Preview Details </strong></h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="PRClosemodal()" aria-label="Close">
+                    <!--  -->
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-12">
+                    <table class="table table-border table-response">
+                        <thead>
+                            <tr>
+                                <th>Debit Date</th>
+                                <th>From Account</th>
+                                <th>TO Account</th>
+                                <th>Amount(Fixed Deposit)</th>
+                                <th>Maturity Period</th>
+                                <th>Maturity Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>{{Debit_Date}}</td>
+                                <td>{{From_Account}}</td>
+                                <td>{{TO_Account}}</td>
+                                <td>{{FDAmount}}</td>
+                                <td>{{M_Period}}</td>
+                                <td>{{M_Amount}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,214 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+
+
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">More Info Details <span class="telugu-text f-15 telugu-heading"></span>
+                </h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Warehouse Dashboard</a>
+                        </li>
+                        <li class="breadcrumb-item active">More Info
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title"> {{iconname}} More Info Details <span
+                                    class="telugu-text f-15 telugu-heading"></span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            
+                                
+                                <div>
+                                    <button class="btn btn-secondary btn-md ml-1"  *ngIf="Head" type="button"
+                                    (click)=" DailyOccupancy()"><i class="fa fa-plus-circle"></i>
+                                    Daily Occupancy Report</button>
+                                    <button class="btn btn-warning btn-md ml-1"  *ngIf="pdfbtn" type="button"
+                                        (click)="ExportToExcel()"><i class="fa fa-file-excel-o"></i>
+                                        Export To CSV</button>
+                                </div>
+
+                            
+                        </div>
+
+                        <div class="card-content">
+                            <div class="card-body">
+
+
+                                <div class="card bg-blue bg-lighten-5" *ngIf="dropdown">
+                                    <div class="card-body py-1">
+                                        <div class="row justify-content-center">
+                                            <div class="col-md-8 text-center">
+                                                <div class="form-group mb-0">
+                                                    <form [formGroup]="DashboardForm">
+                                                        <div class="row">
+
+                                                            <div class="col-md-4">
+                                                                <div class="form-group">
+                                                                    <label for="WHtype">WareHouse Type /<br>
+                                                                        <span class="telugu-text f-10">గిడ్డంగి
+                                                                            రకం</span><span class="text-danger">*</span>
+                                                                        <a triggers="mouseenter:mouseleave"
+                                                                            popover="Select Warehouse Type"
+                                                                            placement="right">
+                                                                            <i class="fa fa-info-circle"></i>
+                                                                        </a>
+                                                                    </label>
+                                                                    <ng-select formControlName="WHtype"
+                                                                        placeholder="Select WareHouse Type"
+                                                                        [ngClass]="{ 'is-invalid': isSubmit &&  dc.WHtype.errors }"
+                                                                        (change)="Change()">
+                                                                        <ng-option value="ALL">
+                                                                            ALL
+                                                                        </ng-option>
+                                                                        <ng-option *ngFor="let c of WHTypelist"
+                                                                            value="{{c.warehousE_TYPE_CODE}}">
+                                                                            {{c.warehousE_TYPE}}
+                                                                        </ng-option>
+                                                                    </ng-select>
+                                                                    <div *ngIf="isSubmit && dc.WHtype.errors"
+                                                                        class="invalid-feedback">
+                                                                        <div *ngIf="dc.WHtype.errors.required">
+                                                                            WareHouse Type is required</div>
+                                                                    </div>
+
+                                                                </div>
+
+                                                            </div>
+
+
+
+
+
+
+                                                        </div>
+                                                    </form>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <section class="create">
+                                    <form>
+                                        <div class="row">
+                                            <div class="col-md-12 text-right mb-1" *ngIf="level!=1">
+                                                <button class="btn btn-secondary btn-md" (click)="Back();"><i
+                                                        class="fa fa-long-arrow-left"></i>Back</button>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="dynamicheader" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindData($event)" [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Daily Occupancy Report Modal -->
+<div class="modal fade" bsModal #dailyoccupancy="bs-modal" [config]="{backdrop: 'static'}" id="dailyoccupancySection"
+    tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="dailyoccupancySectionLabel"><b>Daily Occupancy Report </b> /
+                    <span class="telugu-text f-15 telugu-heading">రోజువారీ ఆక్యుపెన్సీ నివేదిక</span>
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="dailyoccupancy.hide()"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Daily Occupancy Report / <span
+                                        class="telugu-text f-15 telugu-heading">రోజువారీ ఆక్యుపెన్సీ నివేదిక</span>
+                                </h4>
+                                <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                <div *ngIf="pdfbtn1">
+                                    <button class="btn btn-warning btn-md ml-1" type="button"
+                                        (click)="ExportToExcel2()"><i class="fa fa-file-excel-o"></i>
+                                        Export To CSV</button>
+                                </div>
+                            </div>
+                            <div class="card-content">
+                                <div class="card-body">
+
+                                    <section class="create">
+                                        <form [formGroup]="">
+
+                                            <div class="row mt-1">
+                                                <div class="col-md-12">
+                                                    <div class="ag-theme-alpine">
+                                                        <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                            [columnDefs]="columnDefsM" [defaultColDef]="defaultColDef"
+                                                            (gridReady)="BindDataM($event)" [pagination]="true"
+                                                            [paginationPageSize]="20"
+                                                            [frameworkComponents]="frameworkComponents"
+                                                            rowSelection="single" [components]="components">
+
+                                                        </ag-grid-angular>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </section>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>

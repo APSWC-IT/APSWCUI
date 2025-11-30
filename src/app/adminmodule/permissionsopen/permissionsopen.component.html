@@ -1,0 +1,210 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Previous Date Access</h3>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Previous Date Access</h4>
+                            <a class="heading-elements-toggle"><i class="fa 
+                                 fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                        class="fa fa-file-excel"></i>Excel</button>
+                                <button class="btn btn-primary btn-md ml-1 " style="width:120px;text-align: center;"   (click)="Add()"><i class="fa fa-plus"></i>ADD</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="ag-theme-alpine">
+                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                        [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true"
+                                        [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                        [components]="components">
+                                    </ag-grid-angular>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" bsModal id="perModal" #perModal="bs-modal" [config]="{backdrop: 'static'}"
+    tabindex="-1" aria-labelledby="perModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="LegModalLabel">Previous Date Access</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="TDClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <section class="create">
+                            <form [formGroup]="perForm">
+                                <div class="row align-items-top">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="DateOfReqRecByItWing">Date of Request Received by IT Wing
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY" ngbDatepicker
+                                                    #d1="ngbDatepicker" formControlName="DateOfReqRecByItWing" [attr.max]="today"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="DateOfRecOfRM">Date of Recommendation of RM
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY" ngbDatepicker
+                                                    #d2="ngbDatepicker" formControlName="DateOfRecOfRM" [attr.max]="today"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                                                        <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="NameOfRegion">Region Name<span class="text-danger">*</span></label>
+                                            <ng-select placeholder="please select Region Name" (change)="regChange()"
+                                                formControlName="NameOfRegion">
+                                                <ng-option *ngFor="let dist of RegionOffice" value="{{dist.iteM_ID}}">
+                                                    {{dist.iteM_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="NameOfWarehouse">Warehouse Name<span class="text-danger">*</span></label>
+                                            <ng-select placeholder="please select Warehouse Name" (change)="LoadEmpIdList()"
+                                                formControlName="NameOfWarehouse">
+                                                <ng-option *ngFor="let dist of warehouseList" value="{{dist.warehousE_CODE}}">
+                                                    {{dist.warehousE_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="LoginId">Login ID<span class="text-danger">*</span></label>
+                                            <ng-select placeholder="please select Login ID"
+                                                formControlName="LoginId">
+                                                <ng-option *ngFor="let dist of EmpIdList" value="{{dist.emP_CODE}}">
+                                                    {{dist.emP_CODE}}-{{dist.emP_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="DateAppByMd">Date of Approval by MD
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY" ngbDatepicker
+                                                    #d3="ngbDatepicker" formControlName="DateAppByMd" [attr.max]="today"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="PermissionSeekingFrom">Permission seeking from
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY" ngbDatepicker
+                                                    #d4="ngbDatepicker" formControlName="PermissionSeekingFrom" [attr.max]="today"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="PermissionSeekingTo">Permission up to
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY" ngbDatepicker
+                                                    #d5="ngbDatepicker" formControlName="PermissionSeekingTo"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Remarks">Remarks
+                                                <span class="text-danger">*</span></label>
+                                            <textarea class="form-control" placeholder="please enter remarks" type="text"
+                                                formControlName="Remarks"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12" style="text-align: center;">
+                                    <button type="button" *ngIf="!editbool" name="save" style="vertical-align: middle;text-align: center;" (click)="Submit('save');"
+                                        class="btn btn-success btn-min-width"><i class="fa fa-paper-plane"></i>
+                                        Submit
+                                    </button>
+                                    <button type="button" *ngIf="editbool" name="save" style="vertical-align: middle;text-align: center;" (click)="Submit('update');"
+                                        class="btn btn-success btn-min-width"><i class="fa fa-paper-plane"></i>
+                                        Update
+                                    </button>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                
+
+
+        <div id="reportContent" style="display: none;">
+    <table #table1>
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Date of Request Received by IT Wing</th>
+                <th>Date of Recommendation of RM</th>
+                <th>Name of the Region</th>
+                <th>Name of the Warehouse</th>
+                <th>Login ID</th>
+                <th>Name of the User</th>
+                <th>Date of Approval by MD</th>
+                <th>Permission seeking from</th>
+                <th>Permission up to</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let data of ToDolist let i=index">
+                <td>{{i+1}}</td>
+                <td>{{data.datE_OF_REQUEST}}</td>
+                <td>{{data.datE_OF_RECOMMEND}}</td>
+                <td>{{data.regioN_NAME}}</td>
+                <td>{{data.warehousE_NAME}}</td>
+                <td>{{data.namE_OF_LOGIN}}</td>
+                <td>{{data.employeE_NAME}}</td>
+                <td>{{data.approveD_DATE_MD}}</td>
+                <td>{{data.permissioN_FROM}}</td>
+                <td>{{data.permissioN_UP}}</td>
+                <td>{{data.remarks}}</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+    

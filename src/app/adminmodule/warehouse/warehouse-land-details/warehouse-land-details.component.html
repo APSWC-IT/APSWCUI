@@ -1,0 +1,798 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+
+
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Warehouse Land Details / <span
+                        class="telugu-text f-15 telugu-heading">గిడ్డంగి భూమి వివరాలు</span></h3>
+            </div>
+
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Warehouse Land Details / <span
+                                    class="telugu-text f-15 telugu-heading">గిడ్డంగి భూమి వివరాలు</span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                        </div>
+
+                        <div class="content-card">
+                            <div class="card-body">
+                                <form id="msform">
+                                    <!-- fieldsets -->
+                                    <fieldset>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindData($event)" [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </fieldset>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="modal fade" id="AddSection" bsModal #addModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addSectionLabel">Warehouse Land Details / <span
+                        class="telugu-text f-15 telugu-heading">గిడ్డంగి భూమి వివరాలు</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="this.addModal.hide()"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <form [formGroup]="DepForm">
+                    <div class="form-card bg-blue bg-lighten-5 pb-1 px-1" *ngIf="IsPerAdd == '1'">
+
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label>Name Of the Center/Warehouse/<br>
+                                                <span class="telugu-text f-10">కేంద్రం/వేర్‌హౌస్ పేరు</span></label>
+                                            <h4 class="mb-0 text-primary font-weight-bold">{{center}}
+                                            </h4>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Region_Type">Regional Office /<br>
+                                                <span class="telugu-text f-10">ప్రాంతీయ
+                                                    కార్యాలయం</span>
+
+                                                <a triggers="mouseenter:mouseleave" popover="Select Regional Office"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <ng-select (change)="LoadDistricts()" formControlName="Region_Type"
+                                                [ngClass]="{ 'is-invalid': WHLand && wareland.Region_Type.errors }"
+                                                placeholder="Select Regional Office">
+                                                <ng-option *ngFor="let rf of WH_R_Offices" [value]="rf.regioN_CODE">
+                                                    {{rf.region}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="WHLand && wareland.Region_Type.errors" class="invalid-feedback">
+
+                                                <div *ngIf="wareland.Region_Type.errors.required">
+                                                    Region Type is
+                                                    required</div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="WH_Type">Warehouse Type /<br>
+                                                <span class="telugu-text f-10">గిడ్డంగి
+                                                    రకం</span>
+                                                <a triggers="mouseenter:mouseleave"
+                                                    popover="Select WareHouse Type"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <ng-select formControlName="WH_Type"
+                                                [ngClass]="{ 'is-invalid': WHLand && wareland.WH_Type.errors }"
+                                                placeholder="Select Warehouse Type">
+                                                <ng-option *ngFor="let whtpes of WH_TYPES"
+                                                    [value]="whtpes.warehousE_TYPE_CODE">
+                                                    {{whtpes.warehousE_TYPE}}
+                                                </ng-option>
+                                            </ng-select>
+
+
+                                            <div *ngIf="WHLand && wareland.WH_Type.errors"
+                                                class="invalid-feedback">
+
+                                                <div *ngIf="wareland.WH_Type.errors.required">
+                                                    Warehouse Type is
+                                                    required</div>
+
+                                            </div>
+                                        </div>
+                                    </div> -->
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="District">District /<br>
+                                                <span class="telugu-text f-10">జిల్లా</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select District"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select (change)="Districtchnge();" formControlName="District"
+                                                [ngClass]="{ 'is-invalid': WHLand && wareland.District.errors }"
+                                                placeholder="Select District">
+                                                <ng-option *ngFor="let dist of DistList" [value]="dist.districT_CODE">
+                                                    {{dist.districT_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="WHLand && wareland.District.errors" class="invalid-feedback">
+                                                <div *ngIf="wareland.District.errors.required">
+                                                    District is required
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="RU">Rural/Urban /<br>
+                                                <span class="telugu-text f-10">గ్రామీణ/
+                                                    నగరం</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Rural/Urban"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select (change)="Loadmandls();" formControlName="RU"
+                                                [ngClass]="{ 'is-invalid': WHLand && wareland.RU.errors }"
+                                                placeholder="Select Rural/Urban">
+                                                <ng-option *ngFor="let ru of RUList" [value]="ru.id">
+                                                    {{ru.urbaN_RURAL}}
+                                                </ng-option>
+                                            </ng-select>
+
+                                            <div *ngIf="WHLand && wareland.RU.errors" class="invalid-feedback">
+
+                                                <div *ngIf="wareland.RU.errors.required">
+                                                    Rural/Urban is required
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Muncipal_Mandal">Municipal/Mandal /<br>
+                                                <span class="telugu-text f-10">మున్సిపల్/మండలం</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Municipal/Mandal"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select (change)="LoadVillages()" formControlName="Muncipal_Mandal"
+                                                [ngClass]="{ 'is-invalid': WHLand && wareland.Muncipal_Mandal.errors }"
+                                                placeholder="Select Municipal/Mandal">
+                                                <ng-option *ngFor="let mandls of mandalslist" [value]="mandls.mmC_CODE">
+                                                    {{mandls.mmC_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="WHLand && wareland.Muncipal_Mandal.errors"
+                                                class="invalid-feedback">
+
+                                                <div *ngIf="wareland.Muncipal_Mandal.errors.required">
+                                                    Municipal/Mandal is required
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3" *ngIf="wareland.RU.value == 'R'">
+                                        <div class="form-group">
+                                            <label for="Village_Town">Village /<br>
+                                                <span class="telugu-text f-10">గ్రామం</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Village"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="Village_Town"
+                                                [ngClass]="{ 'is-invalid': WHLand && wareland.Village_Town.errors }"
+                                                placeholder="Select Village/Ward">
+                                                <ng-option *ngFor="let villags of villagelist"
+                                                    [value]="villags.warD_VILLAGE_CODE">
+                                                    {{villags.warD_VILLAGE_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+
+
+                                            <div *ngIf="WHLand && wareland.Village_Town.errors"
+                                                class="invalid-feedback">
+
+                                                <div *ngIf="wareland.Village_Town.errors.required">
+                                                    Village is
+                                                    required
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="acquiredDate">Date Of Possession
+                                                /<br><span class="telugu-text f-10">స్వాధీనం
+                                                    తేదీ</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Date Of Possession "
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <div class="input-group">
+                                                <!-- <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                    ngbDatepicker #d22="ngbDatepicker" formControlName="acquiredDate"
+                                                    (click)="d22.toggle()"
+                                                    [ngClass]="{ 'is-invalid': WHLand && wareland.acquiredDate.errors }" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar"
+                                                        (click)="d22.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+
+ -->
+
+
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                name="acquiredDate" ngbDatepicker #d21="ngbDatepicker" readonly
+                                                formControlName="acquiredDate" (click)="d21.toggle()"
+                                                [ngClass]="{ 'is-invalid': WHLand && wareland.acquiredDate.errors }" />
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="d21.toggle()" type="button"><i
+                                                        class="ficon feather icon-calendar"></i></button>
+                                            </div>
+
+
+
+
+
+
+
+
+                                                <div *ngIf="WHLand && wareland.acquiredDate.errors"
+                                                    class="invalid-feedback">
+                                                    <div *ngIf="wareland.acquiredDate.errors.required">
+                                                        Date Of
+                                                        Possession is required
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="LandType">Type Of Acquistion/<br>
+                                                <span class="telugu-text f-10">
+                                                    సముపార్జన యొక్క రకం</span><span class="text-danger">*</span>
+
+                                                <a triggers="mouseenter:mouseleave" popover="Select Type Of Land "
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <ng-select formControlName="LandType"
+                                                [ngClass]="{ 'is-invalid': WHLand && wareland.LandType.errors }"
+                                                placeholder="Select Type Of Land">
+                                                <ng-option value="">
+                                                    Select Type Of Land
+                                                </ng-option>
+                                                <ng-option value="Acquisition">
+                                                    Acquisition
+                                                </ng-option>
+                                                <ng-option value="Alienation">
+                                                    Alienation
+                                                </ng-option>
+                                                <ng-option value="Award">
+                                                    Award
+                                                </ng-option>
+                                                <ng-option value="SaleDeed">
+                                                    Sale Deed
+                                                </ng-option>
+                                                <ng-option value="GO">
+                                                    GO
+                                                </ng-option>
+
+
+                                                <ng-option value="FreeLease">
+                                                    Free Lease
+                                                </ng-option>
+
+                                                <ng-option value="LongLease">
+                                                    Long Lease
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="WHLand && wareland.LandType.errors" class="invalid-feedback">
+
+                                                <div *ngIf="wareland.LandType.errors.required">
+                                                    Type Of Land is
+                                                    required</div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="ExtendLand">Total Extent Of Land(Acres)
+                                                /<br>
+                                                <span class="telugu-text f-10">
+
+                                                    మొత్తం భూమి విస్తరణ (ఎకరాలు)</span>
+                                                <a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Extent Of Land in Acres" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="text" formControlName="ExtendLand" autocomplete="off" readonly
+                                                digitsOnly
+                                                [ngClass]="{'is-invalid':WHLand && wareland.ExtendLand.errors}"
+                                                class="form-control" placeholder="Enter Extent Of Land in Acres">
+                                            <div *ngIf="WHLand && wareland.ExtendLand.errors" class="invalid-feedback">
+                                                <div *ngIf="wareland.ExtendLand.errors.required">
+                                                    Extent Of Land
+                                                    in
+                                                    Acres is required </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label>Is It AMC Land?/<br>
+                                                <span class="telugu-text f-10">ఇది AMC ల్యాండ్ కాదా?</span>
+                                                <span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave"
+                                                    popover="Select Yes or No" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <div class="input-group">
+                                                <div
+                                                    class="d-inline-block custom-control custom-radio mr-1">
+                                                    <input type="radio" formControlName="AMC_TAG" value="1"
+                                                        class="custom-control-input" id="amctag1"  >
+                                                    <label class="custom-control-label"
+                                                        for="amctag1">Yes</label>
+                                                </div>
+                                                <div class="d-inline-block custom-control custom-radio">
+                                                    <input type="radio" formControlName="AMC_TAG" value="0" 
+                                                        class="custom-control-input" id="amctag2">
+                                                    <label class="custom-control-label"
+                                                        for="amctag2">No</label>
+                                                </div>
+                                            </div>
+                                            <div *ngIf="WHLand && wareland.AMC_TAG.errors"
+                                                class="alert text-danger p-0 small">
+                                                <div *ngIf="wareland.AMC_TAG.errors.required">Is Tax
+                                                    Applicable is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3" *ngIf="wareland.AMC_TAG.value == '1'">
+                                        <div class="form-group">
+                                            <label for="LTF">Land Taken From /<br>
+                                                <span class="telugu-text f-10">
+                                                    నుంచి తీసుకున్న భూమి</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Land Taken From"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="text" formControlName="LTF" autocomplete="off" 
+                                                 placeholder="Land Taken From"
+                                                [ngClass]="{'is-invalid':WHLand && wareland.LTF.errors}"
+                                                class="form-control">
+                                            <div *ngIf="WHLand && wareland.LTF.errors" class="invalid-feedback">
+                                                <div *ngIf="wareland.LTF.errors.required">
+                                                    Land Taken From is
+                                                    required </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3"  *ngIf="wareland.AMC_TAG.value == '1'">
+                                        <div class="form-group">
+                                            <label for="Village_Town">Period Of Lease /<br>
+                                                <span class="telugu-text f-10">లీజు కాలం</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Village"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <div class="row">
+                                            <div class="col-md-6">
+                                                <ng-select formControlName="Lyear"
+                                                    [ngClass]="{ 'is-invalid': WHLand && wareland.Lyear.errors }"
+                                                    placeholder="No Of Years">
+                                                  
+                                                    <ng-option *ngFor="let villags of yearlist"
+                                                        [value]="villags.number">
+                                                        {{villags.number}}
+                                                    </ng-option>
+                                                </ng-select>
+
+
+                                                <div *ngIf="WHLand && wareland.Lyear.errors" class="invalid-feedback">
+
+                                                    <div *ngIf="wareland.Lyear.errors.required">
+                                                        No Of Years is
+                                                        required
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+
+                                                <ng-select formControlName="Lmonth"
+                                                    [ngClass]="{ 'is-invalid': WHLand && wareland.Lmonth.errors }"
+                                                    placeholder="No Of Months">
+                                                    <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                        {{c.column2}}
+                                                    </ng-option>
+                                                </ng-select>
+
+
+                                                <div *ngIf="WHLand && wareland.Lmonth.errors" class="invalid-feedback">
+
+                                                    <div *ngIf="wareland.Lmonth.errors.required">
+                                                        No Of Months is
+                                                        required
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="AmountPaid">Total Consideration Paid (RS) /<br>
+                                                <span class="telugu-text f-10">
+                                                    చెల్లించిన మొత్తం పరిగణన (RS) (RS)</span>
+                                                <a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Total Consideration Paid(RS)" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="text" formControlName="AmountPaid" autocomplete="off" readonly
+                                                digitsOnly
+                                                [ngClass]="{'is-invalid':WHLand && wareland.AmountPaid.errors}"
+                                                class="form-control" placeholder="Enter Consideration Paid">
+                                            <div *ngIf="WHLand && wareland.AmountPaid.errors" class="invalid-feedback">
+                                                <div *ngIf="wareland.AmountPaid.errors.required">
+                                                    Total Consideration Paid is
+                                                    required </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                   
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Remarks">Remarks /<br>
+                                                <span class="telugu-text f-10">వ్యాఖ్యలు</span><span
+                                                    class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Inactive Remarks"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <textarea type="text" lettersOnly autocomplete="off" maxlength="200"
+                                                cols="60" rows="4" formControlName="Remarks"
+                                                [ngClass]="{ 'is-invalid': WHLand && wareland.Remarks.errors }"
+                                                class="form-control" placeholder="Enter Remarks"></textarea>
+                                            <div *ngIf="WHLand && wareland.Remarks.errors" class="invalid-feedback">
+                                                <div *ngIf="wareland.Remarks.errors.required">Remarks is
+                                                    required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+
+
+
+                                </div>
+                                <div class="row" *ngFor="let amount of a.controls; let i = index" [formGroup]="amount">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="iAmountPaid">Amount Paid (RS) /<br>
+                                                <span class="telugu-text f-10">
+                                                    డబ్బులు చెల్లించబడినవి (RS)</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Amount Paid(RS)"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="text" formControlName="iAmountPaid" autocomplete="off"
+                                                minlength="2" digitsOnly maxlength="10"
+                                                [ngClass]="{'is-invalid':WHLand && amount.controls.iAmountPaid.errors}"
+                                                class="form-control" placeholder="Enter AmountPaid">
+                                            <div *ngIf="WHLand && amount.controls.iAmountPaid.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="amount.controls.iAmountPaid.errors.required">
+                                                    Amount Paid is
+                                                    required </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Cheque">Cheque/DD Number/Online Tx ID/Cash/<br>
+                                                <span class="telugu-text f-10">
+                                                    చెక్కు/డిడి నెంబరు/ఆన్ లైన్ Tx ID/క్యాష్/</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Cheque No"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="text" formControlName="Cheque" autocomplete="off" minlength="2"
+                                                [ngClass]="{'is-invalid':WHLand && amount.controls.Cheque.errors}"
+                                                class="form-control" placeholder="Enter Cheque No">
+                                            <div *ngIf="WHLand && amount.controls.Cheque.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="amount.controls.Cheque.errors.required">
+                                                    Cheque No is
+                                                    required </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="PaymentDate">Date Of Payment /<br><span
+                                                    class="telugu-text f-10">స్వాధీనం
+                                                    తేదీ</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Date Of Payment "
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                    name="PaymentDate" ngbDatepicker #d11="ngbDatepicker" readonly
+                                                    formControlName="PaymentDate" (click)="d11.toggle()"
+                                                    [ngClass]="{ 'is-invalid': WHLand && amount.controls.PaymentDate.errors }" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="d11.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+                                                <div *ngIf="WHLand && amount.controls.PaymentDate.errors"
+                                                    class="invalid-feedback">
+                                                    <div *ngIf="amount.controls.PaymentDate.errors.required">
+                                                        Date Of
+                                                        Payment is required
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-2" style="padding-top: 5%;">
+                                        <td *ngIf="i==0">
+                                            <button type="button" (click)="AddAmount()"
+                                                class="btn btn-success btn-sm mt-0"><i
+                                                    class="fa fa-plus-circle"></i></button>
+                                        </td>
+                                        <td *ngIf="i!=0">
+                                            <button type="button" (click)="RemoveAmount(i)"
+                                                class="btn btn-danger btn-sm mt-0"><i
+                                                    class="fa fa-minus-circle"></i></button>
+                                        </td>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngFor="let stack of s.controls; let i = index" [formGroup]="stack">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Surveyno">Survey Numbers/<br>
+                                                <span class="telugu-text f-10">
+                                                    సర్వే సంఖ్య</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Survey Number"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="text" formControlName="Surveyno" autocomplete="off"
+                                                [ngClass]="{'is-invalid':WHLand && stack.controls.Surveyno.errors}"
+                                                class="form-control" placeholder="Enter Survey Number">
+                                            <div *ngIf="WHLand && stack.controls.Surveyno.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="stack.controls.Surveyno.errors.required">
+                                                    Survey Number is
+                                                    required </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="landextsno"> Extent Of Land Survey No Wise
+                                                /<br>
+                                                <span class="telugu-text f-10">
+                                                    సర్వే సంఖ్య భూమి విస్తరణ
+                                                    (ఎకరాలు)</span>
+                                                <a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Extent Of Land Survey No Wise" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="text" formControlName="landextsno" autocomplete="off"
+                                                digitsOnly
+                                                [ngClass]="{'is-invalid':WHLand && stack.controls.landextsno.errors}"
+                                                class="form-control" placeholder="Enter Extent Of Land Survey No Wise">
+                                            <div *ngIf="WHLand && stack.controls.landextsno.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="stack.controls.landextsno.errors.required">
+                                                    Extent Of Land Survey No Wise is
+                                                    required </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2" style="padding-top: 5%;">
+                                        <td *ngIf="i==0">
+                                            <button type="button" (click)="AddStack()"
+                                                class="btn btn-success btn-sm mt-0"><i
+                                                    class="fa fa-plus-circle"></i></button>
+                                        </td>
+                                        <td *ngIf="i!=0">
+                                            <button type="button" (click)="RemoveStack(i)"
+                                                class="btn btn-danger btn-sm mt-0"><i
+                                                    class="fa fa-minus-circle"></i></button>
+                                        </td>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngFor="let doc of d.controls; let i = index" [formGroup]="doc">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="DocNumber">Document Number /<br>
+                                                <span class="telugu-text f-10">
+
+                                                    పత్రం సంఖ్య</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Document Number"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="text" formControlName="DocNumber" autocomplete="off"
+                                                [ngClass]="{'is-invalid':WHLand && doc.controls.DocNumber.errors}"
+                                                class="form-control" placeholder="Enter Document Number">
+                                            <div *ngIf="WHLand && doc.controls.DocNumber.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="doc.controls.DocNumber.errors.required">
+                                                    Document Number is
+                                                    required </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="DocumentDate">Document Date /<br><span
+                                                    class="telugu-text f-10">పత్రం
+                                                    తేదీ</span>
+                                                <a triggers="mouseenter:mouseleave"
+                                                    popover="Select Date of Land acquired" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                    name="DocumentDate" ngbDatepicker #d12="ngbDatepicker" readonly
+                                                    formControlName="DocumentDate" (click)="d12.toggle()"
+                                                    [ngClass]="{ 'is-invalid': WHLand && doc.controls.DocumentDate.errors }" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="d12.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+                                                <div *ngIf="WHLand && doc.controls.DocumentDate.errors"
+                                                    class="invalid-feedback">
+                                                    <div *ngIf="doc.controls.DocumentDate.errors.required">
+                                                        Document
+                                                        Date is required
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2" style="padding-top: 5%;">
+                                        <td *ngIf="i==0">
+                                            <button type="button" (click)="AddDoc()"
+                                                class="btn btn-success btn-sm mt-0"><i
+                                                    class="fa fa-plus-circle"></i></button>
+                                        </td>
+                                        <td *ngIf="i!=0">
+                                            <button type="button" (click)="RemoveDoc(i)"
+                                                class="btn btn-danger btn-sm mt-0"><i
+                                                    class="fa fa-minus-circle"></i></button>
+                                        </td>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row d-block text-center mb-2">
+                            <button type="button" (click)="UpdateWHLandDetails();"
+                                class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i>
+                                Save </button>
+                        </div>
+
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->

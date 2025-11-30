@@ -1,0 +1,1934 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-2">
+                <h3 class="content-header-title mb-0">Service Request Master </h3>
+                <div class="row breadcrumbs-top">
+                    <div class="breadcrumb-wrapper col-12">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a>Home</a>
+                            </li>
+                            <li class="breadcrumb-item"><a>Components</a>
+                            </li>
+                            <li class="breadcrumb-item active">Service Request
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="collapse-icon accordion-icon-rotate">
+
+                        <div id="headingCollapseCategory" class="card-header primary" data-toggle="collapse"
+                            href="#CollapseCategory" (click)="CategoryClick()" aria-expanded="false"
+                            aria-controls="CollapseCategory">
+                            <a class="card-title lead collapsed">Service Request Category </a>
+                        </div>
+                        <div id="CollapseCategory" role="tabpanel" aria-labelledby="headingCollapseCategory"
+                            class="card collapse" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+
+                                    <div class="row" *ngIf="IsPerAdd == '1'">
+                                        <div class="col-sm-12 text-right ">
+                                            <button type="button" class="btn btn-primary btn-md mb-1 mr-1 "
+                                                (click)="addCategory()"><i class="fa fa-plus"></i>Add</button>
+                                            <button class="btn btn-success btn-md mb-1"
+                                                (click)="Categoryhistory('MAINTENANCE_CATEGORY')"><i
+                                                    class="fa fa-plus"></i>History</button>
+
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>S No.</th>
+                                                    <th>Service Request Category Name</th>
+                                                    <th>Section Name</th>
+                                                    <th>Created By</th>
+                                                    <th>Created Date</th>
+                                                    <th>Status</th>
+                                                    <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let c of CategoryList;let indexOfelement=index;">
+                                                    <td>{{indexOfelement+1}}</td>
+                                                    <td>{{c.iteM_NAME}}</td>
+                                                    <td>{{c.iteM_NAME1}}</td>
+                                                    <td>{{c.inserteD_BY}}</td>
+                                                    <td>{{c.inserteD_ON.substring(0,10)}}</td>
+                                                    <td *ngIf="c.iS_ACTIVE==1"><span style="background: #8bc34a;
+                                                        padding: 2px 15px;
+                                                        color: white;
+                                                        border-radius: 4px;
+                                                        font-size: 12px;
+                                                    ">Active</span></td>
+
+                                                    <td *ngIf="c.iS_ACTIVE==0"><span style="background: #c34a4a;
+                                                    padding: 2px 15px;
+                                                    color: white;
+                                                    border-radius: 4px;
+                                                    font-size: 12px;
+                                                ">In Active</span></td>
+                                                    <td *ngIf="IsPerUpdate == '1'"><button
+                                                            class="btn btn-success btn-sm mr-1"
+                                                            (click)="editCategory(c.iteM_ID,c.iteM_NAME,c.iS_ACTIVE,'Category',c.iteM_NAME1,c.wM_TECHNICAL_NONTECHNICAL)"><i
+                                                                class="fa fa-pencil"></i> Edit </button></td>
+                                                </tr>
+                                                <!---->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="collapse-icon accordion-icon-rotate">
+
+                        <div id="headingCollapseSubCategory" class="card-header primary" data-toggle="collapse"
+                            href="#CollapseSubCategory" (click)="SubCategoryClick()" aria-expanded="false"
+                            aria-controls="CollapseSubCategory">
+                            <a class="card-title lead collapsed">Service Request Sub Category</a>
+                        </div>
+                        <div id="CollapseSubCategory" role="tabpanel" aria-labelledby="headingCollapseSubCategory"
+                            class="card collapse" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+
+                                    <div class="row" *ngIf="IsPerAdd == '1'">
+                                        <div class="col-sm-12 text-right ">
+                                            <button type="button" class="btn btn-primary btn-md mb-1 mr-1 "
+                                                (click)="addSubCategory()"><i class="fa fa-plus"></i>Add</button>
+                                            <button class="btn btn-success btn-md mb-1"
+                                                (click)="Categoryhistory('MAINTENANCESUB_CATEGORY')"><i
+                                                    class="fa fa-plus"></i>History</button>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>S No.</th>
+                                                    <th>Service Request Sub Category Name</th>
+                                                    <th>Service Request Category Name</th>
+                                                    <th>Section Name</th>
+                                                    <th>Created By</th>
+                                                    <th>Created Date</th>
+                                                    <th>Status</th>
+                                                    <th>Is Technical Item</th>
+                                                    <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let emp of SubCategoryList;let indexOfelement=index;">
+                                                    <td>{{indexOfelement+1}}</td>
+                                                    <td>{{emp.suB_ITEM_NAME}}</td>
+                                                    <td>{{emp.iteM_NAME}}</td>
+                                                    <td>{{emp.sectioN_ITEM_NAME}}</td>
+                                                    <td>{{emp.inserteD_BY}}</td>
+                                                    <td>{{emp.inserteD_ON.substring(0,10)}}</td>
+                                                    <td *ngIf="emp.iS_ACTIVE==1"><span style="background: #8bc34a;
+                                                        padding: 2px 15px;
+                                                        color: white;
+                                                        border-radius: 4px;
+                                                        font-size: 12px;
+                                                    ">Active</span></td>
+
+                                                    <td *ngIf="emp.iS_ACTIVE==0"><span style="background: #c34a4a;
+                                                    padding: 2px 15px;
+                                                    color: white;
+                                                    border-radius: 4px;
+                                                    font-size: 12px;
+                                                ">In Active</span></td>
+                                                    <td *ngIf="emp.wM_TECHNICAL_NONTECHNICAL==1"><span style="background: #8bc34a;
+                                                    padding: 2px 15px;
+                                                    color: white;
+                                                    border-radius: 4px;
+                                                    font-size: 12px;
+                                                ">Yes</span></td>
+
+                                                    <td *ngIf="emp.wM_TECHNICAL_NONTECHNICAL!=1"><span style="background: #c34a4a;
+                                                padding: 2px 15px;
+                                                color: white;
+                                                border-radius: 4px;
+                                                font-size: 12px;
+                                            ">No</span></td>
+                                                    <td *ngIf="IsPerUpdate == '1'"><button
+                                                            class="btn btn-success btn-sm mr-1"
+                                                            (click)="editCategory(emp.suB_ITEM_ID,emp.suB_ITEM_NAME,emp.iS_ACTIVE,'Sub Category',emp.sectioN_ITEM_NAME,emp.wM_TECHNICAL_NONTECHNICAL)"><i
+                                                                class="fa fa-pencil"></i> Edit </button></td>
+                                                </tr>
+                                                <!---->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="collapse-icon accordion-icon-rotate">
+
+                        <div id="headingCollapseItem" class="card-header primary" data-toggle="collapse"
+                            href="#CollapseItem" (click)="ItemClick()" aria-expanded="false"
+                            aria-controls="CollapseItem">
+                            <a class="card-title lead collapsed">Service Request Item </a>
+                        </div>
+                        <div id="CollapseItem" role="tabpanel" aria-labelledby="headingCollapseItem"
+                            class="card collapse" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+
+                                    <div class="row" *ngIf="IsPerAdd == '1'">
+                                        <div class="col-sm-12 text-right ">
+                                            <button type="button" class="btn btn-primary btn-md mb-1 mr-1 "
+                                                (click)="addItem()"><i class="fa fa-plus"></i>Add</button>
+                                            <button class="btn btn-success btn-md mb-1"
+                                                (click)="Categoryhistory('WAREHOUSE_ITEM_TYPE')"><i
+                                                    class="fa fa-plus"></i>History</button>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>S No.</th>
+                                                    <th>Item Name</th>
+                                                    <th>Created By</th>
+                                                    <th>Created Date</th>
+                                                    <th>Status</th>
+                                                    <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let emp of ItemList;let indexOfelement=index;">
+                                                    <td>{{indexOfelement+1}}</td>
+                                                    <td>{{emp.item_name}}</td>
+                                                    <td>{{emp.inserteD_BY}}</td>
+                                                    <td>{{emp.inserteD_ON.substring(0,10)}}</td>
+                                                    <td *ngIf="emp.iS_ACTIVE==1"><span style="background: #8bc34a;
+                                                        padding: 2px 15px;
+                                                        color: white;
+                                                        border-radius: 4px;
+                                                        font-size: 12px;
+                                                    ">Active</span></td>
+
+                                                    <td *ngIf="emp.iS_ACTIVE==0"><span style="background: #c34a4a;
+                                                    padding: 2px 15px;
+                                                    color: white;
+                                                    border-radius: 4px;
+                                                    font-size: 12px;
+                                                ">In Active</span></td>
+                                                    <td *ngIf="IsPerUpdate == '1'"><button
+                                                            class="btn btn-success btn-sm mr-1"
+                                                            (click)="editItem(emp.item_id,emp.item_name,emp.iS_ACTIVE,'Item')"><i
+                                                                class="fa fa-pencil"></i> Edit </button></td>
+                                                </tr>
+                                                <!---->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="collapse-icon accordion-icon-rotate">
+
+                        <div id="headingCollapseItem1" class="card-header primary" data-toggle="collapse"
+                            href="#CollapseItem1" (click)="AssetItemClick()" aria-expanded="false"
+                            aria-controls="CollapseItem1">
+                            <a class="card-title lead collapsed">Asset Management Item </a>
+                        </div>
+                        <div id="CollapseItem1" role="tabpanel" aria-labelledby="headingCollapseItem1"
+                            class="card collapse" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+
+                                    <div class="row" *ngIf="IsPerAdd == '1'">
+                                        <div class="col-sm-12 text-right ">
+                                            <button type="button" class="btn btn-primary btn-md mb-1 mr-1 "
+                                                (click)="addAssetItem()"><i class="fa fa-plus"></i>Add</button>
+                                            <button class="btn btn-success btn-md mb-1"
+                                                (click)="Categoryhistory('WAREHOUSE_ASSET_ITEM_TYPE')"><i
+                                                    class="fa fa-plus"></i>History</button>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>S No.</th>
+                                                    <th>Item Name</th>
+                                                    <th>Created By</th>
+                                                    <th>Created Date</th>
+                                                    <th>Status</th>
+                                                    <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let emp of AssetItemList;let indexOfelement=index;">
+                                                    <td>{{indexOfelement+1}}</td>
+                                                    <td>{{emp.item_name}}</td>
+                                                    <td>{{emp.inserteD_BY}}</td>
+                                                    <td>{{emp.inserteD_ON.substring(0,10)}}</td>
+                                                    <td *ngIf="emp.iS_ACTIVE==1"><span style="background: #8bc34a;
+                                                        padding: 2px 15px;
+                                                        color: white;
+                                                        border-radius: 4px;
+                                                        font-size: 12px;
+                                                    ">Active</span></td>
+
+                                                    <td *ngIf="emp.iS_ACTIVE==0"><span style="background: #c34a4a;
+                                                    padding: 2px 15px;
+                                                    color: white;
+                                                    border-radius: 4px;
+                                                    font-size: 12px;
+                                                ">In Active</span></td>
+                                                    <td *ngIf="IsPerUpdate == '1'"><button
+                                                            class="btn btn-success btn-sm mr-1"
+                                                            (click)="editAssetItem(emp.item_id,emp.item_name,emp.iS_ACTIVE,'Item')"><i
+                                                                class="fa fa-pencil"></i> Edit </button></td>
+                                                </tr>
+                                                <!---->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="collapse-icon accordion-icon-rotate">
+
+                        <div id="headingCollapsePerformas" class="card-header primary" data-toggle="collapse"
+                            href="#CollapsePerformas" (click)="PerformasClick()" aria-expanded="false"
+                            aria-controls="CollapsePerformas">
+                            <a class="card-title lead collapsed">Service Request {{title}}</a>
+                        </div>
+                        <div id="CollapsePerformas" role="tabpanel" aria-labelledby="headingCollapsePerformas"
+                            class="card collapse" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+
+                                    <div class="row" *ngIf="IsPerAdd == '1'">
+                                        <div class="col-sm-12 text-right ">
+                                            <button type="button" class="btn btn-primary btn-md mb-1 mr-1 "
+                                                (click)="addPerformas()"><i class="fa fa-plus"></i>Add</button>
+
+                                            <button class="btn btn-success btn-md mb-1" (click)="Performashistory()"><i
+                                                    class="fa fa-plus"></i>History</button>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>S No.</th>
+                                                    <th>Proforma Subject </th>
+                                                    <th>Proforma Subjet Discription</th>
+                                                    <th>Created By</th>
+                                                    <th>Created Date</th>
+                                                    <th>Status</th>
+                                                    <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let Per of PerformasList;let indexOfelement=index;">
+                                                    <td>{{indexOfelement+1}}</td>
+                                                    <td>{{Per.subjecT_TYPE}}</td>
+                                                    <td>{{Per.subjecT_TYPE_DESCRIPTION}}</td>
+                                                    <td>{{Per.inserteD_BY}}</td>
+                                                    <td>{{Per.inserteD_ON.substring(0,10)}}</td>
+                                                    <td *ngIf="Per.iS_ACTIVE==1"><span style="background: #8bc34a;
+                                                        padding: 2px 15px;
+                                                        color: white;
+                                                        border-radius: 4px;
+                                                        font-size: 12px;
+                                                    ">Active</span></td>
+
+                                                    <td *ngIf="Per.iS_ACTIVE==0"><span style="background: #c34a4a;
+                                                    padding: 2px 15px;
+                                                    color: white;
+                                                    border-radius: 4px;
+                                                    font-size: 12px;
+                                                ">In Active</span></td>
+                                                    <td *ngIf="IsPerUpdate == '1'"><button
+                                                            class="btn btn-success btn-sm mr-1"
+                                                            (click)="editPerformas(Per.subjecT_TYPE,Per.subjecT_TYPE_DESCRIPTION,Per.iS_ACTIVE,Per.subjecT_ID)"><i
+                                                                class="fa fa-pencil"></i> Edit </button></td>
+                                                </tr>
+                                                <!---->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="collapse-icon accordion-icon-rotate">
+
+                        <div id="headingCollapseImprest" class="card-header primary" data-toggle="collapse"
+                            href="#CollapseImprest" (click)="AdvImprestget()" aria-expanded="false"
+                            aria-controls="CollapseImprest">
+                            <a class="card-title lead collapsed">Imprest Advance Amount</a>
+                        </div>
+                        <div id="CollapseImprest" role="tabpanel" aria-labelledby="headingCollapseImprest"
+                            class="card collapse" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+
+                                    <div class="row" *ngIf="IsPerAdd == '1'">
+                                        <div class="col-sm-12 text-right ">
+                                            <button type="button" class="btn btn-primary btn-md mb-1 mr-1 "
+                                                (click)="addImprest()"><i class="fa fa-plus"></i>Add</button>
+
+
+                                        </div>
+                                    </div>
+
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>S No.</th>
+                                                    <th>Year</th>
+                                                    <th>Location Type </th>
+                                                    <th>Amount</th>
+                                                    <th>Created By</th>
+                                                    <th>Created Date</th>
+                                                    <th>Status</th>
+                                                    <th>Active/Inactive</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let Per of AdvImr;let indexOfelement=index;">
+                                                    <td>{{indexOfelement+1}}</td>
+                                                    <td>{{Per.year}}</td>
+                                                    <td>{{Per.worK_LOCATION_TYPE}}</td>
+                                                    <td>{{Per.amount}}</td>
+                                                    <td>{{Per.inserteD_BY}}</td>
+                                                    <td>{{Per.inserteD_ON.substring(0,10)}}</td>
+                                                    <td *ngIf="Per.iS_ACTIVE==1"><span style="background: #8bc34a;
+                                                        padding: 2px 15px;
+                                                        color: white;
+                                                        border-radius: 4px;
+                                                        font-size: 12px;
+                                                    ">Active</span></td>
+
+                                                    <td *ngIf="Per.iS_ACTIVE==0"><span style="background: #c34a4a;
+                                                    padding: 2px 15px;
+                                                    color: white;
+                                                    border-radius: 4px;
+                                                    font-size: 12px;
+                                                ">In Active</span></td>
+
+                                                
+
+<td *ngIf="IsPerUpdate == '1'"><a
+    class="mr-1" style="color: blue;"
+    (click)="EditImprest(Per.year,Per.worK_LOCATION_TYPE,Per.worK_LOCATION_CODE, Per.amount, Per.iS_ACTIVE,Per.trX_ID)"> Active/InActive </a></td>
+                                               
+                                                </tr>
+                                                <!---->
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="collapse-icon accordion-icon-rotate">
+
+                        <div id="headingCollapseWork" class="card-header primary" data-toggle="collapse"
+                            href="#CollapseWork" (click)="AdvWorksget()" aria-expanded="false"
+                            aria-controls="CollapseWork">
+                            <a class="card-title lead collapsed">Add Engineering Works</a>
+                        </div>
+                        <div id="CollapseWork" role="tabpanel" aria-labelledby="headingCollapseWork"
+                            class="card collapse" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+
+                                    <div class="row" *ngIf="IsPerAdd == '1'">
+                                        <div class="col-sm-12 text-right ">
+                                            <button type="button" class="btn btn-primary btn-md mb-1 mr-1 "
+                                                (click)="addWorks()"><i class="fa fa-plus"></i>Add</button>
+
+
+                                        </div>
+                                    </div>
+
+
+
+
+
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>S No.</th>
+                                                    <th>Work Category</th>
+                                                    <th>Region</th>
+                                                    <th>District</th>
+                                                    <th>Warehouse</th>
+                                                    <th>Work Particulars </th>
+                                                    <th>Work Status</th>
+                                                    <th>Sanctioned Amount</th>
+                                                    <th>Utilized Amount</th>
+                                                    <th>Created By</th>
+                                                    <th>Created Date</th>
+                                                    <th>Status</th>
+                                                    <th>Active/Inactive</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let Per of Advworks;let indexOfelement=index;">
+                                                    <td>{{indexOfelement+1}}</td>
+                                                    <td>{{Per.workS_CATEGORY}}</td>
+                                                    <td>{{Per.regioN_NAME}}</td>
+                                                    <td>{{Per.districT_NAME}}</td>
+                                                    <td>{{Per.warehousE_CODE}}</td>
+                                                    <td>{{Per.particulaR_WORKS}}</td>
+
+                                                    <td>{{Per.worK_STATUS}}</td>
+                                                    <td>{{Per.sanctioN_AMOUNT}}</td>
+                                                    <td>{{Per.utilizeD_AMOUNT}}</td>
+
+                                                    <td>{{Per.inserteD_BY}}</td>
+                                                    <td>{{Per.inserteD_ON.substring(0,10)}}</td>
+                                                    <td *ngIf="Per.iS_ACTIVE==1"><span style="background: #8bc34a;
+                                                        padding: 2px 15px;
+                                                        color: white;
+                                                        border-radius: 4px;
+                                                        font-size: 12px;
+                                                    ">Active</span></td>
+
+                                                    <td *ngIf="Per.iS_ACTIVE==0"><span style="background: #c34a4a;
+                                                    padding: 2px 15px;
+                                                    color: white;
+                                                    border-radius: 4px;
+                                                    font-size: 12px;
+                                                ">In Active</span></td>
+                                               
+                                                
+<td *ngIf="IsPerUpdate == '1'"><a
+    class="mr-1" style="color: blue;"
+    (click)="EditEnggWorks(Per.workS_CATEGORY,Per.regioN_CODE,Per.districT_CODE,Per.warehousE_CODE,Per.particulaR_WORKS,Per.worK_STATUS,Per.sanctioN_AMOUNT,Per.utilizeD_AMOUNT,Per.iS_ACTIVE,Per.trX_ID)"> Active/InActive </a></td>
+</tr>                                           
+    <!---->
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="collapse-icon accordion-icon-rotate">
+
+                        <div id="headingCollapseWflow" class="card-header primary" data-toggle="collapse"
+                            href="#Collapsewflow" (click)="AdvWFlowget()" aria-expanded="false"
+                            aria-controls="Collapsewflow">
+                            <a class="card-title lead collapsed">Funds Flow Amount</a>
+                        </div>
+                        <div id="Collapsewflow" role="tabpanel" aria-labelledby="headingCollapseWflow"
+                            class="card collapse" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+
+                                    <div class="row" *ngIf="IsPerAdd == '1'">
+                                        <div class="col-sm-12 text-right ">
+                                            <button type="button" class="btn btn-primary btn-md mb-1 mr-1 "
+                                                (click)="addWflow()"><i class="fa fa-plus"></i>Add</button>
+
+
+                                        </div>
+                                    </div>
+
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>S No.</th>
+                                                    <th>Funds Flow Type</th>
+                                                    
+                                                    <th>Amount</th>
+                                                    <th>Created By</th>
+                                                    <th>Created Date</th>
+                                                    <th>Status</th>
+                                                    <th>Active/InActive</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let Per of FFlowlist;let indexOfelement=index;">
+                                                    <td>{{indexOfelement+1}}</td>
+                                                    <td>{{Per.fundS_FLOW_CATEGORY}}</td>
+                                                   
+                                                    <td>{{Per.amount}}</td>
+                                                    <td>{{Per.inserteD_BY}}</td>
+                                                    <td>{{Per.inserteD_ON.substring(0,10)}}</td>
+                                                    <td *ngIf="Per.iS_ACTIVE==1"><span style="background: #8bc34a;
+                                                        padding: 2px 15px;
+                                                        color: white;
+                                                        border-radius: 4px;
+                                                        font-size: 12px;
+                                                    ">Active</span></td>
+
+                                                    <td *ngIf="Per.iS_ACTIVE==0"><span style="background: #c34a4a;
+                                                    padding: 2px 15px;
+                                                    color: white;
+                                                    border-radius: 4px;
+                                                    font-size: 12px;
+                                                ">In Active</span></td>
+
+<td *ngIf="IsPerUpdate == '1'"><a
+    class="mr-1" style="color: blue;"
+    (click)="EditFundsFLow(Per.fundS_FLOW_CATEGORY,Per.amount,Per.iS_ACTIVE,Per.trX_ID)"> Active/InActive </a></td>
+                                                </tr>
+                                                <!---->
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- END: Page Main-->
+
+
+            <div bsModal #addCatModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+                aria-labelledby="dialog-child-name">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 id="dialog-child-name" class="modal-title pull-left">Add Service Request {{title}} Type
+                            </h4>
+                            <button type="button" class="close pull-right" aria-label="Close"
+                                (click)="hideaddCatModal()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <form [formGroup]="Categoryaddform">
+
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail11"> Section <span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Section Name Here"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+
+                                            <select class="form-control" formControlName="SectionName"
+                                                [ngClass]="{ 'is-invalid': submitted && f1.SectionName.errors }">
+                                                <option value="">Select Section</option>
+                                                <option *ngFor="let sec of seclist" value="{{sec.iteM_ID}}">
+                                                    {{sec.iteM_NAME}}
+                                                </option>
+                                            </select>
+                                            <div *ngIf="submitted && f1.SectionName.errors" class="invalid-feedback">
+                                                <div *ngIf="f1.SectionName.errors.required">Section Name is required
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail11">Service Request Category Name <span
+                                                    class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Service Request Category Name Here"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text " maxlength="100" class="form-control" minlength="3"
+                                                lettersOnly formControlName="CategoryName"
+                                                [ngClass]="{ 'is-invalid': submitted && f1.CategoryName.errors }">
+                                            <div *ngIf="submitted && f1.CategoryName.errors" class="invalid-feedback">
+                                                <div *ngIf="f1.CategoryName.errors.required">Service Request Category
+                                                    Name is required
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+
+                                        <button type="submit " class="btn btn-primary "
+                                            (click)="SubmitCategory()">Add</button>
+
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div bsModal #editCategoryModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+                aria-labelledby="dialog-child-name">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 id="dialog-child-name" class="modal-title pull-left">Edit Service Request {{title}}</h4>
+                            <button type="button" class="close pull-right" aria-label="Close"
+                                (click)="hideeditCategoryModal()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <form [formGroup]="CategoryeditForm">
+                                        <div class=" form-group">
+                                            <label for="exampleInputEmail1">Section Name</label>
+                                            <input type="text" class="form-control" formControlName="EditSectionName"
+                                                readonly>
+                                        </div>
+                                        <div class=" form-group">
+                                            <label for="exampleInputEmail1">Service Request {{title}} Id</label>
+                                            <input type="text" class="form-control" formControlName="EditCategoryID"
+                                                readonly>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="exampleFormControlSelect1">Service Request {{title}}
+                                                Name</label>
+                                            <input type="text" class="form-control" formControlName="EditCategoryName"
+                                                readonly>
+                                        </div>
+
+                                        <div class="form-group" *ngIf="title=='Sub Category'">
+                                            <input type="checkbox" style="margin: 5px;" value="{{f3.edittechitm.value}}"
+                                                class="checkbox" formControlName="edittechitm">Is Technical Item
+                                        </div>
+
+
+
+
+                                        <div class="form-group ">
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label"> <a triggers="mouseenter:mouseleave"
+                                                        popover="Click Here to make it Active" placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                    <input type="radio" value="1" name="EditCatactive"
+                                                        formControlName="EditCatactive" id="EditCatactive1"
+                                                        (change)=isactive();>Active</label>
+                                            </div>
+
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label"><a triggers="mouseenter:mouseleave"
+                                                        popover="Click Here to make it In Active" placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                    <input type="radio" value="0" name="EditCatactive"
+                                                        formControlName="EditCatactive" id="EditCatactive2"
+                                                        (change)=isactive();>Inactive
+                                                </label>
+
+                                            </div>
+
+                                            <div *ngIf="editsubmitted && f3.EditCatactive.invalid"
+                                                class="alert alert-danger">
+                                                <div *ngIf="f3.EditCatactive.errors.required">Please Select
+                                                    Active/Inactive
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group" *ngIf="isactive_flag">
+                                            <label for="exampleInputEmail1 ">Remarks <span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Remarks Here"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <textarea type="text " class="form-control"
+                                                formControlName="EditCategoryRemarks"
+                                                [ngClass]="{ 'is-invalid': editsubmitted && f3.EditCategoryRemarks.errors }"> </textarea>
+                                            <div *ngIf="editsubmitted && f3.EditCategoryRemarks.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="f3.EditCategoryRemarks.errors.required">Remarks required
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <button type="submit " class="btn btn-primary " (click)="SubmitEditCategory()"
+                                            *ngIf="isactive_flag">Update</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div bsModal #CategoryhistoryModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+                aria-labelledby="dialog-child-name">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 id="dialog-child-name" class="modal-title pull-left">Service Request {{title}} History
+                            </h4>
+                            <button type="button" class="close pull-right" aria-label="Close"
+                                (click)="hideCategoryhistoryModal()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>S.no</th>
+                                                <th>Column Name</th>
+                                                <th>Event Code</th>
+                                                <th>Old Value</th>
+                                                <th>New Value</th>
+                                                <th>
+                                                    Event Date
+                                                </th>
+                                                <th>
+                                                    Event By
+                                                </th>
+                                            </tr>
+
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let Mastlist of CatHistoryList;let i=index;">
+
+                                                <td>{{i+1}}</td>
+                                                <td>{{Mastlist.columN_NAME}}</td>
+                                                <td>{{Mastlist.evenT_CODE}}</td>
+                                                <td>{{Mastlist.olD_VALUE}}</td>
+                                                <td>{{Mastlist.neW_VALUE}}</td>
+                                                <td>{{Mastlist.loG_DATE}}</td>
+                                                <td>{{Mastlist.updateD_BY}}</td>
+
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div bsModal #addSubCatModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1" class="modal fade"
+                tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 id="dialog-child-name" class="modal-title pull-left">Add Service Request {{title}} Type
+                            </h4>
+                            <button type="button" class="close pull-right" aria-label="Close"
+                                (click)="hideaddSubCatModal()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <form [formGroup]="SubCategoryaddform">
+
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail11">Service Request Category <span
+                                                    class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                                    popover="Select Category Name Here" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+
+                                            <select class="form-control" formControlName="CategoryName"
+                                                [ngClass]="{ 'is-invalid': submitted && f2.CategoryName.errors }"
+                                                (change)="subcategorychange($event)">
+                                                <option value="">Select Service Request Category Name</option>
+                                                <option *ngFor="let sec of categorydd" value="{{sec.iteM_ID}}">
+                                                    {{sec.iteM_NAME}}
+                                                </option>
+                                            </select>
+                                            <div *ngIf="submitted && f2.CategoryName.errors" class="invalid-feedback">
+                                                <div *ngIf="f2.CategoryName.errors.required">Service Request Category
+                                                    Name is required
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail11">Service Request Sub Category <span
+                                                    class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Sub Category Name Here" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text " maxlength="100" class="form-control" minlength="3"
+                                                lettersOnly formControlName="SubCategoryName"
+                                                [ngClass]="{ 'is-invalid': submitted && f2.SubCategoryName.errors }">
+                                            <div *ngIf="submitted && f2.SubCategoryName.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="f2.SubCategoryName.errors.required">Service Request Sub
+                                                    Category is required
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group">
+                                            <input type="checkbox" style="margin: 5px;" class="checkbox"
+                                                formControlName="techitm">Is Technical Item
+                                        </div>
+
+                                        <button type="submit " class="btn btn-primary "
+                                            (click)="SubmitSubCategory()">Add</button>
+
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div bsModal #addItemModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+                aria-labelledby="dialog-child-name">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 id="dialog-child-name" class="modal-title pull-left">Add Service Request {{title}}</h4>
+                            <button type="button" class="close pull-right" aria-label="Close"
+                                (click)="hideaddItemModal()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <form [formGroup]="Itemaddform">
+
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail11">Service Request Item Name <span
+                                                    class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Service Request Item Name Here" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text " maxlength="100" class="form-control" minlength="3"
+                                                lettersOnly formControlName="ItemName"
+                                                [ngClass]="{ 'is-invalid': submitted && f4.ItemName.errors }">
+                                            <div *ngIf="submitted && f4.ItemName.errors" class="invalid-feedback">
+                                                <div *ngIf="f4.ItemName.errors.required">Service Request Item Name is
+                                                    required
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+
+                                        <button type="submit " class="btn btn-primary "
+                                            (click)="SubmitItem()">Add</button>
+
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div bsModal #AssetaddItemModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+            aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 id="dialog-child-name" class="modal-title pull-left">Add Service Request {{title}}</h4>
+                        <button type="button" class="close pull-right" aria-label="Close"
+                            (click)="hideaddAssetItemModal()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <form [formGroup]="AssetItemaddform">
+
+                                    <div class="form-group">
+                                        <label for="ItemName">Asset Management Item Name <span
+                                                class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                                popover="Enter Service Request Item Name Here" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text " maxlength="100" class="form-control" minlength="3"
+                                            lettersOnly formControlName="ItemName"
+                                            [ngClass]="{ 'is-invalid': submitted && fA4.ItemName.errors }">
+                                        <div *ngIf="submitted && fA4.ItemName.errors" class="invalid-feedback">
+                                            <div *ngIf="fA4.ItemName.errors.required">Asset Management Item Name is
+                                                required
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+
+                                    <button type="submit " class="btn btn-primary "
+                                        (click)="SubmitAssetItem()">Add</button>
+
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+            <div bsModal #editItemModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+                aria-labelledby="dialog-child-name">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 id="dialog-child-name" class="modal-title pull-left">Edit Service Request {{title}}</h4>
+                            <button type="button" class="close pull-right" aria-label="Close"
+                                (click)="hideeditItemModal()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <form [formGroup]="ItemeditForm">
+                                        <div class=" form-group">
+                                            <label for="exampleInputEmail1">Item Name</label>
+                                            <input type="text" class="form-control" formControlName="EditItemName"
+                                                readonly>
+                                        </div>
+
+                                        <div class="form-group ">
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label"><a triggers="mouseenter:mouseleave"
+                                                        popover="Click here to make it active" placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                    <input type="radio" value="1" name="EditItemactive"
+                                                        formControlName="EditItemactive" id="EditItemactive1"
+                                                        (change)=Itemisactive();>Active</label>
+                                            </div>
+
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <a triggers="mouseenter:mouseleave"
+                                                        popover="Click here to make it In active" placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                    <input type="radio" value="0" name="EditItemactive"
+                                                        formControlName="EditItemactive" id="EditItemactive2"
+                                                        (change)=Itemisactive();>Inactive
+                                                </label>
+
+                                            </div>
+
+                                            <div *ngIf="Itemeditsubmitted && f5.EditItemactive.invalid"
+                                                class="alert alert-danger">
+                                                <div *ngIf="f5.EditItemactive.errors.required">Please Select
+                                                    Active/Inactive
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group" *ngIf="Itemisactive_flag">
+                                            <label for="exampleInputEmail1 ">Remarks<a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Remarks Here" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <textarea type="text " class="form-control"
+                                                formControlName="EditItemRemarks"
+                                                [ngClass]="{ 'is-invalid': Itemeditsubmitted && f5.EditItemRemarks.errors }"> </textarea>
+                                            <div *ngIf="Itemeditsubmitted && f5.EditItemRemarks.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="f5.EditItemRemarks.errors.required">Remarks required</div>
+                                            </div>
+                                        </div>
+
+
+                                        <button type="submit " class="btn btn-primary " (click)="SubmitEditItem()"
+                                            *ngIf="Itemisactive_flag">Update</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div bsModal #editAssetItemModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+                aria-labelledby="dialog-child-name">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 id="dialog-child-name" class="modal-title pull-left">Edit Service Request {{title}}</h4>
+                            <button type="button" class="close pull-right" aria-label="Close"
+                                (click)="hideeditAssetItemModal()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <form [formGroup]="AssetItemeditForm">
+                                        <div class=" form-group">
+                                            <label for="exampleInputEmail1">Item Name</label>
+                                            <input type="text" class="form-control" formControlName="EditAssetItemName"
+                                                readonly>
+                                        </div>
+
+                                        <div class="form-group ">
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label"><a triggers="mouseenter:mouseleave"
+                                                        popover="Click here to make it active" placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                    <input type="radio" value="1" name="EditAssetItemactive"
+                                                        formControlName="EditAssetItemactive" id="EditAssetItemactive1"
+                                                        (change)='AssetItemisactive();'>Active</label>
+                                            </div>
+
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <a triggers="mouseenter:mouseleave"
+                                                        popover="Click here to make it In active" placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                    <input type="radio" value="0" name="EditAssetItemactive"
+                                                        formControlName="EditAssetItemactive" id="EditAssetItemactive2"
+                                                        (change)='AssetItemisactive();'>Inactive
+                                                </label>
+
+                                            </div>
+
+                                            <div *ngIf="AssetItemeditsubmitted && fA5.AssetEditItemactive.invalid"
+                                                class="alert alert-danger">
+                                                <div *ngIf="fA5.EditAssetItemactive.errors.required">Please Select
+                                                    Active/Inactive
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group" *ngIf="AssetItemisactive_flag">
+                                            <label for="exampleInputEmail1 ">Remarks<a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Remarks Here" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <textarea type="text " class="form-control"
+                                                formControlName="EditAssetItemRemarks"
+                                                [ngClass]="{ 'is-invalid': AssetItemeditsubmitted && fA5.EditAssetItemRemarks.errors }"> </textarea>
+                                            <div *ngIf="AssetItemeditsubmitted && fA5.EditAssetItemRemarks.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="fA5.EditAssetItemRemarks.errors.required">Remarks required</div>
+                                            </div>
+                                        </div>
+
+
+                                        <button type="submit " class="btn btn-primary " (click)="SubmitEditAssetItem()"
+                                            *ngIf="AssetItemisactive_flag">Update</button>
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div bsModal #addPerModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+                aria-labelledby="dialog-child-name">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 id="dialog-child-name" class="modal-title pull-left">Add Service Request {{title}} Type
+                            </h4>
+                            <button type="button" class="close pull-right" aria-label="Close"
+                                (click)="hideaddPerModal()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <form [formGroup]="Performasaddform">
+
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail11">Proforma Subject <span
+                                                    class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                                    popover="Select Proforma Subject  Here" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text " maxlength="100" class="form-control" minlength="3"
+                                                formControlName="SubjectType"
+                                                [ngClass]="{ 'is-invalid': submitted && f6.SubjectType.errors }">
+
+
+                                            <div *ngIf="submitted && f6.SubjectType.errors" class="invalid-feedback">
+                                                <div *ngIf="f6.SubjectType.errors.required">ProformaSubject is required
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail11">ProformaSubject Discription <span
+                                                    class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Proforma Subject  Discription Here"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text " maxlength="100" class="form-control" minlength="3"
+                                                formControlName="SubjectTypeDis"
+                                                [ngClass]="{ 'is-invalid': submitted && f6.SubjectTypeDis.errors }">
+                                            <div *ngIf="submitted && f6.SubjectTypeDis.errors" class="invalid-feedback">
+                                                <div *ngIf="f6.SubjectTypeDis.errors.required">Proforma Subject
+                                                    Discription is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button type="submit " class="btn btn-primary "
+                                            (click)="SubmitPerformas()">Add</button>
+
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div bsModal #addImprestModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+                aria-labelledby="dialog-child1-name">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 id="dialog-child1-name" class="modal-title pull-left">Imprest Advance Amount</h4>
+                            <button type="button" class="close pull-right" aria-label="Close"
+                                (click)="hideaddImprest()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+
+
+                            <form [formGroup]="Imprestform">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="year">Year <span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Year"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select formControlName="year" [readonly]="ronly" placeholder="Select Year"
+                                                [ngClass]="{ 'is-invalid': Impactsubmit &&  f8.year.errors }">
+                                                <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                    {{c.column1}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="Impactsubmit && f8.year.errors" class="invalid-feedback">
+                                                <div *ngIf="f8.year.errors.required">
+                                                    Yearis required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+
+                                            <label for="WorkLocType">Location Type
+                                                <a triggers="mouseenter:mouseleave"
+                                                    popover="Select Employee Work Location Type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select formControlName="srWorkLocType" [readonly]="ronly"
+                                                (change)="LocationChange('Approve')" placeholder="Select Location Type">
+                                                <ng-option *ngFor="let dist of worklocations"
+                                                    value="{{dist.worK_LOCATION}}">
+                                                    {{dist.worK_LOCATION}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="Impactsubmit && f8.srWorkLocType.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="f8.srWorkLocType.errors.required">
+                                                    Locatiion Type required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="SectionName">Section/Region/Warehouse<span
+                                                    class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                                    popover="Select Employee Work Section Name/Region Name"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+
+                                                </a></label>
+                                            <ng-select formControlName="srSectionName" [readonly]="ronly"
+                                                placeholder="Select Section Name">
+                                                <ng-option value="" selected>Select
+                                                    Section/Region</ng-option>
+                                                <ng-option *ngFor="let dist of sections" [value]="dist.id">
+                                                    {{dist.locatioN_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="Impactsubmit && f8.srSectionName.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="f8.srSectionName.errors.required">
+                                                    Section/Region/Warehouse required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail11">Amount <span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Amount"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text " maxlength="100" [readonly]="ronly" class="form-control" minlength="3"
+                                                formControlName="amount"
+                                                [ngClass]="{ 'is-invalid': Impactsubmit && f8.amount.errors }">
+                                            <div *ngIf="Impactsubmit && f8.amount.errors" class="invalid-feedback">
+                                                <div *ngIf="f8.amount.errors.required">Amount is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group" *ngIf="isEdit">
+                                            <label for="MeasuredIn">Active/InActive<a triggers="mouseenter:mouseleave"
+                                                    popover="Active/Inactive" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <div class="input-group">
+                                                
+        
+        
+                                                <div class="form-check-inline">       <label class="form-check-label">
+                                                    <input type="radio" value="1" name="ActiveInactive" formControlName="ActiveInactive">Active</label>
+                                                </div>
+        
+                                                    <div class="form-check-inline">
+                                                        <label class="form-check-label">
+                                                            <input type="radio" value="0" name="ActiveInactive" formControlName="ActiveInactive">Inactive
+                                                        </label>
+                                                    </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="card-footer row d-block text-center mb-2">
+                                        <button type="submit " class="btn btn-primary "
+                                            (click)="SubmitImprest()">Add</button>
+                                    </div> -->
+
+                                    <div class="col-md-12 text-center">
+                                        <button type="submit " class="btn btn-primary "
+                                            (click)="SubmitImprest()">Sumbit</button>
+                                    </div>
+                                </div>
+                            </form>
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div bsModal #editPerformasModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+                aria-labelledby="dialog-child-name">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 id="dialog-child-name" class="modal-title pull-left">Edit Service Request {{title}}</h4>
+                            <button type="button" class="close pull-right" aria-label="Close"
+                                (click)="hideeditPerformasModal()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <form [formGroup]="PerformaseditForm">
+                                        <div class=" form-group">
+                                            <label for="exampleInputEmail1">Subject Type</label>
+                                            <input type="text" class="form-control" formControlName="EditSubjectType"
+                                                readonly>
+                                        </div>
+                                        <div class=" form-group">
+                                            <label for="exampleInputEmail1">Subject Type Discription</label>
+                                            <input type="text" class="form-control" formControlName="EditSubjectTypeDis"
+                                                readonly>
+                                        </div>
+                                        <div class="form-group ">
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label"> <a triggers="mouseenter:mouseleave"
+                                                        popover="Click Here to make it Active" placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                    <input type="radio" value="1" name="EditPeractive"
+                                                        formControlName="EditPeractive" id="EditCatactive1"
+                                                        (change)=Perisactive();>Active</label>
+                                            </div>
+
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label"><a triggers="mouseenter:mouseleave"
+                                                        popover="Click Here to make it In Active" placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                    <input type="radio" value="0" name="EditPeractive"
+                                                        formControlName="EditPeractive" id="EditPeractive2"
+                                                        (change)=Perisactive();>Inactive
+                                                </label>
+
+                                            </div>
+
+                                            <div *ngIf="editPersubmitted && f7.EditPeractive.invalid"
+                                                class="alert alert-danger">
+                                                <div *ngIf="f7.EditPeractive.errors.required">Please Select
+                                                    Active/Inactive
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group" *ngIf="Persactive_flag">
+                                            <label for="exampleInputEmail1 ">Remarks <span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Remarks Here"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <textarea type="text " class="form-control"
+                                                formControlName="EditPerformasRemarks"
+                                                [ngClass]="{ 'is-invalid': editPersubmitted && f7.EditPerformasRemarks.errors }"> </textarea>
+                                            <div *ngIf="editPersubmitted && f7.EditPerformasRemarks.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="f7.EditPerformasRemarks.errors.required">Remarks required
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+
+
+
+                                        <button type="submit " class="btn btn-primary " (click)="SubmitEditPer()"
+                                            *ngIf="Persactive_flag">Update</button>
+
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div bsModal #PerformashistoryModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+                aria-labelledby="dialog-child-name">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 id="dialog-child-name" class="modal-title pull-left">Service Request {{title}} History
+                            </h4>
+                            <button type="button" class="close pull-right" aria-label="Close"
+                                (click)="hidePerformashistoryModal()">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>S.no</th>
+                                                <th>Column Name</th>
+                                                <th>Event Code</th>
+                                                <th>Old Value</th>
+                                                <th>New Value</th>
+                                                <th>
+                                                    Event Date
+                                                </th>
+                                                <th>
+                                                    Event By
+                                                </th>
+                                            </tr>
+
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let Mastlist of PerHistoryList;let i=index;">
+
+                                                <td>{{i+1}}</td>
+                                                <td>{{Mastlist.columN_NAME}}</td>
+                                                <td>{{Mastlist.evenT_CODE}}</td>
+                                                <td>{{Mastlist.olD_VALUE}}</td>
+                                                <td>{{Mastlist.neW_VALUE}}</td>
+                                                <td>{{Mastlist.loG_DATE}}</td>
+                                                <td>{{Mastlist.updateD_BY}}</td>
+
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <div bsModal #addEnggWorks="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+        aria-labelledby="dialog-child1-name">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 id="dialog-child1-name" class="modal-title pull-left">Engineering Works</h4>
+                    <button type="button" class="close pull-right" aria-label="Close"
+                        (click)="this.addEnggWorks.hide()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+
+                    <form [formGroup]="EngWorksForm">
+                        <div class="row">
+
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="exampleInputEmail11">Warehouse Name <span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Warehouse Name "
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <input type="text" [readonly]="ronly"  maxlength="100" class="form-control" minlength="3"
+                                        formControlName="WName" placeholder="Warehouse Name"
+                                        [ngClass]="{ 'is-invalid': Impactsubmit && f9.WName.errors }">
+                                    <div *ngIf="Impactsubmit && f9.WName.errors" class="invalid-feedback">
+                                        <div *ngIf="f9.WName.errors.required">Warehouse Name is required
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="Region">Region <span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Region" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select formControlName="Region" [readonly]="ronly"  placeholder="Select Region"
+                                        [ngClass]="{ 'is-invalid': Impactsubmit &&  f9.Region.errors }">
+                                        <ng-option *ngFor="let dist of sections" [value]="dist.id">
+                                            {{dist.locatioN_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="Impactsubmit && f9.Region.errors" class="invalid-feedback">
+                                        <div *ngIf="f9.Region.errors.required">
+                                            Region is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+
+                                    <label for="PDistrict">District <span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select District" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="District" [readonly]="ronly"  placeholder="Select District"
+                                        [ngClass]="{ 'is-invalid': Impactsubmit &&  f9.District.errors }">>
+                                        <ng-option *ngFor="let dist of districts" value="{{dist.districT_CODE}}">
+                                            {{dist.districT_NAME_ENG}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="Impactsubmit && f9.District.errors" class="invalid-feedback">
+                                        <div *ngIf="f9.District.errors.required">
+                                            District Type required</div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="WCateg">Work Category <span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Work Category"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select formControlName="WCateg" [readonly]="ronly"  placeholder="Select Work Category"
+                                        [ngClass]="{ 'is-invalid': Impactsubmit &&  f9.WCateg.errors }">
+                                        <ng-option value="New Works">
+                                            New Works
+                                        </ng-option>
+                                        <ng-option value="R And M">
+                                            R & M
+                                        </ng-option>
+                                        <ng-option value="Ancillary Works">
+                                            Ancillary Works
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="Impactsubmit && f9.WCateg.errors" class="invalid-feedback">
+                                        <div *ngIf="f9.WCateg.errors.required">
+                                            Work Category is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="fgh">Work Particulars<span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Enter Work Particulars "
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <textarea name="" maxlength="100" [readonly]="ronly"  alphanumbers=""
+                                        placeholder="Enter Work Particulars " class="form-control" id="" cols="30"
+                                        rows="2" formControlName="wpart"
+                                        [ngClass]="{ 'is-invalid': Impactsubmit && f9.wpart.errors }"></textarea>
+
+                                    <div *ngIf="Impactsubmit && f9.wpart.errors" class="invalid-feedback">
+                                        <div *ngIf="f9.wpart.errors.required">Warehouse Name is required
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="WCateg">Work Status <span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Work Status"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select formControlName="wstatus" [readonly]="ronly"  placeholder="Select Work Status"
+                                        [ngClass]="{ 'is-invalid': Impactsubmit &&  f9.wstatus.errors }">
+                                        <ng-option value="Completed">
+                                            Completed
+                                        </ng-option>
+                                        <ng-option value="Pending">
+                                            Pending
+                                        </ng-option>
+                                        <ng-option value="On Hold">
+                                            On Hold
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="Impactsubmit && f9.wstatus.errors" class="invalid-feedback">
+                                        <div *ngIf="f9.wstatus.errors.required">
+                                            Work Status is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="exampleInputEmail11">Sanctioned Amount<span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Sanctioned Amount "
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <input type="text " maxlength="100" [readonly]="ronly"  class="form-control" minlength="3"
+                                        formControlName="samount" placeholder="Sanctioned Amount"
+                                        [ngClass]="{ 'is-invalid': Impactsubmit && f9.samount.errors }">
+                                    <div *ngIf="Impactsubmit && f9.samount.errors" class="invalid-feedback">
+                                        <div *ngIf="f9.samount.errors.required">Sanctioned Amount is required
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="exampleInputEmail11">Utilized Amount<span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Utilized Amount "
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <input type="text " maxlength="100" [readonly]="ronly" class="form-control" minlength="3"
+                                        formControlName="uamount" placeholder="Utilized Amount"
+                                        [ngClass]="{ 'is-invalid': Impactsubmit && f9.uamount.errors }">
+                                    <div *ngIf="Impactsubmit && f9.uamount.errors" class="invalid-feedback">
+                                        <div *ngIf="f9.uamount.errors.required">Utilized Amount is required
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group" *ngIf="isEdit">
+                                    <label for="MeasuredIn">Active/InActive<a triggers="mouseenter:mouseleave"
+                                            popover="Active/Inactive" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <div class="input-group">
+                                        <!-- <div class="d-inline-block custom-control custom-radio mr-1">
+                                            <input type="radio" formControlName="ActiveInactive" value="1"
+                                                class="custom-control-input" id="Active">
+                                            <label class="custom-control-label" for="Active">Active</label>
+                                        </div>
+                                        <div class="d-inline-block custom-control custom-radio">
+                                            <input type="radio" formControlName="ActiveInactive" value="0"
+                                                class="custom-control-input" id="Inactive">
+                                            <label class="custom-control-label" for="Inactive">Inactive</label>
+                                        </div> -->
+
+
+                                        <div class="form-check-inline">       <label class="form-check-label">
+                                            <input type="radio" value="1" name="ActiveInactive" formControlName="ActiveInactive">Active</label>
+                                        </div>
+
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <input type="radio" value="0" name="ActiveInactive" formControlName="ActiveInactive">Inactive
+                                                </label>
+                                            </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+
+                            <div class="col-md-12 text-center">
+                                <button type="submit" class="btn btn-primary" (click)="SubmitWork()">Sumbit</button>
+                            </div>
+                        </div>
+                    </form>
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div bsModal #addwflowModal="bs-modal" class="modal fade" tabindex="-1" role="dialog"
+        aria-labelledby="dialog-child1-name">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 id="dialog-child1-name" class="modal-title pull-left">Funds FLow Amount</h4>
+                    <button type="button" class="close pull-right" aria-label="Close"
+                        (click)="this.addwflowModal.hide()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <form [formGroup]="wflowform">
+
+                                <div class="form-group">
+                                    <label for="WCateg">Funds FLow Type  <span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Funds FLow Type "
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+
+ 
+
+                                    <ng-select formControlName="fftype" [readonly]="ronly"  placeholder="Select Funds FLow Type "
+                                        [ngClass]="{ 'is-invalid': Impactsubmit &&  f10.fftype.errors }">
+                                        <ng-option value="Total Receipts">
+                                            Total Receipts
+                                        </ng-option>
+                                        <ng-option value="Total Payments">
+                                            Total Payments
+                                        </ng-option>
+                                        <ng-option value="Closing Balance">
+                                            Closing Balance
+                                        </ng-option>
+                                        <ng-option value="Fixed Deposit">
+                                            Fixed Deposit
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="Impactsubmit && f10.fftype.errors" class="invalid-feedback">
+                                        <div *ngIf="f10.fftype.errors.required">
+                                            Funds FLow Type is required
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="exampleInputEmail11">Amount <span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Amount" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <input type="text " maxlength="100" [readonly]="ronly"  class="form-control" minlength="3"
+                                        formControlName="ffamount"
+                                        [ngClass]="{ 'is-invalid': Impactsubmit && f10.ffamount.errors }">
+                                    <div *ngIf="Impactsubmit && f10.ffamount.errors" class="invalid-feedback">
+                                        <div *ngIf="f10.ffamount.errors.required">Amount is required
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" *ngIf="isEdit">
+                                    <label for="MeasuredIn">Active/InActive<a triggers="mouseenter:mouseleave"
+                                            popover="Active/Inactive" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <div class="input-group">
+                                        <!-- <div class="d-inline-block custom-control custom-radio mr-1">
+                                            <input type="radio" formControlName="ActiveInactive" value="1"
+                                                class="custom-control-input" id="ActiveF">
+                                            <label class="custom-control-label" for="Active">Active</label>
+                                        </div> -->
+
+                                        <div class="form-check-inline">       <label class="form-check-label">
+                                            <input type="radio" value="1" name="ActiveInactive" formControlName="ActiveInactive">Active</label>
+                                        </div>
+
+                                            <div class="form-check-inline">
+                                                <label class="form-check-label">
+                                                    <input type="radio" value="0" name="ActiveInactive" formControlName="ActiveInactive">Inactive
+                                                </label>
+                                            </div>
+
+                                        <!-- <div class="d-inline-block custom-control custom-radio">
+                                            <input type="radio" formControlName="ActiveInactive" value="0"
+                                                class="custom-control-input" id="InactiveF">
+                                            <label class="custom-control-label" for="Inactive">Inactive</label>
+                                        </div> -->
+                                    </div>
+                                </div>
+
+
+
+                            </form>
+                        </div>
+                    </div>
+
+
+
+                    <div class="col-md-12 text-center">
+                        <button type="submit " class="btn btn-primary " (click)="Submitwflow()">Sumbit</button>
+                    </div>
+                </div>
+
+
+
+
+            </div>
+        </div>
+    </div>
+</div>

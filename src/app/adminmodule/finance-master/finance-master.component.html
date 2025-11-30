@@ -1,0 +1,196 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-2">
+                <h3 class="content-header-title mb-0">Finance Master</h3>
+                <div class="row breadcrumbs-top">
+                    <div class="breadcrumb-wrapper col-12">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a>Home</a>
+                            </li>
+                            <li class="breadcrumb-item"><a>Components</a>
+                            </li>
+                            <li class="breadcrumb-item active">FinanceMaster
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="content-body">
+            <!-- card actions section start -->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="collapse-icon accordion-icon-rotate">
+                        <div id="headingCollapse12E" class="card-header primary" data-toggle="collapse" href="#collapse12E" (click)="Employclick()" aria-expanded="false" aria-controls="collapse12E">
+                            <a class="card-title lead collapsed"> Finance Type</a>
+                        </div>
+                        <div id="collapse12E" role="tabpanel" aria-labelledby="headingCollapse12E" class="card collapse" aria-expanded="false">
+                            <div class="card-content">
+                                <div class="card-body">
+
+                                    <div class="row" *ngIf="IsPerAdd == '1'">
+                                        <div class="col-sm-12 text-right ">
+                                            <button type="button" class="btn btn-primary btn-md mb-1 mr-1 " (click)="addEmployee()"><i class="fa fa-plus"></i>Add</button>
+                                            <button class="btn btn-success btn-md mb-1" (click)="historyEmployee('emphistory')"><i class="fa fa-clock-o"></i>History</button>
+                                        </div>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>Master ID</th>
+                                                    <th>Master Type</th>
+                                                    <th>Master Name</th>
+                                                    <th>Created By</th>
+                                                    <th>Created Date</th>
+                                                    <th>Status</th>
+                                                    <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let emp of emptypes;let indexOfelement=index;">
+                                                    <td>{{emp.iteM_ID}}</td>
+                                                    <td>{{emp.iteM_TYPE}}</td>
+                                                    <td>{{emp.iteM_NAME}}</td>
+                                                    <td>{{emp.inserteD_BY}}</td>
+                                                    <td>{{emp.inserteD_DATE | date: 'dd-MM-yyyy' }}</td>
+                                                    <td *ngIf="emp.iS_ACTIVE==1"><span style="background: #8bc34a;
+                                                        padding: 2px 15px;
+                                                        color: white;
+                                                        border-radius: 4px;
+                                                        font-size: 12px;
+                                                    ">Active</span></td>
+
+                                                    <td *ngIf="emp.iS_ACTIVE==0"><span style="background: #c34a4a;
+                                                    padding: 2px 15px;
+                                                    color: white;
+                                                    border-radius: 4px;
+                                                    font-size: 12px;
+                                                ">In Active</span></td>
+                                                    <td *ngIf="IsPerUpdate == '1'"><button class="btn btn-success btn-sm mr-1" (click)="editEmp(emp.iteM_ID,emp.iteM_NAME,emp.iS_ACTIVE)"><i class="fa fa-pencil"></i> Edit </button></td>
+                                                </tr>
+                                                <!---->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END: Page Main-->
+
+
+
+
+
+
+
+            <div bsModal #addempModal="bs-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="dialog-child-name">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 id="dialog-child-name" class="modal-title pull-left">Add {{title}} Type</h4>
+                            <button type="button" class="close pull-right" aria-label="Close" (click)="hideaddempModal()"> 
+                <span aria-hidden="true">&times;</span>
+                </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <form [formGroup]="employeeaddform">
+
+
+                                        <!-- [hidden]="!locationdiv" -->
+                                        <!-- <div class="form-group" [hidden]="!locationdiv">
+                                <label for="exampleFormControlSelect1 ">WorkLocation Type</label>
+                                <select class="form-control " id="exampleFormControlSelect1" formControlName="locddl">
+                                    <option value="0" selected>Select Worklocation Type</option>
+                                    <option *ngFor="let c of uniquelocations" [ngValue]="c.Worklocname">{{c.Worklocname}}</option>
+                                   
+                                                              
+                                </select>
+                                <div class="alert alert-danger" [hidden]="!locationvalidation">
+                                    
+                                   <h6> Please select work location </h6>
+                                </div>
+                            </div>  -->
+
+
+
+                                        <!-- <div class="form-group">
+                                            <label for="exampleInputEmail11">{{title}} Type<a
+                                    triggers="mouseenter:mouseleave"
+                                    popover="Enter {{title}} Type"
+                                    placement="right">
+                                    <i class="fa fa-info-circle"></i>
+                                </a></label>
+                                            <input type="text" lettersOnly maxlength="50" class="form-control" formControlName="empaddtype" [ngClass]="{ 'is-invalid': submitted && f1.empaddtype.errors }">
+                                            <div *ngIf="submitted && f1.empaddtype.errors" class="invalid-feedback">
+                                                <div *ngIf="f1.empaddtype.errors.required">{{title}} Type is required</div>
+                                            </div>
+                                        </div> -->
+
+
+                                        <div class="form-group">
+                                            <label for="exampleFormControlSelect1 ">Finance Name<a
+                                    triggers="mouseenter:mouseleave"
+                                    popover="Select {{title}} Type"
+                                    placement="right">
+                                    <i class="fa fa-info-circle"></i>
+                                </a></label>
+                                    <input type="text"  class="form-control" formControlName="Emprelddl" [ngClass]="{ 'is-invalid': submitted && f1.Emprelddl.errors }">
+
+                                            <!-- <ng-select id="exampleFormControlSelect1" formControlName="Emprelddl">
+                                                <ng-option value="" selected>Select Employee Type</ng-option>
+                                                <ng-option value="Regular">Regular</ng-option>
+                                                <ng-option value="Outsourcing">Outsourcing</ng-option>
+
+                                            </ng-select> -->
+
+                                        </div>
+
+                                        <!-- <div class="form-group ">
+                                            <label for="exampleInputEmail1 ">Remarks<a
+                                    triggers="mouseenter:mouseleave"
+                                    popover="Enter Remarks"
+                                    placement="right">
+                                    <i class="fa fa-info-circle"></i>
+                                </a></label>
+                                            <input type="text" lettersOnly rows="10" cols="40" maxlength="2000" class="form-control" formControlName="empremarks" [ngClass]="{ 'is-invalid': submitted && f1.empremarks.errors }">
+
+                                            <div *ngIf="submitted && f1.empremarks.errors" class="invalid-feedback">
+                                                <div *ngIf="f1.empremarks.errors.required">Remarks required</div>
+                                            </div>
+
+                                        </div> -->
+
+
+
+
+                                        <button type="submit " class="btn btn-primary " (click)="employaddclick()"><i _ngcontent-ofk-c236=""
+                                class="fa fa-paper-plane"></i> Add</button>
+
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

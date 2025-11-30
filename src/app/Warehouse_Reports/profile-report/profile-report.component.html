@@ -1,0 +1,132 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Region Wise Consolidated Report 360 Profile</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Region Wise Consolidated Report 360 Profile</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <button class="btn btn-success btn-md ml-1" (click)="ExportDataAsExcel1()">Excel</button>
+
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+                                <section class="create">
+                                    <form [formGroup]="ProfileReportForm1">
+                                        <div class="row align-items-end">
+                                            <div class="col-md-2">
+                                                <div class="form-group thtd">
+                                                    <label for="Region">Region Name<span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Region" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="Region" placeholder="Select Region">
+                                                        <!-- <ng-option value="ALL">ALL</ng-option> -->
+                                                        <ng-option *ngFor="let reg of Regiontypes" value="{{reg.iteM_ID}}">
+                                                            {{reg.iteM_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <button type="button" name="next" (click)="GetDetails();"
+                                                    class="btn btn-success btn-min-width mb-2"><i class="fa fa-paper-plane"></i>
+                                                    Get Details</button>
+                                            </div>
+
+                                        </div>
+
+
+                                    </form>
+                                </section>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="ag-theme-alpine">
+                                            <ag-grid-angular style="width: 100%; height: 500px;" class="ag-theme-alpine"
+                                                [columnDefs]="columnDefs" [rowData]="profilereportdata" (gridReady)="BindData($event)"
+                                                [defaultColDef]="defaultColDef" [pagination]="true" [paginationPageSize]="20"
+                                                rowSelection="single" [components]="components">
+                                            </ag-grid-angular>
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="reportContent" style="display: none;">
+    <table #table1>
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Name of the Warehouse</th>
+                <th>Total Capacity (MTs)</th>
+                <th>Total Reserved(MTs)</th>
+                <th>Vacant Space(MTs)</th>
+                <th>Non-Hazardous Insurance Value(Rs)</th>
+                <th>Hazardous Insurance Value (RS)</th>
+                <th>Total Insurance Value(Rs)</th>
+                <th>No of Depositors Stock Reserved in Warehouse</th>
+                <th>No of Depositors Registered in Warehouse</th>
+                <th>Total No of Employees</th>
+                <th>Warehouse Licence Stutus</th>
+                <th>WDRA Registration Status</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let data of profilereportdata let i=index">
+                <td>{{i+1}}</td>
+                <td>{{data.warehousE_NAME}}</td>
+                <td>{{data.capacity}}</td>
+                <td>{{data.occupancy}}</td>
+                <td>{{data.vacancy}}</td>
+                <td>{{data.closinG_NHAZ_INS_WEIGHT}}</td>
+                <td>{{data.closinG_HAZ_INS_WEIGHT}}</td>
+                <td>{{data.closinG_INS_WEIGHT}}</td>
+                <td>{{data.stacK_DEPOSITORS}}</td>
+                <td>{{data.totaL_DEPOSITORS}}</td>
+                <td>{{data.nO_OF_EMPLOYEES}}</td>
+                <td>{{data.expirY_DATE}}</td>
+                <td>{{data.wdrA_DATE}}</td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>

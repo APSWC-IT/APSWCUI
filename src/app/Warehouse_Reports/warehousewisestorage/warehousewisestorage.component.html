@@ -1,0 +1,98 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Warehouse Wise Storage</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>WareHouse Management</a>
+                        </li>
+                        <li class="breadcrumb-item active">Warehouse Wise Storage
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Warehouse Wise Storage</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                        class="fa fa-file-excel"></i>
+                                    Export To Excel
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="row mt-1">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs" (gridReady)="BindData($event)"
+                                                        [pagination]="true" [paginationPageSize]="20"
+                                                        [defaultColDef]="defaultColDef" rowSelection="single"
+                                                        [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+<div id="reportContent" style="display: none;">
+    <table #table1>
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Region Name</th>
+                <th>Warehouse Name</th>
+                <th>Total Capacity</th>
+                <th>Total Reserved</th>
+                <th>Reserved & Used</th>
+                <th>Reserved & Vacant</th>
+                <th>Vacant Space</th>
+                <th>Occupied Percentage</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let data of WhCapacity let i=index">
+                <td>{{i+1}}</td>
+                <td>{{data.region}}</td>
+                <td>{{data['warehouse Name']}}</td>
+                <td>{{data.capacity}}</td>
+                <td>{{data['reserved Quantity']}}</td>
+                <td>{{data['reserved & Occupied']}}</td>
+                <td>{{data['resereved but Vacant']}}</td>
+                <td>{{data['vacant Space']}}</td>
+                <td>{{data['occupied Percentage']}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

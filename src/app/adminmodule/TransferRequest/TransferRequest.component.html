@@ -1,0 +1,605 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Request Form for Transfer</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>P & A Services</a>
+                        </li>
+                        <li class="breadcrumb-item active">Request Form for Transfer
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Request Form for Transfer</h4>
+                            <a class="heading-elements-toggle"><i class="fa 
+                                 fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <button class="btn btn-primary btn-md ml-1 " (click)="Add()"><i class="fa fa-plus"></i>ADD</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="ag-theme-alpine">
+                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                        [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true"
+                                        [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                        [components]="components">
+                                    </ag-grid-angular>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> <!-- END: Page Main-->
+
+
+<div class="modal fade" bsModal id="TransferRequestModal" #TransferRequestModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="TransferRequestModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="LegModalLabel">Request Form for Transfer</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="RFFClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <section class="create">
+                            <form [formGroup]="RequestForm">
+                                <div class="row align-items-top">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="Name">Employee Name<span class="text-danger">*</span>
+
+                                            </label>
+                                            <input class="form-control" type="text" readonly formControlName="Name" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="Designation">Designation<span class="text-danger">*</span>
+
+                                            </label>
+                                            <input class="form-control" type="text" readonly formControlName="Designation" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row align-items-top">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="JoiningDate">Joining Date<span class="text-danger">*</span>
+
+                                            </label>
+                                            <input class="form-control" type="text" readonly formControlName="JoiningDate" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="EmpCode">Emp Code
+
+                                            </label>
+                                            <input class="form-control" type="text" readonly formControlName="EmpCode" />
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+                                
+                                <!-- <div class="row align-items-top">
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="PresentWorkLocation">Present Place of Working
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+
+                                            </label>
+                                            <input class="form-control" type="text" readonly formControlName="PresentWorkLocation" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="JoiningDateAtPresentLocation">Date of Joining at Present Station
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+
+                                            </label>
+                                            <input *ngIf="!editbool" class="form-control" type="date" formControlName="JoiningDateAtPresentLocation" />
+                                            <input *ngIf="editbool" class="form-control" readonly type="text" formControlName="JoiningDateAtPresentLocation" />
+                                        </div>
+                                    </div>
+
+                                   
+                                </div> -->
+
+                                
+                                <div class="row align-items-top">
+                                    <div class="col-md-12">
+                                        <div class="form-card bg-blue bg-lighten-5 pb-1 px-1">
+                                            <div class="row">
+                                                <h4>&nbsp;Current Work Station Details</h4>
+                                            </div>
+                                            <div class="row align-items-top" *ngFor="let workc of RFFWLC.controls; let i = index"
+                                                [formGroup]="workc">
+                                                <!-- <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label>S No</label>
+                                                        <label class="form-control">{{i+1}}</label>
+                                                    </div>
+                                                </div> -->
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="Designation2c">Designation
+                                                            <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                            <a triggers="mouseenter:mouseleave" popover="Enter Designation"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a>
+                                                        </label>
+                                                        <input  class="form-control" readonly type="text" formControlName="Designation2c"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="WorkLocTypec">Location Type<span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave"
+                                                                popover="Select Employee Work Location Type" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                            <input  class="form-control" readonly type="text" formControlName="WorkLocTypec"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="LocationNamec">Location Name<span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave"
+                                                                popover="Select Employee Work Location Name" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                            <input  class="form-control" type="text" readonly formControlName="LocationNamec"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2" *ngIf="workc.controls.WorkLocTypec.value?.split(':')[0] =='1' || workc.controls.WorkLocTypec.value == 'Head Office'">
+                                                    <div class="form-group">
+                                                        <label for="SectionNamec">Section Name<span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave" popover="Select Employee Work Section Name"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                            <input  class="form-control" type="text" readonly formControlName="SectionNamec"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="JoiningDate2c">Joining Date
+                                                            <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                            <a triggers="mouseenter:mouseleave" popover="Enter Joining Date"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a>
+                                                        </label>
+                                                        <div class="input-group">
+                                                            <input class="form-control"  readonly type="text" formControlName="JoiningDate2c"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="RelievingDatec">Relieving Date
+                                                            <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                            <a triggers="mouseenter:mouseleave" popover="Enter Relieving Date"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a>
+                                                        </label>
+                                                        <div class="input-group">
+                                                            <input class="form-control"  readonly type="text" formControlName="RelievingDatec"/>
+                                                        </div>
+                                                    </div>
+                                                </div> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="row align-items-top">
+                                    <div class="col-md-12">
+                                        <div class="form-card bg-blue bg-lighten-5 pb-1 px-1">
+                                            <div class="row">
+                                                <h4>&nbsp;Earlier Worked Stations Details</h4>
+                                            </div>
+                                            <div class="row align-items-top" *ngFor="let work of RFFWL.controls; let i = index"
+                                                [formGroup]="work">
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label>S No</label>
+                                                        <label class="form-control">{{i+1}}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="Designation">Designation
+                                                            <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                            <a triggers="mouseenter:mouseleave" popover="Enter Designation"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a>
+                                                        </label>
+                                                        <!-- <ng-select formControlName="Designation2" readOnly placeholder="Select Designation">
+                                                            <ng-option *ngFor="let dist of Desiglist" value="{{dist.iteM_NAME}}">
+                                                                {{dist.iteM_NAME}}
+                                                            </ng-option>
+                                                        </ng-select> -->
+                                                        <input  class="form-control" readonly type="text" formControlName="Designation2"/>
+                                                        <!-- <input  class="form-control" type="text" placeholder="Enter Designation" formControlName="Designation"/> -->
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="WorkLocType">Location Type<span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave"
+                                                                popover="Select Employee Work Location Type" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                            <input  class="form-control" readonly type="text" formControlName="WorkLocType"/>
+                                                        
+                                                        <!-- <ng-select formControlName="WorkLocType" [readonly] (change)="worklocationchange(i)"
+                                                            placeholder="Select Location Type">
+                                                            <ng-option value="1:Head Office">Head Office</ng-option>
+                                                            <ng-option value="2:Regional">Regional</ng-option>
+                                                            <ng-option value="3:Warehouse">Warehouse</ng-option>
+                                                            
+                                                        </ng-select> -->
+                                                        <!-- <ng-option *ngFor="let dist of worklocations"
+                                                                                                    value="{{dist.id}}:{{dist.worK_LOCATION}}">
+                                                                                                    {{dist.worK_LOCATION}}
+                                                                                                </ng-option> -->
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="LocationName">Location Name<span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave"
+                                                                popover="Select Employee Work Location Name" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                            <input  class="form-control" type="text" readonly formControlName="LocationName"/>
+                                                        <!-- <ng-select formControlName="LocationName" readonly placeholder="Select Location Name">
+                                                            <ng-option *ngFor="let dist of locations" value="{{dist.id}}:{{dist.location}}">
+                                                                {{dist.location}}
+                                                            </ng-option>
+                                                        </ng-select> -->
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="col-md-2" *ngIf="work.controls.WorkLocType.value?.split(':')[0] =='1' || work.controls.WorkLocType.value == 'Head Office'">
+                                                    <div class="form-group">
+                                                        <label for="SectionName">Section Name<span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave" popover="Select Employee Work Section Name"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                            
+                                                            <input  class="form-control" type="text" readonly formControlName="SectionName"/>
+                                                        <!-- <ng-select formControlName="SectionName" [readonly]  placeholder="Select Section Name">
+                                                            <ng-option *ngFor="let dist of sections"
+                                                                value="{{dist.sectioN_CODE}}:{{dist.section}}">
+                                                                {{dist.section}}
+                                                            </ng-option>
+                                                        </ng-select> -->
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="FiledDate">Joining Date
+                                                            <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                            <a triggers="mouseenter:mouseleave" popover="Enter Joining Date"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a>
+                                                        </label>
+
+                                                        <div class="input-group">
+                                                            <!-- <input class="form-control" type="date" *ngIf="!editbool" placeholder="DD-MM-YYYY" name="Date"
+                                                                ngbDatepicker #cafdddf="ngbDatepicker" formControlName="JoiningDate2"
+                                                                [maxDate]="NgbDateStruct" min="{{ minDate }}"
+                                                                [max]="getCurrentDate() | date:'yyyy-MM-dd'" /> -->
+                                                                <!-- *ngIf="editbool" -->
+                                                            <input class="form-control"  readonly type="text" formControlName="JoiningDate2"/>
+
+
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="FiledDate">Relieving Date
+                                                            <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                            <a triggers="mouseenter:mouseleave" popover="Enter Relieving Date"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a>
+                                                        </label>
+
+                                                        <div class="input-group">
+                                                            <!-- <input class="form-control" (change)="ToDateChange(i)"  *ngIf="!editbool" type="date" placeholder="DD-MM-YYYY" name="Date"
+                                                                ngbDatepicker #cafdddf="ngbDatepicker" formControlName="RelievingDate"
+                                                                [maxDate]="NgbDateStruct" min="{{ minDate }}"
+                                                                [max]="getCurrentDate() | date:'yyyy-MM-dd'" /> -->
+                                                                <!-- *ngIf="editbool"  -->
+                                                            <input class="form-control"  readonly type="text" formControlName="RelievingDate"/>
+
+
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+                                                <!-- <div *ngIf="!editbool" class="col-md-1">
+                                                    <div class="col-md-1" *ngIf="i==0">
+                                                        <button class="btn btn-success mt-2" (click)="AddWorklocation()"><i
+                                                                class="fa fa-plus-circle"></i></button>
+                                                    </div>
+                                                    <div class="col-md-1" *ngIf="i!=0">
+                                                        <button class="btn btn-danger mt-2" (click)="RemoveWorklocation(i)"><i
+                                                                class="fa fa-minus-circle"></i></button>
+                                                    </div>
+                                                </div> -->
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="row align-items-top">
+                                    <div class="col-md-12">
+                                        <div class="form-card bg-blue bg-lighten-5 pb-1 px-1">
+                                            <div class="row">
+                                                <h4>&nbsp;Proposed Station</h4>
+                                            </div>
+                                            <div class="row align-items-top" *ngFor="let work1 of RFFWL1.controls; let i = index"
+                                                [formGroup]="work1">
+                                                <div class="col-md-1">
+                                                    <div class="form-group">
+                                                        <label>S No</label>
+                                                        <label class="form-control">{{i+1}}</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label for="WorkLocType1">Location Type<span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave"
+                                                                popover="Select Employee Work Location Type" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                        <ng-select formControlName="WorkLocType1" [readonly]="editbool" (change)="worklocationchange1(i)"
+                                                            placeholder="Select Location Type">
+                                                            <ng-option value="1:Head Office">Head Office</ng-option>
+                                                            <ng-option value="2:Regional">Regional</ng-option>
+                                                            <ng-option value="3:Warehouse">Warehouse</ng-option>
+                                                            <!-- <ng-option *ngFor="let dist of worklocations1"
+                                                                                                    value="{{dist.id}}:{{dist.worK_LOCATION}}">
+                                                                                                    {{dist.worK_LOCATION}}
+                                                                                                </ng-option> -->
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label for="LocationName1">Location Name<span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave"
+                                                                popover="Select Employee Work Location Name" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                        <ng-select formControlName="LocationName1"  [readonly]="editbool" [readonly] placeholder="Select Location Name">
+                                                            <ng-option *ngFor="let dist of locations1"
+                                                                value="{{dist.id}}:{{dist.location}}">
+                                                                {{dist.location}}
+                                                            </ng-option>
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-3" *ngIf="work1.controls.WorkLocType1.value?.split(':')[0] =='1' || work1.controls.WorkLocType1.value == 'Head Office'">
+                                                    <div class="form-group">
+                                                        <label for="SectionName1">Section Name<span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave" popover="Select Employee Work Section Name"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                        <ng-select formControlName="SectionName1"   [readonly]="editbool" placeholder="Select Section Name">
+                                                            <ng-option *ngFor="let dist of sections1"
+                                                                value="{{dist.sectioN_CODE}}:{{dist.section}}">
+                                                                {{dist.section}}
+                                                            </ng-option>
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+
+                                                <div *ngIf="!editbool" class="col-md-1">
+                                                    <div class="col-md-1" *ngIf="i==0">
+                                                        <button class="btn btn-success mt-2" (click)="AddWorklocation1()"><i
+                                                                class="fa fa-plus-circle"></i></button>
+                                                    </div>
+                                                    <div class="col-md-1" *ngIf="i!=0">
+                                                        <button class="btn btn-danger mt-2" (click)="RemoveWorklocation1(i)"><i
+                                                                class="fa fa-minus-circle"></i></button>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row align-items-top">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="ReasonForRequest">Reason for Request
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+
+                                            </label>
+                                            <input class="form-control" [readOnly]="editbool" type="text" formControlName="ReasonForRequest" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="ProofOfEvidence">Upload Proof of Evidence
+
+                                            </label>
+                                            <input *ngIf="!editbool" class="form-control" (change)="uploadFile($event)" type="file"
+                                                formControlName="ProofOfEvidence" />
+                                            <br>
+
+                                            <button *ngIf="editbool" type="button" name="save" style="vertical-align: middle;text-align: center;" (click)="decryptFile('')"
+                                                class="btn btn-success btn-min-width">View
+                                           </button>
+                                            
+                                            <div *ngIf="!editbool" class="input-group-append" style="color: green;">
+                                                <span class="upload" *ngIf="progress > 0">
+                                                    {{progress}}%
+                                                </span>
+
+                                                <span class="upload" *ngIf="message">
+                                                    {{message}}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <div *ngIf="editbool && !Rejected" class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="TTL">Transfer to Location
+                                            <span class="telugu-text f-10"></span>
+                                        </label>
+                                        <ng-select formControlName="TTL" [readonly]="Approved" (change)="OthersClick()" placeholder="Select Location">
+                                            <ng-option *ngFor="let loc of LocArr;" [value]="loc" >{{loc}}</ng-option>
+                                            <ng-option value="others">Others</ng-option>
+                                            <!-- <ng-option value="1:Head Office">Head Office</ng-option> -->
+                                        </ng-select>
+                                    </div>
+                                </div>
+
+                                                <div class="col-md-3"  *ngIf="Other">
+                                                    <div class="form-group">
+                                                        <label for="WorkLocTypeO">Location Type<span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave"
+                                                                popover="Select Employee Work Location Type" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                        <ng-select formControlName="WorkLocTypeO" (change)="worklocationchangeO()"
+                                                            placeholder="Select Location Type">
+                                                            <ng-option value="1:Head Office">Head Office</ng-option>
+                                                            <ng-option value="2:Regional">Regional</ng-option>
+                                                            <ng-option value="3:Warehouse">Warehouse</ng-option>
+                                                            <!-- <ng-option *ngFor="let dist of worklocations1"
+                                                                                                    value="{{dist.id}}:{{dist.worK_LOCATION}}">
+                                                                                                    {{dist.worK_LOCATION}}
+                                                                                                </ng-option> -->
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-3" *ngIf="Other">
+                                                    <div class="form-group">
+                                                        <label for="LocationNameO">Location Name<span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave"
+                                                                popover="Select Employee Work Location Name" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                        <ng-select formControlName="LocationNameO"   placeholder="Select Location Name">
+                                                            <ng-option *ngFor="let dist of locationsO"
+                                                                value="{{dist.id}}:{{dist.location}}">
+                                                                {{dist.location}}
+                                                            </ng-option>
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-3" *ngIf="Other && sectionshowO">
+                                                    <div class="form-group">
+                                                        <label for="SectionNameO">Section Name<span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave" popover="Select Employee Work Section Name"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                        <ng-select formControlName="SectionNameO"   placeholder="Select Section Name">
+                                                            <ng-option *ngFor="let dist of sectionsO"
+                                                                value="{{dist.sectioN_CODE}}:{{dist.section}}">
+                                                                {{dist.section}}
+                                                            </ng-option>
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+
+
+                                <div *ngIf="editbool" class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="TTLRemarks">Remarks
+                                            <span class="telugu-text f-10"></span>
+
+                                        </label>
+                                        <textarea class="form-control" [readOnly]="Approved" type="text" formControlName="TTLRemarks"></textarea>
+                                    </div>
+                                </div>
+                                <div *ngIf="editbool" class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="status">Status
+                                            <span class="telugu-text f-10"></span>
+
+                                        </label>
+                                        <input class="form-control" readonly type="text" formControlName="status"/>
+                                    </div>
+                                </div>
+                            </div>
+                                
+                                <div class="col-md-12" style="text-align: center;">
+                                    <button *ngIf="!editbool" type="button" name="save" style="vertical-align: middle;text-align: center;" (click)="Submit();"
+                                        class="btn btn-success btn-min-width"><i class="fa fa-paper-plane"></i> Submit
+                                    </button>
+                                    <button *ngIf="(editbool &&(!Approved && !Rejected)) && (LogUserId == 'APSWC0002')" type="button" name="save" style="vertical-align: middle;text-align: center;" (click)="ARSubmit('Approved');"
+                                        class="btn btn-primary btn-min-width">Approve
+                                    </button>
+                                    &nbsp;
+                                    <button *ngIf="(editbool &&(!Approved && !Rejected)) && (LogUserId == 'APSWC0002')" type="button" name="save" style="vertical-align: middle;text-align: center;" (click)="ARSubmit('Rejected');"
+                                        class="btn btn-danger btn-min-width">Reject
+                                    </button>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

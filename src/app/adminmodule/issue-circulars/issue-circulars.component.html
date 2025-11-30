@@ -1,0 +1,108 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Circulars / <span class="telugu-text f-15 telugu-heading">సర్క్యులర్లు</span></h3>
+            </div>
+
+        </div>
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Circulars / <span class="telugu-text f-15 telugu-heading">సర్క్యులర్లు</span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+
+
+
+
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+
+                                <section class="create">
+                                    <form>
+
+                                        <div class="card-content">
+                                            <div class="card-body">
+
+                                                <div class="card bg-blue bg-lighten-5">
+                                                    <div class="card-body py-1">
+                                                        <div class="row justify-content-center">
+                                                            <div class="col-md-8 text-center">
+                                                                <div class="form-group mb-0">
+
+
+                                                                    <div
+                                                                        class="custom-control custom-radio custom-control-inline">
+                                                                        <input type="radio" id="RdbToday"
+                                                                            (change)="CircularChange('T')"
+                                                                            name="RdbCirlcle"
+                                                                            class="custom-control-input" checked>
+                                                                        <label class="custom-control-label"
+                                                                            for="RdbToday">Today</label>
+                                                                    </div>
+                                                                    <div
+                                                                        class="custom-control custom-radio custom-control-inline">
+                                                                        <input type="radio" id="RdbAll"
+                                                                            (change)="CircularChange('A')"
+                                                                            name="RdbCirlcle"
+                                                                            class="custom-control-input">
+                                                                        <label class="custom-control-label"
+                                                                            for="RdbAll">All
+                                                                        </label>
+                                                                    </div>
+
+
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row mt-1">
+                                                    <div class="col-md-12">
+                                                        <div class="ag-theme-alpine">
+                                                            <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                                [columnDefs]="columnDefs"
+                                                                [defaultColDef]="defaultColDef"
+                                                                (gridReady)="BindData($event)" [pagination]="true"
+                                                                [paginationPageSize]="20"
+                                                                
+                                                                [frameworkComponents]="frameworkComponents"
+                                                                rowSelection="single" [components]="components">
+                                                            </ag-grid-angular>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->

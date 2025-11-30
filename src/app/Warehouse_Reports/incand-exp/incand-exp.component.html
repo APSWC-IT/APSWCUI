@@ -1,0 +1,1352 @@
+<!-- class 'hidden' for display none -->
+
+<div [hidden]="!showloader" class="preloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Income And Expenditure</h3>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Income And Expenditure</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <div class="col-md-12 text-right">
+                                    <!-- <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="AddIandEType();">
+                                        <i class="fa fa-plus-circle"></i>Add Income/Expenditure Type</button> -->
+                                    <!-- <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="ApproveIandE();">
+                                        <i class="fa fa-plus-circle"></i>Approve Income/Expenditure</button> -->
+                                    <!-- <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="IandEReport();">
+                                        <i class="fa fa-plus-circle"></i>Income/Expinditure Statement</button>
+                                   
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                            (click)="IandERegionReport();">
+                                            <i class="fa fa-plus-circle"></i>HO Report - 1</button> -->
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="IandERegion();">
+                                        <i class="fa fa-plus-circle"></i>Income/Expinditure Region</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body pb-0">
+                                <ul class="nav nav-pills nav-fill dl-tabs" id="pills-tab" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" id="pills-req-tab" data-toggle="pill"
+                                            href="#pills-req" role="tab" aria-controls="pills-req"
+                                            aria-selected="true">
+                                            <i class="fa fa-list-ul" aria-hidden="true"></i>
+                                            Warehouse Level Income & Expenditure Submission
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="pills-reg-tab" (click)="ApproveIandE()"
+                                            data-toggle="pill" href="#pills-reg" role="tab"
+                                            aria-controls="pills-reg" aria-selected="false">
+                                            <i class="fa fa-list-ul" aria-hidden="true"></i>
+                                            Income & Expenditure Details for Approve/Reject
+                                        </a>
+                                    </li>
+                                </ul>
+
+                                <div class="tab-content" id="pills-tabContent">
+                                    <div class="tab-pane fade  show active" id="pills-req" role="tabpanel"
+                                        aria-labelledby="pills-req-tab">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="col-12">
+                                                        <div class="card">
+                                                            <div class="card-content">
+                                                                <div class="card-body px-0">
+                                                                    <form [formGroup]="IEForm">
+                                                                        <div class="table-responsive">
+                                                                            <table class="table table-bordered">
+                                                                                <thead>
+                                                                                    <tr>
+                                                                                        <th colspan="3"
+                                                                                            style="text-align: center; font-weight: bold;border: 1px solid black;">
+                                                                                            A P STATE WAREHOUSING CORPORATION ::
+                                                                                            VIJAYAWADA</th>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <th colspan="3"
+                                                                                            style="text-align: center;border: 1px solid black;">
+                                                                                            STATEMENT SHOWING THE EXPENDITURE AND INCOME
+                                                                                            FOR THE MONTH OF
+                                                                                            <select formControlName="month"
+                                                                                                (change)="GetCurrentFinancialYear()"
+                                                                                                placeholder="Select Month">
+                                                                                                <option *ngFor="let c of mothlist"
+                                                                                                    value="{{c.column2}}">
+                                                                                                    {{c.column1}}
+                                                                                                </option>
+                                                                                            </select>
+                                                                                            -
+                                                                                            <select formControlName="year"
+                                                                                                (change)="GetCurrentFinancialYear()"
+                                                                                                placeholder="Select Year">
+                                                                                                <option *ngFor="let c of yearlist"
+                                                                                                    value="{{c.column1}}">
+                                                                                                    {{c.column1}}
+                                                                                                </option>
+                                                                                            </select>
+                                                                                        </th>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <th colspan="3"
+                                                                                            style="border: 1px solid black;">NAME OF THE
+                                                                                            WAREHOUSE: {{logUserworkLocationName}}</th>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <th style="border: 1px solid black;">CAPACITY
+                                                                                            (MTS): <input type="text" (change)="BindCumilative()"
+                                                                                                formControlName="Capacity" /></th>
+                                                                                        <td colspan="2"
+                                                                                            style="border: 1px solid black;">STORAGE
+                                                                                            AREA (Sft): <input type="text" (change)="BindCumilative()"
+                                                                                                maxlength="10" numbersOnly (keydown)="StorageAreaKeyDown()"
+                                                                                                formControlName="StorageArea"
+                                                                                                placeholder="Enter Storage Area" />
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                    <tr>
+                                                                                        <th
+                                                                                            style="width:600px;vertical-align: middle;align-items: center;border: 1px solid black;">
+                                                                                            I.INCOME</th>
+                                                                                        <th
+                                                                                            style="width:200px;vertical-align: middle;align-items: center;border: 1px solid black;">
+                                                                                            CURRENT MONTH Rs.</th>
+                                                                                        <th
+                                                                                            style="width:200px;vertical-align: middle;align-items: center;border: 1px solid black;">
+                                                                                            CUMULATIVE BALANCE FOR<br>THE CURRENT YEAR
+                                                                                            TO THE<br>END OF CURRENT MONTH<br>(Rs.)</th>
+                                                                                    </tr>
+                                                                                </thead>
+                                                                                <tbody>
+                                                                                    <tr *ngFor="let IE of IEA.controls; let i = index"
+                                                                                        [formGroup]="IE">
+                                                                                        <td style="border: 1px solid black;">
+                                                                                            <label
+                                                                                                [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.ItemName.value}}</label>
+                                                                                        </td>
+                                                                                        <td style="border: 1px solid black;">
+                                                                                            <div *ngIf="i !== 0 && i !== 13 && i !== 14"
+                                                                                                class="form-group">
+                                                                                                <input
+                                                                                                    [readOnly]="i === 12 || i === 39 || i === 40 || i === 41 || i === 42"
+                                                                                                    type="text" digitsOnly
+                                                                                                    maxlength="10"
+                                                                                                    (keydown)="ValKeyDown(i)"
+                                                                                                    placeholder="value is required"
+                                                                                                    class="form-control"
+                                                                                                    formControlName="ItemVal"
+                                                                                                    (change)="AutoAdd(i);"
+                                                                                                    [ngClass]="{ 'is-invalid': isSubmit &&  IE.controls.ItemVal.errors ,'bold-text': shouldBeBold(i)}">
+                                                                                                <div *ngIf="isSubmit && IE.controls.ItemVal.errors"
+                                                                                                    class="invalid-feedback">
+                                                                                                    <div
+                                                                                                        *ngIf="IE.controls.ItemVal.errors.required">
+                                                                                                        value
+                                                                                                        is
+                                                                                                        required
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </td>
+                                                                                        <td style="border: 1px solid black;">
+                                                                                            <div *ngIf="i !== 0 && i !== 13 && i !== 14"
+                                                                                                class="form-group">
+                                                                                                <input readonly type="text" digitsOnly
+                                                                                                    maxlength="10"
+                                                                                                    placeholder="value is required"
+                                                                                                    class="form-control"
+                                                                                                    formControlName="ItemCumVal"
+                                                                                                    [ngClass]="{ 'is-invalid': isSubmit &&  IE.controls.ItemCumVal.errors ,'bold-text': shouldBeBold(i)}">
+                                                                                                <div *ngIf="isSubmit && IE.controls.ItemCumVal.errors"
+                                                                                                    class="invalid-feedback">
+                                                                                                    <div
+                                                                                                        *ngIf="IE.controls.ItemCumVal.errors.required">
+                                                                                                        value
+                                                                                                        is
+                                                                                                        required
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                </tbody>
+                                                                            </table>
+                                                                        </div>
+                                                                        <div class="row d-block text-center mb-2">
+                                                                            <button type="button" (click)="SaveIandE();"
+                                                                                class="btn btn-primary btn-min-width ml-1"><i
+                                                                                    class="fa fa-paper-plane"></i>
+                                                                                Submit </button>
+                                                                        </div>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="pills-reg" role="tabpanel"
+                                        aria-labelledby="pills-reg-tab">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <!-- <div class="row">
+                                                    <div class="col-sm-12 text-right ">
+                                                        <button type="button" class="btn btn-primary btn-md mb-1 mr-1 " (click)="AddIandEInsType()">
+                                                            <i class="fa fa-plus"></i>Add
+                                                        </button>
+                                                    </div>
+                                                </div> -->
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered">
+                                                        <thead class="bg-dark text-white">
+                                                            <tr>
+                                                                <th>S No</th>
+                                                                <th>Warehouse Name</th>
+                                                                <th>Month</th>
+                                                                <th>Year</th>
+                                                                <th>Capacity</th>
+                                                                <th>Storage Area</th>
+                                                                <th>Inserted On</th>
+                                                                <th>Status</th>
+                                                                <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                                            </tr>
+                                                            <tr>
+                                                                <!-- <th style="width: 70px;"><input type="search" placeholder="Search.." name="search"
+                                                                        [(ngModel)]="searchQuery1" (input)="search('no')" autocomplete="false"></th> -->
+                                                                <th></th>
+                                                                <th><input type="search" placeholder="Search.." name="search"
+                                                                        [(ngModel)]="searchQuery2" (input)="search('WHN')" autocomplete="false">
+                                                                </th>
+                                                                <th><input type="search" placeholder="Search.." name="search"
+                                                                        [(ngModel)]="searchQuery3" (input)="search('month')"
+                                                                        autocomplete="false"></th>
+                                                                <th><input type="search" placeholder="Search.." name="search"
+                                                                        [(ngModel)]="searchQuery4" (input)="search('yea')" autocomplete="false">
+                                                                </th>
+                                                                <th><input type="search" placeholder="Search.." name="search"
+                                                                        [(ngModel)]="searchQuery5" (input)="search('capaci')"
+                                                                        autocomplete="false"></th>
+                                                                <th><input type="search" placeholder="Search.." name="search"
+                                                                        [(ngModel)]="searchQuery6" (input)="search('Sarea')"
+                                                                        autocomplete="false"></th>
+                                                                <th><input type="search" placeholder="Search.." name="search"
+                                                                        [(ngModel)]="searchQuery8" (input)="search('insertedOn')"
+                                                                        autocomplete="false"></th>
+                                                                <th><input type="search" placeholder="Search.." name="search"
+                                                                        [(ngModel)]="searchQuery7" (input)="search('statu')"
+                                                                        autocomplete="false"></th>
+                                                                <th>
+                                                                </th>
+                        
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr *ngFor="let far of filteredList;let indexOfelement=index;">
+                                                                <td>{{far.sno}}</td>
+                                                                <td>{{far.warehousE_NAME}}</td>
+                                                                <td>{{far.month}}</td>
+                                                                <td>{{far.year}}</td>
+                                                                <td>{{far.capacity}}</td>
+                                                                <td>{{far.storagE_AREA}}</td>
+                                                                <td>{{far.date}}</td>
+                                                                <td>{{far.rM_APPROVER_STATUS}}</td>
+                                                                <td *ngIf="IsPerUpdate == '1'"><button class="btn btn-success btn-sm mr-1"
+                                                                        (click)="IandEEdit(far.capacity,far.storagE_AREA,far.warehousE_NAME,far.month,far.year,far.income,far.currenT_MONTH_RS,far.cumulativE_BALANCE_RS,far.warehousE_ID,far.rM_APPROVER_STATUS,far.reportinG_OFFICER)"><i
+                                                                            class="fa fa-pencil"></i> View </button></td>
+                        
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<div class="modal fade" bsModal id="IandETypeModal" #IandETypeModal="bs-modal" [config]="{backdrop: 'static'}"
+    tabindex="-1" aria-labelledby="IandETypeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="RMOAModalLabel">Income/Expenditure Type</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="IandETypeModal.hide();"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-sm-12 text-right ">
+                                <button type="button" class="btn btn-primary btn-md mb-1 mr-1 "
+                                    (click)="AddIandEInsType()">
+                                    <i class="fa fa-plus"></i>Add
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="bg-dark text-white">
+                                    <tr>
+                                        <th>Income/Expinditure Type ID</th>
+                                        <th>Income/Expinditure Type Name</th>
+                                        <th>Create By</th>
+                                        <th>Created Date</th>
+                                        <th>Status</th>
+                                        <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let far of IandETypelist;let indexOfelement=index;">
+                                        <td>{{far.incomE_ID}}</td>
+                                        <td>{{far.incomE_NAME}}</td>
+                                        <td>{{far.inserteD_BY}}</td>
+                                        <td>{{far.inserteD_ON| date: 'dd-MM-yyyy'}}</td>
+                                        <td *ngIf="far.iS_ACTIVE==1"><span style="background: #8bc34a;
+                                                                padding: 2px 15px;
+                                                                color: white;
+                                                                border-radius: 4px;
+                                                                font-size: 12px;
+                                                            ">Active</span></td>
+
+                                        <td *ngIf="far.iS_ACTIVE==0"><span style="background: #c34a4a;
+                                                            padding: 2px 15px;
+                                                            color: white;
+                                                            border-radius: 4px;
+                                                            font-size: 12px;
+                                                        ">In Active</span></td>
+                                        <td *ngIf="IsPerUpdate == '1'"><button class="btn btn-success btn-sm mr-1"
+                                                (click)="IandETypeEdit(far.trX_ID,far.incomE_NAME,far.iS_ACTIVE)"><i
+                                                    class="fa fa-pencil"></i> Edit </button></td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div bsModal #IandEModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left">Add Income/Expenditure Type</h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="IandEclose()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <!--  -->
+                        <form [formGroup]="IandEForm">
+                            <!-- <div class=" form-group">
+                                <label for="MeetingType">Status<a triggers="mouseenter:mouseleave"
+                                        popover="Status" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <select class="form-control" formControlName="MeetingType">
+                                    <option value="MOA">Meeting of APSWC</option>
+                                    <option value="RMOA">Review Meeting of APSWC</option>
+                                </select>
+                            </div> -->
+                            <div class="form-group">
+                                <label for="IandETypeName">Income/Expinditure Type Name<a
+                                        triggers="mouseenter:mouseleave" popover="Income/Expinditure Type"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <input type="text" class="form-control" formControlName="IandETypeName">
+                            </div>
+                            <div *ngIf="IandEEditBool" class=" form-group">
+                                <label for="MeetingTypeStatus">Status<a triggers="mouseenter:mouseleave"
+                                        popover="Status" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <select class="form-control" formControlName="IandETypeStatus">
+                                    <option value="1">Active</option>
+                                    <option value="0">InActive</option>
+                                </select>
+
+                            </div>
+
+                            <div>
+                                <button type="submit " class="btn btn-primary" (click)="IandESubmit()"><i
+                                        _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Update</button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" bsModal id="IandEApproveModal" #IandEApproveModal="bs-modal" [config]="{backdrop: 'static'}"
+    tabindex="-1" aria-labelledby="IandEApproveModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="RMOAModalLabel">Income/Expenditure Approval</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="IandEApproveModal.hide();"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <!-- <div class="row">
+                            <div class="col-sm-12 text-right ">
+                                <button type="button" class="btn btn-primary btn-md mb-1 mr-1 " (click)="AddIandEInsType()">
+                                    <i class="fa fa-plus"></i>Add
+                                </button>
+                            </div>
+                        </div> -->
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="bg-dark text-white">
+                                    <tr>
+                                        <th>S No</th>
+                                        <th>Warehouse Name</th>
+                                        <th>Month</th>
+                                        <th>Year</th>
+                                        <th>Capacity</th>
+                                        <th>Storage Area</th>
+                                        <th>Inserted On</th>
+                                        <th>Status</th>
+                                        <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                    </tr>
+                                    <tr>
+                                        <!-- <th style="width: 70px;"><input type="search" placeholder="Search.." name="search"
+                                                [(ngModel)]="searchQuery1" (input)="search('no')" autocomplete="false"></th> -->
+                                        <th></th>
+                                        <th><input type="search" placeholder="Search.." name="search"
+                                                [(ngModel)]="searchQuery2" (input)="search('WHN')" autocomplete="false">
+                                        </th>
+                                        <th><input type="search" placeholder="Search.." name="search"
+                                                [(ngModel)]="searchQuery3" (input)="search('month')"
+                                                autocomplete="false"></th>
+                                        <th><input type="search" placeholder="Search.." name="search"
+                                                [(ngModel)]="searchQuery4" (input)="search('yea')" autocomplete="false">
+                                        </th>
+                                        <th><input type="search" placeholder="Search.." name="search"
+                                                [(ngModel)]="searchQuery5" (input)="search('capaci')"
+                                                autocomplete="false"></th>
+                                        <th><input type="search" placeholder="Search.." name="search"
+                                                [(ngModel)]="searchQuery6" (input)="search('Sarea')"
+                                                autocomplete="false"></th>
+                                        <th><input type="search" placeholder="Search.." name="search"
+                                                [(ngModel)]="searchQuery8" (input)="search('insertedOn')"
+                                                autocomplete="false"></th>
+                                        <th><input type="search" placeholder="Search.." name="search"
+                                                [(ngModel)]="searchQuery7" (input)="search('statu')"
+                                                autocomplete="false"></th>
+                                        <th>
+                                        </th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let far of filteredList;let indexOfelement=index;">
+                                        <td>{{far.sno}}</td>
+                                        <td>{{far.warehousE_NAME}}</td>
+                                        <td>{{far.month}}</td>
+                                        <td>{{far.year}}</td>
+                                        <td>{{far.capacity}}</td>
+                                        <td>{{far.storagE_AREA}}</td>
+                                        <td>{{far.date}}</td>
+                                        <td>{{far.rM_APPROVER_STATUS}}</td>
+                                        <td *ngIf="IsPerUpdate == '1'"><button class="btn btn-success btn-sm mr-1"
+                                                (click)="IandEEdit(far.capacity,far.storagE_AREA,far.warehousE_NAME,far.month,far.year,far.income,far.currenT_MONTH_RS,far.cumulativE_BALANCE_RS,far.warehousE_ID,far.rM_APPROVER_STATUS,far.reportinG_OFFICER)"><i
+                                                    class="fa fa-pencil"></i> View </button></td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" bsModal id="IandEApproveModalView" #IandEApproveModalView="bs-modal"
+    [config]="{backdrop: 'static'}" tabindex="-1" aria-labelledby="IandEApproveModalViewLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="RMOAModalLabel">Income/Expenditure Approval</h3>
+                
+                <button type="button" (click)="DownloadPDF();" style="position:relative;left: 55%;"
+                                            class="btn btn-primary btn-min-width">
+                                            Export To PDF </button>
+                <button type="button" (click)="ExportDataAsExcel1();" style="position:relative;left: 55%;"
+                                            class="btn btn-success btn-min-width ml-1">
+                                            Export To Excel </button>
+                <button type="button" class="close" data-dismiss="modal" (click)="IandEApproveModalView.hide();"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <div class="card-body px-0">
+                            <form [formGroup]="IEApprovalForm">
+                                <div class="table-responsive">
+                                    <table id="ARView" class="table table-bordered"  #table1>
+                                        <thead>
+                                            <!-- class="bg-dark text-white" -->
+                                            <tr>
+                                                <th colspan="3"
+                                                    style="text-align: center; font-weight: bold;border: 1px solid black;">
+                                                    A P STATE WAREHOUSING CORPORATION :: VIJAYAWADA</th>
+                                            </tr>
+                                            <tr>
+                                                <th colspan="3" style="text-align: center;border: 1px solid black;">
+                                                    STATEMENT SHOWING THE EXPENDITURE AND INCOME FOR THE MONTH OF 
+                                                    <!-- <select disabled formControlName="month" placeholder="Select Month">
+                                                        <option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                            {{c.column1}}
+                                                        </option>
+                                                    </select> -->
+                                                    <label>{{monthname}}</label>
+                                                    
+                                                    -
+                                                    
+                                                    <label>{{IandEApp.year.value}}</label>
+                                                    <!-- <select disabled formControlName="year" placeholder="Select Year">
+                                                        <option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                            {{c.column1}}
+                                                        </option>
+                                                    </select> -->
+                                                </th>
+                                            </tr>
+                                            <tr>
+                                                <th colspan="3" style="border: 1px solid black;">NAME OF THE WAREHOUSE:
+                                                    {{warehousename}}</th>
+                                            </tr>
+                                            <tr>
+                                                <th style="border: 1px solid black;">CAPACITY (MTS): 
+                                                    <label>{{IandEApp.Capacity.value}}</label>
+                                                    <!-- <input type="text"
+                                                        readonly formControlName="Capacity" /></th> -->
+                                                <th colspan="2" style="border: 1px solid black;">STORAGE AREA (Sft):
+                                                    <label>{{IandEApp.StorageArea.value}}</label>
+                                                    <!-- <input type="text" readonly formControlName="StorageArea"
+                                                        placeholder="Enter Storage Area" /> -->
+                                                </th>
+                                            </tr>
+                                            <tr>
+                                                <th
+                                                    style="width:600px;vertical-align: middle;align-items: center;border: 1px solid black;">
+                                                    I.INCOME</th>
+                                                <th
+                                                    style="width:200px;vertical-align: middle;align-items: center;border: 1px solid black;">
+                                                    CURRENT MONTH Rs.</th>
+                                                <th
+                                                    style="width:200px;vertical-align: middle;align-items: center;border: 1px solid black;">
+                                                    CUMULATIVE BALANCE FOR<br>THE CURRENT YEAR TO THE<br>END OF CURRENT
+                                                    MONTH<br>(Rs.)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let IE of IEAP.controls; let i = index" [formGroup]="IE">
+                                                <td *ngIf="i != 12 && i != 13 && i != 39 && i != 40 && i != 41 && i != 42" style="border: 1px solid black;">
+                                                    <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.ItemName.value}}</label>
+                                                </td>
+                                                <th *ngIf="i == 12 || i == 13 || i == 39 || i == 40 || i == 41 || i == 42" style="border: 1px solid black;">
+                                                    <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.ItemName.value}}</label>
+                                                </th>
+                                                <td *ngIf="i != 12 && i != 13 && i != 39 && i != 40 && i != 41 && i != 42" style="border: 1px solid black;">
+                                                    <div *ngIf="i !== 0 && i !== 13 && i !== 14" class="form-group">
+                                                        <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.ItemVal.value}}</label>
+                                                        <!-- <input type="text" readonly digitsOnly maxlength="10"
+                                                            placeholder="value is required" class="form-control"
+                                                            formControlName="ItemVal"
+                                                            [ngClass]="{'bold-text': shouldBeBold(i)}"> -->
+                                                    </div>
+                                                </td>
+                                                <td *ngIf="i != 12 && i != 13 && i != 39 && i != 40 && i != 41 && i != 42" style="border: 1px solid black;">
+                                                    <div *ngIf="i !== 0 && i !== 13 && i !== 14" class="form-group">
+                                                        <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.ItemCumVal.value}}</label>
+                                                        <!-- <input readonly type="text" digitsOnly maxlength="10"
+                                                            placeholder="value is required" class="form-control"
+                                                            formControlName="ItemCumVal"
+                                                            [ngClass]="{'bold-text': shouldBeBold(i)}"> -->
+                                                    </div>
+                                                </td>
+
+
+                                                <th *ngIf="i == 12 || i == 13 || i == 39 || i == 40 || i == 41 || i == 42" style="border: 1px solid black;">
+                                                    <div *ngIf="i !== 0 && i !== 13 && i !== 14" class="form-group">
+                                                        <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.ItemVal.value}}</label>
+                                                        <!-- <input type="text" readonly digitsOnly maxlength="10"
+                                                            placeholder="value is required" class="form-control"
+                                                            formControlName="ItemVal"
+                                                            [ngClass]="{'bold-text': shouldBeBold(i)}"> -->
+                                                    </div>
+                                                </th>
+                                                <th *ngIf="i == 12 || i == 13 || i == 39 || i == 40 || i == 41 || i == 42"  style="border: 1px solid black;">
+                                                    <div *ngIf="i !== 0 && i !== 13 && i !== 14" class="form-group">
+                                                        <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.ItemCumVal.value}}</label>
+                                                        <!-- <input readonly type="text" digitsOnly maxlength="10"
+                                                            placeholder="value is required" class="form-control"
+                                                            formControlName="ItemCumVal"
+                                                            [ngClass]="{'bold-text': shouldBeBold(i)}"> -->
+                                                    </div>
+                                                </th>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div *ngIf="approveButtonBool" class="row d-block text-center mb-2">
+                                    <button type="button" (click)="ApproveIandERequest('Approved');"
+                                        class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i>
+                                        Approve </button>
+                                    <button type="button" (click)="ApproveIandERequest('Rejected');"
+                                        class="btn btn-danger btn-min-width ml-1">
+                                        Reject </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" bsModal id="IandEStatementModal" #IandEStatementModal="bs-modal" [config]="{backdrop: 'static'}"
+    tabindex="-1" aria-labelledby="IandEStatementModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="IandEStatementModalLabel">Income/Expenditure Statement</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="IandEStatementModal.hide();"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+
+                        <form [formGroup]="GetIEForm">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label for="month">Month /<br>
+                                            <span class="telugu-text f-10">నెల</span><span class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Month"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <ng-select formControlName="month" placeholder="Select Month">
+                                            <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                {{c.column1}}
+                                            </ng-option>
+                                        </ng-select>
+
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label for="year">Year /<br>
+                                            <span class="telugu-text f-10">సంవత్సరం</span><span
+                                                class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Year" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <ng-select formControlName="year" placeholder="Select Year">
+                                            <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                {{c.column1}}
+                                            </ng-option>
+                                        </ng-select>
+
+                                    </div>
+
+                                </div>
+
+
+                                
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label for="WHType">Warehouse Type<br>
+                                            <span class="telugu-text f-10">సంవత్సరం</span><span
+                                                class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Year" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <ng-select formControlName="WHType" placeholder="Select Year">
+                                            <ng-option value="0">All</ng-option>
+                                            <ng-option value="1">OWN</ng-option>
+                                            <ng-option value="3">HIRED</ng-option>
+                                            <ng-option value="4">IG</ng-option>
+                                        </ng-select>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-2 mt-2">
+
+                                    <button type="button" name="next" (click)="GetAll();"
+                                        class="btn btn-success btn-min-width ml-1" style="margin-top: 28px;"><i
+                                            class="fa fa-paper-plane"></i>
+                                        Get Details</button>
+
+                                </div>
+                            </div>
+                        </form>
+                        <div class="row">
+                            <div class="col-sm-12 text-right ">
+                                <button type="button" class="btn btn-primary btn-md mb-1 mr-1 "
+                                    (click)="ExportDataAsExcel()">
+                                    Export To Excel
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id="ReportExcel" #table>
+                                <thead class="bg-dark text-white">
+                                    <tr>
+                                        <th rowspan="2" style="vertical-align:middle;min-width: 300px;">Particulars</th>
+                                        <th *ngFor="let all of All_get;let indexOfelement=index;">
+                                            {{all.districT_NAME}}
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <th *ngFor="let all of All_get;let indexOfelement=index;">
+                                            {{all.warehousE_NAME}}
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="max-width: 300px;font-weight: bold;">
+                                            Capacity in MTS
+                                        </td>
+                                        <td *ngFor="let all of All_get;let indexOfelement=index;">
+                                            {{all.capacity}}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="max-width: 300px;font-weight: bold;">
+                                            Storage Area Sft
+                                        </td>
+                                        <td *ngFor="let all of All_get;let indexOfelement=index;">
+                                            {{all.storagE_AREA}}
+                                        </td>
+                                    </tr>
+                                    <tr *ngFor="let far of IandETypelist;let indexOfelement=index;">
+                                        <td style="max-width: 300px;font-weight: bold;">
+                                            {{far.incomE_NAME}}
+                                        </td>
+                                        <td *ngFor="let all of All_get;let i=index;">
+                                            {{indexOfelement == 0 || indexOfelement == 13 || indexOfelement == 14 ?'': all.currenT_MONTH_RS.split(',')[indexOfelement]}}
+                                        </td>
+                                        <!-- <td *ngFor="let all of All_get;let indexOfelement=index;">
+                                            {{all.currenT_MONTH_RS.split(',')[indexOfelement]}}
+                                        </td> -->
+                                    </tr>
+
+                                    <!-- <tr *ngFor="let far of IandEStatement;let indexOfelement=index;">
+                                        <td>{{far.sno}}</td>
+                                    </tr> -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" bsModal id="IandERegionModal" #IandERegionModal="bs-modal" [config]="{backdrop: 'static'}"
+    tabindex="-1" aria-labelledby="IandERegionModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="IandERegionModalLabel">Income/Expenditure RM Office Submission</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="IandERegionModal.hide();"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-body pb-0">
+                    <ul class="nav nav-pills nav-fill dl-tabs" id="pills-tabreg" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="pills-req-tabreg" data-toggle="pill"
+                                href="#pills-reqreg" role="tab" aria-controls="pills-reqreg"
+                                aria-selected="true">
+                                <i class="fa fa-list-ul" aria-hidden="true"></i>
+                                Region Office Level Income & Expenditure Submission
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="pills-reg-tabreg" (click)="ApproveIandEReg()"
+                                data-toggle="pill" href="#pills-regreg" role="tab"
+                                aria-controls="pills-regreg" aria-selected="false">
+                                <i class="fa fa-list-ul" aria-hidden="true"></i>
+                                Region Office Income & Expenditure Details for Approve/Reject
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="pills-tabContent">
+                        <div class="tab-pane fade  show active" id="pills-reqreg" role="tabpanel"
+                            aria-labelledby="pills-req-tabreg">
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="card-body">
+                                        <form [formGroup]="GetRegionForm">
+                                            <div class="row">
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="month">Month
+                                                            <a triggers="mouseenter:mouseleave" popover="Select Month"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a>
+                                                        </label>
+                                                        <ng-select formControlName="month" (change)="GetCurrentFinancialYearReg()" placeholder="Select Month">
+                                                            <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                                {{c.column1}}
+                                                            </ng-option>
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="year">Year
+                                                            <a triggers="mouseenter:mouseleave" popover="Select Year" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a>
+                                                        </label>
+                                                        <ng-select formControlName="year" (change)="GetCurrentFinancialYearReg()" placeholder="Select Year">
+                                                            <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                                {{c.column1}}
+                                                            </ng-option>
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2">
+                                                    <div class="form-group">
+                                                        <label for="Region">Region<br>
+                                                            <a triggers="mouseenter:mouseleave" popover="Select region" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a>
+                                                        </label>
+                                                        <ng-select formControlName="Region" placeholder="Select region">
+                                                            <ng-option value="R0001">Vijayanagaram</ng-option>
+                                                            <ng-option value="R0002">Rajahmundry</ng-option>
+                                                            <ng-option value="R0003">Nellore</ng-option>
+                                                            <ng-option value="R0004">Vijayawada</ng-option>
+                                                            <ng-option value="R0005">Kadapa</ng-option>
+                                                        </ng-select>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-2 mt-2" style="margin-top: 27px;">
+                                                    <button type="button" name="next" (click)="GetRegionWise();"
+                                                        class="btn btn-success btn-min-width ml-1"><i
+                                                            class="fa fa-paper-plane"></i>
+                                                        Get Details</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered" id="ReportExcel" #table>
+                                                <thead class="bg-dark text-white">
+                                                    <tr>
+                                                        <th></th>
+                                                        <th colspan="3">CURRENT MONTH FOR THE REGION</th>
+                                                        <th colspan="3">CUMULATIVE BALANCE FOR CURRENT YEAR TO THE END OF CURRENT MONTH</th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>I.INCOME</th>
+                                                        <th >CONSOLIDATED WAREHOUSES</th>
+                                                        <th >REGIONAL OFFICE Rs</th>
+                                                        <th >TOTAL Rs</th>
+                                                        <th >CONSOLIDATED WAREHOUSES</th>
+                                                        <th >REGIONAL OFFICE Rs</th>
+                                                        <th >TOTAL Rs</th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>1</th>
+                                                        <th>2(A)</th>
+                                                        <th>2(B)</th>
+                                                        <th>2(C)</th>
+                                                        <th>3(A)</th>
+                                                        <th>3(B)</th>
+                                                        <th>3(C)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let IER of REArrayGET.controls; let i = index" [formGroup]="IER">
+                                                        <td style="border: 1px solid black;">
+                                                            <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IER.controls.ItemName.value}}</label>
+                                                        </td>
+                                                        <td style="border: 1px solid black;">
+                                                            <input readonly type="text" digitsOnly maxlength="10" class="form-control" formControlName="ItemVal">
+                                                            <div *ngIf="isSubmit && IER.controls.ItemVal.errors" class="invalid-feedback">
+                                                                <div *ngIf="IER.controls.ItemVal.errors.required">
+                                                                    value
+                                                                    is
+                                                                    required
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="border: 1px solid black;">
+                                                            <input type="text"  [readOnly]="(i === 12 || i === 39 || i === 40 || i === 41 || i === 42 || i === 0 || i === 13 || i === 14)" (input)="AutoAddReg(i);" digitsOnly maxlength="10" class="form-control" formControlName="RegVal">
+                                                            <div *ngIf="isSubmit && IER.controls.RegVal.errors" class="invalid-feedback">
+                                                                <div *ngIf="IER.controls.RegVal.errors.required">
+                                                                    value
+                                                                    is
+                                                                    required
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="border: 1px solid black;">
+                                                            <input style="width:fit-content;" readonly type="text" digitsOnly maxlength="10" class="form-control" formControlName="TotVal">
+                                                            <div *ngIf="isSubmit && IER.controls.TotVal.errors" class="invalid-feedback">
+                                                                <div *ngIf="IER.controls.TotVal.errors.required">
+                                                                    value
+                                                                    is
+                                                                    required
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="border: 1px solid black;">
+                                                            <div class="form-group">
+                                                                <input readonly type="text" digitsOnly maxlength="10" class="form-control" formControlName="ItemCumVal">
+                                                                <div *ngIf="isSubmit && IER.controls.ItemCumVal.errors" class="invalid-feedback">
+                                                                    <div *ngIf="IER.controls.ItemCumVal.errors.required">
+                                                                        value
+                                                                        is
+                                                                        required
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="border: 1px solid black;">
+                                                            <input type="text"  readonly (change)="AutoAddReg(i);" digitsOnly maxlength="10" class="form-control" formControlName="RegCumVal">
+                                                            <div *ngIf="isSubmit && IER.controls.RegCumVal.errors" class="invalid-feedback">
+                                                                <div *ngIf="IER.controls.RegCumVal.errors.required">
+                                                                    value
+                                                                    is
+                                                                    required
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td style="border: 1px solid black;">
+                                                            <input readonly type="text" digitsOnly maxlength="10" class="form-control" formControlName="TotCumVal">
+                                                            <div *ngIf="isSubmit && IER.controls.TotCumVal.errors" class="invalid-feedback">
+                                                                <div *ngIf="IER.controls.TotCumVal.errors.required">
+                                                                    value
+                                                                    is
+                                                                    required
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="row d-block text-center mb-2">
+                                            <button type="button" (click)="SaveIandEReg();"
+                                                class="btn btn-primary btn-min-width ml-1"><i
+                                                    class="fa fa-paper-plane"></i>
+                                                Submit Regional Office Income</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="pills-regreg" role="tabpanel"
+                            aria-labelledby="pills-reg-tabreg">
+                            <div class="card">
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered">
+                                            <thead class="bg-dark text-white">
+                                                <tr>
+                                                    <th>S No</th>
+                                                    <th>Regional Office Name</th>
+                                                    <th>Month</th>
+                                                    <th>Year</th>
+                                                    <th>Capacity</th>
+                                                    <th>Storage Area</th>
+                                                    <th>Status</th>
+                                                    <th>Inserted On</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let far of IandEGetlistReg;let indexOfelement=index;">
+                                                    <td>{{far.sno}}</td>
+                                                    <td>{{far.regioN_NAME}}</td>
+                                                    <td>{{far.month}}</td>
+                                                    <td>{{far.year}}</td>
+                                                    <td>{{far.totaL_Capacity}}</td>
+                                                    <td>{{far.totaL_STORAGE_AREA}}</td>
+                                                    <td>{{far.approvaL_STATUS}}</td>
+                                                    <td>{{far.date}}</td>
+                                                    <td><button class="btn btn-success btn-sm mr-1"
+                                                            (click)="IandEEditReg(far.sno,far.regioN_CODE,far.regioN_NAME,far.income,far.cuR_CONSOLIDATED_WH,far.cuR_REGIONAL_OFFICE_RS,far.cuR_TOTAL_RS,far.cuM_CONSOLIDATED_WH,far.cuM_REGIONAL_OFFICE_RS,far.cuM_TOTAL_RS,far.month,far.year,far.totaL_STORAGE_AREA,far.totaL_CAPACITY,far.approvaL_STATUS,far.date)"><i
+                                                                class="fa fa-pencil"></i> View </button></td>
+            
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" bsModal id="IandEOverAllModal" #IandEOverAllModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="IandEOverAllModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="IandEOverAllModalLabel">Head Office Report - 1</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="IandEOverAllModal.hide();" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+
+                        <form [formGroup]="GetRegion">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label for="month">Month /<br>
+                                            <span class="telugu-text f-10">నెల</span><span class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Month" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <ng-select formControlName="month" placeholder="Select Month">
+                                            <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                {{c.column1}}
+                                            </ng-option>
+                                        </ng-select>
+
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label for="year">Year /<br>
+                                            <span class="telugu-text f-10">సంవత్సరం</span><span class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Year" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <ng-select formControlName="year" placeholder="Select Year">
+                                            <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                {{c.column1}}
+                                            </ng-option>
+                                        </ng-select>
+
+                                    </div>
+
+                                </div>
+                                <!-- <div class="col-md-2">
+                                    <div class="form-group">
+                                        <label for="WHType">Warehouse Type<br>
+                                            <span class="telugu-text f-10">సంవత్సరం</span><span class="text-danger">*</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Select Year" placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a>
+                                        </label>
+                                        <ng-select formControlName="WHType" placeholder="Select Year">
+                                            <ng-option value="0">All</ng-option>
+                                            <ng-option value="1">OWN</ng-option>
+                                            <ng-option value="3">HIRED</ng-option>
+                                            <ng-option value="4">IG</ng-option>
+                                        </ng-select>
+
+                                    </div>
+
+                                </div> -->
+
+
+
+                                <div class="col-md-2">
+                                    <div class="form-group" style="margin-top: 27px;">
+                                        <label for="Region">Region<br>
+
+                                        </label>
+                                        <ng-select formControlName="Region" placeholder="Select Region">
+                                            <ng-option value="R0001">Vijayanagaram</ng-option>
+                                            <ng-option value="R0002">Rajahmundry</ng-option>
+                                            <ng-option value="R0003">Nellore</ng-option>
+                                            <ng-option value="R0004">Vijayawada</ng-option>
+                                            <ng-option value="R0005">Kadapa</ng-option>
+                                        </ng-select>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-2 mt-2">
+
+                                    <button type="button" name="next" (click)="GetRegionAll('OWN');"
+                                        class="btn btn-success btn-min-width ml-1" style="margin-top: 28px;"><i
+                                            class="fa fa-paper-plane"></i>
+                                        Get Details</button>
+
+                                </div>
+                            </div>
+                        </form>
+                        <div class="row">
+                            <div class="col-sm-12 text-right ">
+                                <button type="button" class="btn btn-primary btn-md mb-1 mr-1 " (click)="ExportDataAsExcel()">
+                                    Export To Excel
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id="ReportExcel" #table>
+                                <thead class="bg-dark text-white">
+                                    <tr>
+                                        <th colspan="6" style="text-align: center;">{{regionName}}</th>
+
+
+                                    </tr>
+                                    <tr>
+                                        <th colspan="3" style="text-align: center;">{{yearRange}}</th>
+                                        <th colspan="3" style="text-align: center;">{{CurrentMonthYear}}</th>
+                                    </tr>
+                                    <tr>
+                                        <th>S No</th>
+                                        <th>Name of the Warehouse</th>
+                                        <th>Capacity(in Mts.)</th>
+                                        <th>Income</th>
+                                        <th>Exp.</th>
+                                        <th>Profit/Loss</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr *ngFor="let Reg of Region_get; let i=index;">
+                                        <td>{{i+1}}</td>
+                                        <td>{{ Reg.warehousE_NAME }}</td>
+                                        <td>{{ Reg.capacity }}</td>
+                                        <td>{{ Reg.income }}</td>
+                                        <td>{{ Reg.expenditure }}</td>
+                                        <td>{{ Reg.profiT_LOSS }}</td>
+                                    </tr>
+                                    <tr *ngFor="let Reg of Region_get_Hired; let i=index;">
+                                        <td>{{i+1}}</td>
+                                        <td>{{ Reg.warehousE_NAME }}</td>
+                                        <td>{{ Reg.capacity }}</td>
+                                        <td>{{ Reg.income }}</td>
+                                        <td>{{ Reg.expenditure }}</td>
+                                        <td>{{ Reg.profiT_LOSS }}</td>
+                                    </tr>
+                                    <tr *ngFor="let Reg of Region_get_Ig; let i=index;">
+                                        <td>{{i+1}}</td>
+                                        <td>{{ Reg.warehousE_NAME }}</td>
+                                        <td>{{ Reg.capacity }}</td>
+                                        <td>{{ Reg.income }}</td>
+                                        <td>{{ Reg.expenditure }}</td>
+                                        <td>{{ Reg.profiT_LOSS }}</td>
+                                    </tr>
+                                    <tr *ngFor="let Reg of Region_get_Grandtotal; let i=index;">
+                                        <td>**</td>
+                                        <td>{{ Reg.warehousE_NAME }}</td>
+                                        <td>{{ Reg.capacity }}</td>
+                                        <td>{{ Reg.income }}</td>
+                                        <td>{{ Reg.expenditure }}</td>
+                                        <td>{{ Reg.profiT_LOSS }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" bsModal id="IandEApproveModalViewReg" #IandEApproveModalViewReg="bs-modal"
+    [config]="{backdrop: 'static'}" tabindex="-1" aria-labelledby="IandEApproveModalViewRegLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="RMOAModalLabel">Income/Expenditure Approval</h3>
+                <!-- <button type="button" (click)="DownloadPDFReg();" style="position:relative;left: 55%;"
+                                            class="btn btn-primary btn-min-width">
+                                            Export To PDF </button>
+                <button type="button" (click)="ExportDataAsExcel1Reg();" style="position:relative;left: 55%;"
+                                            class="btn btn-success btn-min-width ml-1">
+                                            Export To Excel </button> -->
+                <button type="button" class="close" data-dismiss="modal" (click)="IandEApproveModalViewReg.hide();"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <div class="card-body px-0">
+                            <form [formGroup]="IEApprovalFormReg">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered" id="ReportExcel" #table>
+                                        <thead class="bg-dark text-white">
+                                            <tr>
+                                                <th></th>
+                                                <th colspan="3">CURRENT MONTH FOR THE REGION</th>
+                                                <th colspan="3">CUMULATIVE BALANCE FOR CURRENT YEAR TO THE END OF CURRENT MONTH</th>
+                                            </tr>
+                                            <tr>
+                                                <th>I.INCOME</th>
+                                                <th >CONSOLIDATED WAREHOUSES</th>
+                                                <th >REGIONAL OFFICE Rs</th>
+                                                <th >TOTAL Rs</th>
+                                                <th >CONSOLIDATED WAREHOUSES</th>
+                                                <th >REGIONAL OFFICE Rs</th>
+                                                <th >TOTAL Rs</th>
+                                            </tr>
+                                            <tr>
+                                                <th>1</th>
+                                                <th>2(A)</th>
+                                                <th>2(B)</th>
+                                                <th>2(C)</th>
+                                                <th>3(A)</th>
+                                                <th>3(B)</th>
+                                                <th>3(C)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let IE of IEAPReg.controls; let i = index" [formGroup]="IE">
+                                                <td style="border: 1px solid black;">
+                                                    <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.ItemName.value}}</label>
+                                                </td>
+                                                <td style="border: 1px solid black;">
+                                                    <div *ngIf="i !== 0 && i !== 13 && i !== 14" class="form-group">
+                                                        <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.ItemVal.value}}</label>
+                                                    </div>
+                                                </td>
+                                                <th style="border: 1px solid black;">
+                                                    <div *ngIf="i !== 0 && i !== 13 && i !== 14" class="form-group">
+                                                        <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.RegVal.value}}</label>
+                                                    </div>
+                                                </th>
+                                                <th style="border: 1px solid black;">
+                                                    <div *ngIf="i !== 0 && i !== 13 && i !== 14" class="form-group">
+                                                        <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.TotVal.value}}</label>
+                                                    </div>
+                                                </th>
+                                                <td style="border: 1px solid black;">
+                                                    <div *ngIf="i !== 0 && i !== 13 && i !== 14" class="form-group">
+                                                        <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.ItemCumVal.value}}</label>
+                                                    </div>
+                                                </td>
+                                                <th style="border: 1px solid black;">
+                                                    <div *ngIf="i !== 0 && i !== 13 && i !== 14" class="form-group">
+                                                        <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.RegCumVal.value}}</label>
+                                                    </div>
+                                                </th>
+                                                <th style="border: 1px solid black;">
+                                                    <div *ngIf="i !== 0 && i !== 13 && i !== 14" class="form-group">
+                                                        <label [ngClass]="{ 'bold-text': shouldBeBold(i) }">{{IE.controls.TotCumVal.value}}</label>
+                                                    </div>
+                                                </th>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="row d-block text-center mb-2">
+                                    <button type="button" (click)="ApproveIandERequestReg('Approved');"
+                                        class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i>
+                                        Approve </button>
+                                    <button type="button" (click)="ApproveIandERequestReg('Rejected');"
+                                        class="btn btn-danger btn-min-width ml-1">
+                                        Reject </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

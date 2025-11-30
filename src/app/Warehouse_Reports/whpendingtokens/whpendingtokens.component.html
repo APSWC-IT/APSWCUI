@@ -1,0 +1,233 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Warehouse Wise Pending Tokens
+                </h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Warehouse Reports</a>
+                        </li>
+                        <li class="breadcrumb-item active">Warehouse Wise Pending Tokens
+
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Warehouse Wise Pending Tokens                            </h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                        class="fa fa-file-excel"></i>
+                                    Export To Excel</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="card-content">
+                                    <div class="card-body">
+                                        <section class="create">
+                                            <form [formGroup]="DepositorForm">
+                                                <div class="row">
+                                                    <div class="col-md-2" *ngIf="LogUserWorkLocationType == 'Head Office'">
+                                                        <div class="form-group">
+                                                            <label for="Region">Region Name<span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Select Region" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="Region" (change)="RegionChange();" placeholder="Select Region">
+                                                                <ng-option value="ALL">ALL</ng-option>
+                                                                <ng-option value="R0001">Vijayanagaram</ng-option>
+                                                                <ng-option value="R0002">Rajahmundry</ng-option>
+                                                                <ng-option value="R0003">Nellore</ng-option>
+                                                                <ng-option value="R0004">Vijayawada</ng-option>
+                                                                <ng-option value="R0005">Kadapa</ng-option>
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2" *ngIf="LogUserWorkLocationType != 'Warehouse'">
+                                                        <div class="form-group">
+                                                            <label for="warehouseName">Warehouse Name<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Select Warehouse Name" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="warehouseName" placeholder="Select Warehouse Name">
+                                                                <ng-option value="ALL">All</ng-option>
+                                                                <ng-option *ngFor="let dist of WLList" value="{{dist.warehousE_CODE}}">
+                                                                    {{dist.warehousE_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <div class="form-group">
+                                                            <label for="month">Depositor Type <span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Select Depositor" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            
+                                                            <ng-select formControlName="dtype" placeholder="Select Depositor">
+                                                                <ng-option value="PSU">PSU</ng-option>
+                                                                <ng-option value="FAR">Farmer</ng-option>
+                                                                <ng-option value="WAGON">Wagon</ng-option>
+                                                                <ng-option value="NON_AGRO">Non-Agro</ng-option>
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2" style="padding-top: 15px;">
+                                                        <button type="button" (click)="LoadDetails();" class="btn btn-success btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Get Details</button>
+                                                    </div>
+                                                    
+                                                    <div class="col-md-2" *ngIf="!gridbool" style="padding-top: 15px;">
+                                                        <button type="button" (click)="BackClick();" class="btn btn-primary btn-min-width ml-1">
+                                                            <i class="fa fa-arrow-left"></i> 
+                                                            Back</button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </section>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="row mt-1">
+                                                    <div class="col-md-12">
+                                                        <div class="ag-theme-alpine" *ngIf="gridbool">
+                                                            <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                                [columnDefs]="columnDefs" (gridReady)="BindData($event)"
+                                                                [pagination]="true" [paginationPageSize]="20"
+                                                                [defaultColDef]="defaultColDef" rowSelection="single"
+                                                                [components]="components">
+                                                            </ag-grid-angular>
+                                                        </div>
+                                                        <div class="ag-theme-alpine" *ngIf="!gridbool">
+                                                            <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                                [columnDefs]="columnDefs1" (gridReady)="BindData1($event)"
+                                                                [pagination]="true" [paginationPageSize]="20"
+                                                                [defaultColDef]="defaultColDef" rowSelection="single"
+                                                                [components]="components">
+                                                            </ag-grid-angular>
+                                                            <!-- (dep.Region.value != 'ALL' && dep.warehouseName.value != 'ALL') ? columnDefsw : 
+                                                            columnDefsw -->
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+<div id="reportContent" style="display: none;">
+    <table #table1>
+        <thead>
+            <tr>
+                <th rowspan="2">S.No</th>
+                <th rowspan="2">Region Name</th>
+                <th rowspan="2">District Name</th>
+                <th rowspan="2">Warehouse Name</th>
+                <th rowspan="2">Depositor Type</th>
+                <th rowspan="2">Total Receipt In Tokens</th>
+                <th colspan="8">No of Pending Tokens at Receipt In</th>
+                <th rowspan="2">Total Receipt Out Tokens</th>
+                <th colspan="5">No of Pending Tokens at Receipt Out</th>
+            </tr>
+            <tr>
+                <th>Gate In</th>
+                <th>Weighment In</th>
+                <th>Dumping</th>
+                <th>Weighment Out</th>
+                <th>Gate Out</th>
+                <th>Quantity Examination</th>
+                <th>Quality Examination</th>
+                <th>Stack In</th>
+                <th>Gate In</th>
+                <th>Weighment In</th>
+                <th>Weighment Out</th>
+                <th>Stack Out</th>
+                <th>Gate Out</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let data of WhCapacity let i=index">
+                <td>{{i+1}}</td>
+                <td>{{data.regioN_NAME}}</td>
+                <td>{{data.districT_NAME}}</td>
+                <td>{{data.warehousE_NAME}}</td>
+                <td>{{data.depositoR_TYPE}}</td>
+                <td>{{data.receipT_IN_GOODS_IN_REQUEST}}</td>
+                <td>{{data.receipT_IN_GATE_IN}}</td>
+                <td>{{data.receipT_IN_WEIGHT_IN}}</td>
+                <td>{{data.receipT_IN_DUMPING}}</td>
+                <td>{{data.receipT_IN_WEIGHT_OUT}}</td>
+                <td>{{data.receipT_IN_GATE_OUT}}</td>
+                <td>{{data.receipT_IN_QUANTITY_IN}}</td>
+                <td>{{data.receipT_IN_QUALITY_IN}}</td>
+                <td>{{data.receipT_IN_STACK_IN}}</td>
+                <td>{{data.issuE_GOODS_OUT_REQUEST}}</td>
+                <td>{{data.issuE_GATE_IN}}</td>
+                <td>{{data.issuE_WEIGHT_IN}}</td>
+                <td>{{data.issuE_WEIGHT_OUT}}</td>
+                <td>{{data.issuE_STACK_OUT}}</td>
+                <td>{{data.issuE_GATE_OUT}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <table #table2>
+        <thead>
+            <tr>
+                <th >S.No</th>
+                <th >Region Name</th>
+                <th >District Name</th>
+                <th >Warehouse Name</th>
+                <th >Warehouse Type</th>
+                <th >Depositor Type</th>
+                <th >Token Number</th>
+                <th >Date Of Generation</th>
+                <th >Transaction Type</th>
+                <th >Pending Page</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let data of CoundData let i=index">
+                <td>{{i+1}}</td>
+                <td>{{data.regioN_NAME}}</td>
+                <td>{{data.districT_NAME}}</td>
+                <td>{{data.warehousE_NAME}}</td>
+                <td>{{data.warehousE_TYPE}}</td>
+                <td>{{data.depositoR_TYPE}}</td>
+                <td>{{data.tokeN_NUMBER}}</td>
+                <td>{{data.datE_OF_GENERATION}}</td>
+                <td>{{data.transactioN_TYPE}}</td>
+                <td>{{data.pendinG_PAGE}}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+    

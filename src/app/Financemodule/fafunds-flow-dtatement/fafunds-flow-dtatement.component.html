@@ -1,0 +1,879 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <!-- <span class="telugu-text f-15 telugu-heading">ముందుగా ఇచ్చే ధనం</span> -->
+                <h3 class="content-header-title">Funds Flow Statement
+                </h3>
+            </div>
+            <div class="
+          content-header-right
+          breadcrumbs-right breadcrumbs-top
+          col-md-6 col-12
+        ">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a></li>
+                        <li class="breadcrumb-item"><a>Warehouse Management</a></li>
+                        <li class="breadcrumb-item active">Funds Flow Statement</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <!-- <span class="telugu-text f-15 telugu-heading">ముందుగా ఇచ్చే ధనం</span> -->
+                            <h4 class="card-title">Funds Flow Statement
+                            </h4>
+
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="radname=='1'">
+
+
+                                <button class="btn btn-secondary btn-md mx-1" *ngIf="IsPerAdd == '1'" type="button"
+                                    (click)="Taxclick()"><i class="fa fa-plus-circle"></i>Add Daily Funds Flow
+                                    Transaction</button>
+
+
+                            </div>
+                        </div>
+
+
+
+
+
+
+
+
+                        <div class="card-content">
+                            <div class="card-body">
+
+
+                                <div class="card-body pt-0">
+                                    <div class="card">
+                                        <div class="card-body pb-0">
+                                            <ul class="nav nav-pills nav-fill dl-tabs" id="pills-tab" role="tablist">
+                                                <li class="nav-item">
+                                                    <a class="nav-link active" id="pills-req-tab" data-toggle="pill"
+                                                        href="#pills-req" role="tab" aria-controls="pills-req"
+                                                        aria-selected="true">
+                                                        <i class="fa fa-list-ul" aria-hidden="true"></i>
+                                                        Daily Funds Flow Transactions
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="pills-reg-tab" data-toggle="pill"
+                                                        href="#pills-reg" role="tab" aria-controls="pills-reg"
+                                                        aria-selected="false">
+                                                        <i class="fa fa-list-ul" aria-hidden="true"></i>
+                                                        Funds Flow Monthly Statement
+                                                    </a>
+                                                </li>
+
+
+                                            </ul>
+
+                                            <div class="tab-content" id="pills-tabContent">
+
+                                                <!-- <div class="tab-pane fade show active" id="pills-reg" role="tabpanel"
+                                                    aria-labelledby="pills-reg-tab"> -->
+
+                                                <div class="tab-pane fade  show active" id="pills-req" role="tabpanel"
+                                                    aria-labelledby="pills-req-tab">
+
+
+
+
+                                                    <div class="card-content">
+                                                        <div class="card-body">
+
+
+                                                            <section class="create">
+                                                                <form [formGroup]="GetForm">
+                                                                    <div class="row">
+
+                                                                        <div class="col-md-3">
+                                                                            <div class="form-group">
+                                                                                <label for="EndDate"> Date <span class="text-danger">*</span>
+                                                                                    <a triggers="mouseenter:mouseleave" popover="Select  Date"
+                                                                                        placement="right">
+                                                                                        <i class="fa fa-info-circle"></i>
+                                                                                    </a></label>
+                                                                                <div class="input-group">
+                                                                                    <input class="form-control" type="date"
+                                                                                        placeholder="DD-MM-YYYY" name="EndDate" ngbDatepicker
+                                                                                        #d11="ngbDatepicker" readonly [maxDate]="NgbDateStruct"
+                                                                                        formControlName="EndDate" (click)="d11.toggle()"  />
+                                                                                    <div class="input-group-append">
+                                                                                        <button class="btn btn-outline-secondary calendar"
+                                                                                            type="button" (click)="d11.toggle()" type="button"><i
+                                                                                                class="ficon feather icon-calendar"></i></button>
+                                                                                    </div>
+                                                                                    <div *ngIf="submitted && reg.EndDate.errors"
+                                                                                        class="invalid-feedback">
+                                                                                        <div *ngIf="reg.EndDate.errors.required"> Date is
+                                                                                            required</div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <!-- <div class="col-md-2">
+                                                                            <div class="form-group">
+                                                                                <label for="month">Month
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Month"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <ng-select formControlName="month"
+                                                                                    placeholder="Select Month">
+                                                                                    <ng-option
+                                                                                        *ngFor="let c of mothlist"
+                                                                                        value="{{c.column2}}">
+                                                                                        {{c.column1}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+                                                                                <div *ngIf="isSubmit && asset.month.errors"
+                                                                                    class="invalid-feedback">
+                                                                                    <div
+                                                                                        *ngIf="asset.month.errors.required">
+                                                                                        Month is required</div>
+                                                                                </div>
+
+                                                                            </div>
+
+                                                                        </div>
+
+                                                                        <div class="col-md-2">
+                                                                            <div class="form-group">
+                                                                                <label for="month">Year
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Year"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <ng-select formControlName="year"
+                                                                                    placeholder="Select Year">
+                                                                                    <ng-option
+                                                                                        *ngFor="let c of yearlist"
+                                                                                        value="{{c.column1}}">
+                                                                                        {{c.column1}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+                                                                                <div *ngIf="isSubmit && asset.year.errors"
+                                                                                    class="invalid-feedback">
+                                                                                    <div
+                                                                                        *ngIf="asset.year.errors.required">
+                                                                                        Year is required</div>
+                                                                                </div>
+
+                                                                            </div>
+
+                                                                        </div>
+
+                                                                        <div class="col-md-2">
+                                                                            <div class="form-group">
+                                                                                <label for="Transaction Type ">
+                                                                                    Transaction Type
+                                                                                    <span class="text-danger">*</span>
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Transaction Type "
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a></label>
+                                                                                <ng-select formControlName="trxtype"
+                                                                                    placeholder="Select Transaction Type">
+                                                                                    <ng-option value="Receipt">Receipt
+                                                                                    </ng-option>
+                                                                                    <ng-option value="Payment">Payment
+                                                                                    </ng-option>
+
+
+                                                                                </ng-select>
+                                                                                <div *ngIf="isSubmit && asset.trxtype.errors"
+                                                                                    class="invalid-feedback">
+                                                                                    <div
+                                                                                        *ngIf="asset.trxtype.errors.required">
+                                                                                        Please Select
+                                                                                        Transaction Type</div>
+                                                                                </div>
+
+                                                                            </div>
+                                                                        </div> -->
+                                                                        <div class="col-md-2 mt-2">
+                                                                            <button type="button" name="next"
+                                                                                (click)="LoadTaxData();"
+                                                                                class="btn btn-success btn-min-width ml-1"><i
+                                                                                    class="fa fa-paper-plane"></i> Get
+                                                                                Details
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </section>
+
+                                                            <div class="row">
+
+
+                                                                <div class="col-md-12">
+
+
+                                                                    <div class="ag-theme-alpine">
+                                                                        <ag-grid-angular style="width: 100%;" #agGrid
+                                                                            class="ag-theme-alpine"
+                                                                            [columnDefs]="columnDefs"
+                                                                            [defaultColDef]="defaultColDef"
+                                                                            (gridReady)="BindData($event)"
+                                                                            [pagination]="true"
+                                                                            [paginationPageSize]="20"
+                                                                            [frameworkComponents]="frameworkComponents"
+                                                                            rowSelection="single"
+                                                                            [components]="components">
+                                                                        </ag-grid-angular>
+                                                                    </div>
+
+
+                                                                    <!-- (rowSelected)="onRowSelected($event)" -->
+                                                                </div>
+                                                            </div>
+
+
+
+                                                        </div>
+
+
+                                                        <div class="card-footer row d-block text-center mb-2">
+                                                            <button type="button"
+                                                                class="btn btn-primary btn-min-width ml-1"
+                                                                (click)="SubmitTransData()">
+                                                                <i class="fa fa-paper-plane"></i>
+                                                                Submit
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="tab-pane fade" id="pills-reg" role="tabpanel"
+                                                    aria-labelledby="pills-reg-tab">
+
+                                                    <div class="card">
+
+
+                                                        <div class="card-body">
+                                                            <div class="row">
+                                                                <div class="col-12">
+                                                                    <div class="card">
+
+                                                                        <div class="card-content">
+                                                                            <div class="card-body px-0">
+
+
+
+                                                                                <fieldset>
+                                                                                    <div class="row mb-1">
+                                                                                        <div class="col-md-12">
+                                                                                            <div
+                                                                                                class="ag-theme-alpine">
+                                                                                                <!-- <ag-grid-angular #agGrid
+                                                                                                    class="ag-theme-alpine"
+                                                                                                    [columnDefs]="columnDefs1"
+                                                                                                    [defaultColDef]="defaultColDef"
+                                                                                                    (gridReady)="BindData1($event)"
+                                                                                                    [pagination]="true"
+                                                                                                    (rowSelected)="makeCellClicked($event)"
+                                                                                                    [paginationPageSize]="20"
+                                                                                                    [frameworkComponents]="frameworkComponents"
+                                                                                                    rowSelection="multiple"
+                                                                                                    [components]="components">
+                                                                                                </ag-grid-angular> -->
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </div>
+
+                                                                                </fieldset>
+
+
+
+
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+
+
+                                                    </div>
+
+
+                                                </div>
+
+
+                                            </div>
+
+
+
+
+
+
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div bsModal #TaxPaymentModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1"
+            role="dialog" aria-labelledby="dialog-child-name">
+            <div class="modal-dialog modal-xl">
+                <div class="modal-content">
+                    <div class="modal-header">
+
+                        <h4 id="dialog-child-name" class="modal-title pull-left">Cash Book Details
+                        </h4>
+                        <button type="button" class="close pull-right" aria-label="Close"
+                            (click)="this.TaxPaymentModal.hide()">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+
+                        <form [formGroup]="TaxPaymentForm">
+                            <div class="card-content">
+                                <div class="card-body py-0">
+                                    <h5 class="form-section">
+
+                                        Funds FLow Details
+                                    </h5>
+                                    <div class="card bg-success bg-accent-1">
+                                        <div class="card-body">
+                                            <div class="row">
+
+
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label for="Transaction Type ">
+                                                            Transaction Type
+                                                            <span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave"
+                                                                popover="Select Transaction Type " placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                        <ng-select formControlName="trxtype"
+                                                            placeholder="Select Transaction Type"
+                                                            [ngClass]="{ 'is-invalid': submitted && reg.trxtype.errors}">
+                                                            <ng-option value="Receipt">Receipt
+                                                            </ng-option>
+                                                            <ng-option value="Payment">Payment
+                                                            </ng-option>
+
+
+                                                        </ng-select>
+                                                        <div *ngIf="submitted && reg.trxtype.errors"
+                                                            class="invalid-feedback">
+                                                            <div *ngIf="reg.trxtype.errors.required">Please Select
+                                                                Transaction Type</div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="col-md-3" *ngIf="reg.trxtype.value == 'Receipt'">
+                                                    <div class="form-group">
+                                                        <label for="Receipt Heads">
+                                                            Receipt Heads
+                                                            <span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave"
+                                                                popover="Select Receipt Heads" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                        <ng-select class="" id="exampleFormControlSelect1"
+                                                            formControlName="RHeads" placeholder="Select Receipt Heads "
+                                                            [ngClass]="{ 'is-invalid': submitted && reg.RHeads.errors}">
+
+                                                            <ng-option *ngFor="let c of rheadlist" [value]="c.iteM_ID">
+                                                                {{c.iteM_NAME}} </ng-option>
+                                                        </ng-select>
+                                                        <div *ngIf="submitted && reg.RHeads.errors"
+                                                            class="invalid-feedback">
+                                                            <div *ngIf="reg.RHeads.errors.required">Receipt Heads Is
+                                                                Required </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-3" *ngIf="reg.trxtype.value  == 'Payment'">
+                                                    <div class="form-group">
+                                                        <label for="Section">
+                                                            Section
+                                                            <span class="text-danger">*</span> <a
+                                                                triggers="mouseenter:mouseleave"
+                                                                popover="Select Section" placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                        <ng-select class="" id="exampleFormControlSelect1"
+                                                            formControlName="Section" placeholder="Select Section "
+                                                            [ngClass]="{ 'is-invalid': submitted && reg.Section.errors}">
+
+                                                            <ng-option *ngFor="let c of sectionsLIST" [value]="c.id">
+                                                                {{c.locatioN_NAME}} </ng-option>
+                                                        </ng-select>
+                                                        <div *ngIf="submitted && reg.Section.errors"
+                                                            class="invalid-feedback">
+                                                            <div *ngIf="reg.Section.errors.required">Section Is Required
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+ 
+
+
+                                                <div class="col-md-3">
+                                                    <div class="form-group">
+                                                        <label for="EndDate"> Date <span class="text-danger">*</span>
+                                                            <a triggers="mouseenter:mouseleave" popover="Select  Date"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a></label>
+                                                        <div class="input-group">
+                                                            <input class="form-control" type="date"
+                                                                placeholder="DD-MM-YYYY" name="EndDate" ngbDatepicker
+                                                                #d10="ngbDatepicker" readonly [maxDate]="NgbDateStruct"
+                                                                formControlName="EndDate" (click)="d10.toggle()"
+                                                                [ngClass]="{ 'is-invalid': submitted && reg.EndDate.errors }" />
+                                                            <div class="input-group-append">
+                                                                <button class="btn btn-outline-secondary calendar"
+                                                                    type="button" (click)="d10.toggle()" type="button"><i
+                                                                        class="ficon feather icon-calendar"></i></button>
+                                                            </div>
+                                                            <div *ngIf="submitted && reg.EndDate.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="reg.EndDate.errors.required">Payment Date is
+                                                                    required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+
+                                            </div>
+                                            <div class="row" *ngFor="let stack of s.controls; let i = index"
+                                                [formGroup]="stack">
+                                                <div class="col-md-9">
+
+                                                    <div class="row">
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="Bank">Bank
+
+                                                                <a triggers="mouseenter:mouseleave" popover="Enter Bank"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="Bank" placeholder="Select Bank">
+                                                                <ng-option *ngFor="let c of BankList"
+                                                                    value="{{c.iteM_ID}}">
+                                                                    {{c.iteM_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="submitted && stack.controls.Bank.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="stack.controls.Bank.errors.required">
+                                                                    Bank is
+                                                                    required </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="Amount"> Amount
+
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Amount" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" formControlName="Amount"
+                                                                autocomplete="off" digitsOnly
+                                                                [ngClass]="{'is-invalid':submitted && stack.controls.Amount.errors}"
+                                                                class="form-control" placeholder="Enter Amount">
+                                                            <div *ngIf="submitted && stack.controls.Amount.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="stack.controls.Amount.errors.required">
+                                                                    Amount is
+                                                                    required </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-2" style="padding-top: 30px;">
+                                                        <td *ngIf="i==0">
+                                                            <button type="button" (click)="AddStack()"
+                                                                class="btn btn-success btn-sm mt-0"><i
+                                                                    class="fa fa-plus-circle"></i></button>
+                                                        </td>
+                                                        <td *ngIf="i!=0">
+                                                            <button type="button" (click)="RemoveStack(i)"
+                                                                class="btn btn-danger btn-sm mt-0"><i
+                                                                    class="fa fa-minus-circle"></i></button>
+                                                        </td>
+                                                    </div>
+                                                </div>
+                                                </div>
+
+
+
+
+
+
+
+                                            </div>
+                                        </div>
+
+
+
+
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+                        </form>
+
+
+                        <div class="row d-block text-center mb-2">
+                            <button type="button" class="btn btn-primary" (click)="OKclick()">
+                                <i _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i>Submit
+                            </button>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!-- END: Page Main-->
+
+
+
+<!-- File Preview -->
+<div class="modal fade" id="previewModal" bsModal #previewModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="previewModalLabel">File Preview </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="previewModal.hide()"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <img [src]="preview" width="100%" height="550px" />
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" (click)="previewModal.hide()"
+                    data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- milestone Details -->
+<div class="modal fade" id="ImprestFrwd" bsModal #ImprestFrwd="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="WHLFaSectionLabel1">Imprests Forward
+                    <span class="telugu-text f-15 telugu-heading"></span>
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="this.ImprestFrwd.hide()"
+                    aria-label="Close">
+
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+
+
+                <div class="card-content">
+                    <div class="card-body">
+                        <section class="create">
+                            <form [formGroup]="DepositorForm">
+                                <div class="row">
+
+
+
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="year">Total Imprest Bill
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Total Imprest Bill"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="text" readonly digitsOnly (input)="ChangeTot()" maxlength="10"
+                                                class="form-control" placeholder="Total Imprest Bill"
+                                                formControlName="TIB">
+
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="year">Cash in Hand
+                                                <a triggers="mouseenter:mouseleave" popover="Cash in Hand"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="text" digitsOnly maxlength="10" (input)="ChangeTot()"
+                                                class="form-control" placeholder="Cash in Hand" formControlName="CIH">
+
+
+
+
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="year">Bank Balance
+                                                <a triggers="mouseenter:mouseleave" popover="Bank Balance"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="text" digitsOnly maxlength="10" (input)="ChangeTot()"
+                                                class="form-control" placeholder="Bank Balance" formControlName="BB">
+
+
+
+
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="year">Hand Loan
+                                                <a triggers="mouseenter:mouseleave" popover="Hand Loan"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="text" digitsOnly maxlength="10" (input)="ChangeTot()"
+                                                class="form-control" placeholder="Hand Loan" formControlName="HL">
+                                        </div>
+
+                                    </div>
+
+
+
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="WorkLocType">Location Type /<br>
+                                                <span class="telugu-text f-10">ప్రదేశం
+                                                    రకం</span><span class="text-danger">*</span> <a
+                                                    triggers="mouseenter:mouseleave"
+                                                    popover="Select Employee Work Location Type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select formControlName="WorkLocType" (change)="LocationChange1()"
+                                                placeholder="Select Location Type">
+                                                <ng-option *ngFor="let dist of worklocations"
+                                                    value="{{dist.worK_LOCATION}}">
+                                                    {{dist.worK_LOCATION}}
+                                                </ng-option>
+                                            </ng-select>
+
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="SectionName">Forward To /<br>
+                                                <span class="telugu-text f-10">బదిలీ</span><span
+                                                    class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                                    popover="Select Employee Work Section Name/Region Name"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+
+                                                </a></label>
+                                            <ng-select formControlName="dsSectionName" placeholder="Select Section Name"
+                                                (change)="sectionchange1()">
+                                                <ng-option value="" selected>Select
+                                                    Section/Region</ng-option>
+                                                <ng-option *ngFor="let dist of sections" [value]="dist.id">
+                                                    {{dist.locatioN_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="SectionName">Desigantion /<br>
+                                                <span class="telugu-text f-10">హోదా</span><span
+                                                    class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                                    popover="Select Employee Designation" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select formControlName="dsDesigName" placeholder="Select Desigantion"
+                                                (change)="desigchange1()">
+                                                <ng-option value="">Select Desigantion
+                                                </ng-option>
+                                                <ng-option *ngFor="let dist of Designationlist"
+                                                    [value]="dist.designatioN_ID">
+                                                    {{dist.officeR_DESIGNATION}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="SectionName">Officer Name /<br>
+                                                <span class="telugu-text f-10">అధికారి
+                                                    పేరు</span><span class="text-danger">*</span> <a
+                                                    triggers="mouseenter:mouseleave" popover="Select Employee Name"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select formControlName="dsOffName" placeholder="Select Name">
+                                                <ng-option value="">Select Name
+                                                </ng-option>
+                                                <ng-option *ngFor="let Itemdd of Offersli" [value]="Itemdd.emP_CODE">
+                                                    {{Itemdd.officeR_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="OutName">Remarks /<br>
+                                                <span class="telugu-text f-10">వ్యాఖ్యలు</span><a
+                                                    triggers="mouseenter:mouseleave" popover="Enter Remarks"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <textarea name="" maxlength="100" alphanumbers=""
+                                                placeholder="Enter Remarks" class="form-control" id="" cols="30"
+                                                rows="2" formControlName="dsoffremarks"></textarea>
+                                        </div>
+                                    </div>
+
+
+
+
+
+
+
+                                    <div class="col-md-2 mt-2" *ngIf="btntf">
+
+                                        <button type="button" name="next" (click)="SubmitImprestToRM();"
+                                            class="btn btn-success btn-min-width ml-1"><i class="fa fa-paper-plane"></i>
+                                            Get Details</button>
+
+                                    </div>
+
+
+                                </div>
+
+
+                                <div class="row">
+
+
+
+
+                                </div>
+
+
+                                <!-- <div class="row mt-2">
+                                <div class="col-md-12">
+                                    <div class="ag-theme-alpine">
+                                        <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="IDcolumnDefs"
+                                            [defaultColDef]="defaultColDef" [floatingFilter]="true"
+                                            (gridReady)="BindDataI($event)" [pagination]="true"
+                                            [paginationPageSize]="20" [frameworkComponents]="frameworkComponents"
+                                            rowSelection="single" [components]="components">
+                                        </ag-grid-angular>
+                                    </div>
+
+                                </div>
+                            </div> -->
+                            </form>
+                        </section>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

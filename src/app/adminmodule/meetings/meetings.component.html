@@ -1,0 +1,921 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Meetings</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item active">Meetings
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Meetings</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <div class="col-md-12 text-right">
+
+                                    <!-- *ngIf="ForfeitBool" -->
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="AddMeeting('moa');">
+                                        <i class="fa fa-plus-circle"></i>Update Meeting</button>
+
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="AddMeeting('rmoa');">
+                                        <i class="fa fa-plus-circle"></i>Update Review Meeting</button>
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="AddMeetingType('MOA')">
+                                        <i class="fa fa-plus-circle"></i>Add Meeting Type</button>
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="AddMeetingType('RMOA')">
+                                        <i class="fa fa-plus-circle"></i>Add Review Meeting Type</button>
+                                    <!-- <button class="btn btn-warning btn-md ml-1" type="button" (click)="ExportToExcel()">
+                                        <i class="fa fa-file-excel-o"></i>
+                                        Export To CSV</button> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="card-body pt-0">
+                                    <div class="card">
+                                        <div class="card-body pb-0">
+                                            <ul class="nav nav-pills nav-fill dl-tabs" id="pills-tab" role="tablist">
+                                                <li class="nav-item">
+                                                    <a class="nav-link active" id="pills-req-tab" data-toggle="pill"
+                                                        href="#pills-req" role="tab" aria-controls="pills-req"
+                                                        (click)="LoadDetails('moa');"
+                                                          aria-selected="true">
+                                                        <i class="fa fa-list-ul" aria-hidden="true"></i>
+                                                        Meetings of APSWC
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="pills-reg-tab"
+                                                        data-toggle="pill" href="#pills-reg" role="tab" 
+                                                        (click)="LoadDetails('rmoa');"
+                                                        aria-controls="pills-reg" aria-selected="false">
+                                                        <i class="fa fa-list-ul" aria-hidden="true"></i>
+                                                        Review Meetings of APSWC
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content" id="pills-tabContent">
+                                                <div class="tab-pane fade" id="pills-reg" role="tabpanel" aria-labelledby="pills-reg-tab">
+                                                    <div class="card-content">
+                                                        <div class="card-body">
+                                                            <section class="create">
+                                                                <form [formGroup]="URMOAForm">
+                                                                    <div class="row justify-content-center">
+                                                                        <div class="col-md-6" style="text-align: center;">
+                                                                            <div class="form-group">
+                                                                                <label>Review Meeting Type<span class="text-danger">*</span>
+                                                                                    <a triggers="mouseenter:mouseleave" popover="Select Meeting Type" placement="right">
+                                                                                        <i class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <ng-select (change)="LoadDetails('rmoa');" formControlName="URMeetingType" placeholder="Select Review Meeting Type">
+                                                                                    <ng-option *ngFor="let far of RMeetinglist;" value="{{far.iteM_ID}}">
+                                                                                        {{far.iteM_NAME}}
+                                                                                    </ng-option>
+                                                                                    <!-- <ng-option value="1">Principal Secreatary Review Meeting</ng-option>
+                                                                                    <ng-option value="2">M.D. Review Meeting</ng-option>
+                                                                                    <ng-option value="3">C.M. Review Meeting</ng-option>
+                                                                                    <ng-option value="4">RMs Review Meeting</ng-option>
+                                                                                    <ng-option value="5">Stakeholders Review Meeting</ng-option>
+                                                                                    <ng-option value="6">CWC Review Meeting</ng-option>
+                                                                                    <ng-option value="7">SLC/DLC on G.O. Ms.No. 565, dated 28.10.2022</ng-option>
+                                                                                    <ng-option value="8">NAWC</ng-option> -->
+                                                                                </ng-select>
+                                                                                <div *ngIf="isSubmit && URMOA.URMeetingType.errors" class="invalid-feedback">
+                                                                                    <div *ngIf="URMOA.URMeetingType.errors.required">Review Meeting Type is required</div>
+                                                                                </div>
+                                                                            </div>
+                                                                            
+                                                                            <!-- <div class="col-md-6 mt-2">
+                                                                                <button type="button" name="next"
+                                                                                    (click)="AddMeeting('rmoa');"
+                                                                                    class="btn btn-success btn-min-width ml-1"><i
+                                                                                        class="fa fa-paper-plane"></i> Add Meeting of APSWC
+                                                                                </button>
+                                                                            </div> -->
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </section>
+                                                            <div class="row mt-2">
+                                                                <div class="col-md-12">
+                                                                    <div class="ag-theme-alpine">
+                                                                        <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                                            [columnDefs]="columnDefs"
+                                                                            [defaultColDef]="defaultColDef"
+                                                                            (gridReady)="BindData($event)"
+                                                                            [pagination]="true"
+                                                                            [paginationPageSize]="20"
+                                                                            rowSelection="single"
+                                                                            [components]="components">
+                                                                        </ag-grid-angular>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div> 
+                                                </div>
+                                                <div class="tab-pane fade  show active" id="pills-req" role="tabpanel" aria-labelledby="pills-req-tab">
+                                                    <div class="card-content">
+                                                        <div class="card-body">
+                                                            <section class="create">
+                                                                <form [formGroup]="UMOAForm">
+                                                                    <div class="row justify-content-center">
+                                                                        <div class="col-md-6" style="text-align: center;">
+                                                                            <div class="form-group">
+                                                                                <label>Meeting Type<span class="text-danger">*</span>
+                                                                                    <a triggers="mouseenter:mouseleave" popover="Select Meeting Type" placement="right">
+                                                                                        <i class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <ng-select (change)="LoadDetails('moa');" formControlName="UMeetingType"
+                                                                                    placeholder="Select Meeting Type">
+                                                                                    <ng-option *ngFor="let far of Meetinglist;" value="{{far.iteM_ID}}">
+                                                                                        {{far.iteM_NAME}}
+                                                                                    </ng-option>
+                                                                                    <!-- <ng-option value="1">Board of Directors Meeting</ng-option>
+                                                                                    <ng-option value="2">Executive Committee Meeting</ng-option>
+                                                                                    <ng-option value="3">Annual General Meeting</ng-option> -->
+                                                                                </ng-select>
+                                                                                <div *ngIf="isSubmit && UMOA.UMeetingType.errors"
+                                                                                    class="invalid-feedback">
+                                                                                    <div *ngIf="UMOA.UMeetingType.errors.required">Meeting Type is required</div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <!-- <div class="col-md-6 mt-2">
+                                                                            <button type="button" name="next"
+                                                                                (click)="AddMeeting('moa');"
+                                                                                class="btn btn-success btn-min-width ml-1">Add Meeting of APSWC
+                                                                            </button>
+                                                                        </div> -->
+                                                                    </div>
+                                                                </form>
+                                                            </section>
+                                                            <div class="row mt-2">
+                                                                <div class="col-md-12">
+                                                                    <div class="ag-theme-alpine">
+                                                                        <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                                            [columnDefs]="columnDefs1"
+                                                                            [defaultColDef]="defaultColDef1"
+                                                                            (gridReady)="BindData1($event)"
+                                                                            [pagination]="true"
+                                                                            [paginationPageSize]="20"
+                                                                            rowSelection="single"
+                                                                            [components]="components1">
+                                                                        </ag-grid-angular>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="modal fade" bsModal id="MOAModal" #MOAModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="MOAModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl" style="height:420px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="MOAModalLabel">Meetings of APSWC</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="MOAClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <section class="create">
+                            <form [formGroup]="MOAForm">
+                                <div class="row align-items-end">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="MOA">Meetings of APSWC
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Meeting type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="moaEditBool" formControlName="MeetingType" placeholder="Meeting Type"
+                                                [ngClass]="{ 'is-invalid': isSubmit &&  MOA.MeetingType.errors }">
+                                                <ng-option *ngFor="let far of Meetinglist;" value="{{far.iteM_ID}}">
+                                                    {{far.iteM_NAME}}
+                                                </ng-option>
+                                                <!-- <ng-option value="1">Board of Directors Meeting</ng-option>
+                                                <ng-option value="2">Executive Committee Meeting</ng-option>
+                                                <ng-option value="3">Annual General Meeting</ng-option> -->
+                                            </ng-select>
+                                            <div *ngIf="isSubmit && MOA.MeetingType.errors" class="invalid-feedback">
+                                                <div *ngIf="MOA.MeetingType.errors.required">
+                                                    Meeting Type is required</div>
+                                            </div>
+                                
+                                        </div>
+                                
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="MeetingNo">Meeting No
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Meeting No" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input  [readonly]="moaEditBool" class="form-control" type="text" numbersOnly placeholder="Enter Meeting No" formControlName="MeetingNo"
+                                                [ngClass]="{ 'is-invalid': isSubmit && MOA.MeetingNo.errors }" />
+                                        </div>
+                                    </div>
+
+
+
+
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Date">Date<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <div class="input-group">
+                                                <input  [readonly]="moaEditBool" class="form-control" type="date"
+                                                    placeholder="DD-MM-YYYY" name="Date"
+                                                    ngbDatepicker #cafd="ngbDatepicker"
+                                                    formControlName="Date" min="{{ minDate }}"
+                                                    [max]="getCurrentDate() | date:'yyyy-MM-dd'"
+                                                    [ngClass]="{ 'is-invalid': isSubmit && MOA.Date.errors }" />
+                                                <!-- <div class="input-group-append">
+                                                    <button 
+                                                        class="btn btn-outline-secondary calendar" (click)="cafd.toggle()"
+                                                        type="button"
+                                                        type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div> -->
+                                                <div *ngIf="isSubmit && MOA.Date.errors" class="invalid-feedback">
+                                                    <div *ngIf="MOA.Date.errors.required">
+                                                        Date is required
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+
+
+
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Agenda"> Agenda Upload
+                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                <a triggers="mouseenter:mouseleave" popover="Upload Agenda File" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="file" class="form-control" #file placeholder="Upload Document"
+                                                (change)="uploadFile($event,'Agenda')" formControlName="Agenda"
+                                                [ngClass]="{ 'is-invalid': isSubmit && MOA.Agenda.errors }" />
+                                            <div *ngIf="isSubmit && MOA.Agenda.errors" class="invalid-feedback">
+                                                <div *ngIf="MOA.Agenda.errors.required">
+                                                    Pdf is Required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Minutes"> Minutes Upload
+                                                <span class="telugu-text f-10"></span><span class="text-danger"></span>
+                                                <a triggers="mouseenter:mouseleave" popover="Upload Minutes File" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="file" class="form-control" #file placeholder="Upload Document"
+                                                (change)="uploadFile($event,'Minutes')" formControlName="Minutes"
+                                                [ngClass]="{ 'is-invalid': isSubmit && MOA.Minutes.errors }" />
+                                            <div *ngIf="isSubmit && MOA.Minutes.errors" class="invalid-feedback">
+                                                <div *ngIf="MOA.Minutes.errors.required">
+                                                    Pdf is Required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mt-2">
+                                        <button type="button" name="next"
+                                            (click)="SaveMeeting('moa');"
+                                            class="btn btn-success btn-min-width ml-1"><i
+                                                class="fa fa-paper-plane"></i> Save Meeting
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="modal fade" bsModal id="RMOAModal" #RMOAModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="RMOAModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl" style="height:420px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="RMOAModalLabel">Review Meetings of APSWC</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="RMOAClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <section class="create">
+                            <form [formGroup]="RMOAForm">
+                                <div class="row align-items-end">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="RMOA">Review Meetings of APSWC
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Review Meeting type" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <ng-select [readonly]="RmoaEditBool" formControlName="RMeetingType" placeholder="Review Meeting Type"
+                                                [ngClass]="{ 'is-invalid': isSubmit &&  RMOA.RMeetingType.errors }">
+                                                <ng-option *ngFor="let far of RMeetinglist;" value="{{far.iteM_ID}}">
+                                                    {{far.iteM_NAME}}
+                                                </ng-option>
+                                                <!-- <ng-option value="1">Principal Secreatary Review Meeting</ng-option>
+                                                <ng-option value="2">M.D. Review Meeting</ng-option>
+                                                <ng-option value="3">C.M. Review Meeting</ng-option>
+                                                <ng-option value="4">RMs Review Meeting</ng-option>
+                                                <ng-option value="5">Stakeholders Review Meeting</ng-option>
+                                                <ng-option value="6">CWC Review Meeting</ng-option>
+                                                <ng-option value="7">SLC/DLC on G.O. Ms.No. 565, dated 28.10.2022</ng-option>
+                                                <ng-option value="8">NAWC</ng-option> -->
+                                            </ng-select>
+                                            <div *ngIf="isSubmit && RMOA.RMeetingType.errors" class="invalid-feedback">
+                                                <div *ngIf="RMOA.RMeetingType.errors.required">
+                                                    Review Meeting Type is required</div>
+                                            </div>
+                                
+                                        </div>
+                                
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="RDate">Date<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Date" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <div class="input-group">
+                                                <input  [readonly]="RmoaEditBool" class="form-control" type="date"
+                                                    placeholder="DD-MM-YYYY" name="Date"
+                                                    ngbDatepicker #Rcafd="ngbDatepicker"  
+                                                    formControlName="RDate" min="{{ minDate }}"
+                                                    [max]="getCurrentDate() | date:'yyyy-MM-dd'"
+                                                    [ngClass]="{ 'is-invalid': isSubmit && RMOA.RDate.errors }" />
+                                                
+                                                    <!-- <div class="input-group-append">
+                                                    <button  (click)="Rcafd.toggle()"
+                                                        class="btn btn-outline-secondary calendar"
+                                                        type="button"
+                                                        type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div> -->
+                                                <div *ngIf="isSubmit && RMOA.RDate.errors" class="invalid-feedback">
+                                                    <div *ngIf="RMOA.RDate.errors.required">
+                                                        Date is required
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                    <!-- <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="MeetingNo">Meeting No
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Meeting No" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input class="form-control" type="text" placeholder="Enter Meeting No" formControlName="MeetingNo"
+                                                [ngClass]="{ 'is-invalid': isSubmit && MOA.MeetingNo.errors }" />
+                                        </div>
+                                    </div> -->
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="RAgenda"> Agenda Upload
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Upload Agenda File" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="file" class="form-control" #file placeholder="Upload Document"
+                                                (change)="uploadFile($event,'RAgenda')" formControlName="RAgenda"
+                                                [ngClass]="{ 'is-invalid': isSubmit && RMOA.RAgenda.errors }" />
+                                            <div *ngIf="isSubmit && RMOA.Agenda.errors" class="invalid-feedback">
+                                                <div *ngIf="RMOA.Agenda.errors.required">
+                                                    Pdf is Required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="RMinutes"> Minutes Upload
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Upload Minutes File" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <input type="file" class="form-control" #file placeholder="Upload Document"
+                                                (change)="uploadFile($event,'RMinutes')" formControlName="RMinutes"
+                                                [ngClass]="{ 'is-invalid': isSubmit && RMOA.RMinutes.errors }" />
+                                            <div *ngIf="isSubmit && RMOA.RMinutes.errors" class="invalid-feedback">
+                                                <div *ngIf="RMOA.RMinutes.errors.required">
+                                                    Pdf is Required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mt-2">
+                                        <button type="button" name="next"
+                                            (click)="SaveMeeting('rmoa');"
+                                            class="btn btn-success btn-min-width ml-1"><i
+                                                class="fa fa-paper-plane"></i> Save Review Meeting
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="modal fade" bsModal id="MeetingModal" #MeetingModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="MeetingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="RMOAModalLabel">{{RTitle}} of APSWC</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="MeetingModal.hide();" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <div class="row" *ngIf="IsPerAdd == '1'">
+                            <div class="col-sm-12 text-right ">
+                                <button type="button" class="btn btn-primary btn-md mb-1 mr-1 " (click)="AddMeetingInsType()">
+                                    <i class="fa fa-plus"></i>Add
+                                </button>
+                            </div>
+                        </div>
+                        <div *ngIf="!ReviewMeetingBool" class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="bg-dark text-white">
+                                    <tr>
+                                        <th>Meeting Type ID</th>
+                                        <th>Meeting Type Name</th>
+                                        <th>Create By</th>
+                                        <th>Created Date</th>
+                                        <th>Status</th>
+                                        <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let far of Meetinglist;let indexOfelement=index;">
+                                        <td>{{far.iteM_ID}}</td>
+                                        <td>{{far.iteM_NAME}}</td>
+                                        <td>{{far.inserteD_BY}}</td>
+                                        <td>{{far.inserteD_DATE| date: 'dd-MM-yyyy'}}</td>
+                                        <td *ngIf="far.iS_ACTIVE==1"><span style="background: #8bc34a;
+                                                                padding: 2px 15px;
+                                                                color: white;
+                                                                border-radius: 4px;
+                                                                font-size: 12px;
+                                                            ">Active</span></td>
+        
+                                        <td *ngIf="far.iS_ACTIVE==0"><span style="background: #c34a4a;
+                                                            padding: 2px 15px;
+                                                            color: white;
+                                                            border-radius: 4px;
+                                                            font-size: 12px;
+                                                        ">In Active</span></td>
+                                        <td *ngIf="IsPerUpdate == '1'"><button class="btn btn-success btn-sm mr-1"
+                                                (click)="MeetingTypeEdit(far.iteM_ID,far.iteM_NAME,far.iS_ACTIVE,'MOA')"><i
+                                                    class="fa fa-pencil"></i> Edit </button></td>
+        
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div *ngIf="ReviewMeetingBool" class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="bg-dark text-white">
+                                    <tr>
+                                        <th>Meeting Type ID</th>
+                                        <th>Meeting Type Name</th>
+                                        <th>Create By</th>
+                                        <th>Created Date</th>
+                                        <th>Status</th>
+                                        <th *ngIf="IsPerUpdate == '1'">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let far of RMeetinglist;let indexOfelement=index;">
+                                        <td>{{far.iteM_ID}}</td>
+                                        <td>{{far.iteM_NAME}}</td>
+                                        <td>{{far.inserteD_BY}}</td>
+                                        <td>{{far.inserteD_DATE| date: 'dd-MM-yyyy'}}</td>
+                                        <td *ngIf="far.iS_ACTIVE==1"><span style="background: #8bc34a;
+                                                                padding: 2px 15px;
+                                                                color: white;
+                                                                border-radius: 4px;
+                                                                font-size: 12px;
+                                                            ">Active</span></td>
+        
+                                        <td *ngIf="far.iS_ACTIVE==0"><span style="background: #c34a4a;
+                                                            padding: 2px 15px;
+                                                            color: white;
+                                                            border-radius: 4px;
+                                                            font-size: 12px;
+                                                        ">In Active</span></td>
+                                        <td *ngIf="IsPerUpdate == '1'"><button class="btn btn-success btn-sm mr-1"
+                                                (click)="MeetingTypeEdit(far.iteM_ID,far.iteM_NAME,far.iS_ACTIVE,'RMOA')"><i
+                                                    class="fa fa-pencil"></i> Edit </button></td>
+        
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div bsModal #MeetingInsModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left">{{title}} Meeting Type</h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="MeetingInsModal.hide();MeetingModal.show();">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <form [formGroup]="MeetingForm">
+                            <!-- <div class=" form-group">
+                                <label for="MeetingType">Status<a triggers="mouseenter:mouseleave"
+                                        popover="Status" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <select class="form-control" formControlName="MeetingType">
+                                    <option value="MOA">Meeting of APSWC</option>
+                                    <option value="RMOA">Review Meeting of APSWC</option>
+                                </select>
+                            </div> -->
+                            <div class="form-group">
+                                <label for="MeetingTypeName">Meeting Type Name<a
+                                        triggers="mouseenter:mouseleave" popover="Meeting Type" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <input type="text" class="form-control" formControlName="MeetingTypeName">
+                            </div>
+                            <div *ngIf="!MeetingEditBool" class=" form-group">
+                                <label for="MeetingTypeRemarks">Meeting Type Remarks<a triggers="mouseenter:mouseleave"
+                                        popover="Meeting Id" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <input type="text" class="form-control" formControlName="MeetingTypeRemarks">
+
+                            </div>
+                            <div *ngIf="MeetingEditBool" class=" form-group">
+                                <label for="MeetingTypeStatus">Status<a triggers="mouseenter:mouseleave"
+                                        popover="Status" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <select class="form-control" formControlName="MeetingTypeStatus">
+                                    <option value="1">Active</option>
+                                    <option value="0">InActive</option>
+                                </select>
+                                    <!-- <input type="text" class="form-control" formControlName="MeetingTypeStatus"> -->
+
+                            </div>
+
+                            <div>
+                                <button type="submit " class="btn btn-primary" (click)="MeetingSubmit()"><i
+                                        _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Update</button>
+                            </div>
+                        </form>
+                    
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<!-- <div bsModal #MeetingInsModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1"
+    role="dialog" aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left">Add Meeting</h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="MeetingInsModal.hide();MeetingModal.show();">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <form [formGroup]="Warehouseaddform">
+
+                            <div class="form-group" [hidden]="!commodityvardiv">
+                                <label for="exampleFormControlSelect1 ">Commodity Group<a
+                                        triggers="mouseenter:mouseleave" popover="Select Commodity Group"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <ng-select class="" id="exampleFormControlSelect1" formControlName="commddlvar"
+                                    (change)="commoditychange('$event')">
+                                    <ng-option value="" selected>Select Commodity Group</ng-option>
+                                    <ng-option *ngFor="let comd of commoditylistypes" [value]="comd.iteM_ID">
+                                        {{comd.iteM_NAME}}</ng-option>
+                                </ng-select>
+                                <div class="alert alert-danger" [hidden]="!commdivdivvalidationvar">
+
+                                    <h6> Please select commodity Group </h6>
+                                </div>
+                            </div>
+                            <div class="form-group" [hidden]="!commGroupdiv">
+                                <label for="exampleFormControlSelect1 ">Commodity Name<a
+                                        triggers="mouseenter:mouseleave" popover="Select Commodity Name"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <ng-select class="" id="exampleFormControlSelect1" formControlName="commgrpddl"
+                                    (change)="commoditygroupchange()">
+                                    <ng-option value="">Select Commodity Name</ng-option>
+                                    <ng-option *ngFor="let c of commoditygrparry" [value]="c.commoditY_CODE">
+                                        {{c.commodity}}</ng-option>
+
+
+                                </ng-select>
+                                <div class="alert alert-danger" [hidden]="!commdgrpivdivvalidation">
+
+                                    <h6> Please select commodity Name</h6>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exampleInputEmail11">{{Title}} Type<a triggers="mouseenter:mouseleave"
+                                        popover="Select {{Title}} Type" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <input type="text " maxlength="50" class="form-control"
+                                    formControlName="Warehouseaddtype" alphaNumbers
+                                    [ngClass]="{ 'is-invalid': submitted && f1.Warehouseaddtype.errors }">
+                                <div *ngIf="submitted && f1.Warehouseaddtype.errors" class="invalid-feedback">
+                                    <div *ngIf="f1.Warehouseaddtype.errors.required">{{Title}} is required</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group" *ngIf="isChemical">
+                                <label for="MeasuredIn">Measured In<a triggers="mouseenter:mouseleave"
+                                        popover="Measured In" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <div class="input-group" aria-readonly="true">
+                                    <div class="d-inline-block custom-control custom-radio mr-1">
+                                        <input type="radio" formControlName="MeasuredInA" value="1"
+                                            class="custom-control-input" id="MeasuredIn1A">
+                                        <label class="custom-control-label" for="MeasuredIn1A">Kilo
+                                            Grams(KG's)</label>
+                                    </div>
+                                    <div class="d-inline-block custom-control custom-radio">
+                                        <input type="radio" formControlName="MeasuredInA" value="0"
+                                            class="custom-control-input" id="MeasuredIn2A">
+                                        <label class="custom-control-label" for="MeasuredIn2A">Liters</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group" *ngIf="isWarehouseType">
+                                <label for="WarehouseIsHired">Is Hired<a triggers="mouseenter:mouseleave"
+                                        popover="Select Yes or No" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <div class="input-group">
+                                    <div class="d-inline-block custom-control custom-radio mr-1">
+                                        <input type="radio" formControlName="WarehouseIsHired" value="1"
+                                            class="custom-control-input" id="WarehouseIsHired1">
+                                        <label class="custom-control-label" for="WarehouseIsHired1">Yes</label>
+                                    </div>
+                                    <div class="d-inline-block custom-control custom-radio">
+                                        <input type="radio" formControlName="WarehouseIsHired" value="0"
+                                            class="custom-control-input" id="WarehouseIsHired2">
+                                        <label class="custom-control-label" for="WarehouseIsHired2">No</label>
+                                    </div>
+                                </div>
+
+
+                                <div *ngIf="submitted && f1.WarehouseIsHired.errors" class="invalid-feedback">
+                                    <div *ngIf="f1.WarehouseIsHired.errors.required">Is Hired is required</div>
+                                </div>
+                            </div>
+
+                            
+
+
+
+
+                            <div class="form-group " *ngIf="Title == 'GST Master'">
+                                <label for="exampleInputEmail1 ">GST Percentage<a triggers="mouseenter:mouseleave"
+                                        popover="Enter Remarks" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <input type="text" maxlength="2" class="form-control" formControlName="gstper"
+                                    [ngClass]="{ 'is-invalid': submitted && f1.gstper.errors }">
+
+                                <div *ngIf="submitted && f1.gstper.errors" class="invalid-feedback">
+                                    <div *ngIf="f1.gstper.errors.required">GST Percentage are required
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="form-group ">
+                                <label for="exampleInputEmail1 ">{{Title}} Remarks<a triggers="mouseenter:mouseleave"
+                                        popover="Enter Remarks" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+                                <input type="text" maxlength="2000" class="form-control"
+                                    formControlName="Warehouseaddremarks"
+                                    [ngClass]="{ 'is-invalid': submitted && f1.Warehouseaddremarks.errors }">
+
+                                <div *ngIf="submitted && f1.Warehouseaddremarks.errors" class="invalid-feedback">
+                                    <div *ngIf="f1.Warehouseaddremarks.errors.required">Remarks are required
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <button type="submit " class="btn btn-primary" (click)="Warehouseaddclick()"><i
+                                    _ngcontent-ofk-c236="" class="fa fa-paper-plane"></i> Add</button>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div> -->

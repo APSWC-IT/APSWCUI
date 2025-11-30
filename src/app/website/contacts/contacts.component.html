@@ -1,0 +1,262 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status"></div>
+</div>
+<main>
+    <div class="container page-border">
+        <br>
+        <div class="row breadcum ">
+            <div class="col-sm-12">
+                <div class="">
+                    <h1>Head Office Contacts</h1>
+                </div>
+            </div>
+        </div>
+        <div class="card-content">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h4 style="text-align: center;font-weight: bold;">
+                            Government of Andhra Pradesh<br>Andhra Pradesh State Warehousing Corporation
+                            (APSWC)</h4><br>
+                        <h4 style="text-align: center;font-weight: bold;">
+                            Address : D-No : 55-17-3, Auto Nagar, Stalin Corporate Building, 2nd Floor,<br>B-Block, C-13, Vijayawada, Andhra Pradesh, India - 520 007
+                            <!-- Address : Stalin Corporate Building, 2nd Floor,D-No : 55-17-3, C-13,AutoNagar,
+                            <br>Vijayawada - 520 007 -->
+                        </h4><br>
+                        <h4 style="text-align: center;font-weight: bold;">
+                            Working Hours : 10.00 A.M - 5.30 P.M; Working Days : Monday - Friday</h4>
+                        <div class="col-md-12">
+                            <div class="collapse-icon accordion-icon-rotate">
+
+                                <div id="headingCollapse1" class="card-header primary" data-toggle="collapse"
+                                    href="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                                    <a class="card-title collapsed">
+                                        <i class="fa fa-long-arrow-right"></i>
+                                        Head Office
+                                    </a>
+                                </div>
+
+                                <div id="collapse1" role="tabpanel" aria-labelledby="headingCollapse1" class="card collapse show"
+                                    aria-expanded="true">
+                                    <div class="card-content">
+                                        <div class="card-body">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>S No</th>
+                                                            <th>Name of the Officer</th>
+                                                            <th>Present Cadre in APSWC</th>
+                                                            <th>Section</th>
+                                                            <th>Contact Number</th>
+                                                            <th>Email Id</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let m of HedEmplist; let i=index">
+                                                            <td>{{m.reC_ID}}</td>
+                                                            <td>{{m.name}}</td>
+                                                            <td>{{m.presenT_CADRE}}</td>
+                                                            <td>{{m.section}}</td>
+                                                            <td>{{m.contact}}</td>
+                                                            <td>{{m.email}}</td>
+                                                        </tr>
+                                                        <!-- <tr>
+                                                            <td>1</td>
+                                                            <td>Sri G.Omkar Reddy</td>
+                                                            <td>Managing Director</td>
+                                                            <td>-</td>
+                                                            <td>-</td>
+                                                            <td>md[at]apswhc[dot]com</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>2</td>
+                                                            <td>Sri A.Visweswara Rao</td>
+                                                            <td>Secretary (FAC)</td>
+                                                            <td>Conference</td>
+                                                            <td>9849057693</td>
+                                                            <td>apswhcconf1958[at]gmail[dot]com</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>3</td>
+                                                            <td>Sri V.Surendra</td>
+                                                            <td>Executive Engineer</td>
+                                                            <td>Engineering</td>
+                                                            <td>9989465461</td>
+                                                            <td>apswhcenggsec[at]gmail[dot]com</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>4</td>
+                                                            <td>Sri D.Chandra Sekhar</td>
+                                                            <td>General Manager (P&A) I/c</td>
+                                                            <td>Personnel &amp; Administration</td>
+                                                            <td>9989447130</td>
+                                                            <td>apswhcesttsec[at]gmail[dot]com</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>5</td>
+                                                            <td>Sri A.Visweswara Rao</td>
+                                                            <td>General Manager (M&amp;QC)</td>
+                                                            <td>Material &amp; Quality Control</td>
+                                                            <td>9849057693</td>
+                                                            <td>apswhcmqcsec[at]gmail[dot]com</td>
+                                                        </tr> -->
+
+                                                        <!-- <tr>
+                                                            <td>6</td>
+                                                            <td>Sri M.Srinivasa Rao</td>
+                                                            <td>General Manager (B&amp;L) (FAC)</td>
+                                                            <td>Business &amp; Logistics</td>
+                                                            <td>9989473495</td>
+                                                            <td>apswhcblsection[at]gmail[dot]com</td>
+                                                        </tr>
+                                                         -->
+                                                         <!-- <tr>
+                                                            <td>6</td>
+                                                            <td>Sri D.Chandra Sekhar</td>
+                                                            <td>General Manager (F&amp;A) I/c</td>
+                                                            <td>Finance &amp; Accounts</td>
+                                                            <td>9989447130</td>
+                                                            <td>apswcgmfa[at]gmail[dot]com</td>
+                                                        </tr>
+                                                        
+                                                        <tr>
+                                                            <td>7</td>
+                                                            <td>Sri D.Madhava Rao</td>
+                                                            <td>General Manager (PIU) I/c</td>
+                                                            <td>Project Implementation Unit</td>
+                                                            <td>9989468037</td>
+                                                            <td>piuapswc[at]gmail[dot]com</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>8</td>
+                                                            <td>Sri M.Jawahar Babu</td>
+                                                            <td>General Manager (B&amp;L) I/c</td>
+                                                            <td>Business &amp; Logistics</td>
+                                                            <td>9989478037</td>
+                                                            <td>apswhcblsection[at]gmail[dot]com</td>
+                                                        </tr> -->
+                                                        
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="col-md-12">
+                            <div class="collapse-icon accordion-icon-rotate">
+
+                                <div id="headingCollapse2" class="card-header primary" data-toggle="collapse"
+                                    href="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                                    <a class="card-title lead collapsed"><i class="fa fa-long-arrow-right"></i>
+                                        Regional
+                                        Offices
+                                    </a>
+                                </div>
+                                <div id="collapse2" role="tabpanel" aria-labelledby="headingCollapse2"
+                                    class="card collapse" aria-expanded="false">
+                                    <div class="card-content">
+                                        <div class="card-body">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>S No</th>
+                                                            <th>Name of the Regional Office</th>
+                                                            <th>Employee Name</th>
+                                                            <th>Designation</th>
+                                                            <th>Email Id</th>
+                                                            <th>Mobile No</th>
+                                                            <th>Office Address</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let m of RegEmplist; let i=index">
+                                                            <td>{{i+1}}</td>
+                                                            <td>{{m.namE_OF_THE_REGIONAL_OFFICE}}</td>
+                                                            <td>{{m.employeE_NAME}}</td>
+                                                            <td>{{m.designation}}</td>
+                                                            <td>{{m.emaiL_ID}}</td>
+                                                            <td>{{m.mobilE_NUMBER}}</td>
+                                                            <td *ngIf="m.regioN_CODE == 'R0001'"># 8-30-9A, Plot No.24,
+                                                                Sai Nagar, Near Gayathri College, Thotapalem,
+                                                                Vizianagaram Dist 535001</td>
+                                                            <td *ngIf="m.regioN_CODE == 'R0002'">#H.No.86-8-10/4,
+                                                                Grandhi Plaza, Flat No. F4, First Floor, Tilak Road,
+                                                                E.G. Dist.533103</td>
+                                                            <td *ngIf="m.regioN_CODE == 'R0003'">#H.No.24-9-560, Postal
+                                                                Colony, 4th Cross Road, Sri Rajarajeswari Temple Back
+                                                                Side, A.K Nagar, SPSR Nellore 524004</td>
+                                                            <td *ngIf="m.regioN_CODE == 'R0004'">#D.No.23-2-191, 3rd
+                                                                Floor, Opp Andhra Bank, Bhagath Singh Road,
+                                                                Satyaanarayana Puram, Vijayawada -520011</td>
+                                                            <td *ngIf="m.regioN_CODE == 'R0005'">#1/292 (Upstairs )
+                                                                Haritha Hotel, Near TV 9 Office ,YSR KADAPA , DIST
+                                                                516021.</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="collapse-icon accordion-icon-rotate">
+                                <div id="headingCollapse3" class="card-header primary" data-toggle="collapse"
+                                    href="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                                    <a class="card-title lead collapsed"><i class="fa fa-long-arrow-right"></i>
+                                        Warehouse/Godown
+                                        Offices
+                                    </a>
+                                </div>
+                                <div id="collapse3" role="tabpanel" aria-labelledby="headingCollapse3"
+                                    class="card collapse" aria-expanded="false">
+                                    <div class="card-content">
+                                        <div class="card-body">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>S No</th>
+                                                            <th>Name of the Region</th>
+                                                            <th>Name of the Warehouse</th>
+                                                            <th>Capacity(MTS)</th>
+                                                            <th>Warehouse Type</th>
+                                                            <th>Employee Name</th>
+                                                            <th>Designation</th>
+                                                            <th>Email Id</th>
+                                                            <th>Mobile No</th>
+                                                            <th>Office Address</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let m of WhEmplist; let i=index">
+                                                            <td>{{i+1}}</td>
+                                                            <td>{{m.regioN_NAME}}</td>
+                                                            <td>{{m.namE_OF_THE_WAREHOUSES}}</td>
+                                                            <td>{{m.capacity}}</td>
+                                                            <td>{{m.warehousE_TYPE}}</td>
+                                                            <td>{{m.employeE_NAME}}</td>
+                                                            <td>{{m.designation}}</td>
+                                                            <td>{{m.emaiL_ID}}</td>
+                                                            <td>{{m.mobilE_NUMBER}}</td>
+                                                            <td>{{m.address}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

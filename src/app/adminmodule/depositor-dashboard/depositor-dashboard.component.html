@@ -1,0 +1,226 @@
+<!-- class 'hidden' for display none -->
+<!-- <div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div> -->
+
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+    <form [formGroup]="DashbrdForm">
+        <div class="content-header row justify-content-between">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <div class="form-group mb-0">
+                    <ng-select placeholder="Depositor Dashboard" (change)="ChangeDashboard()" class="title-control" formControlName="Dashbordtype">
+                        <ng-option *ngFor="let d of Dashboardtypes"
+                        [value]="d.id">
+                        {{d.name}}
+                    </ng-option>
+                       
+                        <!-- <ng-option value="1">Warehouse Dahboard</ng-option>
+                        <ng-option value="2">HR Dashboard</ng-option>
+                        <ng-option value="3">Finance Dashboard</ng-option> -->
+                    </ng-select>
+                </div>
+            </div>
+            <!-- <div class="content-header-right col-md-4 col-12">
+                <div class="list-group filter-list-group">
+                    <a href="#" class="list-group-item list-group-item-action active">Day</a>
+                    <a href="#" class="list-group-item list-group-item-action">Week</a>
+                    <a href="#" class="list-group-item list-group-item-action">Month</a>
+                    <a href="#" class="list-group-item list-group-item-action">Year</a>
+                </div>
+            </div> -->
+        </div>
+
+        <div class="content-body">
+
+            <!--stats-->
+            <div class="row stats-count match-height">
+
+                <div class="col-xl-6 col-lg-6 col-12">
+                    <div class="card border-top-primary border-top-lighten-1">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="media">
+                                    <div class="media-body text-left w-100">
+                                        <h2>Reserved Stock Details<img src="./assets/app-assets/images/warehouse.svg"></h2>
+
+                                        <div class="row">
+                                            <div class="col-md-6 space-count-border">
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Total No Of Commodities</span>
+                                                    <h3 class="info">{{Totl_cmdts}}</h3>
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Total No Of Bags</span>
+                                                    <h3 class="info">{{Totl_bags}}</h3>
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Total Weight</span>
+                                                    <h3 class="info">{{Totl_weight}}</h3>
+                                                </div>
+                                            </div>
+                                            
+                                        </div>
+                                        <button class="btn btn-sm btn-primary" (click)="MoreDetails('RESERVED_STOCK_DETAIL','Reserved Stock Details')">More info <i class="feather icon-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-6 col-lg-6 col-12">
+                    <div class="card border-top-info border-top-lighten-1">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="media">
+                                    <div class="media-body text-left w-100">
+                                        <h2>Depositor Space Reservation <img src="./assets/app-assets/images/space-reserve.svg"></h2>
+                                        <div class="row">
+                                            <div class="col-md-6 space-count-border">
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Total Requests</span>
+                                                    <h3 class="info">{{Totl_Request_SR}}</h3>
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Approved</span>
+                                                    <h3 class="info">{{Totl_approved_SR}}</h3>
+                                                </div>
+                                                <div class="d-flex justify-content-between">
+                                                    <span>Pending</span>
+                                                    <h3 class="info">{{Totl_pensing_SR}}</h3>
+                                                </div>
+                                            </div>
+                                            
+                                        </div>
+
+                                        <button class="btn btn-sm btn-info" (click)="MoreDetails('SPACE_RESERVATION_DETAIL','Depositor Space Reservation')">More info <i class="feather icon-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-xl-3 col-lg-6 col-12">
+                    <div class="card border-top-success border-top-lighten-1">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="media">
+                                    <div class="media-body text-left w-100">
+                                        <h2>Periodic Quality Examination(Disinfection) <img src="./assets/app-assets/images/quality-examination.svg"></h2>
+                                        <!-- <div class="d-flex justify-content-between">
+                                            <span>Total Scheduled</span>
+                                            <h3 class="success">{{Totl_Scheduled_PQE}}</h3>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span>Total Completed</span>
+                                            <h3 class="success">{{Totl_cmplted_PQE}}</h3>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span>Total Pending</span>
+                                            <h3 class="success">{{Totl_Pending_PQE}}</h3>                                            
+                                        </div> -->
+                                        <div class="d-flex justify-content-between">
+                                            <span>No Of Commodities</span>
+                                            <h3 class="success">{{Totl_cmdts_PQE}}</h3>                                            
+                                        </div>
+                                        
+                                        <button class="btn btn-sm btn-success" (click)="MoreDetails('PQE_EXAM_DETAIL','Periodic Quality Examination(Disinfection)')">More info <i class="feather icon-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-lg-6 col-12">
+                    <div class="card border-top-blue border-top-lighten-1">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="media">
+                                    <div class="media-body text-left w-100">
+                                        <h2>Goods In Request & Goods Out Request<img src="./assets/app-assets/images/FA.svg"></h2>
+                                        <div class="d-flex justify-content-between">
+                                            <span>No Of Commodities</span>
+                                            <h3 class="blue">{{Totl_cmdts_gdsinout}} <small class="success"><i class="feather icon-trending-up"></i></small></h3>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span>Total Goods In Request</span>
+                                            <h3 class="blue">{{Total_goods_inrequest}} <small class="success"><i class="feather icon-trending-up"></i></small></h3>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span>Total Goods Out Request</span>
+                                            <h3 class="danger">{{Total_goods_outrequest}} <small class="danger"><i class="feather icon-trending-down"></i></small></h3>
+                                        </div>
+                                       
+                                        <button class="btn btn-sm btn-blue" (click)="MoreDetails('GOODS_REQUEST_DETAILS','Goods In Request & Goods Out Request')">More info <i class="feather icon-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-xl-3 col-lg-6 col-12">
+                    <div class="card border-top-pink border-top-lighten-1">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="media">
+                                    <div class="media-body text-left w-100">
+                                        <h2>Invoices <img src="./assets/app-assets/images/invoice.svg"></h2>
+                                        <div class="d-flex justify-content-between">
+                                            <span>Invoice Generated</span>
+                                            <h3 class="pink">{{Invoice_Gen}}</h3>
+                                        </div>
+                                        <!-- <div class="d-flex justify-content-between">
+                                            <span>Invoice Pending</span>
+                                            <h3 class="pink">{{Invoice_Pending}}</h3>
+                                        </div> -->
+                                        <button class="btn btn-sm btn-pink" (click)="MoreDetails('INVOICE_DETAILS','Invoices')">More info <i class="feather icon-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-xl-3 col-lg-6 col-12">
+                    <div class="card border-top-pink border-top-lighten-1">
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="media">
+                                    <div class="media-body text-left w-100">
+                                        <h2>Location Wise Reservation <img src="./assets/app-assets/images/invoice.svg"></h2>
+                                        <div class="d-flex justify-content-between">
+                                            <span>Total No Of Locations</span>
+                                            <h3 class="pink">{{Total_LctnwiseReser}}</h3>
+                                        </div>
+                                        
+                                        <button class="btn btn-sm btn-pink" (click)="MoreDetails('LOC_RESERVATION_DETAIL','Location Wise Reservation')">More info <i class="feather icon-arrow-right"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+
+
+            </div>
+            <!--/stats-->
+
+
+
+        </div>
+    </form>
+
+    </div>
+</div>
+
+

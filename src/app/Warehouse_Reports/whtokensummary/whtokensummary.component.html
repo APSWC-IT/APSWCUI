@@ -1,0 +1,175 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Warehouse Wise Token Summary
+                </h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Warehouse Reports</a>
+                        </li>
+                        <li class="breadcrumb-item active">Warehouse Wise Token Summary
+
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Warehouse Wise Token Summary                            </h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                        class="fa fa-file-excel"></i>
+                                    Export To Excel</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="card-content">
+                                    <div class="card-body">
+                                        <section class="create">
+                                            <form [formGroup]="DepositorForm">
+                                                <div class="row">
+                                                    <div class="col-md-2" *ngIf="LogUserWorkLocationType == 'Head Office'">
+                                                        <div class="form-group">
+                                                            <label for="Region">Region Name<span
+                                                                class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Select Region" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="Region" (change)="RegionChange()" placeholder="Select Region">
+                                                                <ng-option value="ALL">ALL</ng-option>
+                                                                <ng-option value="R0001">Vijayanagaram</ng-option>
+                                                                <ng-option value="R0002">Rajahmundry</ng-option>
+                                                                <ng-option value="R0003">Nellore</ng-option>
+                                                                <ng-option value="R0004">Vijayawada</ng-option>
+                                                                <ng-option value="R0005">Kadapa</ng-option>
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2"  *ngIf="LogUserWorkLocationType != 'Warehouse'">
+                                                        <div class="form-group">
+                                                            <label for="warehouseName">Warehouse Name<span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Select Warehouse Name" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="warehouseName" placeholder="Select Warehouse Name">
+                                                                <ng-option value="ALL">All</ng-option>
+                                                                <ng-option *ngFor="let dist of WLList" value="{{dist.warehousE_CODE}}">
+                                                                    {{dist.warehousE_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-2">
+                                                        <div class="form-group">
+                                                            <label for="month">Month <span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Select Month" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="month" placeholder="Select Month">
+                                                                <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                                    {{c.column1}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2">
+                                                        <div class="form-group">
+                                                            <label for="year">Year<span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave" popover="Select Year" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="year" placeholder="Select Year">
+                                                                <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                                    {{c.column1}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-2" style="padding-top: 15px;">
+                                                        <button type="button" (click)="LoadDetails();" class="btn btn-success btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Get Details</button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </section>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="row mt-1">
+                                                    <div class="col-md-12">
+                                                        <div class="ag-theme-alpine">
+                                                            <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                                [columnDefs]="columnDefs" (gridReady)="BindData($event)"
+                                                                [pagination]="true" [paginationPageSize]="20"
+                                                                [defaultColDef]="defaultColDef" rowSelection="single"
+                                                                [components]="components">
+                                                            </ag-grid-angular>
+                                                            <!-- (dep.Region.value != 'ALL' && dep.warehouseName.value != 'ALL') ? columnDefsw : 
+                                                            columnDefsw -->
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+<div id="reportContent" style="display: none;">
+    <table #table1>
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Region Name</th>
+                <th>District Name</th>
+                <th>Warehouse Name</th>
+                <th>Month/Year</th>
+                <th>Receipt Tokens Submitted</th>
+                <th>Issue Tokens Submitted</th>
+                <th>Total Tokens Submitted</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let data of WhCapacity let i=index">
+                <td>{{i+1}}</td>
+                <td>{{data.regioN_NAME}}</td>
+                <td>{{data.districT_NAME}}</td>
+                <td>{{data.warehousE_NAME}}</td>
+                <td>{{data.montH_YEAR}}</td>
+                <td>{{data.nO_OF_RECEIPT_TOKENS_GENERATED}}</td>
+                <td>{{data.nO_OF_ISSUE_TOKENS_GENERATED}}</td>
+                <td>{{data.totaL_NO_OF_TOKENS_GENERATED}}</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+    

@@ -1,0 +1,262 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status"></div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Status Report of Leave / Absent</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>WareHouse Reports</a>
+                        </li>
+                        <li class="breadcrumb-item active">Status Report of Leave / Absent
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Status Report of Leave / Absent</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <button (click)="ExportToExcel()" class="btn btn-warning btn-md ml-1" type="button"><i
+                                        class="fa fa-file-excel-o"></i>
+                                    Export To CSV
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <section class="create">
+                                    <form [formGroup]="LeaveForm">
+                                        <div class="row">
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="WLType">Work Location Type<span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Work Location Type"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label><br>
+                                                    <ng-select (change)="LoadWLNameList()" (clear)="Clear(1)"
+                                                        formControlName="WLType" placeholder="Select Work Location Type"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  attNew.WLType.errors }">
+                                                        <ng-option value="0">All</ng-option>
+                                                        <ng-option value="HEAD_OFFICE">Head Office</ng-option>
+                                                        <ng-option value="RM_OFFICE">RM Office</ng-option>
+                                                        <ng-option value="WAREHOUSE">Warehouse</ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && attNew.WLType.errors" class="invalid-feedback">
+                                                        <div *ngIf="attNew.WLType.errors.required">
+                                                            Work Location Type is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="EmpType">Employee Type <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Year"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select (change)="EmpTypeChange()" formControlName="EmpType" (clear)="Clear(4)" placeholder="Select Employee Type"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  attNew.EmpType.errors }">
+                                                        <ng-option value="0">
+                                                            ALL
+                                                        </ng-option>
+                                                        <ng-option *ngFor="let c of EmpTypeList" value="{{c.iteM_ID}}">
+                                                            {{c.emP_TYPE}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && attNew.EmpType.errors" class="invalid-feedback">
+                                                        <div *ngIf="attNew.EmpType.errors.required">
+                                                            Employee Type
+                                                            is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="WLName">Work Location Name<span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Work Location Name"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label><br>
+                                                    <ng-select (change)="LoadWLList()" (clear)="Clear(2)"
+                                                        formControlName="WLName" placeholder="Select Work Location Name"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  attNew.WLName.errors }">
+                                                        <ng-option value="All">All</ng-option>
+                                                        <ng-option *ngFor="let dist of WLTypeList" value="{{dist.iteM_ID}}">
+                                                            {{dist.iteM_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && attNew.WLName.errors" class="invalid-feedback">
+                                                        <div *ngIf="attNew.WLName.errors.required">
+                                                            Work Location Name is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div *ngIf="!WLVis" class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="WL">Work Location<span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Work Location"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label><br>
+                                                    <ng-select (change)="LoadEmpIdList()" (clear)="Clear(3)"
+                                                        formControlName="WL" placeholder="Select Work Location"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  attNew.WL.errors }">
+                                                        <ng-option value="All">All</ng-option>
+                                                        <ng-option *ngFor="let dist of WLList" value="{{dist.warehousE_CODE}}">
+                                                            {{dist.warehousE_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && attNew.WL.errors" class="invalid-feedback">
+                                                        <div *ngIf="attNew.WL.errors.required">
+                                                            Work Location is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="EMPId">Employee<span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Employee"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label><br>
+                                                    <ng-select formControlName="EMPId" placeholder="Select Employee"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  attNew.EMPId.errors }">
+                                                        <ng-option value="All">All</ng-option>
+                                                        <ng-option *ngFor="let dist of EmpIdList" value="{{dist.emP_CODE}}">
+                                                            {{dist.emP_CODE}}[{{dist.emP_NAME}}]
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && attNew.EMPId.errors" class="invalid-feedback">
+                                                        <div *ngIf="attNew.EMPId.errors.required">
+                                                            Employee is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="month">Month <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Month"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="month" placeholder="Select Month"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  attNew.month.errors }">
+                                                        <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                            {{c.column1}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && attNew.month.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="attNew.month.errors.required">
+                                                            Month is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="year">Year <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Year"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="year" placeholder="Select Year"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  attNew.year.errors }">
+                                                        <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                            {{c.column1}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && attNew.year.errors" class="invalid-feedback">
+                                                        <div *ngIf="attNew.year.errors.required">
+                                                            Year
+                                                            is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+                                            <div class="col-md-2" style="padding-top: 15px;">
+                                                <button type="button" (click)="LoadDetails()"
+                                                    class="btn btn-success btn-min-width ml-1">
+                                                    <i class="fa fa-paper-plane"></i> Get Details</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row mt-1">
+                                    <div class="col-md-12">
+                                        <div class="ag-theme-alpine">
+                                            <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                                (gridReady)="BindData($event)" [pagination]="true"
+                                                [paginationPageSize]="20" [defaultColDef]="defaultColDef"
+                                                rowSelection="single" [components]="components">
+                                            </ag-grid-angular>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+<ngx-spinner size="medium" type="ball-fussion"></ngx-spinner>

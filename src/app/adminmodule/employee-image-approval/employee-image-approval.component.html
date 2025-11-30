@@ -1,0 +1,112 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-2">
+                <h3 class="content-header-title mb-0">Employee Image Approve</h3>
+                <div class="row breadcrumbs-top">
+                    <div class="breadcrumb-wrapper col-12">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a>Home</a>
+                            </li>
+                            <li class="breadcrumb-item"><a>Components</a>
+                            </li>
+                            <li class="breadcrumb-item active">Employee Image Approve
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card-content">
+            <div class="card-body">
+                <div class="card bg-blue bg-lighten-5">
+                    <div class="card-body py-1">
+                        <div class="row justify-content-center">
+                            <div class="col-md-8 text-center">
+                                <div class="form-group mb-0">
+                                    <div class="custom-control custom-radio custom-control-inline">
+                                        <input type="radio" value="1" id="radio-one"
+                                            [(ngModel)]="radname" name="radname"
+                                            class="custom-control-input" (change)="reqapp('1')">
+                                        <label class="custom-control-label"
+                                            for="radio-one">Pending</label>
+                                    </div>
+                                    <div class="custom-control custom-radio custom-control-inline" >
+                                        <input type="radio" value="2" id="radio-two" name="radname"
+                                            class="custom-control-input" [(ngModel)]="radname"
+                                            (change)="reqapp('2')">
+                                        <label class="custom-control-label"
+                                            for="radio-two">Approved</label>
+                                    </div>
+                                    <div class="custom-control custom-radio custom-control-inline" >
+                                        <input type="radio" value="3" id="radio-three" name="radname"
+                                            class="custom-control-input" [(ngModel)]="radname"
+                                            (change)="reqapp('3')">
+                                        <label class="custom-control-label"
+                                            for="radio-three">Rejected</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card-content">
+                        <div class="card-body">
+
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="bg-dark text-white">
+                                        <tr>
+                                            <th>Employee Code</th>
+                                            <th>Employee Name</th>
+                                            <th>Designation</th>
+                                            <th>Work Location</th>
+                                            <th>Status</th>
+                                            <th>Photo</th>
+                                            <th *ngIf="radname=='1'">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr *ngFor="let emp of EmpImgDetails;let indexOfelement=index;">
+                                            <td>{{emp.emP_CODE}}</td>
+                                            <td>{{emp.emP_NAME}}</td>
+                                            <td>{{emp.designation}}</td>
+                                            <td>{{emp.worK_LOCATION}}</td>
+                                            <td>{{emp.imagE_PATH_APPROVER_STATUS}}</td>
+                                            <td><img src="{{emp.employeE_PHOTO}}" style="width:104px;height:142px;"/></td>
+                                            <td *ngIf="radname=='1'">
+                                                <button (click)="EmpImageApprove(emp.emP_CODE,'Approved')" class="btn btn-success btn-sm mr-1"> Approve </button><br/>
+                                                <button (click)="EmpImageApprove(emp.emP_CODE,'Rejected')" class="btn btn-danger btn-sm mt-1"> Reject </button>
+                                            </td>
+                                            <!-- (click)="editEmp(emp.iteM_ID,emp.iteM_NAME,emp.iS_ACTIVE)" -->
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

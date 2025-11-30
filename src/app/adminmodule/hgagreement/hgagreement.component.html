@@ -1,0 +1,779 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Hired Godown Agreement / <span
+                        class="telugu-text f-15 telugu-heading">నియమించబడిన గోడౌన్ అగ్రిమెంట్</span></h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Registration</a>
+                        </li>
+                        <li class="breadcrumb-item active">Hired Godown Agreement
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Hired Godown Agreement / <span
+                                    class="telugu-text f-15 telugu-heading">నియమించబడిన గోడౌన్ అగ్రిమెంట్</span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="IsPerAdd == '1'">
+                                <button class="btn btn-secondary btn-md ml-1" type="button"
+                                    (click)="AddIGAgrement()"><i class="fa fa-plus-circle"></i>
+                                    Add</button>
+
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+
+                                <section class="create">
+                                    <form>
+
+                                        <div class="row mt-2">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindData($event)" [pagination]="true"
+                                                        [paginationPageSize]="20" (cellClicked)="dataclicked($event)"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+<!-- Add Section Modal -->
+<div class="modal fade" id="AddSection" bsModal #addModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addSectionLabel"> Hired Godown Agreement / <span
+                        class="telugu-text f-15 telugu-heading">నియమించబడిన గోడౌన్ అగ్రిమెంట్</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="addModal.hide()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body py-0">
+
+                <div class="card spr-card mb-0">
+                    <div class="card-body py-0">
+                        <form >
+                            <div class="card-content">
+                                <div class="card-body py-0">
+                                    <div class="form-body">
+                                        <h4 class="form-section"><i class="fa fa-hand-o-right"
+                                                aria-hidden="true"></i>General Details / <span
+                                                class="telugu-text f-15 telugu-heading">సాధారణ వివరాలు</span></h4>
+
+                                        <div class="card bg-blue bg-lighten-5">
+                                            <div class="card-body py-1">
+                                                <div class="row" [formGroup]="IGGeneralDetails">
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="Region_Type">Regional Office /<br>
+                                                                <span class="telugu-text f-10">ప్రాంతీయ
+                                                                    కార్యాలయం</span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Select Regional Office" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+
+                                                            <ng-select formControlName="Region_Type"   (change)="LoadDistricts()"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.Region_Type.errors }"
+                                                                placeholder="Select Regional Office">
+                                                                <ng-option *ngFor="let rf of WH_R_Offices"
+                                                                    [value]="rf.regioN_CODE">{{rf.region}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="isSubmit && ig.Region_Type.errors"
+                                                                class="invalid-feedback">
+
+                                                                <div *ngIf="ig.Region_Type.errors.required"> Region Type
+                                                                    is
+                                                                    required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="District">District /<br>
+                                                                <span class="telugu-text f-10">జిల్లా</span><span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Select District" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="District"                                                              
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.District.errors }"
+                                                                placeholder="Select District">
+                                                                <ng-option *ngFor="let dist of DistList"
+                                                                    [value]="dist.districT_CODE">
+                                                                    {{dist.districT_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="isSubmit && ig.District.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.District.errors.required"> District is
+                                                                    required
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    
+        
+                                                    <div class="col-md-3" >
+                                                        <div class="form-group">
+                                                            <label for="Whname">Name Of The Warehouse/<br>
+                                                                <span class="telugu-text f-10">గోదాము యొక్క పేరు </span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Select Warehouse Name" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="WarehouseName" placeholder="Select WareHouse Name"  [ngClass]="{ 'is-invalid': isSubmit &&  ig.WarehouseName.errors }">
+                                                                <ng-option *ngFor="let c of whlist" value="{{c.warehousE_CODE}}">
+                                                                    {{c.warehousE_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="isSubmit && ig.WarehouseName.errors" class="invalid-feedback">
+                                                                <div *ngIf="ig.WarehouseName.errors.required">
+                                                                    WareHouse Name is required</div>
+                                                            </div>         
+                                                        </div>        
+                                                    </div>
+
+                                                   
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="Depositor">Name Of The Depositor /<br>
+                                                                <span class="telugu-text f-10">డిపాజిటర్ యొక్క
+                                                                    పేరు</span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Select Name Of The Depositor"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="Depositor"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.Depositor.errors }"
+                                                                placeholder="Select Name Of The Depositor">
+                                                                <ng-option *ngFor="let dist of Depositorlist"
+                                                                    [value]="dist.registratioN_ID">
+                                                                    {{dist.depositoR_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="isSubmit && ig.Depositor.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.Depositor.errors.required"> Name Of The
+                                                                    Depositor is required
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="Gno">Godown Number/<br>
+                                                                <span class="telugu-text f-10">గోడౌన్ నెంబరు</span><span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Godown Number" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text"  autocomplete="off"
+                                                                maxlength="50" formControlName="Gno"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.Gno.errors }"
+                                                                class="form-control" placeholder="Enter Godown Number">
+                                                            <div *ngIf="isSubmit && ig.Gno.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.Gno.errors.required">Godown Number is
+                                                                    required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="Capacity">Capacity(In MTs)/<br>
+                                                                <span
+                                                                    class="telugu-text f-10">సామర్థ్యం(MTs)</span><span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Capacity(In MTs)" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="Capacity"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.Capacity.errors }"
+                                                                class="form-control"
+                                                                placeholder="Enter Capacity(In MTs)">
+                                                            <div *ngIf="isSubmit && ig.Capacity.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.Capacity.errors.required">Capacity(In
+                                                                    MTs) is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="CapacityS">Capacity(In Sft)/<br>
+                                                                <span
+                                                                    class="telugu-text f-10">సామర్థ్యం(Sft)</span><span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Capacity(In Sft)" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="CapacityS"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.CapacityS.errors }"
+                                                                class="form-control"
+                                                                placeholder="Enter Capacity(In Sft)">
+                                                            <div *ngIf="isSubmit && ig.CapacityS.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.CapacityS.errors.required">Capacity(In
+                                                                    Sft) is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="rps">Rate Per Sft/<br>
+                                                                <span
+                                                                    class="telugu-text f-10">ప్రతి Sftకు రేటు</span><span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Rate Per Sft" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" digitsOnly autocomplete="off"
+                                                                maxlength="50" formControlName="rps"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.rps.errors }"
+                                                                class="form-control"
+                                                                placeholder="Enter Rate Per Sft">
+                                                            <div *ngIf="isSubmit && ig.rps.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.rps.errors.required">Rate Per Sft is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="DOA"> Date Of Agreement/<br>
+                                                                <span class="telugu-text f-10">అగ్రిమెంట్
+                                                                    తేదీ</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Date Of Agreement" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <div class="input-group">
+                                                                <input class="form-control" type="date"
+                                                                    placeholder="DD-MM-YYYY" name="DOA" ngbDatepicker
+                                                                    #d1="ngbDatepicker" readonly formControlName="DOA"
+                                                                    (click)="d1.toggle()"
+                                                                    [ngClass]="{ 'is-invalid': isSubmit && ig.DOA.errors }" />
+                                                                <div class="input-group-append">
+                                                                    <button class="btn btn-outline-secondary calendar"
+                                                                        type="button" (click)="d1.toggle()"
+                                                                        type="button"><i
+                                                                            class="ficon feather icon-calendar"></i></button>
+                                                                </div>
+                                                                <div *ngIf="isSubmit && ig.DOA.errors"
+                                                                    class="invalid-feedback">
+                                                                    <div *ngIf="ig.DOA.errors.required">Date Of
+                                                                        Agreement is required</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="DOO"> Date Of Occupation/<br>
+                                                                <span class="telugu-text f-10">వృత్తి యొక్క
+                                                                    తేదీ</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Date Of Occupation"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <div class="input-group">
+                                                                <input class="form-control" type="date"
+                                                                    placeholder="DD-MM-YYYY" name="DOO" ngbDatepicker
+                                                                    #d2="ngbDatepicker" readonly formControlName="DOO"
+                                                                    (click)="d2.toggle()"
+                                                                    [ngClass]="{ 'is-invalid': isSubmit && ig.DOO.errors }" />
+                                                                <div class="input-group-append">
+                                                                    <button class="btn btn-outline-secondary calendar"
+                                                                        type="button" (click)="d2.toggle()"
+                                                                        type="button"><i
+                                                                            class="ficon feather icon-calendar"></i></button>
+                                                                </div>
+                                                                <div *ngIf="isSubmit && ig.DOO.errors"
+                                                                    class="invalid-feedback">
+                                                                    <div *ngIf="ig.DOO.errors.required">Date Of
+                                                                        Occupation is required</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="authr">Name Of The Authorized Representative(If
+                                                                Applicable) /<br>
+                                                                <span class="telugu-text f-10">అధీకృత ప్రతినిధి యొక్క
+                                                                    పేరు(ఒకవేళ వర్తించినట్లయితే) </span><span
+                                                                    class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Name Of The Authorized Representative"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <input type="text" autocomplete="off" maxlength="50"
+                                                                formControlName="authr"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && ig.authr.errors }"
+                                                                class="form-control"
+                                                                placeholder="Enter Name Of The Authorized Representative">
+                                                            <div *ngIf="isSubmit && ig.authr.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="ig.authr.errors.required">Name Of The
+                                                                    Authorized Representative is required</div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">                                                        
+                                                            
+                                                        <label for="pdfDoc">Agrement Document<br>
+                                                            <span class="telugu-text f-10"> అగ్రిమెంట్ పత్రం</span>
+                                                            <a triggers="mouseenter:mouseleave" popover="Upload WareHouse Document"
+                                                                placement="right">
+                                                                <i class="fa fa-info-circle"></i>
+                                                            </a><span class="text-danger">*</span>
+                                                        </label> 
+                                                        <input type="file" formControlName="AgrDOc" #file placeholder="Upload Document"
+                                                            (change)="uploadFile($event)" class="form-control">
+
+                                                                <span class="small">* File size upto 2 MB (pdf)</span>
+                                                                <div class="row">
+                                                                    <div class="col-md-2">
+                                                                    <span class="upload" *ngIf="progress > 0">
+                                                                        {{progress}}%
+                                                                    </span>
+                                                                    <span class="upload ml-2" *ngIf="message">
+                                                                        {{message}}
+                                                                    </span>
+                                                                    </div>
+                                                                    <div class="col-md-2">
+                                                                            <div *ngIf="preview_Bank!=null" class="position-absolute top-0 start-0">
+                                                                                <a [href]="preview_Bank" class="btn btn-success btn-md" target="_blank"><i class="fa fa-view"></i> View
+                                                                                    Document</a>
+                                                                            </div>
+                                                                    </div>
+                                                                   
+                                                                </div>
+                                                    
+                                                    </div>
+
+                                                    
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+
+                                        <h4 class="form-section"><i class="fa fa-hand-o-right"
+                                                aria-hidden="true"></i>Details Of The Godown Owner / <span
+                                                class="telugu-text f-15 telugu-heading">గోడౌన్ యజమాని యొక్క వివరాలు</span>
+                                        </h4>
+
+                                        <div class="card bg-success bg-accent-1">
+                                            <div class="card-body py-1">
+
+                                                <div class="form-row" [formGroup]="DInvestor">
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="IName">Name Of The Godown Owner/<br>
+                                                                <span class="telugu-text f-10">గోడౌన్ యజమాని పేరు</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Name Of The Godown Owner"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" maxlength="100" lettersOnly autocomplete="off"
+                                                                class="form-control" placeholder="Name Of The Godown Owner"
+                                                                formControlName="IName"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && bank.IName.errors }" />
+                                                            <div *ngIf="isSubmit && bank.IName.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="bank.IName.errors.required">Name Of The Godown Owner is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="IAddress">Address Of The Owner/<br>
+                                                                <span class="telugu-text f-10">యజమాని యొక్క చిరునామా</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Address Of The Owner"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" maxlength="100" 
+                                                                class="form-control" autocomplete="off"
+                                                                placeholder="Address Of The Owner"
+                                                                formControlName="IAddress"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && bank.IAddress.errors }" />
+                                                            <div *ngIf="isSubmit && bank.IAddress.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="bank.IAddress.errors.required">Address Of
+                                                                    The Owner is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="CMobile">Contact No. /<br>
+                                                                <span class="telugu-text f-10">సంప్రదించు
+                                                                    నంబర్</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Agency Officials Mobile Number"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" numbersOnly maxlength="10" minlength="10"
+                                                                class="form-control" placeholder="Mobile NO"
+                                                                formControlName="CMobile" autocomplete="off"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && bank.CMobile.errors }" />
+                                                            <div *ngIf="isSubmit && bank.CMobile.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="bank.CMobile.errors.required">
+                                                                    Mobile NO is required</div>
+                                                                <div *ngIf="ig.CMobile.errors.minlength">
+                                                                    Mobile NO Must be 10 Digits </div>
+                                                                <div *ngIf="bank.CMobile.errors.pattern">Mobile NO
+                                                                    Starts from 6 , 7 , 8 ,9
+                                                                </div>
+                                                            </div>
+                                                            
+                                                        </div>
+                                                    </div>
+
+
+                                                    <input type="hidden" formControlName="AccLength" />
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">IFSC Code /<br>
+                                                                <span class="telugu-text f-10">IFSC కోడ్</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Employee Bank IFSC Code"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" alphaNumbers minlength="11"
+                                                                maxlength="11" class="form-control" autocomplete="off"
+                                                                placeholder="IFSC Code" formControlName="IFSCCode"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && bank.IFSCCode.errors }"
+                                                                (input)="GetIFSCDetails();"
+                                                                oninput="this.value=this.value.toUpperCase()" />
+                                                            <div *ngIf="isSubmit && bank.IFSCCode.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="bank.IFSCCode.errors.required">IFSC Code is
+                                                                    required
+                                                                </div>
+                                                                <div *ngIf="bank.IFSCCode.errors.minlength">IFSC Code
+                                                                    Must be 11
+                                                                    Digits</div>
+                                                                <div *ngIf="bank.IFSCCode.errors.pattern">Invalid IFSC
+                                                                    Code
+                                                                    Format
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Account Holder Name /<br>
+                                                                <span class="telugu-text f-10">ఖాతాదారుని
+                                                                    పేరు</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Employee Bank Account Holder Name"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+
+                                                            <input type="text" lettersOnly maxlength="100"
+                                                                class="form-control" placeholder="Account Holder Name"
+                                                                formControlName="AccountHName" autocomplete="off"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && bank.AccountHName.errors }" />
+                                                            <div *ngIf="isSubmit && bank.AccountHName.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="bank.AccountHName.errors.required">Account
+                                                                    Holder
+                                                                    Name is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Account Number /<br>
+                                                                <span class="telugu-text f-10">ఖాతా నంబర్</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Employee Bank Account Number"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+
+                                                            <input type="password" numbersOnly autocomplete="off"
+                                                                maxlength={{bank.AccLength.value}} class="form-control"
+                                                                placeholder="Account Number"
+                                                                formControlName="AccountNumber"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && bank.AccountNumber.errors }" />
+                                                            <div *ngIf="isSubmit && bank.AccountNumber.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="bank.AccountNumber.errors.required">Account
+                                                                    Number
+                                                                    is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Confirm Account Number /<br>
+                                                                <span class="telugu-text f-10">ఖాతా నంబర్
+                                                                    నిర్ధారణ</span><span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Employee Bank Confirm Account Number"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+
+                                                            <input type="text" numbersOnly
+                                                                maxlength={{bank.AccLength.value}} class="form-control"
+                                                                placeholder="Account Number" autocomplete="off"
+                                                                formControlName="ConfirmAccountNumber"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && bank.ConfirmAccountNumber.errors }" />
+                                                            <div *ngIf="isSubmit && bank.ConfirmAccountNumber.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="bank.ConfirmAccountNumber.errors.required">
+                                                                    Confirm
+                                                                    Account Number is required</div>
+                                                                <div *ngIf="bank.ConfirmAccountNumber.errors.mustMatch">
+                                                                    Account
+                                                                    Number & Confirm Account Number Must Match</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Bank Name /<br>
+                                                                <span class="telugu-text f-10">బ్యాంకు పేరు</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Employee Bank Name"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" class="form-control"
+                                                                placeholder="Bank Name" formControlName="BankName"
+                                                                readonly autocomplete="off"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && bank.BankName.errors }" />
+                                                            <div *ngIf="isSubmit && bank.BankName.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="bank.BankName.errors.required">Bank Name is
+                                                                    required
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">Bank Branch /<br>
+                                                                <span class="telugu-text f-10">బ్యాంకు శాఖ</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Employee Bank Branch Name"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" class="form-control"
+                                                                placeholder="Bank Branch" formControlName="BranchName"
+                                                                readonly autocomplete="off"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && bank.BranchName.errors }" />
+                                                            <div *ngIf="isSubmit && bank.BranchName.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="bank.BranchName.errors.required">Bank Branch
+                                                                    is
+                                                                    required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="PANNo">PAN No /<br>
+                                                                <span class="telugu-text f-10">పాన్ నంబర్</span><span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Enter Agency PAN No" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <input type="text" class="form-control" placeholder="PAN No"
+                                                                formControlName="PANNo"
+                                                                oninput="this.value=this.value.toUpperCase()"
+                                                                minlength="10" maxlength="10"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && bank.PANNo.errors }"
+                                                                mask="AAAAAXXXXA" [hiddenInput]="true" />
+                                                            <div *ngIf="isSubmit && bank.PANNo.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="bank.PANNo.errors.required">PAN No is
+                                                                    required</div>
+                                                                <div *ngIf="bank.PANNo.errors.minlength">PAN No Must Be
+                                                                    10 Digits</div>
+                                                                <div *ngIf="bank.PANNo.errors.pattern">
+                                                                    Invalid PAN Number Format
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="sectionname">  GST No(If Appicable) /<br>
+                                                                <span class="telugu-text f-10"> GST నెంబరు(ఒకవేళ అప్లికబుల్ అయితే) </span><span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Enter GST No(If Appicable)"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+
+                                                            </label>
+                                                            <input type="text" alphaNumbers class="form-control"
+                                                                placeholder="GST No" 
+                                                                formControlName="GST"   
+                                                                oninput="this.value=this.value.toUpperCase()"
+                                                                minlength="15" maxlength="15"
+                                                                [ngClass]="{ 'is-invalid': isSubmit && bank.GST.errors }" />
+                                                            <div *ngIf="isSubmit && bank.GST.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="bank.GST.errors.required">
+                                                                    GST No(If Appicable) is required</div>
+                                                                <div *ngIf="bank.GST.errors.minlength">
+                                                                    GST No(If Appicable) Must Be 15 Digits
+                                                                </div>
+                                                                <!-- <div *ngIf="bank.GST.errors.pattern">
+                                                                    GST No(If Appicable) Format
+                                                                </div> -->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+
+
+                                        
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row d-block text-center mb-2">
+                                <button type="button" *ngIf="!isEdit" (click)="SubmitIGAgreement();"
+                                    class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Submit
+                                    Details</button>
+
+                            </div>
+                        </form>
+                    </div>
+                  
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>

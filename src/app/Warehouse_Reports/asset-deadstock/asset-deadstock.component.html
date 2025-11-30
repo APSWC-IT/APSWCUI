@@ -1,0 +1,852 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Asset Wise Details (Assets/DeadStock)</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item active">Asset Wise Details (Assets/DeadStock)
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Asset Wise Details (Assets/DeadStock)</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="pdfbtn">
+                                <button class="btn btn-warning btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                        class="fa fa-file-excel-o"></i>
+                                    Export To CSV</button>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="Downloadpdf()"><i
+                                        class="fa fa-download"></i>
+                                    Download PDF</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="card-body pt-0">
+                                    <div class="card">
+                                        <div class="card-body pb-0">
+                                            <ul class="nav nav-pills nav-fill dl-tabs" id="pills-tab" role="tablist">
+                                                <li class="nav-item">
+                                                    <a class="nav-link active" id="pills-req-tab" data-toggle="pill"
+                                                        href="#pills-req" role="tab" aria-controls="pills-req"
+                                                          aria-selected="true">
+                                                        <i class="fa fa-list-ul" aria-hidden="true"></i>
+                                                        Assets/DeadStock Report
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" id="pills-reg-tab"
+                                                        data-toggle="pill" href="#pills-reg" role="tab" 
+                                                        (click)="LoadAssetNorm();"
+                                                        aria-controls="pills-reg" aria-selected="false">
+                                                        <i class="fa fa-list-ul" aria-hidden="true"></i>
+                                                        Assets/DeadStock Submission
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                            <div class="tab-content" id="pills-tabContent">
+                                                <div class="tab-pane fade" id="pills-reg" role="tabpanel"
+                                                    aria-labelledby="pills-reg-tab">
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <div class="row">
+                                                                <div class="col-12">
+                                                                    <div class="card">
+                                                                        <div class="card-content">
+                                                                            <div class="card-body px-0">
+                                                                                <form [formGroup]="DepForm">
+                                                                                    <div class="row align-items-end">
+                                                                                        <div class="col-md-2" *ngIf="isdiv" style="display: none;">
+                                                                                            <div class="form-group">
+                                                                                                <label for="WHtype">Location Type <span class="text-danger">*</span>
+                                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                                        popover="Select Location Type" placement="right">
+                                                                                                        <i class="fa fa-info-circle"></i>
+                                                                                                    </a>
+                                                                                                </label>
+                                                                                                <ng-select formControlName="WHtype" placeholder="Select Location Type" [ngClass]="{ 'is-invalid': isSubmit &&  qualty.WHtype.errors }" (change)="LoadWarehouses('Warehouses','qualty')">
+                                                                                                    <ng-option value="H0001"> Head Office</ng-option>
+                                                                                    <ng-option value="Region"> Regional Office</ng-option>
+                                                                                                    <ng-option *ngFor="let c of WHTypelist" value="{{c.warehousE_TYPE_CODE}}">
+                                                                                                        {{c.warehousE_TYPE}}
+                                                                                                    </ng-option>
+                                                                                                </ng-select>
+                                                                                                <div *ngIf="isSubmit && qualty.WHtype.errors" class="invalid-feedback">
+                                                                                                    <div *ngIf="qualty.WHtype.errors.required">
+                                                                                                        Location Type is required</div>
+                                                                                                </div>
+                                            
+                                                                                            </div>
+                                            
+                                                                                        </div>
+                                                                                        <div class="col-md-2" *ngIf="qualty.WHtype.value == 'Region'"  style="display: none;">
+                                                                                            <div class="form-group">
+                                                                                                <label for="ROff">Regional Office <span
+                                                                                                        class="text-danger">*</span>
+                                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                                        popover="Select Regional Office" placement="right">
+                                                                                                        <i class="fa fa-info-circle"></i>
+                                                                                                    </a>
+                                                                                                </label>
+                                                                                                <ng-select formControlName="ROff" 
+                                                                                                    placeholder="Select Regional Office">
+                                            
+                                                                                                    <ng-option *ngFor="let rf of WH_R_Offices"
+                                                                                                        [value]="rf.regioN_CODE">{{rf.region}}
+                                                                                                    </ng-option>
+                                                                                                </ng-select>
+                                                                                                
+                                            
+                                                                                            </div>
+                                            
+                                                                                        </div>
+                                            
+                                                                                        <div class="col-md-2"  *ngIf="isdiv && qualty.WHtype.value != 'Region' && qualty.WHtype.value != 'H0001'"  style="display: none;">
+                                                                                            <div class="form-group">
+                                                                                                <label for="Whname">WareHouse Name <span class="text-danger">*</span>
+                                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                                        popover="Select Warehouse Name" placement="right">
+                                                                                                        <i class="fa fa-info-circle"></i>
+                                                                                                    </a>
+                                                                                                </label>
+                                                                                                <ng-select formControlName="Whname" placeholder="Select WareHouse Name"  [ngClass]="{ 'is-invalid': isSubmit &&  qualty.Whname.errors }">
+                                                                                                    <ng-option *ngFor="let c of whlist" value="{{c.warehousE_CODE}}">
+                                                                                                        {{c.warehousE_NAME}}
+                                                                                                    </ng-option>
+                                                                                                </ng-select>
+                                                                                                <div *ngIf="isSubmit && qualty.Whname.errors" class="invalid-feedback">
+                                                                                                    <div *ngIf="qualty.Whname.errors.required">
+                                                                                                        WareHouse Name is required</div>
+                                                                                                </div>
+                                            
+                                                                                            </div>
+                                            
+                                                                                        </div>
+                                                                                        <div class="col-md-2">
+                                                                                            <div class="form-group">
+                                                                                                <label>Asset Type<span
+                                                                                                        class="text-danger">*</span>
+                                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                                        popover="Select Asset Type"
+                                                                                                        placement="right">
+                                                                                                        <i
+                                                                                                            class="fa fa-info-circle"></i>
+                                                                                                    </a>
+                                                                                                </label>
+                                                                                                <!--(change)="GetAssetTypeDetails();"-->
+                                                                                                <ng-select   formControlName="astype"
+                                                                                                    placeholder="Select Asset Type"  (change)="ChangeEvent()"
+                                                                                                    [ngClass]="{ 'is-invalid': isSubmit &&  qualty.astype.errors }">
+                                                                                                    <ng-option
+                                                                                                        *ngFor="let Categ of CategoryList"
+                                                                                                        value="{{Categ.iteM_ID}}">
+                                                                                                        {{Categ.iteM_NAME}}
+                                                                                                    </ng-option>
+                                                                                                </ng-select>
+                                                                                                <div *ngIf="isSubmit && qualty.astype.errors"
+                                                                                                    class="invalid-feedback">
+                                                                                                    <div
+                                                                                                        *ngIf="qualty.astype.errors.required">
+                                                                                                        Asset Type
+                                                                                                        is required</div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="col-md-2">
+                                                                                            <div class="form-group">
+                                                                                                <label
+                                                                                                    for="month">Month<span
+                                                                                                        class="text-danger">*</span>
+                                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                                        popover="Select Month"
+                                                                                                        placement="right">
+                                                                                                        <i
+                                                                                                            class="fa fa-info-circle"></i>
+                                                                                                    </a>
+                                                                                                </label>
+                                                                                                <ng-select  
+                                                                                                    formControlName="month"
+                                                                                                    placeholder="Select Month"  (change)="ChangeEvent()"
+                                                                                                    [ngClass]="{ 'is-invalid': isSubmit &&  qualty.month.errors }">
+                                                                                                    <ng-option
+                                                                                                        *ngFor="let c of mothlist"
+                                                                                                        value="{{c.column2}}">
+                                                                                                        {{c.column1}}
+                                                                                                    </ng-option>
+                                                                                                </ng-select>
+                                                                                                <div *ngIf="isSubmit && qualty.month.errors"
+                                                                                                    class="invalid-feedback">
+                                                                                                    <div
+                                                                                                        *ngIf="qualty.month.errors.required">
+                                                                                                        Month is
+                                                                                                        required</div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                        <div class="col-md-2">
+                                                                                            <div class="form-group">
+                                                                                                <label for="year">Year
+                                                                                                    <span
+                                                                                                        class="text-danger">*</span>
+                                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                                        popover="Select Year"
+                                                                                                        placement="right">
+                                                                                                        <i
+                                                                                                            class="fa fa-info-circle"></i>
+                                                                                                    </a>
+                                                                                                </label>
+                                                                                                <ng-select 
+                                                                                                    formControlName="year"
+                                                                                                    placeholder="Select Year"  (change)="ChangeEvent()"
+                                                                                                    [ngClass]="{ 'is-invalid': isSubmit &&  qualty.year.errors }">
+                                                                                                    <ng-option
+                                                                                                        *ngFor="let c of yearlist"
+                                                                                                        value="{{c.column1}}">
+                                                                                                        {{c.column1}}
+                                                                                                    </ng-option>
+                                                                                                </ng-select>
+                                                                                                <div *ngIf="isSubmit && qualty.year.errors"
+                                                                                                    class="invalid-feedback">
+                                                                                                    <div
+                                                                                                        *ngIf="qualty.year.errors.required">
+                                                                                                        Year
+                                                                                                        is required
+                                                                                                    </div>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                           
+                                                                                        </div>
+                                                                                        <div class="col-md-2 mt-2" style="padding-bottom: 2%;">
+                                                                                            <button type="button" name="next"
+                                                                                                (click)="GetExistingData();"
+                                                                                                class="btn btn-success btn-min-width ml-1"><i
+                                                                                                    class="fa fa-paper-plane"></i> Get
+                                                                                                Details
+                                                                                            </button>
+                                                                                        </div>
+
+                                                                                      
+                                                                                    </div>
+                                                                                    <div class="table-responsive">
+                                                                                        <table
+                                                                                            class="table table-bordered">
+                                                                                            <thead
+                                                                                                class="bg-dark text-white">
+                                                                                                <tr>
+                                                                                                    <th style="vertical-align:middle;position: sticky;
+                                                                                                    top: 0px;
+                                                                                                    left: 0px;"
+                                                                                                    class="bg-dark"
+                                                                                                        rowspan="2"
+                                                                                                        colspan="2">
+                                                                                                        Article Name
+                                                                                                    </th>
+                                                                                                    <th style="text-align: center;" colspan="2">Opening Balance</th>
+                                                                                                    <th style="text-align: center;" colspan="2">Reciept</th>
+                                                                                                    <th style="text-align: center;" colspan="2">Issue</th>
+                                                                                                    <th style="text-align: center;" colspan="2">Closing Balance</th>
+                                                                                                    <th style="vertical-align:middle;" rowspan="2" colspan="2">Remarks</th>
+                                                                                                </tr>
+                                                                                                <tr>
+                                                                                                    <th>Serviceble</th>
+                                                                                                    <th>Unserviceble</th>
+                                                                                                    <th>Serviceble</th>
+                                                                                                    <th>Unserviceble</th>
+                                                                                                    <th>Serviceble</th>
+                                                                                                    <th>Unserviceble</th>
+                                                                                                    <th>Serviceble</th>
+                                                                                                    <th>Unserviceble</th>     
+                                                                                                </tr>
+                                                                                            </thead>
+                                                                                            <tbody>
+                                                                                                <tr *ngFor="let stack of s.controls; let i = index"
+                                                                                                [formGroup]="stack">
+
+                                                                                                <td colspan="2" style="position:sticky;
+                                                                                                top: 0px;
+                                                                                                left: 0px;
+                                                                                                background-color: white;">
+                                                                                                    <label>{{stack.controls.ItemName.value}}</label>
+
+                                                                                                </td>
+                                                                                                    <td style="display: none;">
+                                                                                                        <label>{{stack.controls.ItemID.value}}</label>
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        <div
+                                                                                                            class="form-group">
+                                                                                                            <input 
+                                                                                                                type="text"
+                                                                                                                digitsOnly
+                                                                                                                maxlength="10"
+                                                                                                                placeholder="Opening Balance Servicable"
+                                                                                                                class="form-control"
+                                                                                                                formControlName="OBS"
+                                                                                                                
+                                                                                                                [ngClass]="{ 'is-invalid': isSubmit &&  stack.controls.OBS.errors }">
+                                                                                                            <div *ngIf="isSubmit && stack.controls.OBS.errors"
+                                                                                                                class="invalid-feedback">
+                                                                                                                <div
+                                                                                                                    *ngIf="stack.controls.OBS.errors.required">
+                                                                                                                    Servicable for Opening balance
+                                                                                                                    is
+                                                                                                                    required
+                                                                                                                </div>
+                                                                                                            </div>
+
+ 
+
+
+
+
+                                                                                                        </div>
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        <div
+                                                                                                            class="form-group">
+                                                                                                            <input
+                                                                                                                type="text"
+                                                                                                                digitsOnly
+                                                                                                                maxlength="10"
+                                                                                                                placeholder="Opening Balance UnServicable"
+                                                                                                                class="form-control"
+                                                                                                                formControlName="OBUS"   
+                                                                                                                [ngClass]="{ 'is-invalid': isSubmit &&  stack.controls.OBUS.errors }">
+                                                                                                            <div *ngIf="isSubmit && stack.controls.OBUS.errors"
+                                                                                                                class="invalid-feedback">
+                                                                                                                <div
+                                                                                                                    *ngIf="stack.controls.OBUS.errors.required">
+                                                                                                                    UnServicable for Opening balance
+                                                                                                                    is
+                                                                                                                    required
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        <div
+                                                                                                            class="form-group">
+                                                                                                            <input
+                                                                                                                type="text"
+                                                                                                                digitsOnly
+                                                                                                                maxlength="10"
+                                                                                                                class="form-control"
+                                                                                                                placeholder="Receipt Servicable"
+                                                                                                                formControlName="RES"  [ngClass]="{ 'is-invalid': isSubmit &&  stack.controls.RES.errors }">
+                                                                                                            <div *ngIf="isSubmit && stack.controls.RES.errors"
+                                                                                                                class="invalid-feedback">
+                                                                                                                <div
+                                                                                                                    *ngIf="stack.controls.RES.errors.required">
+                                                                                                                    Servicable for Receipt
+                                                                                                                    is
+                                                                                                                    required
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        <div
+                                                                                                            class="form-group">
+                                                                                                            <input
+                                                                                                                type="text"
+                                                                                                                digitsOnly
+                                                                                                                maxlength="10"
+                                                                                                                class="form-control"
+                                                                                                                placeholder="Receipt UnServicable"
+                                                                                                                formControlName="REUS"  [ngClass]="{ 'is-invalid': isSubmit &&  stack.controls.REUS.errors }">
+                                                                                                            <div *ngIf="isSubmit && stack.controls.REUS.errors"
+                                                                                                                class="invalid-feedback">
+                                                                                                                <div
+                                                                                                                    *ngIf="stack.controls.REUS.errors.required">
+                                                                                                                    UnServicable for Receipt
+                                                                                                                    is
+                                                                                                                    required
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        <div
+                                                                                                            class="form-group">
+                                                                                                            <input
+                                                                                                                type="text"
+                                                                                                                digitsOnly
+                                                                                                                maxlength="10"
+                                                                                                                class="form-control"
+                                                                                                                placeholder="Issue Servicable"
+                                                                                                                formControlName="ISS"  [ngClass]="{ 'is-invalid': isSubmit &&  stack.controls.ISS.errors }">
+                                                                                                            <div *ngIf="isSubmit && stack.controls.ISS.errors"
+                                                                                                                class="invalid-feedback">
+                                                                                                                <div
+                                                                                                                    *ngIf="stack.controls.ISS.errors.required">
+                                                                                                                    Servicable for Issue
+                                                                                                                    is
+                                                                                                                    required
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        <div
+                                                                                                            class="form-group">
+                                                                                                            <input
+                                                                                                                type="text"
+                                                                                                                digitsOnly
+                                                                                                                maxlength="10"
+                                                                                                                placeholder="Issue UnServicable"
+                                                                                                                class="form-control"
+                                                                                                                formControlName="ISUS"  [ngClass]="{ 'is-invalid': isSubmit &&  stack.controls.ISUS.errors }">
+                                                                                                            <div *ngIf="isSubmit && stack.controls.ISUS.errors"
+                                                                                                                class="invalid-feedback">
+                                                                                                                <div
+                                                                                                                    *ngIf="stack.controls.ISUS.errors.required">
+                                                                                                                    UnServicable for Issue
+                                                                                                                    is
+                                                                                                                    required
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        <div
+                                                                                                            class="form-group">
+                                                                                                            <input
+                                                                                                                type="text"
+                                                                                                                digitsOnly
+                                                                                                                maxlength="10"
+                                                                                                                class="form-control"
+                                                                                                                placeholder="Closing Balance Servicable"
+                                                                                                                formControlName="CBS" [ngClass]="{ 'is-invalid': isSubmit &&  stack.controls.CBS.errors }">
+                                                                                                            <div *ngIf="isSubmit && stack.controls.CBS.errors"
+                                                                                                                class="invalid-feedback">
+                                                                                                                <div
+                                                                                                                    *ngIf="stack.controls.CBS.errors.required">
+                                                                                                                    Servicable for Closing balance
+                                                                                                                    is
+                                                                                                                    required
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+
+                                                                                                    </td>
+                                                                                                    <td>
+                                                                                                        <div
+                                                                                                            class="form-group">
+                                                                                                            <input
+                                                                                                                type="text"
+                                                                                                                digitsOnly
+                                                                                                                maxlength="10"
+                                                                                                                placeholder="Closing Balance UnServicable"
+                                                                                                                class="form-control"
+                                                                                                                formControlName="CBUS"  [ngClass]="{ 'is-invalid': isSubmit &&  stack.controls.CBUS.errors }">
+                                                                                                            <div *ngIf="isSubmit && stack.controls.CBUS.errors"
+                                                                                                                class="invalid-feedback">
+                                                                                                                <div
+                                                                                                                    *ngIf="stack.controls.CBUS.errors.required">
+                                                                                                                    UnServicable for Closing balance
+                                                                                                                    is
+                                                                                                                    required
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+
+                                                                                                    </td>
+                                                                                                    <td [width]="200">
+                                                                                                        <div
+                                                                                                            class="form-group">
+                                                                                                            <input
+                                                                                                                type="text"
+                                                                                                                placeholder="Remarks"
+                                                                                                                class="form-control"
+                                                                                                                formControlName="remarks">
+                                                                                                            <div *ngIf="isSubmit && stack.controls.remarks.errors"
+                                                                                                                class="invalid-feedback">
+                                                                                                                <div
+                                                                                                                    *ngIf="stack.controls.remarks.errors.required">
+                                                                                                                    remarks
+                                                                                                                    is
+                                                                                                                    required
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+
+                                                                                                    </td>
+                                                                                                    <!--<td>
+
+                                                                                                        <div
+                                                                                                            class="form-group">
+                                                                                                            <input
+                                                                                                                type="text"
+                                                                                                                class="form-control"
+                                                                                                                placeholder="Unserviceble"
+                                                                                                                formControlName="Unserviceble">
+                                                                                                            <div *ngIf="isSubmit && Categ.controls.Unserviceble.errors"
+                                                                                                                class="invalid-feedback">
+                                                                                                                <div
+                                                                                                                    *ngIf="Categ.controls.Unserviceble.errors.required">
+                                                                                                                    Unserviceble
+                                                                                                                    is
+                                                                                                                    required
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+
+                                                                                                    </td>
+                                                                                                    <td>
+
+
+                                                                                                        <div
+                                                                                                            class="form-group">
+                                                                                                            <input
+                                                                                                                type="text"
+                                                                                                                class="form-control"
+                                                                                                                placeholder="Remarks"
+                                                                                                                formControlName="Remarks">
+                                                                                                            <div *ngIf="isSubmit && Categ.controls.Remarks.errors"
+                                                                                                                class="invalid-feedback">
+                                                                                                                <div
+                                                                                                                    *ngIf="Categ.controls.Remarks.errors.required">
+                                                                                                                    Remarks
+                                                                                                                    is
+                                                                                                                    required
+                                                                                                                </div>
+                                                                                                            </div>
+                                                                                                        </div>
+
+                                                                                                    </td>-->
+                                                                                                </tr>
+
+                                                                                            </tbody>
+
+                                                                                        </table>
+                                                                                    </div>
+
+
+                                                                                    <div class="row d-block text-center mb-2">
+                                                                                        <button type="button"
+                                                                                            (click)="SaveAssetDeadStock();"
+                                                                                            class="btn btn-primary btn-min-width ml-1"><i
+                                                                                                class="fa fa-paper-plane"></i>
+                                                                                            Save </button> 
+                                                                                    </div>
+                                                                                </form> 
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div> 
+                                                </div>
+
+                                                <div class="tab-pane fade  show active" id="pills-req" role="tabpanel"
+                                                    aria-labelledby="pills-req-tab">
+
+                                                    <div class="card-content">
+                                                        <div class="card-body">
+                                                            <section class="create">
+                                                                <form [formGroup]="AssetForm">
+                                                                    <div class="row">
+
+                                                                        <div class="col-md-2" *ngIf="isdiv">
+                                                                            <div class="form-group">
+                                                                                <label for="WHtype">Location Type <span class="text-danger">*</span>
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Location Type" placement="right">
+                                                                                        <i class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <ng-select formControlName="WHtype" placeholder="Select Location Type" [ngClass]="{ 'is-invalid': isSubmit &&  asset.WHtype.errors }" (change)="LoadWarehouses('Warehouses','asset')">
+                                                                                    <ng-option value="H0001"> Head Office</ng-option>
+                                                                                    <ng-option value="Region"> Regional Office</ng-option>
+                                                                                    <ng-option *ngFor="let c of WHTypelist" value="{{c.warehousE_TYPE_CODE}}">
+                                                                                        {{c.warehousE_TYPE}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+                                                                                <div *ngIf="isSubmit && asset.WHtype.errors" class="invalid-feedback">
+                                                                                    <div *ngIf="asset.WHtype.errors.required">
+                                                                                        Location Type is required</div>
+                                                                                </div>
+                            
+                                                                            </div>
+                            
+                                                                        </div>
+
+                                                                        <div class="col-md-2" *ngIf="asset.WHtype.value == 'Region'">
+                                                                            <div class="form-group">
+                                                                                <label for="ROff">Regional Office <span
+                                                                                        class="text-danger">*</span>
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Regional Office" placement="right">
+                                                                                        <i class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <ng-select formControlName="ROff" 
+                                                                                    placeholder="Select Regional Office">
+                            
+                                                                                    <ng-option *ngFor="let rf of WH_R_Offices"
+                                                                                        [value]="rf.regioN_CODE">{{rf.region}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+                                                                                
+                            
+                                                                            </div>
+                            
+                                                                        </div>
+
+                                                                        <div class="col-md-2" *ngIf="asset.WHtype.value == 'H0001'">
+                                                                            <div class="form-group">
+                                                                                <label for="ROff">Section <span
+                                                                                        class="text-danger">*</span>
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Section" placement="right">
+                                                                                        <i class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                             
+                                                                                <ng-select formControlName="SectionName"
+                                                                                placeholder="Select Section Name" >
+                                                                                <ng-option value="" selected>Select
+                                                                                    Section/Region</ng-option>
+                                                                                <ng-option *ngFor="let dist of sections"
+                                                                                    [value]="dist.id">
+                                                                                    {{dist.locatioN_NAME}}
+                                                                                </ng-option>
+                                                                            </ng-select>
+
+                            
+                                                                            </div>
+                            
+                                                                        </div>
+
+
+
+
+
+
+
+
+
+
+
+                            
+                                                                        <div class="col-md-2" *ngIf="isdiv && asset.WHtype.value != 'Region' && asset.WHtype.value != 'H0001'">
+                                                                            <div class="form-group">
+                                                                                <label for="Whname">WareHouse Name <span class="text-danger">*</span>
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Warehouse Name" placement="right">
+                                                                                        <i class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <ng-select formControlName="Whname" placeholder="Select WareHouse Name"  [ngClass]="{ 'is-invalid': isSubmit &&  asset.Whname.errors }">
+                                                                                    <ng-option *ngFor="let c of whlist" value="{{c.warehousE_CODE}}">
+                                                                                        {{c.warehousE_NAME}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+                                                                                <div *ngIf="isSubmit && asset.Whname.errors" class="invalid-feedback">
+                                                                                    <div *ngIf="asset.Whname.errors.required">
+                                                                                        WareHouse Name is required</div>
+                                                                                </div>
+                            
+                                                                            </div>
+                            
+                                                                        </div>
+
+                                                                        <div class="col-md-2">
+                                                                            <div class="form-group">
+                                                                                <label for="astype">Asset Type<span
+                                                                                        class="text-danger">*</span>
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Asset Type"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <ng-select formControlName="astype"
+                                                                                    placeholder="Select Asset Type"
+                                                                                    [ngClass]="{ 'is-invalid': isSubmit &&  asset.astype.errors }">
+                                                                                    <ng-option
+                                                                                        *ngFor="let Categ of CategoryList"
+                                                                                        value="{{Categ.iteM_ID}}">
+                                                                                        {{Categ.iteM_NAME}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+                                                                                <div *ngIf="isSubmit && asset.astype.errors"
+                                                                                    class="invalid-feedback">
+                                                                                    <div
+                                                                                        *ngIf="asset.astype.errors.required">
+                                                                                        Asset Type
+                                                                                        is required
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-2">
+                                                                            <div class="form-group">
+                                                                                <label for="month">Month
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Month"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <ng-select formControlName="month"
+                                                                                    placeholder="Select Month"
+                                                                                    [ngClass]="{ 'is-invalid': isSubmit &&  asset.month.errors }">
+                                                                                    <ng-option
+                                                                                        *ngFor="let c of mothlist"
+                                                                                        value="{{c.column2}}">
+                                                                                        {{c.column1}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+                                                                                <div *ngIf="isSubmit && asset.month.errors" class="invalid-feedback">
+                                                                                    <div *ngIf="asset.month.errors.required">
+                                                                                        Month is required
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-2">
+                                                                            <div class="form-group">
+                                                                                <label for="year">Year
+                                                                                    <span class="text-danger">*</span>
+                                                                                    <a triggers="mouseenter:mouseleave"
+                                                                                        popover="Select Year"
+                                                                                        placement="right">
+                                                                                        <i
+                                                                                            class="fa fa-info-circle"></i>
+                                                                                    </a>
+                                                                                </label>
+                                                                                <ng-select formControlName="year"
+                                                                                    placeholder="Select Year"
+                                                                                    [ngClass]="{ 'is-invalid': isSubmit &&  asset.year.errors }">
+                                                                                    <ng-option
+                                                                                        *ngFor="let c of yearlist"
+                                                                                        value="{{c.column1}}">
+                                                                                        {{c.column1}}
+                                                                                    </ng-option>
+                                                                                </ng-select>
+                                                                                <div *ngIf="isSubmit && asset.year.errors"
+                                                                                    class="invalid-feedback">
+                                                                                    <div
+                                                                                        *ngIf="asset.year.errors.required">
+                                                                                        Year
+                                                                                        is required
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                        <div class="col-md-2 mt-2">
+                                                                            <button type="button" name="next"
+                                                                                (click)="GetAssetDetails();"
+                                                                                class="btn btn-success btn-min-width ml-1"><i
+                                                                                    class="fa fa-paper-plane"></i> Get
+                                                                                Details
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </form>
+                                                            </section>
+                                                            <div class="row mt-2">
+                                                                <div class="col-md-12">
+                                                                    <div class="ag-theme-alpine">
+                                                                        <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                                            [columnDefs]="columnDefs1"
+                                                                            [defaultColDef]="defaultColDef1"
+                                                                            (gridReady)="BindData1($event)"
+                                                                            [pagination]="true"
+                                                                            [paginationPageSize]="20"
+                                                                            rowSelection="single"
+                                                                            [components]="components1">
+
+                                                                        </ag-grid-angular>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="card bg-blue bg-lighten-5"  *ngIf="textBox">
+                                                                <div class="card-body py-1">
+                                                                    <div class="row justify-content-center">
+                                                                        <div class="col-md-8 text-center">
+                                                                            <div class="form-group mb-0">
+                                                                                <div class="custom-control custom-radio custom-control-inline">
+                                                                                    <input type="radio" value="1" id="radio-one" [(ngModel)]="radname" name="radname" class="custom-control-input" (change)="reqapp('1')" checked>
+                                                                                    <label class="custom-control-label" for="radio-one">Approve</label>
+                                                                                </div>
+                                                                                <div class="custom-control custom-radio custom-control-inline">
+                                                                                    <input type="radio" value="2" id="radio-two" name="radname" class="custom-control-input" [(ngModel)]="radname" (change)="reqapp('2')">
+                                                                                    <label class="custom-control-label" for="radio-two">Reject</label>
+                                                                                </div>
+                                                                                <div *ngIf="radname == '2'">
+                                                                                    <div>
+                                                                                        <div class="form-group">
+    
+    
+                                                                                            <textarea name=""
+                                                                                                maxlength="200" 
+                                                                                                placeholder="Enter Remarks"
+                                                                                                class="form-control" id=""
+                                                                                                cols="30" rows="2"
+                                                                                                (NgModal)="Remarks"></textarea>
+                                                                                        </div>
+    
+                                                                                    </div>  
+                                                                                </div>
+                                                                                <!-- <div  *ngIf="Worklocttype != 'Warehouse'">
+                                                                                    <button class="btn btn-success btn-md ml-1" type="button" (click)="Approve()">
+                                                                                        Submit
+                                                                                    </button>
+                                                                                </div> -->
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            
+                                                            <div class="row mt-2 d-block text-center"  *ngIf="textBox">
+                                                                <div class="col-md-12">
+                                                                    <button class="btn btn-success btn-md ml-1"  type="button"
+                                                                        (click)="Approve()">
+                                                                        Submit</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

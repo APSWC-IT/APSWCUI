@@ -1,0 +1,2615 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+
+
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Periodic Quality Checking / <span
+                        class="telugu-text f-15 telugu-heading">పీరియాడిక్ నాణ్యత తనిఖీ</span></h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Warehouse</a>
+                        </li>
+                        <li class="breadcrumb-item active">Periodic Quality Checking
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Periodic Quality Checking / <span
+                                    class="telugu-text f-15 telugu-heading">పీరియాడిక్ నాణ్యత తనిఖీ</span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+
+                            <div>
+                                <button class="btn btn-secondary btn-md ml-1" type="button" (click)="GunnyRegView();"><i
+                                        class="fa fa-plus-circle"></i>
+                                    Gunny Register </button>
+                                <button class="btn btn-warning btn-md ml-1" type="button" (click)="Aircharging()">
+                                    Air Charging</button>
+
+                                    <button class="btn btn-primary btn-md ml-1" type="button" (click)="RatBarrowing()">
+                                       Rat Barrowing</button>
+
+
+                            </div>
+                        </div>
+                        <div class="card-body wizard-body">
+
+                            <div class="content-card">
+                                <div class="card-body">
+                                    <form id="msform">
+                                        <!-- fieldsets -->
+                                        <fieldset>
+                                            <div class="row mb-1">
+                                                <div class="col-md-12">
+                                                    <div class="ag-theme-alpine">
+                                                        <ag-grid-angular style="width: 100%;" #agGrid
+                                                            class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                                            (cellClicked)="dataclicked($event)"
+                                                            [defaultColDef]="defaultColDef"
+                                                            (gridReady)="BindData($event)" [pagination]="true"
+                                                            [paginationPageSize]="20"
+                                                            [frameworkComponents]="frameworkComponents"
+                                                            rowSelection="single" [components]="components">
+                                                        </ag-grid-angular>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+<!-- Quality Checking  -->
+<div bsModal #PQCModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-xl  modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left"> Periodic Quality Examination / <span
+                        class="telugu-text f-15 telugu-heading">పీరియాడిక్ నాణ్యత పరీక్ష</span></h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="PQCModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <form [formGroup]="QualtyForm">
+
+                    <div class="form-card bg-blue bg-lighten-5 p-1">
+                        <h2 class="fs-title bg-light text-center"></h2>
+                        <div class="row">
+
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="BagWeight">Godown/Compartment/Stack/<br>
+                                        <span class="telugu-text f-10">గోడౌన్/కంపార్ట్ మెంట్/స్టాక్</span>
+                                        <span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave"
+                                            popover="Godown/Compartment/Stack/"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label><br />
+                                    <label style="color: rgb(246, 100, 9);font-weight: bold;">{{gcs}}</label>
+                                    
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="Variety">Commodity Variety /<br>
+                                        <span class="telugu-text f-10">సరుకు రకం</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Commodity Variety"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select formControlName="Variety" placeholder="Select Variety"
+                                        [readonly]="pqetag"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  qualty.Variety.errors }"
+                                        (change)="loadgrades('GRADE')">
+                                        <ng-option *ngFor="let c of comd_vartylist"
+                                            value="{{c.varietY_ID}}:{{c.varietY_NAME}}">
+                                            {{c.varietY_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && qualty.Variety.errors" class="invalid-feedback">
+                                        <div *ngIf="qualty.Variety.errors.required">
+                                            Commodity Variety is required</div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="grade">Grade /<br>
+                                        <span class="telugu-text f-10">గ్రేడ్</span><span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Grade" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select formControlName="grade" placeholder="Select Grade " [readonly]="pqetag"
+                                        (change)="LoadQualtyprams('M')"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  qualty.grade.errors }">
+                                        <ng-option *ngFor="let c of gradelist" value="{{c.grade_id}}:{{c.grade_name}}">
+                                            {{c.grade_name}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && qualty.grade.errors" class="invalid-feedback">
+                                        <div *ngIf="qualty.grade.errors.required">
+                                            Grade is required</div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="col-md-3" style="display: none;">
+                                <div class="form-group">
+                                    <label for="CropYear">Crop Year /<br>
+                                        <span class="telugu-text f-10">
+                                            పంట సంవత్సరం
+                                        </span><span class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                            popover="Select Crop Year" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="CropYear" (change)="cropchange()" [readonly]="pqetag"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  qualty.CropYear.errors }"
+                                        placeholder="Select Crop Year">
+                                        <ng-option *ngFor="let dist of insurancelist"
+                                            value="{{dist.croP_YEAR}}:{{dist.insurancE_VALUE}}">
+                                            {{dist.croP_YEAR_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && qualty.CropYear.errors" class="invalid-feedback">
+                                        <div *ngIf="qualty.CropYear.errors.required">
+                                            Crop Year is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-3" style="display: none;">
+                                <div class="form-group">
+                                    <label for="Comisurancevalue">Insurance Value /<br>
+                                        <span class="telugu-text f-10">భీమా విలువ</span> <span
+                                            class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                            popover="Enter Insurance Value" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <!-- <ng-select formControlName="Comisurancevalue" placeholder="Insurance Value-variety-Grade" 
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  qualty.Comisurancevalue.errors }">
+                                            <ng-option *ngFor="let c of insurancelist" value="{{c.insurancE_ID}}">
+                                                {{c.insurancE_VALUE}}
+                                            </ng-option>
+                                        </ng-select> -->
+
+                                    <input type="text" autocomplete="off" readonly maxlength="100" [readonly]="pqetag"
+                                        formControlName="Comisurancevalue"
+                                        [ngClass]="{ 'is-invalid': isSubmit && qualty.Comisurancevalue.errors }"
+                                        class="form-control" placeholder="Enter Insurance Value">
+                                    <div *ngIf="isSubmit && qualty.Comisurancevalue.errors" class="invalid-feedback">
+                                        <div *ngIf="qualty.Comisurancevalue.errors.required">
+                                            Commodity Insurance Value is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="QltCheckdate">Quality Checking Date /<br>
+                                        <span class="telugu-text f-10">
+                                            నాణ్యత తనిఖీ తేదీ</span><span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select In Date" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="fdob"
+                                            ngbDatepicker #d="ngbDatepicker"  [maxDate]="NgbDateStruct"  readonly formControlName="QltCheckdate"
+                                            (click)="d.toggle()"
+                                            [ngClass]="{ 'is-invalid': isSubmit && qualty.QltCheckdate.errors }" />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                (click)="d.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+                                        <div *ngIf="isSubmit && qualty.QltCheckdate.errors" class="invalid-feedback">
+                                            <div *ngIf="qualty.QltCheckdate.errors.required">
+                                                Stack In Date is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="Category">Category /<br>
+                                        <span class="telugu-text f-10">
+                                            వర్గం</span> <a triggers="mouseenter:mouseleave" popover="Enter Category"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="Category" placeholder="Category"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  qualty.Category.errors }">
+                                        <ng-option value="Category-A">
+                                            Category-A
+                                        </ng-option>
+                                        <ng-option value="Category-B">
+                                            Category-B
+                                        </ng-option>
+                                        <ng-option value="Category-C">
+                                            Category-C
+                                        </ng-option>
+                                        <ng-option value="Category-D">
+                                            Category-D
+                                        </ng-option>
+                                    </ng-select>
+
+
+                                    <div *ngIf="isSubmit && qualty.Category.errors" class="invalid-feedback">
+                                        <div *ngIf="qualty.Category.errors.required">
+                                            Category is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="infectionlevel">Classification/<br>
+                                        <span class="telugu-text f-10">
+                                            వర్గీకరణ</span><span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Level Of Infection"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select class="" id="exampleFormControlSelect1" formControlName="infectionlevel"
+                                        [ngClass]="{ 'is-invalid': isSubmit && qualty.infectionlevel.errors}"
+                                        placeholder="Select Classification">
+                                        <ng-option value="">Select Classification </ng-option>
+                                        <ng-option value="Clear"> Clear
+                                        </ng-option>
+                                        <ng-option value="Few"> Few
+                                        </ng-option>
+                                      
+                                        <ng-option value="Heavy"> Heavy
+                                        </ng-option>
+                                    </ng-select>
+
+                                    <div *ngIf="isSubmit && qualty.infectionlevel.errors" class="invalid-feedback">
+                                        <div *ngIf="qualty.infectionlevel.errors.required"> Classification is required
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label for="DocPath">Quality Checking File /<br>
+                                        <span class="telugu-text f-10">నాణ్యత తనిఖీ పత్రం</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Upload Quality Checking File"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <div class="row">
+                                        <div class="col-sm-4">
+                                            <input type="hidden" formControlName="DocPath" />
+                                            <input type="file" formControlName="RegDoc" #file placeholder="Upload File"
+                                                (change)="uploadFile($event)" class="form-control"
+                                                id="inputGroupFile04">
+                                            <span class="text-danger">* File size upto 2 MB , allowed
+                                                files jpg,jpeg,png & pdf
+                                            </span>
+                                            <div *ngIf="qualty.DocPath.errors" class="invalid-feedback">
+                                                <div *ngIf="qualty.DocPath.errors.required">
+                                                    Upload File is required</div>
+
+                                            </div>
+
+
+                                            <div>
+                                                <span class="upload" *ngIf="progress > 0">
+                                                    {{progress}}%
+                                                </span>
+                                                <span class="upload" *ngIf="message">
+                                                    {{message}}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="digi-locker-btn col-sm-8">
+                                            <b>or </b>
+                                            <button class="btn btn-primary" (click)="CallDigilock();">
+                                                <img src="assets/web-styles/images/digi-locker.svg" width="30"
+                                                    height="30"> Fetch from DigiLocker
+                                            </button>
+                                            <a [href]="hrefdata" target="_blank"
+                                                class="btn btn-success btn-md ml-1 text-white" style="padding: 8px;"
+                                                *ngIf="Authstatus=='1'">
+                                                <i aria-hidden="true" class="fa fa-eye"></i> {{viewbtnname}}
+                                            </a>
+
+                                            <a class="btn btn-success btn-md ml-1 text-white"
+                                                style="padding: 8px; display: none;" *ngIf="Authstatus=='1'"
+                                                (click)="GetDetails(uri);">
+                                                <i aria-hidden="true" class="fa fa-eye"></i> Get Details
+                                            </a>
+
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12" *ngIf="istable">
+                                <div class="card">
+                                    <h3 class="text-center font-weight-bold my-1">Quality Checking History /<br>
+                                        <span class="telugu-text f-10">నాణ్యత తనిఖీ హిస్టరీ</span>
+                                    </h3>
+                                    <div class="card-body py-0 px-2">
+                                        <div class="table-responsive">
+                                            <!-- <table mat-table [dataSource]="tableDataSrc"
+                                                class="table table-bordered  table-striped webtable-data">
+                                                <ng-container *ngFor="let col of tableCols">
+                                                    <ng-container matColumnDef="{{col}}">
+                                                        <th mat-header-cell *matHeaderCellDef>{{col|titlecase}}</th>
+                                                        <td mat-cell *matCellDef="let profile">{{profile[col]}}</td>
+                                                    </ng-container>
+                                                </ng-container>
+                                                <tr mat-header-row *matHeaderRowDef="tableCols"> </tr>
+                                                <tr mat-row *matRowDef="let row; columns: tableCols;"> </tr>
+                                            </table> -->
+
+
+                                            <table class="table table-bordered  table-striped webtable-data">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Sno</th>
+                                                        <th>Quality Checking Date</th>
+                                                        <th>Damage</th>
+                                                        <th>Moisture Content</th>
+                                                        <th>Commodity</th>
+                                                        <th>Variety</th>
+                                                        <th>Grade</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let qh of QHistory;let i=index">
+                                                        <td>{{i+1}}</td>
+                                                        <td>{{qh.qualitY_CHECKING_DATE}}</td>
+                                                        <td>{{qh.d_D}}</td>
+                                                        <td>{{qh.m_C}}</td>
+                                                        <td>{{qh.commoditY_NAME}}</td>
+                                                        <td>{{qh.varietY_NAME}}</td>
+                                                        <td>{{qh.gradE_NAME}}</td>
+                                                        
+                                                    </tr>
+    
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <h3 class="text-center font-weight-bold my-1">Report For
+                                        {{qualty.commoditygroup.value}} Table </h3>
+                                    <div class="card-body py-0 px-2" formArrayName="Qparms">
+                                        <table class="table table-striped table-bordered apswc-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Sno</th>
+                                                    <th>Parameter Name</th>
+                                                    <th>Value</th>
+                                                    <th>Current Value</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let parms of QP.controls; let i=index" [formGroup]="parms">
+                                                    <td>{{i+1}}</td>
+                                                    <td>{{parms.controls.PramName.value}}</td>
+                                                    <td>{{parms.controls.pramvalue.value}}</td>
+                                                    <td>
+                                                        <input type="text" class="form-control"
+                                                            style="min-width: 100px;" alphaNumbers maxlength="20"
+                                                            formControlName="pramentervalue">
+                                                        <!-- [ngClass]="{ 'is-invalid': isSubmit && parms.controls.pramentervalue.errors }">
+                                                        <div *ngIf="isSubmit && parms.controls.pramentervalue.errors" class="invalid-feedback">
+                                                            <div *ngIf="parms.controls.pramentervalue.errors.required">
+                                                                Quality Parameter
+                                                                is required</div>
+                                                        </div> -->
+                                                    </td>
+                                                </tr>
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="col-md-12 text-center">
+
+
+                        <button type="button" name="next" (click)="SaveQualityChecking();" class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Save</button>
+
+                    </div> -->
+
+                </form>
+
+                <div class="col-md-12 text-center">
+
+                    <button type="button" name="next" (click)="SaveQualityChecking();"
+                        class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Save</button>
+
+                </div>
+
+
+            </div>
+
+
+
+
+        </div>
+    </div>
+</div>
+
+<div bsModal #DisinfestationModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1"
+    role="dialog" aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left"> {{disname}} 
+                </h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="DisinfestationModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" >
+                <div class="form-card pb-1 px-1">
+                    <table class="table table-bordered  table-striped webtable-data">
+                        <thead>
+                            <th>Depositor Name</th>
+                            <th>Commodity Name</th>
+                            <th>Godown Name</th>
+                            <th>Campartment Name</th>
+                            <th>Stack Name</th>
+                            <th>No Of Bags</th>
+                            <th>Weight (MT's)</th>
+                            <th>Stack Area</th>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>{{vdepositname}}</td>
+                                <td>{{vcommoname}}</td>
+                                <td>{{vgodownname}}</td>
+                                <td>{{vcompartname}}</td>
+                                <td>{{vstackname}}</td>
+                                <td>{{vbags}}</td>
+                                <td>{{vweight}}</td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <h3 class="text-center font-weight-bold my-1">{{disname}} History
+                            </h3>
+                            <div class="card-body py-0 px-2">
+                                <div class="table-responsive">
+                                    <table *ngIf="disname == 'Fumigation'" class="table table-bordered  table-striped webtable-data">
+                                        <thead>
+                                            <tr>
+                                                <th>S No</th>
+                                                <th>Date of Fumigation</th>
+                                                <th>Chemical Name</th>
+                                                <th>Extent of Infestation</th>
+                                                <th>Used Chemical Quantity</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let qh of DHistory;let i=index">
+                                                <td>{{qh.sno}}</td>
+                                                <td>{{qh.datE_OF_FUMIGATION}}</td>
+                                                <td>{{qh.chemicaL_NAME}}</td>
+                                                <td>{{qh.extensioN_OF_INFESTATION}}</td>
+                                                <td>{{qh.chemicaL_QUANTITY}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <table *ngIf="disname == 'Spraying'" class="table table-bordered  table-striped webtable-data">
+                                        <thead>
+                                            <tr>
+                                                <th>S No</th>
+                                                <th>Date of Spraying</th>
+                                                <th>Chemical Name</th>
+                                                <th>Area (Square Meters)</th>
+                                                <th>Used Chemical Quantity</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let qh of DHistory;let i=index">
+                                                <td>{{qh.sno}}</td>
+                                                <td>{{qh.datE_OF_SPRAYING}}</td>
+                                                <td>{{qh.chemicaL_NAME}}</td>
+                                                <td>{{qh.areA_SQ_MT}}</td>
+                                                <td>{{qh.chemicaL_QUANTITY}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" *ngIf="mal">
+                    <div class="col-md-12">
+                        <div class="collapse-icon accordion-icon-rotate">
+
+                            <div id="headingCollapse12E" class="card-header primary" data-toggle="collapse"
+                                href="#collapse12E" aria-expanded="false" aria-controls="collapse12E">
+                                <a class="card-title lead collapsed"> Malathion/Delta Methrin Dosage Calculation /
+                                    <span class="telugu-text f-15 telugu-heading">మాలాథియాన్/డెల్టా మెథ్రిన్ మోతాదు
+                                        లెక్కింపు</span></a>
+                            </div>
+
+                            <div id="collapse12E" role="tabpanel" aria-labelledby="headingCollapse12E"
+                                class="card collapse" aria-expanded="false">
+                                <div class="card-content">
+                                    <div class="card-body">
+
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <p>Prinicle : 2H(L+B) + LB</p>
+                                                <p>Design : 120 grams in 3 Lts of water(Delta)</p>
+                                                <p>Dosage : 1:100(Malathion)</p>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <p>L=Length of stack=9 Mts.</p>
+                                                <p>B=Breadth of stack=6 Mts.</p>
+                                                <p>H=Height of stack=1 Mts</p>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered">
+                                                    <thead class="bg-dark text-white">
+                                                        <tr>
+                                                            <th>Qty In Mts</th>
+                                                            <th>Mesurrent of the stack in Sq.Mts</th>
+                                                            <th>Area of the stack in Sq.Mts</th>
+                                                            <th>Per Bagular Space in Mts</th>
+                                                            <th>Solution required</th>
+                                                            <th>Chemical required Malathion<br>(in Ltrs)</th>
+                                                            <th>Chemical required Delta Methrin<br>(in KGs)</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let mal of MalathionDtl;let indexOfelement=index;">
+                                                            <td>{{mal.qtY_IN_MTS}}</td>
+                                                            <td>{{mal.measurrenT_OF_THE_STACK}}</td>
+                                                            <td>{{mal.areA_OF_THE_STACK_SQ_MTS}}</td>
+                                                            <td>{{mal.peR_BAGULAR_SPACE_MTS}}</td>
+                                                            <td>{{mal.solutioN_REQUIRED}}</td>
+                                                            <td>{{mal.chemicaL_REQ_MALATHION}}</td>
+                                                            <td>{{mal.chemicaL_REQ_DELTA_METHRIN}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="row" *ngIf="airc">
+                    <div class="col-md-12">
+                        <div class="collapse-icon accordion-icon-rotate">
+
+                            <div id="headingCollapse13E" class="card-header primary" data-toggle="collapse"
+                                href="#collapse13E" aria-expanded="false" aria-controls="collapse13E">
+                                <a class="card-title lead collapsed"> Airchanging Dosage Calculation /
+                                    <span class="telugu-text f-15 telugu-heading">గాలి మార్చే మోతాదు
+                                        లెక్కింపు</span></a>
+                            </div>
+
+                            <div id="collapse13E" role="tabpanel" aria-labelledby="headingCollapse13E"
+                                class="card collapse" aria-expanded="false">
+                                <div class="card-content">
+                                    <div class="card-body">
+
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <p><b>MEASUREMENTS OF THE COMPARTMENT:</b></p>
+                                                <p>LENGTH : 41.3 METERS</p>
+                                                <p>BREADTH : 21.3 METERS</p>
+                                                <p>HEIGHT : 6.4 METERS</p>
+                                                <p> H : 3.6 METERS</p>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <p><b>AREA OF EACH STANDARD STACK:</b></p>
+                                                <p>L*B=9*6</p>
+                                                <p>54 SQ Mts</p>
+                                                <p>Area of 2 platforms on both sides 1951</p>
+                                                <p>Area to be treaded 390</p>
+                                                <p>Chemical required 0.078 ml</p>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <p><b>VOLUME OF THE COMPARTMENT</b></p>
+                                                <p>2(L*H)+2(B*H)+2(1/2BH)</p>
+                                                <p>2(41.3*6.4)+2(21.3*6.4)+2(1/2)*21.3*3.6</p>
+                                                <P>=875 SQ.Mts</P>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered">
+                                                    <thead class="bg-dark text-white">
+                                                        <tr>
+                                                            <th>Area of the stack in Sq.Mts</th>
+                                                            <th>Area to be treated</th>
+                                                            <th>Chemical Req delta Methrin</th>
+                                                            <th>Chemical Req Malathion</th>
+                                                            <th>Measurrent of the stack</th>
+                                                            <th>Per bagular space Mts</th>
+                                                            <th>Qty in Mts</th>
+                                                            <th>Solution Required</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let air of AirchangeDtl;let indexOfelement=index;">
+                                                            <td>{{air.areA_OF_THE_STACK_SQ_MTS}}</td>
+                                                            <td>{{air.areA_TO_BE_TREATED}}</td>
+                                                            <td>{{air.chemicaL_REQ_DELTA_METHRIN}}</td>
+                                                            <td>{{air.chemicaL_REQ_MALATHION}}</td>
+                                                            <td>{{air.measurrenT_OF_THE_STACK}}</td>
+                                                            <td>{{air.peR_BAGULAR_SPACE_MTS}}</td>
+                                                            <td>{{air.qtY_IN_MTS}}</td>
+                                                            <td>{{air.solutioN_REQUIRED}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <form [formGroup]="DisintForm">
+
+                    <div class="form-card bg-blue bg-lighten-5 pb-1 px-1">
+                        <h2 class="fs-title bg-light text-center"></h2>
+                        <div class="row">
+                            <div class="col-md-4"></div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="Disdate">{{disname}} Date /<br>
+                                        <span class="telugu-text f-10">
+                                            తేదీ</span><span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select In Date" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date"  placeholder="DD-MM-YYYY" name="fdob"
+                                            ngbDatepicker #d10="ngbDatepicker"      [maxDate]="NgbDateStruct" readonly formControlName="Disdate"
+                                            (click)="d10.toggle()" />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                (click)="d10.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="Disitype">Disinfestation Type /<br>
+                                        <span class="telugu-text f-10">డిసింఫస్టేషన్ రకం</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Disinfestation Type"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select class="" id="exampleFormControlSelect1" formControlName="Disitype"
+                                        [readonly]="distag" [ngClass]="{ 'is-invalid': isSubmit && dis.Disitype.errors}"
+                                        placeholder="Select Disinfestation Type">
+                                        <ng-option value="Spraying">Spraying</ng-option>
+                                        <ng-option value="Fumigation">Fumigation</ng-option>
+                                        <!-- <ng-option value="Air Charge">Air Charge</ng-option> -->
+                                        <ng-option value="None">None</ng-option>
+                                    </ng-select>
+
+                                    <div *ngIf="isSubmit && dis.Disitype.errors" class="invalid-feedback">
+                                        <div *ngIf="dis.Disitype.errors.required"> Disinfestation Type is required</div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4" *ngIf="isfumigation">
+                                <div class="form-group">
+                                    <label for="ExtentofInfestation">Extent of Infestation /<br>
+                                        <span class="telugu-text f-10">ఇన్ఫెస్టేషన్ పరిమాణం</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Extent of Infestation"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" maxlength="20" class="form-control" alphaNumbers
+                                        placeholder="Extent of Infestation" formControlName="ExtentofInfestation" />
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4" *ngIf="none">
+                                <div class="form-group">
+                                    <label for="infectionlevel">Classification/<br>
+                                        <span class="telugu-text f-10">
+                                            వర్గీకరణ</span><span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Level Of Infection"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select class="" id="exampleFormControlSelect1" formControlName="infectionlevel"
+                                        [ngClass]="{ 'is-invalid': isSubmit && dis.infectionlevel.errors}"
+                                        placeholder="Select Classification">
+                                        <ng-option value="">Select Classification </ng-option>
+
+                                        <ng-option value="Clear"> Clear
+                                        </ng-option>
+                                        <ng-option value="Few"> Few
+                                        </ng-option>
+                                        <ng-option value="Heavy"> Heavy
+                                        </ng-option>
+                                    </ng-select>
+
+                                    <div *ngIf="isSubmit && dis.infectionlevel.errors" class="invalid-feedback">
+                                        <div *ngIf="dis.infectionlevel.errors.required"> Classification is required
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4" *ngIf="none">
+                                <div class="form-group">
+                                    <label for="ChemicalName">Chemical Name /<br>
+                                        <span class="telugu-text f-10">రసాయనం పేరు</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Chemical Name"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select class="" id="exampleFormControlSelect1" formControlName="ChemicalName"
+                                        (change)="chchange()"
+                                        [ngClass]="{ 'is-invalid': isSubmit && dis.ChemicalName.errors}"
+                                        placeholder="Select Chemical Name">
+                                        <!-- <ng-option *ngFor="let c of chemicallist"
+                                            value="{{c.iteM_ID}}:{{c.chemicaL_KG_LT}}"> {{c.iteM_NAME}}
+                                        </ng-option> -->
+                                        <ng-option *ngIf="disname != 'Spraying'" value="1">Aluminium Phosphide</ng-option>
+                                        <ng-option *ngIf="disname == 'Spraying'" value="2"> Deltamethrin</ng-option>
+`                                       <ng-option *ngIf="disname == 'Spraying'" value="3"> Malathion</ng-option>
+
+
+
+                                    </ng-select>
+
+                                    <div *ngIf="isSubmit && dis.ChemicalName.errors" class="invalid-feedback">
+                                        <div *ngIf="dis.ChemicalName.errors.required"> Chemical Name is required</div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-4" *ngIf="issparaying">
+                                <div class="form-group">
+                                    <label for="SparyArea">Area(Square Meters) /<br>
+                                        <span class="telugu-text f-10">ప్రాంతం(స్క్వేర్ మీటర్స్)</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Area(Square Meters)"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" maxlength="20" class="form-control" digitsOnly
+                                        placeholder="Area(Square Meters)" formControlName="SparyArea" />
+
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-md-4" *ngIf="isfumigation" style="display: none;">
+                                <div class="form-group">
+                                    <label for="Classification">Classification /<br>
+                                        <span class="telugu-text f-10">వర్గీకరణ</span><span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Classification"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" maxlength="20" class="form-control" alphaNumbers
+                                        placeholder="Classification" formControlName="Classification" />
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4" *ngIf="isfumigation">
+                                <div class="form-group">
+                                    <label for="ActDose">Dose /<br>
+                                        <span class="telugu-text f-10">మోతాదు</span><span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Actual Dose Used to fumigant"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <br />
+                                    <label>{{dis.ActDose.value}}</label>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4" *ngIf="isfumigation">
+                                <div class="form-group">
+                                    <label for="ActChemicalQuantity">Actual Chemical Quantity ({{chemicalmes}}) /<br>
+                                        <span class="telugu-text f-10">సరియైన రసాయన పరిమాణం</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave"
+                                            popover="Actual Chemical Quantity to be consumed for fumigant"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <br />
+                                    <label>{{dis.ActChemicalQuantity.value}}</label>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4" *ngIf="none">
+                                <div class="form-group">
+                                    <label for="ChemicalQuantity">Used Chemical Quantity({{chemicalmes}}) /<br>
+                                        <span class="telugu-text f-10">వాడిన రసాయన పరిమాణం</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Used Chemical Quantity"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" maxlength="20" oncopy="return false" onpaste="return false" oncut="return false" class="form-control" digitsOnly
+                                        placeholder="Chemical Quantity" formControlName="ChemicalQuantity"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  dis.ChemicalQuantity.errors }">
+                                    <div *ngIf="isSubmit && dis.ChemicalQuantity.errors" class="invalid-feedback">
+                                        <div *ngIf="dis.ChemicalQuantity.errors.required">Used Chemical Quantity is
+                                            required
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                         
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="Remarks">Remarks /<br>
+                                        <span class="telugu-text f-10">వ్యాఖ్యలు</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Remarks" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <textarea name="" maxlength="200" alphanumbers="" placeholder="Enter Remarks"
+                                        class="form-control" id="" cols="30" rows="2"
+                                        formControlName="Remarks"></textarea>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label for="DocPath">Disinfestation File /<br>
+                                        <span class="telugu-text f-10">డిసింఫస్టేషన్ పత్రం</span>
+                                        <input type="hidden" formControlName="DocPath" />
+                                        <a triggers="mouseenter:mouseleave" popover="Upload Disinfestation File"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <div class="row">
+                                        <div class="col-sm-4">
+
+                                            <input type="file" formControlName="RegDoc" #file placeholder="Upload File"
+                                                (change)="uploadFile($event)" class="form-control"
+                                                id="inputGroupFile04">
+                                            <span>* File size upto 2 MB , allowed files jpg,jpeg,png & pdf
+                                            </span>
+                                            <div *ngIf="qualty.DocPath.errors" class="invalid-feedback">
+                                                <div *ngIf="qualty.DocPath.errors.required">
+                                                    Upload File is required</div>
+
+                                            </div>
+                                            <div>
+                                                <span class="upload" *ngIf="progress > 0"> {{progress}}%
+                                                </span>
+                                                <span class="upload" *ngIf="message">
+                                                    {{message}}
+                                                </span>
+                                            </div>
+                                        </div>
+
+
+
+                                        <div class="digi-locker-btn col-sm-8">
+                                            <b>or </b>
+                                            <button class="btn btn-primary" (click)="CallDigilock();">
+                                                <img src="assets/web-styles/images/digi-locker.svg" width="30"
+                                                    height="30"> Fetch from DigiLocker
+                                            </button>
+                                            <a [href]="hrefdata" target="_blank"
+                                                class="btn btn-success btn-md ml-1 text-white" style="padding: 8px;"
+                                                *ngIf="Authstatus=='1'">
+                                                <i aria-hidden="true" class="fa fa-eye"></i> {{viewbtnname}}
+                                            </a>
+
+                                            <a class="btn btn-success btn-md ml-1 text-white"
+                                                style="padding: 8px; display: none;" *ngIf="Authstatus=='1'"
+                                                (click)="GetDetails(uri);">
+                                                <i aria-hidden="true" class="fa fa-eye"></i> Get Details
+                                            </a>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-12 text-center">
+
+                        <button type="button" name="next" (click)="Savedisinfestation();"
+                            class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Save</button>
+
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div bsModal #DisiHistoryModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left"> Disinfestation History /
+                    <span class="telugu-text f-10">డిసింఫస్టేషన్ హిస్టరీ</span>
+                </h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="DisiHistoryModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-card pb-1 px-1">
+                    <table class="table table-bordered  table-striped webtable-data">
+                        <thead>
+                            <th>Disinfestation Date</th>
+                            <th>Disinfestation Type</th>
+                            <th>Chemical Name</th>
+                            <th>Consumed Volume</th>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let dis of dishistory">
+                                <td>{{dis.disinfectioN_DATE}}</td>
+                                <td>{{dis.disinfecT_TYPE}}</td>
+                                <td>{{dis.chemicaL_TYPE}}</td>
+                                <td>{{dis.chemicaL_QUANTITY}}</td>
+
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div bsModal #DepoHistoryModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left">History /
+                    <span class="telugu-text f-10">హిస్టరీ</span>
+                </h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="DepoHistoryModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-card pb-1 px-1">
+                    <table class="table table-bordered  table-striped webtable-data">
+                        <thead>
+                            <th>Commodity Name</th>
+                            <th>Action Type</th>
+                            <th>Action Date</th>
+
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let dis of dishisto">
+                                <td>{{dis.commodity}}</td>
+                                <td>{{dis.disinfecT_TYPE}}</td>
+                                <td>{{dis.disinfectioN_DATE}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div bsModal #SpillageModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left"> Spillage /
+                    <span class="telugu-text f-10">స్పిల్లెజ్</span>
+                </h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="SpillageModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="SpillageForm">
+
+                    <div class="form-card bg-blue bg-lighten-5 pb-1 px-1">
+                        <h2 class="fs-title bg-light text-center"></h2>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="SourceOfReceipt">Source Of Receipt /<br>
+                                        <span class="telugu-text f-10">రసీదు యొక్క మూలము</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Source Of Receipt"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" lettersOnly maxlength="250" class="form-control"
+                                        placeholder="Source Of Receipt" formControlName="SourceOfReceipt"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  spi.SourceOfReceipt.errors }">
+                                    <div *ngIf="isSubmit && spi.SourceOfReceipt.errors" class="invalid-feedback">
+                                        <div *ngIf="spi.SourceOfReceipt.errors.required"> Source Of Receipt is required
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="QuantityReceived">Quantity Collected (Kg's)/<br>
+                                        <span class="telugu-text f-10">సేకరించిన పరిమాణం</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Quantity Collected"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" digitsOnly maxlength="20" class="form-control"
+                                        (change)="CalDustQty($event);" placeholder="Quantity Collected (Kg's)"
+                                        formControlName="QuantityReceived"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  spi.QuantityReceived.errors }">
+                                    <div *ngIf="isSubmit && spi.QuantityReceived.errors" class="invalid-feedback">
+                                        <div *ngIf="spi.QuantityReceived.errors.required"> Quantity Collected is
+                                            required
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="ModeOfCleaning">Mode Of Cleaning /<br>
+                                        <span class="telugu-text f-10">శుభ్రపరచిన విధానము</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Mode Of Cleaning"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" lettersOnly maxlength="250" class="form-control"
+                                        placeholder="Mode Of Cleaning" formControlName="ModeOfCleaning"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  spi.ModeOfCleaning.errors }">
+                                    <div *ngIf="isSubmit && spi.ModeOfCleaning.errors" class="invalid-feedback">
+                                        <div *ngIf="spi.ModeOfCleaning.errors.required"> Mode Of Cleaning is required
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="QuaRecAfterClean">Quantity Received After Cleaning (Kg's)/<br>
+                                        <span class="telugu-text f-10">శుభ్రపరచిన తరువాత వచ్చిన పరిమాణం</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave"
+                                            popover="Enter Quantity Received After Cleaning" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" digitsOnly (change)="CalDustQty($event);" maxlength="20"
+                                        class="form-control" placeholder="Quantity Received (Kg's)"
+                                        formControlName="QuaRecAfterClean"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  spi.QuaRecAfterClean.errors }">
+                                    <div *ngIf="isSubmit && spi.QuaRecAfterClean.errors" class="invalid-feedback">
+                                        <div *ngIf="spi.QuaRecAfterClean.errors.required"> Quantity Received After
+                                            Cleaning is required</div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="QtyDist">Quantity Of Dust & Dirt (Kg's)/<br>
+                                        <span class="telugu-text f-10">వ్యర్దాల యొక్క పరిమాణం</span> <span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave"
+                                            popover="Quantity Of Dust & Dirt = (Quantity Received - Quantity Received After Cleaning)"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+
+                                    <h5 class="text-dark"><b>{{spi.QtyDist.value}}</b> </h5>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="GunnyBags">No Of Gunny Bags Used /<br>
+                                        <span class="telugu-text f-10">వాడిన గోతాల సంఖ్య</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter No Of Gunny Bags Used"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" numbersOnly maxlength="20" class="form-control"
+                                        placeholder="No Of Gunny Bags Used" formControlName="GunnyBags"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  spi.GunnyBags.errors }">
+                                    <div *ngIf="isSubmit && spi.GunnyBags.errors" class="invalid-feedback">
+                                        <div *ngIf="spi.GunnyBags.errors.required"> Quantity Received After Cleaning is
+                                            required
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4" *ngIf="spi.GunnyBags.value > 0">
+                                <div class="form-group">
+                                    <label for="StackName">Stack Name /<br>
+                                        <span class="telugu-text f-10">స్టాక్ పేరు</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave"
+                                            popover="Select Stack Name of Gunny Bags Added" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select formControlName="StackName" placeholder="Select Stack Name">
+                                        <ng-option *ngFor="let c of stackslist" [value]="c.stacK_ID"> {{c.stacK_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="Remarks">Remarks /<br>
+                                        <span class="telugu-text f-10">వ్యాఖ్యలు</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Remarks" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <textarea name="" maxlength="200" alphanumbers="" placeholder="Enter Remarks"
+                                        class="form-control" id="" cols="30" rows="2"
+                                        formControlName="Remarks"></textarea>
+
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-12 text-center">
+
+                        <button type="button" name="next" (click)="SaveSpillage();"
+                            class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Save</button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div bsModal #FilesList="bs-modal" class="modal fade" tabindex="-1" [config]="{backdrop: 'static'}" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog digilocker-dialog modal-md">
+        <div class="modal-content shadow-lg">
+            <div class="modal-header bg-secondary">
+                <h5 class="modal-title text-white">
+                    DigiLocker
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="hideFilesList()" aria-label="Close">
+                    <span class="text-white" aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body dl-doc-body">
+                <img src="assets/web-styles/images/digi-locker-logo.png" class="img-fluid w-50 mb-2">
+
+                <ul class="nav nav-pills nav-fill mb-1 dl-tabs" id="pills-tab" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="pills-issued-doc-tab" (click)="DocDivClick(true)"
+                            data-toggle="pill" href="#pills-issued-doc" role="tab" aria-controls="pills-issued-doc"
+                            aria-selected="true">Issued Documents /<br>
+                            <span class="telugu-text f-10">జారీ చేసిన పత్రాలు</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="pills-uploaded-doc-tab" (click)="DocDivClick(false)" data-toggle="pill"
+                            href="#pills-uploaded-doc" role="tab" aria-controls="pills-uploaded-doc"
+                            aria-selected="false">Uploaded Documents /<br>
+                            <span class="telugu-text f-10">పొందుపరచిన పత్రాలు</span></a>
+                    </li>
+                </ul>
+
+                <div class="tab-pane fade show active" id="pills-issued-doc" role="tabpanel"
+                    aria-labelledby="pills-issued-doc-tab">
+                    <div class="list-group dl-doc-list" *ngIf="IssuedDocView">
+                        <a class="list-group-item list-group-item-action" *ngFor="let FDD of FilesDD"
+                            (click)="ShowFiles(FDD.uri,FDD.mime,1,FDD.description)">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-file-text-o fa-2x mr-2" aria-hidden="true"></i>
+                                <div>
+                                    <h4 class="text-secondary">{{FDD.description}}</h4>
+                                    <h6 class="mb-0">{{FDD.issuer}}</h6>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="pills-uploaded-doc" role="tabpanel"
+                    aria-labelledby="pills-uploaded-doc-tab">
+                    <div class="list-group dl-doc-list" *ngIf="!IssuedDocView">
+                        <a class="list-group-item list-group-item-action" *ngFor="let UDD of UploadFilesDD"
+                            (click)="ShowFiles(UDD.uri,UDD.mime,2,UDD.description)">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-file-text-o fa-2x mr-2" aria-hidden="true"></i>
+                                <div>
+                                    <h4 class="text-secondary">{{UDD.description}}</h4>
+                                    <h6 class="mb-0">{{UDD.issuer}}</h6>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+<div bsModal #GCGR="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left"> {{GCGRTitle}}
+                </h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="GCGR.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="GCGRForm">
+
+                    <div class="form-card bg-blue bg-lighten-5 pb-1 px-1">
+                        <h2 class="fs-title bg-light text-center"></h2>
+
+
+                        <h5 *ngIf="GCGRTitle=='Gunny Release'" class="font-weight-bold mb-1 mt-2 text-dark">Gunny
+                            Consumption Details / <span class="telugu-text f-15 telugu-heading">గోనె వినియోగం
+                                వివరాలు</span>
+                        </h5>
+                        <hr />
+
+                        <div class="card" *ngIf="GCGRTitle=='Gunny Release'">
+                            <div class="card-body">
+                                <div class="form-card p-0">
+                                    <div class="col-md-12 px-0">
+
+
+                                        <div class="">
+                                            <table class="table table-hover table-striped table-row-repeat"
+                                                style="border: 1px solid lightblue;">
+                                                <thead class="bg-primary text-white">
+                                                    <tr>
+                                                        <th>TxID</th>
+                                                        <th>Token ID</th>
+                                                        <th>No Of Bags</th>
+
+                                                        <th>GR</th>
+
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+                                                    <tr *ngFor="let gc of gc.controls ; let i = index;"
+                                                        [formGroup]="gc">
+
+                                                        <td>
+                                                            <label>{{gc.controls.trX_ID.value}}</label>
+                                                        </td>
+                                                        <td>
+                                                            <label>{{gc.controls.tokeN_ID.value}}</label>
+                                                        </td>
+                                                        <td>
+                                                            <label>{{gc.controls.nO_OF_BAGS_LEFTOVER.value}}</label>
+                                                        </td>
+                                                        <td>
+                                                            <label>{{gc.controls.GR.value}}</label>
+                                                        </td>
+
+
+                                                    </tr>
+
+                                                </tbody>
+
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="BagWeight">Opening Balance Bags/<br>
+
+                                    </label><br />
+                                    <label>{{OBBAGS}}</label>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="GunnyBags">No Of Gunny Bags {{tag}} /<br>
+
+                                        <a triggers="mouseenter:mouseleave" popover="Enter No Of Gunny Bags  {{tag}}"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" numbersOnly maxlength="20" (change)="GCGRCLub()"
+                                        class="form-control" placeholder="No Of Gunny Bags  {{tag}}"
+                                        formControlName="GunnyBags"
+                                        [ngClass]="{ 'is-invalid': isSubmitgc &&  gcgr.GunnyBags.errors }">
+                                    <div *ngIf="isSubmitgc && gcgr.GunnyBags.errors" class="invalid-feedback">
+                                        <div *ngIf="gcgr.GunnyBags.errors.required"> No Of Gunny Bags {{tag}} is
+                                            required
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="gcgrdate">{{GCGRTitle}} Date /<br>
+                                        <a triggers="mouseenter:mouseleave" popover="Select In Date" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="fdob"
+                                            ngbDatepicker      [maxDate]="NgbDateStruct" #d1="ngbDatepicker" readonly formControlName="gcgrdate"
+                                            (click)="d1.toggle()"
+                                            [ngClass]="{ 'is-invalid': isSubmitgc && gcgr.gcgrdate.errors }" />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                (click)="d1.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+                                        <div *ngIf="isSubmitgc && gcgr.gcgrdate.errors" class="invalid-feedback">
+                                            <div *ngIf="gcgr.gcgrdate.errors.required">
+                                                {{GCGRTitle}} Date is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Time</label>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <ng-select formControlName="hours" [ngClass]="{ 'is-invalid': isSubmitgc &&  gcgr.hours.errors }"
+                                                placeholder="Hours">
+                                                <ng-option value="">
+                                                    Hours
+                                                </ng-option>
+                                                <ng-option *ngFor="let dist of hourslist" value="{{dist.number}}">
+                                                    {{dist.number}}
+                                                </ng-option>
+                                            </ng-select>
+                            
+                                            <div *ngIf="isSubmit && gcgr.hours.errors" class="invalid-feedback">
+                                                <div *ngIf="gcgr.hours.errors.required">
+                                                    Hours is
+                                                    required</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <ng-select formControlName="minutes" [ngClass]="{ 'is-invalid': isSubmitgc &&  gcgr.minutes.errors }"
+                                                placeholder="Minutes">
+                                                <ng-option value="">
+                                                    Minutes
+                                                </ng-option>
+                                                <ng-option value="0">
+                                                    0
+                                                </ng-option>
+                                                <ng-option *ngFor="let dist of minuteslist" value="{{dist.number}}">
+                                                    {{dist.number}}
+                                                </ng-option>
+                                            </ng-select>
+                            
+                                            <div *ngIf="isSubmitgc && gcgr.minutes.errors" class="invalid-feedback">
+                                                <div *ngIf="gcgr.minutes.errors.required">
+                                                    Minutes is
+                                                    required</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <ng-select formControlName="ampm" [ngClass]="{ 'is-invalid': isSubmitgc &&  gcgr.ampm.errors }"
+                                                placeholder="Select Day Type">
+                                                <ng-option value="">
+                                                    Day Type
+                                                </ng-option>
+                                                <ng-option value="AM">
+                                                    AM
+                                                </ng-option>
+                                                <ng-option value="PM">
+                                                    PM
+                                                </ng-option>
+                                            </ng-select>
+                                            <div *ngIf="isSubmit && gcgr.ampm.errors" class="invalid-feedback">
+                                                <div *ngIf="gcgr.ampm.errors.required">
+                                                    Day Type is
+                                                    required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6"  *ngIf="GCGRTitle=='Gunny Release'">
+                                <div class="form-group">
+                                    <label for="gtype">Gunny Type/
+                                        <span class="telugu-text f-10"> గోతాల రకం </span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Record Type"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <div class="custom-control custom-radio custom-control-inline">
+
+                                            <input type="radio" value="0" name="gtype" formControlName="gtype">
+                                            <label class="form-check-label"> Serviceable
+                                            </label>
+                                        </div>
+                                        <div class="custom-control custom-radio custom-control-inline">
+
+                                            <input type="radio" value="1" name="gtype" formControlName="gtype">
+                                            <label class="form-check-label"> UnServiceable
+                                            </label>
+                                        </div>
+
+                                        
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-12 text-center">
+
+                        <button type="button" name="next" *ngIf="GunnySave" (click)="SaveGCGR();"
+                            class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Save</button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<!-- Quality Checking  -->
+<div bsModal #AModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-xl  modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left"> Air Charging / <span
+                        class="telugu-text f-15 telugu-heading"> ఎయిర్ ఛార్జింగ్</span></h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="AModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="collapse-icon accordion-icon-rotate">
+
+                            <div id="headingCollapse13E" class="card-header primary" data-toggle="collapse"
+                                href="#collapse13E" aria-expanded="false" aria-controls="collapse13E">
+                                <a class="card-title lead collapsed"> Airchanging Dosage Calculation /
+                                    <span class="telugu-text f-15 telugu-heading">గాలి మార్చే మోతాదు
+                                        లెక్కింపు</span></a>
+                            </div>
+
+                            <div id="collapse13E" role="tabpanel" aria-labelledby="headingCollapse13E"
+                                class="card collapse" aria-expanded="false">
+                                <div class="card-content">
+                                    <div class="card-body">
+
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <p><b>MEASUREMENTS OF THE COMPARTMENT:</b></p>
+                                                <p>LENGTH : 41.3 METERS</p>
+                                                <p>BREADTH : 21.3 METERS</p>
+                                                <p>HEIGHT : 6.4 METERS</p>
+                                                <p>HEIGHT : 3.6 METERS</p>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <p><b>AREA OF EACH STANDARD STACK:</b></p>
+                                                <p>L*B=9*6 = 54 SQ Mts</p>
+
+                                                <p>Area of 2 platforms on both sides :1951</p>
+                                                <p>Area to be treaded :390</p>
+                                                <p>Chemical required :0.078 ml</p>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <p><b>VOLUME OF THE COMPARTMENT</b></p>
+                                                <p>2(L*H)+2(B*H)+2(1/2BH)</p>
+                                                <p>2(41.3*6.4)+2(21.3*6.4)+2(1/2)*21.3*3.6=875 SQ.Mts</p>
+
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered">
+                                                    <thead class="bg-dark text-white">
+                                                        <tr>
+                                                            <th rowspan="2">SNo</th>
+                                                            <th rowspan="2">Area of floor in sq.mts</th>
+
+                                                            <th colspan="2">Area occupied by stocks</th>
+                                                            <th rowspan="2">Actual empty area of floor for spraying in
+                                                                Sq.mts</th>
+                                                            <th rowspan="2">Area of four walls in Sq.Mts.</th>
+                                                            <th rowspan="2">Total area for spraying</th>
+                                                            <th rowspan="2">20% of the area to be sprayed in Sq.Mtrs
+                                                            </th>
+                                                            <th rowspan="2">Quantity of prepared solution in Lts.</th>
+                                                            <th rowspan="2">Chemical required(Malathion in lts.)</th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>No.of Stacks</th>
+                                                            <th>Area in Sq.Mts</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let air of Chlist;let indexOfelement=index;">
+                                                            <td>{{air.f1}}</td>
+                                                            <td>{{air.f2}}</td>
+                                                            <td>{{air.f3}}</td>
+                                                            <td>{{air.f4}}</td>
+                                                            <td>{{air.f5}}</td>
+                                                            <td>{{air.f6}}</td>
+                                                            <td>{{air.f7}}</td>
+                                                            <td>{{air.f8}}</td>
+                                                            <td>{{air.f9}}</td>
+                                                            <td>{{air.f10}}</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <form [formGroup]="ADisintForm">
+
+                    <div class="form-card bg-blue bg-lighten-5 pb-1 px-1">
+                        <h2 class="fs-title bg-light text-center"></h2>
+                        <div class="row">
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="Godown">Godown /<br>
+                                        <span class="telugu-text f-10">గోడౌన్</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Godown" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select formControlName="Godown" placeholder="Select Godown"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  a.Godown.errors }"
+                                        (change)="ChangeGodown('Compart')">
+                                        <ng-option *ngFor="let c of Godownlist" value="{{c.godowN_ID}}">
+                                            {{c.godowN_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && a.Godown.errors" class="invalid-feedback">
+                                        <div *ngIf="a.Godown.errors.required">
+                                            Godown is required</div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="Compart">Compartment /<br>
+                                        <span class="telugu-text f-10">కంపార్ట్మెంట్</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Compartment"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select formControlName="Compart" placeholder="Select Compartment"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  a.Compart.errors }">
+                                        <ng-option *ngFor="let c of Compartlist" value="{{c.compartmenT_ID}}">
+                                            {{c.compartmenT_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && a.Compart.errors" class="invalid-feedback">
+                                        <div *ngIf="a.Compart.errors.required">
+                                            Compartment is required</div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="infectionlevel">Classification/<br>
+                                        <span class="telugu-text f-10">
+                                            వర్గీకరణ</span><span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Level Of Infection"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select class="" id="exampleFormControlSelect1" formControlName="Ainfectionlevel"
+                                        [ngClass]="{ 'is-invalid': isSubmit && a.Ainfectionlevel.errors}"
+                                        placeholder="Select Classification">
+                                        <ng-option value="">Select Classification </ng-option>
+
+                                        <ng-option value="Crowling Infestation"> Crowling Infestation
+                                        </ng-option>
+                                        <ng-option value="None"> None
+                                        </ng-option>
+
+                                    </ng-select>
+
+                                    <div *ngIf="isSubmit && a.Ainfectionlevel.errors" class="invalid-feedback">
+                                        <div *ngIf="a.Ainfectionlevel.errors.required"> Classification is required</div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="ChemicalName">Chemical Name /<br>
+                                        <span class="telugu-text f-10">రసాయనం పేరు</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Chemical Name"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select class="" id="exampleFormControlSelect1" formControlName="AChemicalName"
+                                        (change)="chchange()"
+                                        [ngClass]="{ 'is-invalid': isSubmit && a.AChemicalName.errors}"
+                                        placeholder="Select Chemical Name">
+                                        <!-- <ng-option *ngFor="let c of chemicallist"
+                                            value="{{c.iteM_ID}}:{{c.chemicaL_KG_LT}}"> {{c.iteM_NAME}}
+                                        </ng-option> -->
+                                        
+                                        <ng-option 
+                                        value="2"> Deltamethrin
+                                    </ng-option>
+
+                                    <ng-option 
+                                    value="3"> Malathion
+                                </ng-option>
+                                    </ng-select>
+
+                                    <div *ngIf="isSubmit && a.AChemicalName.errors" class="invalid-feedback">
+                                        <div *ngIf="a.AChemicalName.errors.required"> Chemical Name is required</div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+
+
+
+
+
+
+
+
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="ChemicalQuantity">Used Chemical Quantity({{chemicalmes}}) /<br>
+                                        <span class="telugu-text f-10">వాడిన రసాయన పరిమాణం</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Used Chemical Quantity"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" maxlength="20" class="form-control" digitsOnly oncopy="return false" onpaste="return false" oncut="return false"
+                                        placeholder="Chemical Quantity" formControlName="AChemicalQuantity"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  a.AChemicalQuantity.errors }">
+                                    <div *ngIf="isSubmit && a.AChemicalQuantity.errors" class="invalid-feedback">
+                                        <div *ngIf="a.AChemicalQuantity.errors.required">Used Chemical Quantity is
+                                            required
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="adate">Air Charging Date /<br>
+                                        <span class="telugu-text f-10">
+                                            ఎయిర్ ఛార్జింగ్ తేదీ </span><span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select Air Charging Date"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="fdob"
+                                            ngbDatepicker #d11="ngbDatepicker"      [maxDate]="NgbDateStruct" readonly formControlName="adate"
+                                            (click)="d11.toggle()"
+                                            [ngClass]="{ 'is-invalid': isSubmit && a.adate.errors }" />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                (click)="d11.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+                                        <div *ngIf="isSubmit && a.adate.errors" class="invalid-feedback">
+                                            <div *ngIf="a.adate.errors.required">
+                                                Air Charging Date is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="Remarks">Remarks /<br>
+                                        <span class="telugu-text f-10">వ్యాఖ్యలు</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Remarks" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <textarea name="" maxlength="200" alphanumbers="" placeholder="Enter Remarks"
+                                        class="form-control" id="" cols="30" rows="2"
+                                        formControlName="ARemarks"></textarea>
+
+                                </div>
+                            </div>
+
+
+
+
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-12 text-center">
+
+                        <button type="button" name="next" (click)="SaveAirCharging();"
+                            class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Save</button>
+
+                    </div>
+
+                </form>
+            </div>
+
+
+
+
+        </div>
+    </div>
+</div>
+
+
+
+
+<!-- Edit Section Modal -->
+<div class="modal fade" id="Fumigation" bsModal #Fumigation="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="editSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editSectionLabel">DeGassing </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="this.Fumigation.hide();"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+
+
+
+                <form [formGroup]="Degassing">
+
+
+                    <div class="card spr-card">
+                        <div class="card-body">
+
+                            <div class="form-body">
+                                <div class="card bg-success bg-accent-1">
+                                    <div class="card-body py-1">
+                                        <div class="">
+                                            <table class="table table-hover table-striped table-row-repeat"
+                                                style="border: 1px solid lightblue;">
+                                                <thead class="bg-primary text-white">
+                                                    <tr>
+                                                        <th>Booking ID</th>
+                                                        <th>Chemical Quantity</th>
+                                                        <th>No Of Bags</th>
+                                                        <th>Bags Weight</th>
+                                                        <th>Fumigation Date</th>
+
+                                                        <th>Add Degassing</th>
+
+
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+                                                    <tr *ngFor="let f of FumigationData;let i=index;">
+
+                                                        <td>
+                                                            <label>{{f.bookinG_ID}} </label>
+
+                                                        </td>
+                                                        <td>
+                                                            <label>{{f.chemicaL_QUANTITY}} </label>
+
+                                                        </td>
+                                                        <td>
+                                                            <label>{{f.nO_OF_BAGS}} </label>
+
+                                                        </td>
+                                                        <td>
+                                                            <label>{{f.bagS_WEIGHT}} </label>
+
+                                                        </td>
+
+                                                        <td>
+                                                            <label>{{f.inserteD_ON}} </label>
+
+                                                        </td>
+
+                                                        <td>
+                                                            <button type="button" class="btn btn-md btn-danger"
+                                                                (click)="FumigationDegassing(f.trX_ID)">Add Degassing
+                                                            </button>
+                                                        </td>
+
+
+                                                    </tr>
+
+                                                </tbody>
+
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" *ngIf="degtag">
+                        <div class="card-body">
+                            <h4 class="form-section">
+                                Degassing </h4>
+
+                            <div class="row">
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="sectionname">Date Of Degassing/<br>
+                                            <span class="telugu-text f-10">
+                                                డీగ్యాస్సింగ్ తేదీ</span> <span class="text-danger">*</span> <a
+                                                triggers="mouseenter:mouseleave" popover="Date Of Degassing"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <div class="input-group">
+                                            <input class="form-control" type="date" placeholder="YYYY-MM-DD" name="DOD"
+                                                ngbDatepicker #dod="ngbDatepicker"      [maxDate]="NgbDateStruct" readonly (click)="dod.toggle()"
+                                                formControlName="DOD" />
+                                            <div class="input-group-append">
+                                                <button class="btn btn-outline-secondary calendar" type="button"
+                                                    (click)="dod.toggle()" type="button"><i
+                                                        class="ficon feather icon-calendar"></i></button>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        <label for="bw">Percentage Of Killing/<br>
+                                            <span class="telugu-text f-10">చంపడం యొక్క శాతం</span>
+                                            <a triggers="mouseenter:mouseleave" popover="Enter Bag Weight"
+                                                placement="right">
+                                                <i class="fa fa-info-circle"></i>
+                                            </a></label>
+                                        <input type="text" digitsOnly maxlength="10" class="form-control"
+                                            placeholder="Percentage Of Killing" formControlName="POK">
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="row d-block text-center mb-2" *ngIf="degtag">
+                        <button type="button" (click)="DegassingSubmit()" class="btn btn-primary btn-min-width ml-1"><i
+                                class="fa fa-paper-plane"></i> Submit
+                        </button>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<!-- Gunny Registration Detail save -->
+<div class="modal fade" id="GunnyRegModal" bsModal #GunnyRegModal="bs-modal" [config]="{backdrop: 'static'}"
+    tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="previewModalLabel">Gunny Registrations Details/ <span
+                        class="telugu-text f-15 telugu-heading">గన్నీ రిజిస్ట్రేషన్లు వివరాలు</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="this.GunnyRegModal.hide();"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form [formGroup]="GunnyRegForm">
+                    <div class="form-card bg-blue bg-lighten-5 p-1">
+                        <div class="card-content">
+                            <div class="card-body">
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="rectype">Record Type/
+                                                <span class="telugu-text f-10"> రికార్డ్ రకం </span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Record Type"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                                <span class="text-danger">*</span>
+                                            </label>
+                                            <div class="input-group">
+                                                <div class="custom-control custom-radio custom-control-inline">
+
+                                                    <input type="radio" value="0" name="rectype"
+                                                        formControlName="rectype">
+                                                    <label class="form-check-label"> Opening Balance
+                                                    </label>
+                                                </div>
+                                                <div class="custom-control custom-radio custom-control-inline">
+
+                                                    <input type="radio" value="1" name="rectype"
+                                                        formControlName="rectype">
+                                                    <label class="form-check-label"> purchase
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="supplier">Supplier/
+                                                <span class="telugu-text f-10"> సరఫరాదారు </span>
+                                                <a triggers="mouseenter:mouseleave"
+                                                    popover="Select Physically Handicapped" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                                <span class="text-danger">*</span>
+                                            </label>
+                                            <div class="input-group">
+                                                <div class="custom-control custom-radio custom-control-inline">
+
+                                                    <input type="radio" value="1" name="supplier"
+                                                        formControlName="supplier"> <label class="form-check-label">
+                                                        H&T Contractor
+                                                    </label>
+
+
+                                                </div>
+                                                <div class="custom-control custom-radio custom-control-inline">
+
+                                                    <input type="radio" value="0" name="supplier"
+                                                        formControlName="supplier">
+                                                    <label class="form-check-label"> Depositor
+                                                    </label>
+                                                </div>
+                                            </div>
+
+                                            <div *ngIf="isSubmit && gr.supplier.errors" class="invalid-feedback">
+                                                <div *ngIf="gr.supplier.errors.required">
+                                                    Please Check Supplier is required</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="depositor">Select Depositor
+                                                Name /
+                                                <span class="telugu-text f-10">డిపాజిటర్ పేరు</span>
+                                                <span class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                                    popover="Select Depositor" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select formControlName="depositor"
+                                                [ngClass]="{ 'is-invalid': isSubmit &&  gr.depositor.errors }"
+                                                placeholder="Select Depositore" (change)="DepChange();">
+                                                <ng-option *ngFor="let c of farmerlist" value="{{c.registratioN_ID}}">
+                                                    {{c.name}}
+                                                </ng-option>
+                                            </ng-select>
+
+                                            <div *ngIf="isSubmit && gr.depositor.errors" class="invalid-feedback">
+                                                <div *ngIf="gr.depositor.errors.required">
+                                                    Depositor Name is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4" *ngIf="gr.supplier.value == '1'">
+                                        <div class="form-group">
+                                            <label for="HTContract">Select H&T Contractor
+                                                Name /
+                                                <span class="telugu-text f-10">H&T కాంట్రాక్టర్ పేరు ఎంచుకొనుము</span>
+                                                <span class="text-danger">*</span> <a triggers="mouseenter:mouseleave"
+                                                    popover="Select H&T Contractor Name" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select formControlName="HTContract"
+                                                [ngClass]="{ 'is-invalid': isSubmit &&  gr.HTContract.errors }"
+                                                placeholder="Select H&T Contractor Name">
+                                                <ng-option *ngFor="let dist of htcomlist"
+                                                    [value]="dist.hT_REGISTRATION_ID">
+                                                    {{dist.contacT_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+
+                                            <div *ngIf="isSubmit && gr.HTContract.errors" class="invalid-feedback">
+                                                <div *ngIf="gr.HTContract.errors.required">
+                                                    H&T Contractor Name is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="BagWeight">Opening Balance Bags/<br>
+                                                <span class="telugu-text f-10">ప్రారంభ నిల్వ</span>
+                                            </label><br />
+                                            <label>{{DOBBAGS}}</label>
+
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="GunnyBags">No of Gunny Bags /
+                                                <span class="telugu-text f-10">గోతాల సంఖ్య</span>
+                                                <a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Bag/Item Weight(Kg's)" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" numbersOnly maxlength="10" class="form-control"
+                                                placeholder="No of Gunny Bags" formControlName="GunnyBags"
+                                                [ngClass]="{ 'is-invalid': isSubmit &&  gr.GunnyBags.errors }">
+                                            <div *ngIf="isSubmit && gr.GunnyBags.errors" class="invalid-feedback">
+                                                <div *ngIf="gr.GunnyBags.errors.required">
+                                                    No of Gunny Bags is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="sectionname">Date Of Receipt/
+                                                <span class="telugu-text f-10">
+                                                    అందుకున్న తేదీ</span> <span class="text-danger">*</span> <a
+                                                    triggers="mouseenter:mouseleave" popover="Date Of Receipt"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="YYYY-MM-DD"
+                                                    name="rdt" ngbDatepicker #rdt="ngbDatepicker"      [maxDate]="NgbDateStruct"
+                                                    [ngClass]="{ 'is-invalid': isSubmit &&  gr.RecDt.errors }" readonly
+                                                    (click)="rdt.toggle()" formControlName="RecDt" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button"
+                                                        (click)="rdt.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+                                                <div *ngIf="isSubmit && gr.RecDt.errors" class="invalid-feedback">
+                                                    <div *ngIf="gr.RecDt.errors.required">
+                                                        Date Of Receipt is required</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="recissparticulars">Receipt/Issue Particulars /
+                                                <span class="telugu-text f-10">రసీదు/ఇష్యూ</span>
+                                                <a triggers="mouseenter:mouseleave"
+                                                    popover="Enter Receipt/Issue Particulars" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <input type="text" maxlength="10" class="form-control"
+                                                placeholder="Receipt/Issue Particulars"
+                                                formControlName="recissparticulars"
+                                                [ngClass]="{ 'is-invalid': isSubmit &&  gr.recissparticulars.errors }">
+                                            <div *ngIf="isSubmit && gr.recissparticulars.errors"
+                                                class="invalid-feedback">
+                                                <div *ngIf="gr.recissparticulars.errors.required">
+                                                    Receipt/Issue Particulars is required</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="gtype">Gunny Type/
+                                                <span class="telugu-text f-10"> గోతాల రకం </span>
+                                                <a triggers="mouseenter:mouseleave" popover="Select Record Type"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                                <span class="text-danger">*</span>
+                                            </label>
+                                            <div class="input-group">
+                                                <div class="custom-control custom-radio custom-control-inline">
+
+                                                    <input type="radio" value="0" name="gtype" formControlName="gtype">
+                                                    <label class="form-check-label"> Serviceable
+                                                    </label>
+                                                </div>
+                                                <div class="custom-control custom-radio custom-control-inline">
+
+                                                    <input type="radio" value="1" name="gtype" formControlName="gtype">
+                                                    <label class="form-check-label"> UnServiceable
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div  class="col-md-12 text-center">
+                        <div>
+                            <button type="button" class="btn btn-secondary" (click)="GunnyRegSave();">Gunny
+                                Register
+                                Save
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+           
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Quality Checking  -->
+<div bsModal #RatModal="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-xl  modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="dialog-child-name" class="modal-title pull-left"> Rat Barrowing </h4>
+                <button type="button" class="close pull-right" aria-label="Close" (click)="RatModal.hide()">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="collapse-icon accordion-icon-rotate">
+
+                            <div id="headingCollapse13E" class="card-header primary" data-toggle="collapse"
+                                href="#collapse13E" aria-expanded="false" aria-controls="collapse13E">
+                                <a class="card-title lead collapsed">Rat Barrowing Report</a>
+                            </div>
+
+                            <div id="collapse13E" role="tabpanel" aria-labelledby="headingCollapse13E"
+                                class="card collapse" aria-expanded="false">
+                                <div class="card-content">
+                                    <div class="card-body">
+
+                                        
+
+                                        <div class="row">
+                                            <div class="table-responsive">
+                                                <table class="table table-bordered">
+                                                    <thead class="bg-dark text-white">
+                                                        <tr>
+                                                            <th>SNo</th>
+                                                            <th>Chemical Name</th>
+
+                                                            <th>Used Quantity</th>
+                                                            <th>Rat Barrowing Date</th>
+                                                            <th>Remarks</th> 
+                                                        </tr>
+                                                       
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr *ngFor="let air of RatBarList;let indexOfelement=index;">
+                                                            <td>{{indexOfelement + 1}}</td>
+                                                            <td>{{air.chemicaL_TYPE}}</td>
+                                                            <td>{{air.chemicaL_QUANTITY}}</td>
+                                                            <td>{{air.qualitY_CHECKING_DATE}}</td>
+                                                            <td>{{air.remarks}}</td>
+                                                            
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <form [formGroup]="RatBarrowingForm">
+
+                    <div class="form-card bg-blue bg-lighten-5 pb-1 px-1">
+                        <h2 class="fs-title bg-light text-center"></h2>
+                        <div class="row">
+
+                           
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="ChemicalName">Chemical Name /<br>
+                                        <span class="telugu-text f-10">రసాయనం పేరు</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Chemical Name"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <ng-select class="" id="exampleFormControlSelect1" formControlName="AChemicalName"
+                                        (change)="chchange()" readOnly
+                                        [ngClass]="{ 'is-invalid': isSubmit && r.AChemicalName.errors}"
+                                        placeholder="Select Chemical Name">
+                                        <ng-option *ngFor="let c of chemicallist  | filterBy: ['iteM_ID']: '1': true"
+                                            value="{{c.iteM_ID}}:{{c.chemicaL_KG_LT}}"> {{c.iteM_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+
+                                    <div *ngIf="isSubmit && r.AChemicalName.errors" class="invalid-feedback">
+                                        <div *ngIf="r.AChemicalName.errors.required"> Chemical Name is required</div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+
+
+
+
+
+
+
+
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="ChemicalQuantity">Used Chemical Quantity(KG's) /<br>
+                                        <span class="telugu-text f-10">వాడిన రసాయన పరిమాణం(KG's)</span><span
+                                            class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Used Chemical Quantity"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" maxlength="20" class="form-control" digitsOnly oncopy="return false" onpaste="return false" oncut="return false"
+                                        placeholder="Chemical Quantity" formControlName="AChemicalQuantity"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  r.AChemicalQuantity.errors }">
+                                    <div *ngIf="isSubmit && r.AChemicalQuantity.errors" class="invalid-feedback">
+                                        <div *ngIf="r.AChemicalQuantity.errors.required">Used Chemical Quantity is
+                                            required
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="adate">Rat Barrowing Date /<br>
+                                        <span class="telugu-text f-10">
+                                            ఎలుక బారోయింగ్ తేదీ
+                                        </span><span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select Air Charging Date"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="fdob"
+                                            ngbDatepicker #d22="ngbDatepicker"      [maxDate]="NgbDateStruct" readonly formControlName="adate"
+                                            (click)="d22.toggle()"
+                                            [ngClass]="{ 'is-invalid': isSubmit && r.adate.errors }" />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button"
+                                                (click)="d22.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+                                        <div *ngIf="isSubmit && r.adate.errors" class="invalid-feedback">
+                                            <div *ngIf="r.adate.errors.required">
+                                                Air Charging Date is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="Remarks">Remarks /<br>
+                                        <span class="telugu-text f-10">వ్యాఖ్యలు</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Remarks" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <textarea name="" maxlength="200" alphanumbers="" placeholder="Enter Remarks"
+                                        class="form-control" id="" cols="30" rows="2"
+                                        formControlName="ARemarks"></textarea>
+
+                                </div>
+                            </div>
+
+
+
+
+
+                        </div>
+
+                    </div>
+                    <div class="col-md-12 text-center">
+
+                        <button type="button" name="next" (click)="SaveRatBarrowing();"
+                            class="btn btn-primary btn-min-width ml-1"><i class="fa fa-paper-plane"></i> Save</button>
+
+                    </div>
+
+                </form>
+            </div>
+
+
+
+
+        </div>
+    </div>
+</div>

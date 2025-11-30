@@ -1,0 +1,125 @@
+<!-- class 'hidden' for display none -->
+<div [hidden]="!showloader" class="preloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Invoices Summary Statement</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Invoices Summary Statement (Daily Monthly-Yearly)</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <section class="create">
+                                    <form [formGroup]="InvoiceForm">
+                                        <div class="row">
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="region">Region<span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select region"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="region" placeholder="Select region">
+                                                        <ng-option value="ALL">ALL</ng-option>
+                                                        <ng-option value="R0001">Vijayanagaram</ng-option>
+                                                        <ng-option value="R0002">Rajahmundry</ng-option>
+                                                        <ng-option value="R0003">Nellore</ng-option>
+                                                        <ng-option value="R0004">Vijayawada</ng-option>
+                                                        <ng-option value="R0005">Kadapa</ng-option>
+                                                    </ng-select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="WHtype">WareHouse Type<span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Warehouse Type" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="WHtype"
+                                                        placeholder="Select WareHouse Type">
+                                                        <ng-option value="ALL">ALL</ng-option>
+                                                        <ng-option *ngFor="let c of WHTypelist" value="{{c.warehousE_TYPE_CODE}}">
+                                                            {{c.warehousE_TYPE}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <label for="FromDate">From Date
+                                                    <a triggers="mouseenter:mouseleave" popover="Select from Date"
+                                                        placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                </label>
+                                                <div class="input-group">
+                                                    <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                        name="Date" formControlName="FromDate" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <label for="ToDate">To Date
+                                                    <a triggers="mouseenter:mouseleave" popover="Select to Date"
+                                                        placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                </label>
+                                                <div class="input-group">
+                                                    <input class="form-control" type="date" placeholder="DD-MM-YYYY"
+                                                        name="Date" formControlName="ToDate" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2 mt-2">
+                                                <button type="button" name="next"
+                                                    class="btn btn-success btn-min-width ml-1">
+                                                    <i class="fa fa-paper-plane"></i>Get Details
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-2" *ngIf="istable">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindData($event)" [pagination]="true"
+                                                        [paginationPageSize]="20"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

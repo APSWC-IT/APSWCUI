@@ -1,0 +1,426 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+
+
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">{{tag}} Delivery Order </h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Warehouse</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Warehouse Management</a>
+                        </li>
+                        <li class="breadcrumb-item active">Delivery Order
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">{{tag}} Delivery Order </h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+
+                            <div *ngIf="IsPerAdd == '1'">
+                                <div class="col-md-12 text-right">
+
+                                    <!-- <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="GetDetails()">  {{tagR}} Delivery Orders</button> -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+                                <div class="content-card">
+                                    <div class="card-body">
+                                        <section class="create">
+                                            <form [formGroup]="reciptForm">
+                                                <div class="row">
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="Farmer">Depositor
+                                                                <span class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Select Depositor" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="Farmer"
+                                                                placeholder="Select Depositer"
+                                                                [ngClass]="{ 'is-invalid': isSubmit &&  rec.Farmer.errors }"
+                                                                (change)="LoadCommodites('Commodity')">
+                                                                <ng-option *ngFor="let c of farmerlist"
+                                                                    value="{{c.registratioN_ID}}">
+                                                                    {{c.name}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="isSubmit && rec.Farmer.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="rec.Farmer.errors.required">
+                                                                    Depositor
+                                                                    is required</div>
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="cmdity">Commodity
+                                                                <span class="text-danger">*</span><a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Select Commodity" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                            <ng-select formControlName="cmdity"
+                                                                placeholder="Select Commodity" (change)="LoadCom('V')"
+                                                                [ngClass]="{ 'is-invalid': isSubmit &&  rec.cmdity.errors }">
+                                                                <ng-option *ngFor="let c of cmdtylist"
+                                                                    value="{{c.commoditY_CODE}}:{{c.commodity_id}}">
+                                                                    {{c.commodity}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="isSubmit && rec.cmdity.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="rec.cmdity.errors.required">
+                                                                    Commodity
+                                                                    is required</div>
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+
+
+
+
+
+
+
+
+
+
+                                                    <div class="col-md-2">
+                                                        <div class="form-group">
+                                                            <label for="Variety">Commodity Variety <span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Select Commodity Variety"
+                                                                    placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <ng-select formControlName="Variety" (change)="LoadCom('G')"
+                                                                placeholder="Select Variety 
+                                                    " [ngClass]="{ 'is-invalid': isSubmit &&  rec.Variety.errors }">
+                                                                <ng-option *ngFor="let c of VarietyList"
+                                                                    value="{{c.variety}}">
+                                                                    {{c.varietY_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="isSubmit && rec.Variety.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="rec.Variety.errors.required">
+                                                                    Commodity Variety is required</div>
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="col-md-2">
+                                                        <div class="form-group">
+                                                            <label for="grade">Grade <span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Select Commodity Grade" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <ng-select formControlName="grade"
+                                                                placeholder="Select Grade "
+                                                                (change)="GetCropYearListChange()"
+                                                                [ngClass]="{ 'is-invalid': isSubmit &&  rec.grade.errors }">
+                                                                <ng-option *ngFor="let c of Gradelist"
+                                                                    value="{{c.grade}}">
+                                                                    {{c.gradE_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="isSubmit && rec.grade.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="rec.grade.errors.required">
+                                                                    Grade is required</div>
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+
+
+
+                                                    <div class="col-md-2">
+                                                        <div class="form-group">
+                                                            <label for="CropYear">Crop Year <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Select Crop Year" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <ng-select formControlName="CropYear"
+                                                                [ngClass]="{ 'is-invalid': isSubmit &&  rec.CropYear.errors }"
+                                                                placeholder="Select Crop Year">
+                                                                <ng-option *ngFor="let dist of cropyear"
+                                                                    value="{{dist.croP_YEAR}}">
+                                                                    {{dist.croP_YEAR_NAME}}
+                                                                </ng-option>
+                                                            </ng-select>
+                                                            <div *ngIf="isSubmit && rec.CropYear.errors"
+                                                                class="invalid-feedback">
+                                                                <div *ngIf="rec.CropYear.errors.required">
+                                                                    Crop Year is required</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+
+
+                                                    <div class="col-md-3">
+                                                        <div class="form-group">
+                                                            <label for="rec">Date Of Issue<span
+                                                                    class="text-danger">*</span> <a
+                                                                    triggers="mouseenter:mouseleave"
+                                                                    popover="Date Of Issue" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a></label>
+                                                            <div class="input-group">
+                                                                <input class="form-control" type="date"
+                                                                    placeholder="YYYY-MM-DD" name="rdt" ngbDatepicker
+                                                                    #rdt="ngbDatepicker"
+                                                                    [ngClass]="{ 'is-invalid': isSubmit &&  rec.RecDt.errors }"
+                                                                   
+                                                                    formControlName="RecDt" [max]="getCurrentDate() | date:'yyyy-MM-dd'" min="{{ minDate }}" />
+                                                                <!-- <div class="input-group-append">
+                                                                    <button class="btn btn-outline-secondary calendar"
+                                                                        type="button" (click)="rdt.toggle()"
+                                                                        type="button"><i
+                                                                            class="ficon feather icon-calendar"></i></button>
+                                                                </div>
+                                                                <div *ngIf="isSubmit && rec.RecDt.errors"
+                                                                    class="invalid-feedback">
+                                                                    <div *ngIf="rec.RecDt.errors.required">
+                                                                        Date Of Issue is required</div>
+                                                                </div> -->
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+
+
+
+                                                    <div class="col-md-1" style="padding-top:20px">
+                                                        <button class="btn btn-success"
+                                                            (click)="GetDODetails()">Search</button>
+                                                    </div>
+
+                                                </div>
+                                            </form>
+
+
+
+
+                                            <div class="card-body pt-0">
+                                                <div class="card">
+                                                    <div class="card-body pb-0">
+                                                        
+                                                        
+                                                        <ul class="nav nav-pills nav-fill dl-tabs" id="pills-tab"
+                                                            role="tablist">
+                                                            <li class="nav-item">
+                                                                <a class="nav-link active" id="pills-reg-tab"
+                                                                    data-toggle="pill" href="#pills-reg" role="tab"
+                                                                    (click)="GetDetails()" aria-controls="pills-reg"
+                                                                    aria-selected="false">
+                                                                    <i class="fa fa-list-ul" aria-hidden="true"></i>
+                                                                    Pending Delivery Order List
+                                                                </a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link" id="pills-req-tab"
+                                                                    data-toggle="pill" href="#pills-req" role="tab"
+                                                                    aria-controls="pills-req" (click)="GetDetails()"
+                                                                    aria-selected="true">
+                                                                    <i class="fa fa-list-ul" aria-hidden="true"></i>
+                                                                    Completed Delivery Order List
+                                                                </a>
+                                                            </li>
+
+                                                        </ul>
+
+                                                        <div class="tab-content" id="pills-tabContent">
+
+                                                            <div class="tab-pane fade show active" id="pills-reg"
+                                                                role="tabpanel" aria-labelledby="pills-reg-tab">
+
+                                                                <div class="card">
+
+
+                                                                    <div class="card-body">
+                                                                        <div class="row">
+                                                                            <div class="col-12">
+                                                                                <div class="card">
+
+                                                                                    <div class="card-content">
+                                                                                        <div class="card-body px-0">
+
+
+
+                                                                                            <fieldset>
+                                                                                                <div class="row mb-1">
+                                                                                                    <div
+                                                                                                        class="col-md-12">
+                                                                                                        <div
+                                                                                                            class="ag-theme-alpine">
+                                                                                                            <ag-grid-angular
+                                                                                                                #agGrid
+                                                                                                                class="ag-theme-alpine"
+                                                                                                                [columnDefs]="columnDefs"
+                                                                                                                [defaultColDef]="defaultColDef"
+                                                                                                                (gridReady)="BindData($event)"
+                                                                                                                [pagination]="true"
+                                                                                                                (rowSelected)="makeCellClicked($event)"
+                                                                                                                [paginationPageSize]="20"
+                                                                                                                [frameworkComponents]="frameworkComponents"
+                                                                                                                rowSelection="multiple"
+                                                                                                                [components]="components">
+                                                                                                            </ag-grid-angular>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+
+                                                                                            </fieldset>
+
+
+
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div> 
+                                                                </div>
+
+
+
+
+                                                            </div>
+                                                            <div class="tab-pane fade" id="pills-req" role="tabpanel"
+                                                                aria-labelledby="pills-req-tab">
+
+                                                                <div class="card">
+
+
+                                                                    <div class="card-body">
+                                                                        <div class="row">
+                                                                            <div class="col-12">
+                                                                                <div class="card">
+
+                                                                                    <div class="card-content">
+                                                                                        <div class="card-body px-0">
+
+
+
+                                                                                            <fieldset>
+                                                                                                <div class="row mb-1">
+                                                                                                    <div
+                                                                                                        class="col-md-12">
+                                                                                                        <div
+                                                                                                            class="ag-theme-alpine">
+                                                                                                            <ag-grid-angular
+                                                                                                                #agGrid
+                                                                                                                class="ag-theme-alpine"
+                                                                                                                [columnDefs]="columnDefs1"
+                                                                                                                [defaultColDef]="defaultColDef"
+                                                                                                                (gridReady)="BindData1($event)"
+                                                                                                                [pagination]="true"
+                                                                                                                (rowSelected)="makeCellClicked($event)"
+                                                                                                                [paginationPageSize]="20"
+                                                                                                                [frameworkComponents]="frameworkComponents"
+                                                                                                                rowSelection="multiple"
+                                                                                                                [components]="components">
+                                                                                                            </ag-grid-angular>
+                                                                                                        </div>
+                                                                                                    </div>
+                                                                                                </div>
+
+                                                                                            </fieldset>
+
+
+
+
+                                                                                        </div>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+
+
+                                                                </div>
+
+
+                                                            </div>
+                                                        </div>
+
+
+
+
+
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+
+                                        </section>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-footer row d-block text-center mb-2">
+                                <button type="button" class="btn btn-primary btn-min-width ml-1"
+                                    (click)="DownloadDeliveryOrder()">
+                                    <i class="fa fa-paper-plane"></i>
+                                    Download Delivery Order
+                                </button>
+                            </div>
+                        </div>
+
+
+
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- END: Page Main-->

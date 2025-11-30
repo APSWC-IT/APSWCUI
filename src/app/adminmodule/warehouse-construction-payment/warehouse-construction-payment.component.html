@@ -1,0 +1,313 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+          
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h4 class="content-header-title">Warehouse Construction Flow/ <span
+                    class="telugu-text f-15 telugu-heading"> గిడ్డంగి నిర్మాణ ప్రవాహం</span></h4>
+                 
+            </div>
+            <div class="
+             content-header-right
+             breadcrumbs-right breadcrumbs-top
+             col-md-6 col-12
+             ">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Engg. Maintenance</a>
+                        </li>
+                        <li class="breadcrumb-item active">Warehouse Construction Flow
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+      
+
+
+
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Warehouse Construction Flow/ <span class="telugu-text f-15 telugu-heading">
+                            గిడ్డంగి నిర్మాణ ప్రవాహం</span></h4>
+                        <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                    </div>
+                    <div class="card-body wizard-body">
+                        <!-- progressbar -->
+                        <ul id="progressbar" class="text-center">
+                          
+                            <li id="doctab" class="commtab"   (click)="pagechange('wcr');">
+                                <img src="assets/web-styles/images/construction-request.svg"  class="icon-svg">
+                                <strong>Warehouse Construction Request/<br>
+                                    <span class="telugu-text f-10">గిడ్డంగి నిర్మాణ అభ్యర్థన</span></strong>
+                            </li>
+                            <li class="commtab"  (click)="pagechange('loan');">
+                                <img src="assets/web-styles/images/borrowings.svg" class="icon-svg">
+                                <strong>Borrowings/<br>
+                                    <span class="telugu-text f-9">రుణాలు</span></strong>
+                            </li>
+                            <li id="commtab" class="commtab"  (click)="pagechange('rfp');">
+                                <img src="assets/web-styles/images/rfp.svg"  class="icon-svg">
+                                <strong>
+                                    Request for proposal(RFP) /<br>
+                                    <span class="telugu-text f-10">
+                                        ప్రతిపాదన కోసం అభ్యర్థన (RFP)</span></strong>
+                            </li>
+                             <li id="commtab1" class="commtab"   (click)="pagechange('l1');">
+                                <img src="assets/web-styles/images/assign.svg" class="icon-svg">
+                                <strong>Assigning L1/<br>
+                                    <span class="telugu-text f-10"> L1 ని కేటాయించడం</span></strong>
+                            </li>
+                              <!-- <li class="commtab" id="gatein"    (click)="pagechange('wcd');">
+                                <img src="assets/web-styles/images/contractor.svg" class="icon-svg">
+                                <strong>Warehouse Contractor Details/<br>
+                                    <span class="telugu-text f-9">గిడ్డంగి కాంట్రాక్టర్ వివరాలు</span></strong>
+                            </li> -->
+                            
+                            <li class="commtab   current active" id="gatein"    (click)="pagechange('pwcr');">
+                                <img src="assets/web-styles/images/payment.svg" class="icon-svg">
+                                <strong>Payment For Warehouse Construction/<br>
+                                    <span class="telugu-text f-9">
+                                        గిడ్డంగి నిర్మాణం కోసం చెల్లింపు</span></strong>
+                            </li>
+
+                           
+                            
+
+                        </ul>
+                        <div class="content-card">
+                           
+                            <div class="card-body">
+                               
+                                  
+
+                                
+                                <form id="msform">
+                                    <!-- fieldsets -->
+                                    <fieldset>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <div class="card">
+                                                    <div class="card-header">
+                                                        <h4 class="card-title"> Payment For Warehouse Construction /<span
+                                                            class="telugu-text f-15 telugu-heading">   గిడ్డంగి నిర్మాణం కోసం చెల్లింపు</span></h4>
+                                                        <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                                        
+                                                    </div>
+                            
+                            
+                            
+                                                    <div class="card-content">
+                                                        <div class="card-body">
+                             
+                            
+                            
+                                                            <div class="row">
+                            
+                                                                <div class="col-md-12">
+                                                                    <div class="ag-theme-alpine">
+                                                                        <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                                                            [defaultColDef]="defaultColDef" (gridReady)="BindData($event)"
+                                                                            [pagination]="true" [paginationPageSize]="20"
+                                                                            (cellClicked)="dataclicked($event)"
+                                                                            [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                                                            [components]="components">
+                                                                        </ag-grid-angular>
+                                                                    </div>
+                            
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                            
+                            
+                            
+                            
+                            
+                                    </fieldset>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> 
+
+    </div>
+</div>
+
+
+
+<!-- milestone Details -->
+<div class="modal fade" id="MMODAL1" bsModal #MMODAL1="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="WHLFaSectionLabel1">Milestone Details 
+                    <span class="telugu-text f-15 telugu-heading"></span>
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="WHLFClosemodal()" aria-label="Close">
+                   
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row mt-2">
+                    <div class="col-md-12">
+                        <div class="ag-theme-alpine">
+                            <ag-grid-angular #FDagGrid class="ag-theme-alpine" [columnDefs]="FDcolumnDefs"
+                                [defaultColDef]="defaultColDef" [floatingFilter]="true"
+                                (gridReady)="BindDataM($event)" [pagination]="true" [paginationPageSize]="20"
+                                (cellClicked)="dataclicked($event)" [frameworkComponents]="frameworkComponents"
+                                rowSelection="single" [components]="components">
+                            </ag-grid-angular>
+                        </div>
+
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+
+
+<!-- Payment Modal -->
+<div class="modal fade" bsModal #MMODAL="bs-modal" [config]="{backdrop: 'static'}" id="transferSection" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="transferSectionLabel"><b>WareHouse Construction Payments</b> /
+                    <span class="telugu-text f-15 telugu-heading">గిడ్డంగి నిర్మాణం కోసం చెల్లింపు</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="MMODAL.hide()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form [formGroup]="employeetrnsferForm">
+                    <div class="card-content">
+                        <div class="card-body py-0">
+                            <input type="hidden" formControlName="EMPCODE" />
+                            <div class="row">
+ 
+
+                                <div class="col-md-12">
+                    
+                                    <div class="row p-1">
+
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="WorkLocType">Milestones /<br>
+                                                <span class="telugu-text f-10"> </span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave"
+                                                    popover="Select Milestones"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                                <ng-select formControlName="Milestones" (change)="MilestonesChange()" [ngClass]="{ 'is-invalid': consubmitted && m.Milestones.errors }" placeholder="Select Milestones">
+                                                    <ng-option *ngFor="let dist of MStockDetails" value="{{dist.milestonE_DESCRIPTION}}:{{dist.milestonE_AMOUNT}}:{{dist.estimatE_DATE}}">
+                                                        {{dist.milestonE_DESCRIPTION}}
+                                                    </ng-option>
+                                                </ng-select>
+
+                                                <div *ngIf="consubmitted && m.Milestones.errors" class="invalid-feedback">
+                                                    <div *ngIf="m.Milestones.errors.required">Milestones is required</div>
+                                                </div>
+                                            </div>
+                                        </div> 
+
+                                        
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="employeeid">Milestone description/<br>
+                                                    <span class="telugu-text f-10"></span><a triggers="mouseenter:mouseleave"
+                                                        popover="Enter Milestone description" placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a></label>
+                                                <input type="text" class="form-control" maxlength="100" placeholder="Enter Milestone description" formControlName="mdesc" [ngClass]="{ 'is-invalid': consubmitted && m.mdesc.errors }" />
+                                                <div *ngIf="consubmitted && m.mdesc.errors"
+                                                    class="invalid-feedback">
+                                                    <div *ngIf="m.mdesc.errors.required">Milestone description
+                                                        is required</div>
+                                                
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="employeeid">Milestone Amount/<br>
+                                                    <span class="telugu-text f-10"></span><a triggers="mouseenter:mouseleave"
+                                                        popover="Enter Milestone Amount" placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a></label>
+                                                <input type="text" class="form-control" maxlength="100" placeholder="Enter Milestone Amount" formControlName="mamt" [ngClass]="{ 'is-invalid': consubmitted && m.mamt.errors }" />
+                                                <div *ngIf="consubmitted && m.mamt.errors"
+                                                    class="invalid-feedback">
+                                                    <div *ngIf="m.mdesc.errors.required">Milestone Amount
+                                                        is required</div>
+                                                
+                                                </div>
+                                            </div>
+                                        </div>
+ 
+
+                                        <div class="col-md-3">
+                                            <div class="form-group">
+                                                <label for="employeeid">Milestone Estimate End Date/<br>
+                                                    <span class="telugu-text f-10"></span><a triggers="mouseenter:mouseleave"
+                                                        popover="Enter Milestone End Date" placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a></label>
+                                                <input type="text" class="form-control" maxlength="100" placeholder="Enter Milestone End Date" formControlName="mdate" [ngClass]="{ 'is-invalid': consubmitted && m.mdate.errors }" />
+                                                <div *ngIf="consubmitted && m.mdate.errors"
+                                                    class="invalid-feedback">
+                                                    <div *ngIf="m.mdesc.errors.required">Milestone End Date
+                                                        is required</div>
+                                                
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row d-block text-center mt-1">
+                                <button type="button" (click)="SubmitmDetails();" class="btn btn-primary btn-min-width ml-1">
+                                    <i class="fa fa-paper-plane"></i> Payment</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,676 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Income Tax Information</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item active">Income Tax Information
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Income Tax Information</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <div class="col-md-12 text-right">
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="AddItInfo();">
+                                        <i class="fa fa-plus-circle"></i>Add Income Tax Information</button>
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button"
+                                        (click)="ExportDataAsExcel1();">
+                                        Export To Excel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <section class="create">
+                                    <div class="row mt-2">
+                                        <div class="col-md-12">
+                                            <div class="ag-theme-alpine">
+                                                <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                    [columnDefs]="columnDefs" (gridReady)="BindData($event)"
+                                                    [pagination]="true" [paginationPageSize]="20"
+                                                    [defaultColDef]="defaultColDef" rowSelection="single"
+                                                    [components]="components">
+                                                </ag-grid-angular>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="modal fade" bsModal id="ItInfoModal" #ItInfoModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="ItInfoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl" style="height:100%">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="ItInfoModalLabel">Income Tax Information</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="closeItInfo()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <section class="create">
+                            <!-- this for new  -->
+
+                            <div class="collapse-icon accordion-icon-rotate">
+                                <div id="headingCollapse1" class="card-header primary" data-toggle="collapse"
+                                    href="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                                    <a class="card-title lead collapsed">1. ORIGINAL RETURN </a>
+
+                                </div>
+                                <div id="collapse1" role="tabpanel" aria-labelledby="headingCollapse1"
+                                    class="card collapse show" aria-expanded="true">
+                                    <div class="card-content">
+                                        <div class="card-body">
+                                            <br>
+                                            <div class="collapse-icon accordion-icon-rotate">
+                                                <div id="headingCollapse2" class="card-header primary"
+                                                    data-toggle="collapse" href="#collapse2" aria-expanded="true"
+                                                    aria-controls="collapse2">
+                                                    <a class="card-title lead collapsed"> Part-A (Basic Details) </a>
+                                                </div>
+                                                <div id="collapse2" role="tabpanel" aria-labelledby="headingCollapse2"
+                                                    class="card collapse show" aria-expanded="true">
+                                                    <div class="card-content">
+                                                        <div class="card-body">
+                                                            <form [formGroup]="ITForm">
+                                                                <div class="row align-items-top">
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="AssessmentYear">Assessment
+                                                                                Year<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <!-- <ng-select formControlName="AssessmentYear"
+                                                                                placeholder="Select Assessment Year">
+                                                                                <ng-option *ngFor="let c of yearlist"
+                                                                                    value="{{c.column1}}">
+                                                                                    {{c.column1}}
+                                                                                </ng-option>
+                                                                            </ng-select> -->
+                                                                            <ng-select [readonly]="editbool" formControlName="AssessmentYear">
+                                                                                <ng-option *ngFor="let year of financialYears" value="{{year}}">{{ year }}</ng-option>
+                                                                            </ng-select>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div *ngIf="!editbool" class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="DateOfFiled">Date of Filed<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input  class="form-control" type="date"  
+                                                                            [max]="getCurrentDate()"
+                                                                                formControlName="DateOfFiled" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div *ngIf="editbool" class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="DateOfFiled">Date of Filed<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input  class="form-control" type="text" readonly
+                                                                                formControlName="DateOfFiled" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="ItAckno">IT ACK No<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input [readonly]="editbool" class="form-control" type="text"
+                                                                                formControlName="ItAckno" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="Amount">Amount Declared by the
+                                                                                APSWC<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input [readonly]="editbool" class="form-control" type="number"  numbersOnly
+                                                                                formControlName="Amount" />
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="TaxPaid_Refund">Tax paid to IT
+                                                                                Dept/Refund to APSWC<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input [readonly]="editbool" class="form-control" type="number"  numbersOnly
+                                                                                formControlName="TaxPaid_Refund" />
+                                                                        </div>
+                                                                    </div>
+
+                                                                    
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="UploadFile">Upload File<span class="text-danger">*</span></label>
+                                                                            <input *ngIf="!editbool" type="file" class="form-control" #file placeholder="Upload Document"
+                                                                                (change)="uploadFile($event,'PartA')" formControlName="UploadFile" />
+                                                                            <br>
+                                                                            <button *ngIf="editbool" type="button" name="save" style="vertical-align: middle;text-align: center;" (click)="decryptFile('PartA')"
+                                                                                class="btn btn-success btn-min-width">View
+                                                                           </button>
+                                                                        </div>
+                                                                    </div>
+
+      
+                                                    <div *ngIf="!editbool" class="col-md-12" style="text-align: center;">
+                                                        <button type="button" name="save" style="vertical-align: middle;text-align: center;"
+                                                            (click)="SubmitIT()" class="btn btn-success btn-min-width"><i
+                                                                class="fa fa-paper-plane"></i> Save
+                                                        </button>
+                                                    </div>
+                                                                </div>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br>
+                                            <div *ngIf="editbool" class="collapse-icon accordion-icon-rotate">
+                                                <div id="headingCollapse3" class="card-header primary"
+                                                    data-toggle="collapse" href="#collapse3" aria-expanded="true"
+                                                    aria-controls="collapse18">
+                                                    <a class="card-title lead collapsed"> Part-B (Intimation under Sec
+                                                        143(1)) </a>
+                                                </div>
+                                                <div id="collapse3" role="tabpanel" aria-labelledby="headingCollapse3"
+                                                    class="card collapse show" aria-expanded="true">
+                                                    <div class="card-content">
+                                                        <div class="card-body">
+                                                            <form [formGroup]="ITPartBForm">
+                                                                <div class="row align-items-top">
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label
+                                                                                for="IntimationNotice">Intimation/Notice
+                                                                                Date from IT<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input class="form-control" type="date"  *ngIf="!edit2bool"
+                                                                            [max]="getCurrentDate()"
+                                                                                formControlName="IntimationNotice" />
+                                                                            <input class="form-control" type="text"  *ngIf="edit2bool" [readOnly]="edit2bool"
+                                                                                formControlName="IntimationNotice" />
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="AnyDeviation">Any Deviation
+                                                                                @Income Offered<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input class="form-control" type="number"  numbersOnly [readOnly]="edit2bool"
+                                                                                formControlName="AnyDeviation" />
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="DetailsRelatedToDeviation">Details Related to Deviation
+                                                                                <span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input class="form-control" type="text"  [readOnly]="edit2bool"
+                                                                                formControlName="DetailsRelatedToDeviation" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+
+
+                                                                <div class="col-md-12">
+                                                                    <div class="form-card bg-blue bg-lighten-5 pb-1 px-1">
+                                                                        <div class="row">
+                                                                            <h4>&nbsp;Deviation from Income</h4>
+                                                                        </div>
+                                                                        <div class="row align-items-top" *ngFor="let work1 of ITPartBDI.controls; let i = index" [formGroup]="work1">
+                                                                            <div class="col-md-1">
+                                                                                <div class="form-group">
+                                                                                    <label>S No</label>
+                                                                                    <input class="form-control" type="text" [value]="i+1" readonly
+                                                                                        formControlName="Sno" />
+                                                                                    <!-- <label class="form-control">{{i+1}}</label> -->
+                                                                                </div>
+                                                                            </div>
+        
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label for="Item">Item<span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <input class="form-control" type="text"  [readOnly]="edit2bool"
+                                                                                        formControlName="Item" />
+                                                                                </div>
+                                                                            </div>
+        
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label for="Amount">Amount<span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <input class="form-control" type="number"  numbersOnly  [readOnly]="edit2bool"
+                                                                                        formControlName="Amount" />
+                                                                                </div>
+                                                                            </div>
+                                                                            
+        
+        
+                                                                            <div class="col-md-1">
+                                                                                <div class="col-md-1" *ngIf="i==0 && !edit2bool">
+                                                                                    <button class="btn btn-success mt-2" (click)="AddITDI()"><i
+                                                                                            class="fa fa-plus-circle"></i></button>
+                                                                                </div>
+                                                                                <div class="col-md-1" *ngIf="i!=0 && !edit2bool">
+                                                                                    <button class="btn btn-danger mt-2" (click)="RemoveITDI(i)"><i
+                                                                                            class="fa fa-minus-circle"></i></button>
+                                                                                </div>
+                                                                            </div>
+                                                                    
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                                
+                                                                <div class="col-md-12">
+                                                                    <div class="form-card bg-blue bg-lighten-5 pb-1 px-1">
+                                                                        <div class="row">
+                                                                            <h4>&nbsp;Deviation from Expenditure</h4>
+                                                                        </div>
+                                                                        <div class="row align-items-top" *ngFor="let work of ITPartBDE.controls; let i = index" [formGroup]="work">
+                                                                            <div class="col-md-1">
+                                                                                <div class="form-group">
+                                                                                    <label>S No</label>
+                                                                                    <input class="form-control" type="text" [value]="i+1" readOnly
+                                                                                        formControlName="Sno1" />
+                                                                                    <!-- <label class="form-control">{{i+1}}</label> -->
+                                                                                </div>
+                                                                            </div>
+        
+                                                                            
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label for="Item1">Item<span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <input class="form-control" type="text"  [readOnly]="edit2bool"
+                                                                                        formControlName="Item1" />
+                                                                                </div>
+                                                                            </div>
+        
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label for="Amount1">Amount<span
+                                                                                            class="text-danger">*</span></label>
+                                                                                    <input class="form-control" type="number"  numbersOnly  [readOnly]="edit2bool"
+                                                                                        formControlName="Amount1" />
+                                                                                </div>
+                                                                            </div>
+                                                                            
+        
+        
+                                                                            <div class="col-md-1">
+                                                                                <div class="col-md-1" *ngIf="i==0 && !edit2bool">
+                                                                                    <button class="btn btn-success mt-2" (click)="AddITDE()"><i
+                                                                                            class="fa fa-plus-circle"></i></button>
+                                                                                </div>
+                                                                                <div class="col-md-1" *ngIf="i!=0 && !edit2bool">
+                                                                                    <button class="btn btn-danger mt-2" (click)="RemoveITDE(i)"><i
+                                                                                            class="fa fa-minus-circle"></i></button>
+                                                                                </div>
+                                                                            </div>
+                                                                    
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                
+                                                                
+
+
+                                                                <div class="row align-items-top">
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="TotalIncomeAsPerItrFiled">Total
+                                                                                Income as per ITR Filed<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input class="form-control" type="number"  numbersOnly  [readOnly]="edit2bool"
+                                                                                formControlName="TotalIncomeAsPerItrFiled" />
+                                                                        </div>
+                                                                    </div>
+
+
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="TotalIncomeAsPer143">Total Income
+                                                                                as per 143(1)<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input class="form-control" type="number"  numbersOnly  [readOnly]="edit2bool"
+                                                                                formControlName="TotalIncomeAsPer143" />
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="TotalTaxAsPerItrFiled">Total Tax
+                                                                                Payable as per ITR Filed<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input class="form-control" type="number"  numbersOnly  [readOnly]="edit2bool"
+                                                                                formControlName="TotalTaxAsPerItrFiled" />
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="TotalTaxAsPer143">Total Tax
+                                                                                Payable as per 143(1)<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input class="form-control" type="number"  numbersOnly  [readOnly]="edit2bool"
+                                                                                formControlName="TotalTaxAsPer143" />
+                                                                        </div>
+                                                                    </div>
+
+
+
+
+
+
+
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="TotalRefundInITR">Total Refund
+                                                                                Claimed in ITR<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input class="form-control" type="number"  numbersOnly  [readOnly]="edit2bool"
+                                                                                formControlName="TotalRefundInITR" />
+                                                                        </div>
+                                                                    </div>
+
+
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="EligibleRefundAsPer143">Eligible
+                                                                                Refund as per 143(1)<span
+                                                                                    class="text-danger">*</span></label> 
+                                                                            <input class="form-control" type="number"  numbersOnly  [readOnly]="edit2bool"
+                                                                                formControlName="EligibleRefundAsPer143" />
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="DateOfRefundAPSC">Date of Refund
+                                                                                Amount Credited to APSWC<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input class="form-control" type="date"    *ngIf="!edit2bool"
+                                                                            [max]="getCurrentDate()"
+                                                                                formControlName="DateOfRefundAPSC" />
+                                                                                <input class="form-control" type="text"  *ngIf="edit2bool" [readOnly]="edit2bool"
+                                                                                        formControlName="DateOfRefundAPSC" />
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="RefundAmountAPSC">Refund Amount
+                                                                                Credited to APSWC<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input class="form-control" type="number"  numbersOnly  [readOnly]="edit2bool"
+                                                                                formControlName="RefundAmountAPSC" />
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label
+                                                                                for="RefundAdjustedToPrevYear">Whether
+                                                                                Refund Adjusted to Previous Years
+                                                                                Damands<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <!-- <input class="form-control" type="text"
+                                                                formControlName="RefundAdjustedToPrevYear" /> -->
+                                                                            <!-- <ng-select
+                                                                                formControlName="RefundAdjustedToPrevYear">
+                                                                                <ng-option *ngFor="let c of yearlist"
+                                                                                    value="{{c.column1}}">
+                                                                                    {{c.column1}}
+                                                                                </ng-option>
+                                                                            </ng-select> -->
+                                                                            
+                                                                            <ng-select formControlName="RefundAdjustedToPrevYear" [readonly]="edit2bool">
+                                                                                <ng-option *ngFor="let year of financialYears" value='{{year}}'>{{ year }}</ng-option>
+                                                                            </ng-select>
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="AmountAdjustedByIT">Amount
+                                                                                Adjusted by IT Dept<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input class="form-control" type="number"  numbersOnly  [readOnly]="edit2bool"
+                                                                                formControlName="AmountAdjustedByIT" />
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="ActionFromAPSWC">Action from the
+                                                                                APSWC (in case of any deviation)<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <input class="form-control" type="text"  [readOnly]="edit2bool"
+                                                                                formControlName="ActionFromAPSWC" />
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="AnyFurtherAction">Any Further
+                                                                                Action Required<span
+                                                                                    class="text-danger">*</span></label>
+                                                                            <!-- <input class="form-control" type="text"
+                                                                formControlName="AnyFurtherAction" /> -->
+                                                                            <ng-select [readonly]="edit2bool"
+                                                                                formControlName="AnyFurtherAction">
+                                                                                <ng-option value="Yes">
+                                                                                    Yes
+                                                                                </ng-option>
+                                                                                <ng-option value="No">
+                                                                                    No
+                                                                                </ng-option>
+                                                                            </ng-select>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    
+                                                                    <div class="col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label for="UploadFile1">Upload File<span class="text-danger">*</span></label>
+                                                                            <input *ngIf="!edit2bool" type="file" class="form-control" #file placeholder="Upload Document"
+                                                                                (change)="uploadFile($event,'PartB')" formControlName="UploadFile1" />
+                                                                                <br>
+                                                                            <button *ngIf="edit2bool" type="button" name="save" style="vertical-align: middle;text-align: center;" (click)="decryptFile('PartB')"
+                                                                                class="btn btn-success btn-min-width">View
+                                                                           </button>
+                                                                        </div>
+                                                                    </div>
+                                                                    
+                                                    <div *ngIf="!edit2bool" class="col-md-12" style="text-align: center;">
+                                                        <button type="button" name="save" style="vertical-align: middle;text-align: center;" (click)="SubmitITPartB()"
+                                                             class="btn btn-success btn-min-width"><i
+                                                                class="fa fa-paper-plane"></i> Save
+                                                        </button>
+                                                    </div>
+                                                                </div>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <br>
+                            <div *ngIf="edit2bool" class="collapse-icon accordion-icon-rotate">
+                                <div id="headingCollapse4" class="card-header primary" data-toggle="collapse"
+                                    href="#collapse4" aria-expanded="true" aria-controls="collapse18">
+                                    <a class="card-title lead collapsed">2. REVISED RETURN </a>
+                                </div>
+                                <div id="collapse4" role="tabpanel" aria-labelledby="headingCollapse4"
+                                    class="card collapse show" aria-expanded="true">
+                                    <div class="card-content">
+                                        <div class="card-body">
+                                            <form [formGroup]="ITRevisedForm">
+                                                <div class="row align-items-top">
+
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="AssessmentYear1">Assessment Year<span
+                                                                    class="text-danger">*</span></label>
+                                                            <!-- <ng-select formControlName="AssessmentYear1"
+                                                                placeholder="Select Assessment Year">
+                                                                <ng-option *ngFor="let c of yearlist"
+                                                                    value="{{c.column1}}">
+                                                                    {{c.column1}}
+                                                                </ng-option>
+                                                            </ng-select> -->
+                                                            <ng-select formControlName="AssessmentYear1" [readonly]="edit3bool">
+                                                                <ng-option *ngFor="let year of financialYears" value='{{year}}'>{{ year }}</ng-option>
+                                                            </ng-select>
+                                                            
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="DateOfFiled1">Date of Filed<span
+                                                                    class="text-danger">*</span></label>
+                                                            <input class="form-control" type="date"  *ngIf="!edit3bool" 
+                                                            [max]="getCurrentDate()"
+                                                                formControlName="DateOfFiled1" />
+                                                            <input class="form-control" type="text"  *ngIf="edit3bool" [readOnly]="edit3bool"
+                                                                    formControlName="DateOfFiled1" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="ItAckno1">IT ACK No<span
+                                                                    class="text-danger">*</span></label>
+                                                            <input class="form-control" type="text" [readonly]="edit3bool"
+                                                                formControlName="ItAckno1" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="Amount1">Amount Declared by the APSWC<span
+                                                                    class="text-danger">*</span></label>
+                                                            <input class="form-control" type="text" numbersOnly [readonly]="edit3bool"
+                                                                formControlName="Amount1" />
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-4" >
+                                                        <div class="form-group">
+                                                            <label for="TaxPaid_Refund1">Tax Paid to IT Dept/Refund to
+                                                                APSWC<span class="text-danger">*</span></label>
+                                                            <input class="form-control" type="text" numbersOnly [readonly]="edit3bool"
+                                                                formControlName="TaxPaid_Refund1" />
+                                                        </div>
+                                                    </div>
+
+                                                    
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="UploadFile2">Upload File<span class="text-danger">*</span></label>
+                                                            <input *ngIf="!edit3bool" type="file" class="form-control" #file placeholder="Upload Document"
+                                                                (change)="uploadFile($event,'Level1')" formControlName="UploadFile2" />
+                                                                <br>
+                                                            <button *ngIf="edit3bool" type="button" name="save" style="vertical-align: middle;text-align: center;" (click)="decryptFile('Level1')"
+                                                                class="btn btn-success btn-min-width">View
+                                                           </button>
+                                                        </div>
+                                                    </div>
+                                                    <div  *ngIf="!edit3bool" class="col-md-12" style="text-align: center;">
+                                                        <button type="button" name="save" style="vertical-align: middle;text-align: center;" (click)="SubmitITRevised()"
+                                                             class="btn btn-success btn-min-width"><i
+                                                                class="fa fa-paper-plane"></i> Save
+                                                        </button>
+                                                    </div>
+                                                    
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

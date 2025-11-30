@@ -1,0 +1,942 @@
+<main>
+    <div class="container page-border">
+        <br>
+        <div class="row breadcum ">
+            <div class="col-sm-12">
+                <div class="">
+                    <h1>Storage and Other Charges</h1>
+                    <!-- <p>Home / <a>Storage and Other Charges</a></p> -->
+                </div>
+            </div>
+        </div>
+
+        <div class="row pb-5 px-5">
+            <div class="col-sm-12  text-center py-4 px-5">
+                <h4>Andhra Pradesh State Warehousing Corporation, Vijayawada.<br> <small>Consolidated Tariff of Storage
+                        Charges per Month with effect from <b>01.01.2024</b> </small></h4>
+                <!-- <button class="btn btn-success" (click)="ViewMore()">Click Here</button>
+                <br> -->
+                <a (click)="ViewMore()" style="color: blue;text-decoration: underline;">Click here</a> to View Name of the Commodity, Details...
+            </div>
+            <div class="col-sm-2 mb-4" *ngFor="let god of Storagelist;">
+                <div class="storagecharges-box">
+
+                    <img [src]="'./assets/web-styles/images/'+god.imagePath" />
+                    <h6>{{god.name}}</h6>
+                    <!-- Button trigger modal -->
+                    <button type="button" class="btn btn-primary" data-toggle="modal"
+                        [attr.data-target]="'#'+god.tagName" (click)="GetFoodGrainsList(god.id);"> View Details</button>
+
+                    <!-- Modal type of godows -->
+                    <div *ngIf="god.name==='TYPES OF GODOWNS'" class="modal fade" [id]="god.tagName" tabindex="-1"
+                        role="dialog" aria-labelledby="godownLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-centered   " role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="godownLabel"> <img
+                                            [src]="'./assets/web-styles/images/'+modalimage" /> {{modaltitle}}</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span
+                                            aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example"
+                                        class="table table-hover table-striped table-bordered webtable-data">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Warehouse Type</th>
+                                                <th>Nos</th>
+                                                <th>Capacity (Lakhs MTs)</th>
+                                                <th>Occupancy (Lakhs MTs) </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <tr *ngFor="let godown of GodownsList;">
+
+                                                <td>{{godown.wtype}}</td>
+                                                <td>{{godown.Nos}}</td>
+                                                <td>{{godown.Capacity}}</td>
+                                                <td>{{godown.Occupancy}}</td>
+                                            </tr>
+
+                                        </tbody>
+                                        <tfoot>
+                                            <tr style="font-weight: bold;">
+                                                <td>Total</td>
+                                                <td>164</td>
+                                                <td>15.93</td>
+                                                <td>13.15</td>
+                                            </tr>
+                                        </tfoot>
+
+                                    </table>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Modal rice -->
+                    <div *ngIf="god.name==='RICE'" class="modal fade" [id]="god.tagName" tabindex="-1" role="dialog"
+                        aria-labelledby="RiceLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered   " role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="RiceLabel"> <img
+                                            [src]="'./assets/web-styles/images/'+modalimage" /> {{modaltitle}}</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span
+                                            aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table table-striped table-bordered">
+                                        <thead>
+                                            <tr class="bg-primary text-white">
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let rice of RiceList">
+                                                <td style="text-align: left;">{{rice.typE_ID}}</td>
+                                                <td style="text-align: left;">{{rice.name}}</td>
+                                                <td>{{rice.type}}</td>
+                                                <td>{{rice.netweight}}</td>
+                                                <td>{{rice.sRate}}</td>
+                                                <td>{{rice.hRate2}}</td>
+                                                <td>{{rice.hRate1}}</td>
+                                                <td>{{rice.remarks}}</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Modal Food grains -->
+                    <div *ngIf="god.name==='FOOD GRAINS (Other than FCI_APSCSCL)'" class="modal fade" [id]="god.tagName" tabindex="-1"
+                        role="dialog" aria-labelledby="FOODGRAINSLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="FOODGRAINSLabel"> FOOD GRAINS (Other than FCI and APSCSCL)</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span
+                                            aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table table-striped  table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let food of FoodGrainsList">
+
+                                                <td style="text-align: left;">{{food.typE_ID}}</td>
+                                                <td style="text-align: left;">{{food.name}}</td>
+                                                <td>{{food.type}}</td>
+                                                <td>{{food.netweight}}</td>
+                                                <td>{{food.sRate}}</td>
+                                                <td>{{food.hRate2}}</td>
+                                                <td>{{food.hRate1}}</td>
+                                                <td>{{food.remarks}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Modal ferilizer -->
+                    <div *ngIf="god.name==='FERTILIZERS'" class="modal fade" [id]="god.tagName" tabindex="-1"
+                        role="dialog" aria-labelledby="FERTILIZERSLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="FERTILIZERSLabel"> FERTILIZERS</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span
+                                            aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table table-striped  table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let fer of FertilisersList">
+
+                                                <td style="text-align: left;">{{fer.typE_ID}}</td>
+                                                <td style="text-align: left;">{{fer.name}}</td>
+                                                <td>{{fer.type}}</td>
+                                                <td>{{fer.netweight}}</td>
+                                                <td>{{fer.sRate}}</td>
+                                                <td>{{fer.hRate2}}</td>
+                                                <td>{{fer.hRate1}}</td>
+                                                <td>{{fer.remarks}}</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Modal food products -->
+                    <div *ngIf="god.name==='FOOD PRODUCTS'" class="modal fade" [id]="god.tagName" tabindex="-1"
+                        role="dialog" aria-labelledby="FOODPRODUCTSLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="FOODPRODUCTSLabel">FOOD PRODUCTS</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span
+                                            aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table table-striped  table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let food of FoodProductsList">
+
+                                                <td style="text-align: left;">{{food.typE_ID}}</td>
+                                                <td style="text-align: left;">{{food.name}}</td>
+                                                <td>{{food.type}}</td>
+                                                <td>{{food.netweight}}</td>
+                                                <td>{{food.sRate}}</td>
+                                                <td>{{food.hRate2}}</td>
+                                                <td>{{food.hRate1}}</td>
+                                                <td>{{food.remarks}}</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Modal pulses -->
+                    <div *ngIf="god.name==='PULSES'" class="modal fade" [id]="god.tagName" tabindex="-1" role="dialog"
+                        aria-labelledby="PulsesLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="PulsesLabel">PULSES</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table table-striped  table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let Pulse of PulsesList">
+
+                                                <td style="text-align: left;">{{Pulse.typE_ID}}</td>
+                                                <td style="text-align: left;">{{Pulse.name}}</td>
+                                                <td>{{Pulse.type}}</td>
+                                                <td>{{Pulse.netweight}}</td>
+                                                <td>{{Pulse.sRate}}</td>
+                                                <td>{{Pulse.hRate2}}</td>
+                                                <td>{{Pulse.hRate1}}</td>
+                                                <td>{{Pulse.remarks}}</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Modal  SPICESLabel-->
+                    <div *ngIf="god.name==='SPICES'" class="modal fade" [id]="god.tagName" tabindex="-1" role="dialog"
+                        aria-labelledby="SPICESLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="SPICESLabel"> SPICES</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span
+                                            aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table table-striped table-striped  table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let spice of SpicesList">
+
+                                                <td style="text-align: left;">{{spice.typE_ID}}</td>
+                                                <td style="text-align: left;">{{spice.name}}</td>
+                                                <td>{{spice.type}}</td>
+                                                <td>{{spice.netweight}}</td>
+                                                <td>{{spice.sRate}}</td>
+                                                <td>{{spice.hRate2}}</td>
+                                                <td>{{spice.hRate1}}</td>
+                                                <td>{{spice.remarks}}</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Modal foodstuff -->
+                    <div *ngIf="god.name==='FOOD STUFFS'" class="modal fade" [id]="god.tagName" tabindex="-1"
+                        role="dialog" aria-labelledby="FOODSTUFFSLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="FOODSTUFFSLabel"> FOOD STUFFS</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table  table-striped   table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let fs of FoodStuffsList">
+
+                                                <td style="text-align: left;">{{fs.typE_ID}}</td>
+                                                <td style="text-align: left;">{{fs.name}}</td>
+                                                <td>{{fs.type}}</td>
+                                                <td>{{fs.netweight}}</td>
+                                                <td>{{fs.sRate}}</td>
+                                                <td>{{fs.hRate2}}</td>
+                                                <td>{{fs.hRate1}}</td>
+                                                <td>{{fs.remarks}}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Modaloilseeds -->
+                    <div *ngIf="god.name==='OIL SEEDS'" class="modal fade" [id]="god.tagName" tabindex="-1"
+                        role="dialog" aria-labelledby="OILSEEDSLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="OILSEEDSLabel">OIL SEEDS
+                                    </h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span
+                                            aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table table-striped table-striped  table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let os of OilSeedsList">
+
+                                                <td style="text-align: left;">{{os.typE_ID}}</td>
+                                                <td style="text-align: left;">{{os.name}}</td>
+                                                <td>{{os.type}}</td>
+                                                <td>{{os.netweight}}</td>
+                                                <td>{{os.sRate}}</td>
+                                                <td>{{os.hRate2}}</td>
+                                                <td>{{os.hRate1}}</td>
+                                                <td>{{os.remarks}}</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Modal oils-->
+                    <div *ngIf="god.name==='OILS'" class="modal fade" [id]="god.tagName" tabindex="-1" role="dialog"
+                        aria-labelledby="OILsLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="OILsLabel">OILS</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table table-striped  table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let oil of OilsList">
+
+                                                <td style="text-align: left;">{{oil.typE_ID}}</td>
+                                                <td style="text-align: left;">{{oil.name}}</td>
+                                                <td>{{oil.type}}</td>
+                                                <td>{{oil.netweight}}</td>
+                                                <td>{{oil.sRate}}</td>
+                                                <td>{{oil.hRate2}}</td>
+                                                <td>{{oil.hRate1}}</td>
+                                                <td>{{oil.remarks}}</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Modal fiber-->
+                    <div *ngIf="god.name==='FIBERS'" class="modal fade" [id]="god.tagName" tabindex="-1" role="dialog"
+                        aria-labelledby="FIBERSLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="FIBERSLabel">FIBERS</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span
+                                            aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table table-striped table-striped  table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <tr *ngFor="let fiber of FibersList">
+
+                                                <td style="text-align: left;">{{fiber.typE_ID}}</td>
+                                                <td style="text-align: left;">{{fiber.name}}</td>
+                                                <td>{{fiber.type}}</td>
+                                                <td>{{fiber.netweight}}</td>
+                                                <td>{{fiber.sRate}}</td>
+                                                <td>{{fiber.hRate2}}</td>
+                                                <td>{{fiber.hRate1}}</td>
+                                                <td>{{fiber.remarks}}</td>
+                                            </tr>
+                                           
+
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Modal seeds -->
+                    <div *ngIf="god.name==='SEEDS'" class="modal fade" [id]="god.tagName" tabindex="-1" role="dialog"
+                        aria-labelledby="SeedsLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="SeedsLabel"> SEEDS
+                                    </h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table  table-striped table-striped  table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let seeds of SeedsList">
+
+                                                <td style="text-align: left;">{{seeds.typE_ID}}</td>
+                                                <td style="text-align: left;">{{seeds.name}}</td>
+                                                <td>{{seeds.type}}</td>
+                                                <td>{{seeds.netweight}}</td>
+                                                <td>{{seeds.sRate}}</td>
+                                                <td>{{seeds.hRate2}}</td>
+                                                <td>{{seeds.hRate1}}</td>
+                                                <td>{{seeds.remarks}}</td>
+                                            </tr>
+                                           
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Modalff -->
+                    <div *ngIf="god.name==='FEED AND FODDER'" class="modal fade" [id]="god.tagName" tabindex="-1"
+                        role="dialog" aria-labelledby="FFLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="FFLabel">FEED AND FODDER</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span
+                                            aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table table-striped table-striped  table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let ff of FeedList">
+
+                                                <td style="text-align: left;">{{ff.typE_ID}}</td>
+                                                <td style="text-align: left;">{{ff.name}}</td>
+                                                <td>{{ff.type}}</td>
+                                                <td>{{ff.netweight}}</td>
+                                                <td>{{ff.sRate}}</td>
+                                                <td>{{ff.hRate2}}</td>
+                                                <td>{{ff.hRate1}}</td>
+                                                <td>{{ff.remarks}}</td>
+                                            </tr>
+                                           
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal notification -->
+                    <div *ngIf="god.name==='NOTIFIED COMMODITIES'" class="modal fade" [id]="god.tagName" tabindex="-1"
+                        role="dialog" aria-labelledby="NOTIFIEDCOMMODITIESLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="NOTIFIEDCOMMODITIESLabel">NOTIFIED COMMODITIES</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table table-striped  table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let nc of CommoditiesList">
+
+                                                <td style="text-align: left;">{{nc.typE_ID}}</td>
+                                                <td style="text-align: left;">{{nc.name}}</td>
+                                                <td>{{nc.type}}</td>
+                                                <td>{{nc.netweight}}</td>
+                                                <td>{{nc.sRate}}</td>
+                                                <td>{{nc.hRate2}}</td>
+                                                <td>{{nc.hRate1}}</td>
+                                                <td>{{nc.remarks}}</td>
+                                            </tr>
+                                           
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Modal tea coffe-->
+                    <div *ngIf="god.name==='TEA AND COFFEE'" class="modal fade" [id]="god.tagName" tabindex="-1"
+                        role="dialog" aria-labelledby="TEACOFFEELabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="TEACOFFEELabel">TEA AND COFFEE</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"> <span
+                                            aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table table-striped table-striped  table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let coffe of TeaCoffeList">
+
+                                                <td style="text-align: left;">{{coffe.typE_ID}}</td>
+                                                <td style="text-align: left;">{{coffe.name}}</td>
+                                                <td>{{coffe.type}}</td>
+                                                <td>{{coffe.netweight}}</td>
+                                                <td>{{coffe.sRate}}</td>
+                                                <td>{{coffe.hRate2}}</td>
+                                                <td>{{coffe.hRate1}}</td>
+                                                <td>{{coffe.remarks}}</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <!-- Modal miss -->
+                    <div *ngIf="god.name==='MISCELLANEOUS'" class="modal fade" [id]="god.tagName" tabindex="-1"
+                        role="dialog" aria-labelledby="MISCELLANEOUSLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="MISCELLANEOUSLabel"> MISCELLANEOUS</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <table id="example" class="table table-striped table-striped  table-bordered">
+                                        <thead>
+                                            <tr>
+
+                                                <th>Name of the Commodity </th>
+                                                <th>Name of the Sub Commodity</th>
+                                                <th>Type of Package </th>
+                                                <th>Net Weight</th>
+                                                <th>Standard Rate. Rs.</th>
+                                                <th>High Rated - II. Rs.</th>
+                                                <th>High Rated - I. Rs.</th>
+                                                <th>Remarks</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr *ngFor="let miss of MiscellaneousList">
+
+                                                <td style="text-align: left;">{{miss.typE_ID}}</td>
+                                                <td style="text-align: left;">{{miss.name}}</td>
+                                                <td>{{miss.type}}</td>
+                                                <td>{{miss.netweight}}</td>
+                                                <td>{{miss.sRate}}</td>
+                                                <td>{{miss.hRate2}}</td>
+                                                <td>{{miss.hRate1}}</td>
+                                                <td>{{miss.remarks}}</td>
+                                            </tr>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+                      <!-- Modal miss -->
+                      <div *ngIf="god.name==='LETOUT'" class="modal fade" [id]="god.tagName" tabindex="-1"
+                      role="dialog" aria-labelledby="MonthlyTariffLabel" aria-hidden="true">
+                      <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+                          <div class="modal-content">
+                              <div class="modal-header">
+                                  <h5 class="modal-title" id="MonthlyTariffLabel"> LETOUT</h5>
+                                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                      <span aria-hidden="true">&times;</span>
+                                  </button>
+                              </div>
+                              <div class="modal-body">
+                                  <table id="example" class="table table-striped table-striped  table-bordered">
+                                      <thead>
+                                        <tr>
+                                            <th>Name of the Commodity</th>
+                                            <th>Name of the Sub Commodity</th>
+                                            <th>Type of Package </th>
+                                            <th>Net Weight</th>
+                                            <th>Standard Rate. Rs.</th>
+                                            <th>High Rated - II. Rs.</th>
+                                            <th>High Rated - I. Rs.</th>
+                                            <th>Remarks</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody>
+                                          <tr *ngFor="let month of MonthList">
+
+                                              <td style="text-align: left;">{{month.typE_ID}}</td>
+                                              <td style="text-align: left;">{{month.name}}</td>
+                                              <td>{{month.type}}</td>
+                                              <td>{{month.netweight}}</td>
+                                              <td>{{month.sRate}}</td>
+                                              <td>{{month.hRate2}}</td>
+                                              <td>{{month.hRate1}}</td>
+                                              <td>{{month.remarks}}</td>
+                                          </tr>
+
+                                      </tbody>
+                                  </table>
+                              </div>
+
+                          </div>
+                      </div>
+
+
+                  </div>
+
+                </div>
+            </div>
+
+
+            
+            <div class="col-md-12 text-center text-danger py-3">* Charges are indicated for Monthly.</div>
+        </div>
+
+
+        <!-- <div class="row">
+            
+        </div> -->
+
+
+    </div>
+
+</main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="modal fade" id="ViewModel" bsModal #ViewModel="bs-modal"
+    [config]="{backdrop: 'static'}" tabindex="-1" aria-labelledby="ViewModelLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="AttModalLabel" style="text-align:center;">Storage Charges</h3>
+                
+                <button type="button" class="close" data-dismiss="modal" (click)="ViewModel.hide()"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+
+
+
+
+            
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <!-- <div class="col-sm-12 p-md-5 p-1"> -->
+                        <button class="btn btn-success" style="float: right;" (click)="DownloadPdf()">
+                            Commodity Wise Storage and Other Charges
+                        </button> 
+                        <br>
+                        <div class="table-responsive">
+                            <table id="example" class="table table-striped table-bordered webtable-data">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40px;">S No</th>
+                                        <th>Name of the Commodity</th>
+                                        <th style="text-align:center;">Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let god of Storagelist;  let i = index;">
+                                        <td style="text-align: center;">{{i+1}}</td>
+                                        <td>{{god.name}}</td>
+                                        <td  style="text-align:center;"><button type="button" class="btn btn-primary" data-toggle="modal"
+                                            [attr.data-target]="'#'+god.tagName" (click)="GetFoodGrainsList(god.id);"> View Details</button>
+                    </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

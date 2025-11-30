@@ -1,0 +1,420 @@
+<!-- class 'hidden' for display none -->
+<!-- <div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div> -->
+
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-2">
+                <h3 class="content-header-title mb-0">Depositor Profile</h3>
+                <div class="row breadcrumbs-top">
+                    <div class="breadcrumb-wrapper col-12">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a>Home</a>
+                            </li>
+                            <li class="breadcrumb-item"><a>Section</a>
+                            </li>
+                            <li class="breadcrumb-item active">Depositor Profile
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Depositor Profile</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <div class="card">
+                                    <div class="card-body p-0">
+                                        <form class="form">
+                                            <div class="form-body">
+                                                <div class="row">
+                                                   <!-- <img [src]="vempphoto" class="border-secondary border-2 box-shadow-2 border-radius-3" style="width: 70px;height:100px;position: absolute;right: 50px;top: -70px; z-index: 2;"> -->
+                                                    <div class="col-md-12">
+                                                        <h4 class="form-section"><img src="assets/web-styles/images/emp.svg" width="25"> General Details</h4>
+                                                        <div class="card preview-card bg-blue bg-lighten-5">
+                                                            <div class="card-body p-1">
+                                                                <div class="row m-0">
+                                                                    <div class="col-md-6" *ngIf="Regusertype=='FAR'">
+                                                                        <div class="form-group">
+                                                                            <label for="employeeid">
+                                                                                Farmer Type</label>
+                                                                            <h5>
+                                                                                {{formertype}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">{{title}} name
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6" *ngIf="Regusertype=='FAR'">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Farmer Aadhar
+                                                                            <span class="text-darken-2">:</span></label>
+                                                                            <h5>{{aadharnumber}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">{{title2}} Email
+                                                                            <span class="text-darken-2">:</span></label>
+                                                                            <h5>{{FarmerEmail}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">{{title2}} Mobile no
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>{{mobilenumber}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Pancard<span
+                                                                                    class="text-darken-2">:</span></label>
+                                                                            <h5>{{Pancard}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">State <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                              {{state}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Pincode<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                              {{Pincode}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">District <span class="text-darken-2">:</span></label>
+                                                                            <h5>{{District}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Area
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>{{Area}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Mandal <span
+                                                                                    class="text-darken-2">:</span></label>
+                                                                            <h5>{{Mandal}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">House no
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                    {{HouseNumber}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Street name
+                                                            <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                    {{StreetName}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="employeename">Landmark
+                                                                            <span class="text-darken-2">:</span></label>
+                                                                            <h5>{{LandMark}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <div class="card-body p-0">
+                                        <form class="form">
+                                            <div class="form-body">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <h4 class="form-section"><img src="assets/web-styles/images/certificates.svg" width="25"> Photo/Document Details / <span class="telugu-text f-15 telugu-heading">ఫోటో/పత్రం వివరాలు</span></h4>
+                                                        <div class="card preview-card bg-success bg-accent-1">
+                                                            <div class="card-body p-1">
+                                                                   <div class="row m-0">
+                                                                    <div class="col-md-4"  *ngFor="let img of Documentdetails let i=index"> 
+                                                                                        <div class="form-group">
+                                                                                            <label>{{img.documenT_NAME}}
+                                                                                            </label>
+                                                                                            <h5><a  class="btn btn-warning btn-sm" id="{{img.documenT_ID}}" (click)="certificateview(img.documenT_PATH)"><i
+                                                                                                        class="fa fa-eye"></i> View</a></h5>
+                                                                                        </div>
+                                                                    </div>               
+                                                                </div>
+                                                            
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+                                <div class="card">
+                                    <div class="card-body p-0">
+                                        <form class="form">
+                                            <div class="form-body">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <h4 class="form-section"><img src="assets/web-styles/images/communication.svg" width="25">Communication Details</h4>
+                                                        <div class="card preview-card bg-blue-grey bg-lighten-5">
+                                                            <div class="card-body p-1" *ngFor="let com of commudetails;let i=index;">
+                                                                <div class="row m-0" >
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Name
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                               {{com.name}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Designation<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                              {{com.designation}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Mobile no<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                               {{com.mobilE_NUMBER}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Email<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                               {{com.emaiL_ID}} 
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                             
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+
+                           
+
+                                <div class="card" *ngIf="Regusertype=='FAR'">
+                                    <div class="card-body p-0">
+                                        <form class="form">
+                                            <div class="form-body">
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <h4 class="form-section"><img src="assets/web-styles/images/location.svg" width="25">Nominee Details</h4>
+                                                        <div class="card preview-card bg-blue-grey bg-lighten-5">
+                                                            <div class="card-body p-1">
+                                                                <div class="row m-0">
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Name
+                                                                                <span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                               {{Nominname}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Aadhar no<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                              {{nomineeaadharnumber}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Relation<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                               {{nmerel}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Contact Number<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{nomineemobilenumber}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">State<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{nomstate}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Pincode<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                             {{nomPincode}}   
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">District<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{nominDistrict}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Area<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                               {{nomArea}} 
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Municipal/Mandal<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{nominMandal}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">House No<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{nomHouseNumber}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Street name<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                                {{nomStreetName}}
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="col-md-6">
+                                                                        <div class="form-group">
+                                                                            <label for="sectionname">Landmark<span class="text-darken-2">:</span></label>
+                                                                            <h5>
+                                                                              {{nomLandMark}}  
+                                                                            </h5>
+                                                                        </div>
+                                                                    </div>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+
+
+
+                                <!-- <div class="row d-block text-center">
+                                    <button type="button" (click)="UpdateProfile();" class="btn btn-primary">Update
+                                        Profile</button>
+                                </div> -->
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->

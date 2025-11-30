@@ -1,0 +1,443 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Employee Seniority List</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>P & A Services</a>
+                        </li>
+                        <li class="breadcrumb-item active">Employee Seniority List
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+
+                        <div class="card-header">
+                            <h4 class="card-title">Employee Seniority List</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="IsPerAdd == '1'">
+                                <div class="col-md-12">
+                                    <button class="btn btn-success btn-md ml-1" type="button" (click)="Downloadpdf()"><i class="fa fa-download"></i>
+                                        Download PDF</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <section class="create">
+                                    <form [formGroup]="GetEmpForm">
+                                        <div class="row mt-2 " style="justify-content:center;">
+                                            <div class="form-group col-md-4" >
+                                                <ng-select (change)="GetData()" formControlName="EmpDesignation" placeholder="Select Designation">
+                                                    <ng-option value="">ALL</ng-option>
+                                                    <ng-option *ngFor="let far of Desigtypes;" value="{{far.iteM_ID}}">
+                                                        {{far.iteM_NAME}}
+                                                    </ng-option>
+                                                </ng-select>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-2">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <!-- <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs" defaultColDef]="defaultColDef" (gridReady)="BindData($event)" 
+                                                                                                    [pagination]="true" [paginationPageSize]="20" rowSelection="single" [defaultColDef]="defaultColDef" [components]="components"> </ag-grid-angular> -->
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs" (gridReady)="BindData($event)"
+                                                        [pagination]="true" [paginationPageSize]="20" [defaultColDef]="defaultColDef" rowSelection="single"
+                                                        [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+
+
+<div class="modal fade" id="EmployeeModal" bsModal #EmployeeModal="bs-modal" [config]="{backdrop: 'static'}"
+    tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="AttModalLabel">Employee Details</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="EmployeeClose()"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <section class="create">
+                            <form [formGroup]="EmployeeForm">
+                                <div class="row">
+                                    
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="SNO">Serial No<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <input type="text" formControlName="SNO" [ngClass]="{'is-invalid': isSubmit && EF.DocUp.errors}" class="form-control" placeholder="S.No"/>
+                                            <div *ngIf="isSubmit && EF.SNO.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.SNO.errors.required">
+                                                    S.No is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="EmpCode">Employee Code<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter Employee Code" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <input type="text" readonly formControlName="EmpCode" [ngClass]="{'is-invalid': isSubmit && EF.EmpCode.errors}" class="form-control" placeholder="Employee Code" />
+                                            <div *ngIf="isSubmit && EF.EmpCode.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.EmpCode.errors.required">
+                                                    Employee Code is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="EmpName">Employee Name<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Employee Name" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <input type="text" readonly  formControlName="EmpName" [ngClass]="{'is-invalid': isSubmit && EF.EmpName.errors}" class="form-control" placeholder="Employee Name" />
+                                            <div *ngIf="isSubmit && EF.EmpName.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.EmpName.errors.required">
+                                                    Employee Name is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Designation">Designation<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Designation" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <input type="text" readonly  formControlName="Designation" [ngClass]="{'is-invalid': isSubmit && EF.Designation.errors}" class="form-control" placeholder="Designation" />
+                                            <div *ngIf="isSubmit && EF.Designation.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.Designation.errors.required">
+                                                    Designation is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="DOB">Date Of Birth<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Date of birth" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <div class="input-group">
+                                                <input readonly  class="form-control" type="date"
+                                                    placeholder="DD-MM-YYYY" name="Date"
+                                                    ngbDatepicker #cafd="ngbDatepicker"
+                                                    formControlName="DOB"
+                                                    [ngClass]="{ 'is-invalid': isSubmit && EF.DOB.errors }" />
+                                                <div class="input-group-append">
+                                                    <button
+                                                        class="btn btn-outline-secondary calendar"
+                                                        type="button"
+                                                        type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+                                                <div *ngIf="isSubmit && EF.DOB.errors" class="invalid-feedback">
+                                                    <div *ngIf="EF.DOB.errors.required">
+                                                        Date Of Birth is required
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- <input type="text" formControlName="DOB" [ngClass]="{'is-invalid': isSubmit && EF.DOB.errors}" class="form-control" placeholder="Date Of Birth" /> -->
+                                                <!-- <div *ngIf="isSubmit && leg.CounterAffidavitFiledDate.errors"
+                                                    class="invalid-feedback">
+                                                    <div *ngIf="leg.CounterAffidavitFiledDate.errors.required">
+                                                        Counter Affidavit Filed Date is required</div>
+                                                </div> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="DOPJ">Date of Joining in the Promotion<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Date of Joining in the Promotion" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            
+                                            <!-- <input type="text" formControlName="DOPJ" [ngClass]="{'is-invalid': isSubmit && EF.DOPJ.errors}" class="form-control" placeholder="Date of Joining in the Promotion" /> -->
+                                            <div class="input-group">
+                                                <input readonly  class="form-control" type="date" placeholder="DD-MM-YYYY" name="Date" ngbDatepicker #cafE="ngbDatepicker"
+                                                     formControlName="DOPJ"
+                                                    [ngClass]="{ 'is-invalid': isSubmit && EF.DOB.errors }" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+                                                <div *ngIf="isSubmit && EF.DOPJ.errors" class="invalid-feedback">
+                                                    <div *ngIf="EF.DOPJ.errors.required">
+                                                        Date of Joining in the Promotion is required
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="DOR">Date Of Retirement(60)<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Date Of Retirement" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="Date" ngbDatepicker #cafEe="ngbDatepicker"
+                                                    (click)="cafEe.toggle()" formControlName="DOR" [ngClass]="{ 'is-invalid': isSubmit && EF.DOR.errors }" />
+                                                <div class="input-group-append">
+                                                    <button class="btn btn-outline-secondary calendar" type="button" (click)="cafEe.toggle()" type="button"><i
+                                                            class="ficon feather icon-calendar"></i></button>
+                                                </div>
+                                                <div *ngIf="isSubmit && EF.DOR.errors" class="invalid-feedback">
+                                                    <div *ngIf="EF.DOR.errors.required">
+                                                        Date Of Retirement is required
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- <input type="text" formControlName="DOR" [ngClass]="{'is-invalid': isSubmit && EF.DOR.errors}" class="form-control" placeholder="Date Of Retirement" /> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Qualification">Qualification<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Qualification" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <input type="text" readonly  formControlName="Qualification" [ngClass]="{'is-invalid': isSubmit && EF.Qualification.errors}" class="form-control" placeholder="Qualification" />
+                                            <div *ngIf="isSubmit && EF.Qualification.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.Qualification.errors.required">
+                                                    Qualification is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="Category">Category<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Category" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <input type="text" readonly  formControlName="Category" [ngClass]="{'is-invalid': isSubmit && EF.Category.errors}" class="form-control" placeholder="Category" />
+                                            <div *ngIf="isSubmit && EF.Category.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.Category.errors.required">
+                                                    Category is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="PoW">Place Of Working<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Place Of Working" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <input type="text" readonly formControlName="PoW" [ngClass]="{'is-invalid': isSubmit && EF.PoW.errors}" class="form-control" placeholder="Place Of Working" />
+                                            <div *ngIf="isSubmit && EF.PoW.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.PoW.errors.required">
+                                                    Place Of Working is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label *ngIf="HeadofficeBool" for="RegionName">Section Name<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Section Name" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                            <label *ngIf="!HeadofficeBool" for="RegionName">Region Name<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Region Name" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <input type="text" readonly formControlName="RegionName" [ngClass]="{'is-invalid': isSubmit && EF.RegionName.errors}" class="form-control" placeholder="Region Name" />
+                                            <div *ngIf="isSubmit && EF.RegionName.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.RegionName.errors.required">
+                                                    Region Name is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="AdditionalCharge">Additional Charge<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Additional Charge" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <input type="text" readonly  formControlName="AdditionalCharge" [ngClass]="{'is-invalid': isSubmit && EF.AdditionalCharge.errors}" class="form-control" placeholder="Additional Charge" />
+                                            <div *ngIf="isSubmit && EF.AdditionalCharge.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.AdditionalCharge.errors.required">
+                                                    Additional Charge is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="DispCaseFlag">Disciplinary Cases if any<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Disciplinary Cases if any" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <input type="text" formControlName="DispCaseFlag" [ngClass]="{'is-invalid': isSubmit && EF.DispCaseFlag.errors}" class="form-control" placeholder="Disciplinary Cases if any" />
+                                            <div *ngIf="isSubmit && EF.DispCaseFlag.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.DispCaseFlag.errors.required">
+                                                    Disciplinary Cases if any is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="DispCaseRem">Disciplinary Case Remarks<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Disciplinary Case Remarks" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <textarea type="text" formControlName="DispCaseRem" [ngClass]="{'is-invalid': isSubmit && EF.DispCaseRem.errors}" class="form-control" placeholder="Disciplinary Case Remarks"></textarea>
+                                            <div *ngIf="isSubmit && EF.DispCaseRem.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.DispCaseRem.errors.required">
+                                                    Disciplinary Case Remarks is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="DocUp">Disciplinary Case Document<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            
+                                            <input type="file" class="form-control" 
+                                            #file placeholder="Upload Document"
+                                            (change)="uploadFile($event,'DocUp')"
+                                                formControlName="DocUp"
+                                                [ngClass]="{ 'is-invalid': isSubmit && EF.DocUp.errors }" />
+                                            <!-- <textarea type="text" formControlName="DocUp" [ngClass]="{'is-invalid': isSubmit && EF.DocUp.errors}" class="form-control" placeholder="Upload Document"></textarea> -->
+                                            
+                                            <div *ngIf="isSubmit && EF.DocUp.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.DocUp.errors.required">
+                                                    Document is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="CourtCase">Court Cases if any<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Court Cases if any" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <input type="text" formControlName="CourtCase" [ngClass]="{'is-invalid': isSubmit && EF.CourtCase.errors}" class="form-control" placeholder="Court Cases if any" />
+                                            <div *ngIf="isSubmit && EF.CourtCase.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.CourtCase.errors.required">
+                                                    Court Cases if any is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="CourtCaseRem">Court Case Remarks<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Court Case Remarks" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            <textarea type="text" formControlName="CourtCaseRem" [ngClass]="{'is-invalid': isSubmit && EF.CourtCaseRem.errors}" class="form-control" placeholder="Court Case Remarks"></textarea>
+                                            <div *ngIf="isSubmit && EF.CourtCaseRem.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.CourtCaseRem.errors.required">
+                                                    Court Case Remarks is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label for="CourtCaseDocUp">Court Case Document<span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label><br>
+                                            
+                                            <input type="file" class="form-control" 
+                                            #file placeholder="Upload Document"
+                                            (change)="uploadFile($event,'CourtCaseDocUp')"
+                                                formControlName="CourtCaseDocUp"
+                                                [ngClass]="{ 'is-invalid': isSubmit && EF.CourtCaseDocUp.errors }" />
+                                            <!-- <textarea type="text" formControlName="DocUp" [ngClass]="{'is-invalid': isSubmit && EF.DocUp.errors}" class="form-control" placeholder="Upload Document"></textarea> -->
+                                            
+                                            <div *ngIf="isSubmit && EF.CourtCaseDocUp.errors" class="invalid-feedback">
+                                                <div *ngIf="EF.CourtCaseDocUp.errors.required">
+                                                    Document is required
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button type="button" (click)="EmployeeDetailsSave();" class="btn btn-success btn-min-width ml-1">
+                                            <i class="fa fa-paper-plane"></i> Save Employee Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

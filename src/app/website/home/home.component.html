@@ -1,0 +1,433 @@
+<main>
+    <div name="" #divbody class="container page-border main-slider" >
+        <div class="row">
+            <div class="col-sm-8 p-0">
+                <div class="slider-animation" style="border-bottom-right-radius: 25px;">
+                    <div class="vechile">
+                        <img id="pic" class="pic" src="./assets/web-styles/images/sliderimg/truck.png" />
+                        <img id="pic1" class="pic" src="./assets/web-styles/images/sliderimg/truck2.png" />
+                        <img id="pic2" class="pic" src="./assets/web-styles/images/sliderimg/tempo.png" />
+                        <img id="load" class="loads" src="./assets/web-styles/images/sliderimg/load.png" />
+                    </div>
+                    <div class="minister-photo" style="position: absolute; top: 15px; left: 10px;">
+                        <div class="hos-dtls text-center">
+                            <img src="./assets/web-styles/images/cm.png" alt="cm-photo" style="height: 140px;width: 123px;">
+                            <h2>{{cmname}}</h2>
+                            <p class="text-center"> Hon’ble Chief Minister <br> Government of Andhra Pradesh</p> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="minister-photo">
+                    <div class="minister-photo text-center">
+                        <div class="row">
+                            <div *ngIf="dep" class="col-md-6">
+                                <div class="hos-dtls">
+                                    <img src="./assets/web-styles/images/agmin.png" alt="minister-of-agriculture-photo">
+                                    <h2>Sri Kinjarapu Atchannaidu</h2>
+                                    <p class="text-center">Hon'ble Minister of Agriculture; Co-Operation, Marketing,<br> Animal Husbandary, Dairy Development & Fisheries</p>
+                                </div>
+                            </div>
+                            <div *ngIf="dep" class="col-md-6">
+                                <div class="hos-dtls">
+                                    <img src="./assets/web-styles/images/brajashekar.jpg" alt="seceratary-photo">
+                                    <h2>Sri Budithi Rajsekhar, I.A.S</h2>
+                                    <p class="text-center">Special Chief Secretary to Government (Agriculture, Sericulture, Cooperation & Marketing), Agriculture & Cooperation Department</p>
+                                </div>
+                            </div>
+                            <div *ngIf="dep" class="col-md-6">
+                                <div class="hos-dtls">
+                                    <img src="./assets/web-styles/images/chairman_.png" alt="minister-of-agriculture-photo">
+                                    <h2>Sri Raavi Venkateswara Rao</h2>
+                                    <p class="text-center">Chairman</p>
+                                </div>
+                            </div>
+                            <!-- <div *ngIf="dep" class="col-md-6">
+                                <div class="hos-dtls">
+                                    <img src="./assets/web-styles/images/md_.png" alt="managing-director-photo">
+                                    <h2>Sri G Suresh Kumar, I.I.S</h2>
+                                    <p class="text-center">Vice Chairman &<br> Managing Director</p>
+                                </div>
+                            </div> -->
+                            <!-- <div *ngIf="dep" class="col-md-6">
+                                <div class="hos-dtls">
+                                    <img src="./assets/web-styles/images/md_.png" alt="managing-director-photo">
+                                    <h2>Smt M. Vijaya Suneetha, I.A.S</h2>
+                                    <p class="text-center">Vice Chairman &<br> Managing Director</p>
+                                </div>
+                            </div> -->
+                            <div *ngIf="dep" class="col-md-6">
+                                <div class="hos-dtls">
+                                    <img src="./assets/web-styles/images/md_.png" alt="managing-director-photo">
+                                    <h2>Smt B. Navya, I.A.S</h2>
+                                    <p class="text-center">Vice Chairman &<br> Managing Director</p>
+                                </div>
+                            </div>
+                            
+                            <div *ngIf="dep1" class="col-md-12">
+                                <div class="hos-dtls">
+                                    <img src="./assets/web-styles/images/chairman.jpg" alt="managing-director-photo">
+                                    <h2>Sri G Suresh Kumar, I.I.S</h2>
+                                    <p class="text-center">Vice Chairman & Managing Director</p>
+                                </div>
+                            </div>
+                            <div *ngIf="dep1" class="col-md-6">
+                                <div class="hos-dtls">
+                                    <img src="./assets/web-styles/images/agmin.png" alt="minister-of-agriculture-photo">
+                                    <h2>Sri Kinjarapu Atchannaidu</h2>
+                                    <p class="text-center">Hon'ble Minister of Agriculture; Co-Operation, Marketing, Animal Husbandary, Dairy Development & Fisheries</p>
+                                </div>
+                            </div>
+                            <div *ngIf="dep1" class="col-md-6">
+                                <div class="hos-dtls">
+                                    <img src="./assets/web-styles/images/brajashekar.jpg" alt="seceratary-photo">
+                                    <h2>Sri Budithi Rajsekhar, IAS</h2>
+                                    <p class="text-center">Special Chief Secretary to Government (Agriculture, Sericulture, Cooperation & Marketing), Agriculture & Cooperation Department</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12 pl-0" style="background-color: #f5f5f5!important">
+                <div class=" notification">
+                    <h6>Notifications</h6>
+                    <marquee onmouseover="this.stop();" onmouseout="this.start();">
+                        <!-- <p class="mb-0" style="font-weight: bold;">Click on link <a href="https://swarnandhra.ap.gov.in/Suggestions">https://swarnandhra.ap.gov.in/Suggestions</a> for submitting your Suggestions/inputs on Swarna Andhra&#64;2047 vision Plan</p> -->
+                        <p class="mb-0" style="font-weight: bold;">Click on link <a href="https://swarnandhra.ap.gov.in/PMP">https://swarnandhra.ap.gov.in/PMP</a> for Population Management Policy.</p>
+                    </marquee>
+                </div>
+            </div>
+        </div>
+        <br>
+            <div class="row">
+                <div *ngIf="!fac" class="col-md-3">
+                    <div class="tendersec">
+                        <h1  style="text-align: center;height: 40px;"> Services
+                        </h1>
+                        <ul id="list">
+                            <li style="color:#009C9F;font-weight: bold;"><a  routerLink="/AboutUsV">&nbsp;Our Vision</a></li>
+                            <li style="color:#009C9F;font-weight: bold;"><a  routerLink="/AboutUsO">&nbsp;Our Objective</a></li>
+                            <li style="color:#009C9F;font-weight: bold;"><a  routerLink="/contactWh">&nbsp;Warehouse Details</a></li>
+                            <li style="color:#009C9F;font-weight: bold;"><a  routerLink="/contactRo">&nbsp;Regional Office Details</a></li>
+                            <li style="color:#009C9F;font-weight: bold;"><a routerLink="/Home" (click)="CircularView1()">&nbsp;Nodal Agency-G.O.Rt.No.673</a></li>
+                            <li style="color:#009C9F;font-weight: bold;"><a routerLink="/Home" (click)="CircularView2()">&nbsp;Utilization of Govt Storage<br>&nbsp;&nbsp;&nbsp;&nbsp;Space G.O.Rt.No-565</a></li>
+                        </ul>
+                    </div>
+                    <br>
+                    <div class="tendersec">
+                        <h1  style="text-align: center;height: 40px;">Facilities
+                        </h1>
+                        <ul>
+                            <marquee direction="up" onmouseover="this.stop();" onmouseout="this.start();" Scrolldelay=300
+                                style="height: 150px;margin-left:-32px;">
+                                <h5 style="font-size:13px;overflow-y: hidden;text-align: justify;padding-right: 10px;">
+                                    <p style="color:#009C9F;font-weight: bold;">&#x27A3;Provides scientific storage facilities through its Warehouses spread throughout Andhra Pradesh for the Storage of Agricultural produce, Seeds, Manures, Fertilizers, Agricultural implements and notified commodities.</p><br>
+                                    <p style="color:#009C9F;font-weight: bold;">&#x27A3;Provides Facilities to Farmers, Farmers Producers Organizations (FPOs), Traders etc.</p><br>
+                                    <p style="color:#009C9F;font-weight: bold;">&#x27A3;Provides storage facilities to Food Corporation of India, AP State Civil Supplies Corporation Limited, APMARKFED, APOILFED, NAFED, Private Customers.</p><br>
+                                    <p style="color:#009C9F;font-weight: bold;">&#x27A3;Maintains quality of the commodities through prophylactic and curative treatment.</p><br>
+                                </h5>
+                            </marquee>
+                        </ul>
+                    </div>
+                </div>
+                <div  *ngIf="fac" class="col-md-3">
+                    <div class="tendersec" style="text-align: left;">
+                        <h1 style="text-align: center;height: 40px;">Services
+                        </h1>
+                        <ul id="list">
+                            <br>
+                            <li style="font-weight: bold;"><a  routerLink="/AboutUsV">&nbsp;Our Vision</a></li>
+                            <br>
+                            <li style="font-weight: bold;"><a  routerLink="/AboutUsO">&nbsp;Our Objective</a></li>
+                            <br>
+                            <li style="font-weight: bold;"><a  routerLink="/contactWh">&nbsp;Warehouse Details</a></li>
+                            <br>
+                            <li style="font-weight: bold;"><a  routerLink="/contactRo">&nbsp;Regional Office Details</a></li>
+                            <br>
+                            <li style="font-weight: bold;"><a routerLink="/Home" (click)="CircularView1()">&nbsp;Nodal Agency-G.O.Rt.No.673</a></li>
+                            <br>
+                            <li style="font-weight: bold;"><a routerLink="/Home" (click)="CircularView2()">&nbsp;Utilization of Govt Storage<br>&nbsp;&nbsp;&nbsp;&nbsp;Space G.O.Rt.No-565</a></li>
+                            <br>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6" style="padding-left: 20px;">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <!-- <div class="slideshow-container" style="border-bottom-right-radius: 25px;border-bottom-left-radius: 25px;border-top-right-radius: 25px;border-top-left-radius: 25px;">
+                                <div class="slides-wrapper">
+                                    <div class="mySlides">
+                                        <img src="assets/web-styles/images/homeslide1.png" alt="Caption Text" style="width:100%;height:470px;">
+                                    </div>
+                                    <div class="mySlides">
+                                        <img src="assets/web-styles/images/homeslide2.png" alt="Caption Two" style="width:100%;height:470px;">
+                                    </div>
+                                    <div class="mySlides">
+                                        <img src="assets/web-styles/images/homeslide3.png" alt="Caption Three" style="width:100%;height:470px;">
+                                    </div>
+                                    <div class="mySlides">
+                                        <img src="assets/web-styles/images/homeslide4.png" alt="Caption Four" style="width:100%;height:470px;">
+                                    </div>
+                                    <div class="mySlides">
+                                        <img src="assets/web-styles/images/homeslide5.png" alt="Caption Five" style="width:100%;height:470px;">
+                                    </div>
+                                </div>
+                                <a class="next" (click)="plusSlides(1)">&#10095;</a>
+                                <a class="prev" (click)="plusSlides(-1)">&#10094;</a>
+                            </div> -->
+
+                            
+                            <div class="slideshow-container" style="border-bottom-right-radius: 25px;border-bottom-left-radius: 25px;border-top-right-radius: 25px;border-top-left-radius: 25px;">
+                                <div class="slides-wrapper">
+                                    <div *ngFor="let slide of slides" class="mySlides">
+                                        <img [src]="slide.src" style="width:100%; height:470px;">
+                                    </div>
+                                </div>
+                                <a class="next" (click)="plusSlides(1)">&#10095;</a>
+                                <a class="prev" (click)="plusSlides(-1)">&#10094;</a>
+                            </div>
+
+
+                            <!-- <div class="container">
+                                <div class="row">
+                                  <div class="col-md-12">
+                                    <div class="gallery">
+                                      <div class="gallery-images">
+                                        <img src="assets/web-styles/images/homeslide1.png" alt="Image 1" class="active">
+                                        <img src="assets/web-styles/images/homeslide2.png" alt="Image 2">
+                                        <img src="assets/web-styles/images/homeslide3.png" alt="Image 3">
+                                        <img src="assets/web-styles/images/homeslide4.png" alt="Image 4">
+                                        <img src="assets/web-styles/images/homeslide5.png" alt="Image 5">
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div> -->
+                              <!-- <div class="containerr">
+                                <div class="row">
+                                  <div class="col-md-12">
+                              <div class="gallery">
+                                <span style="--i:1">
+                                  <img src="assets/web-styles/images/homeslide1.png" alt="" />
+                                </span>
+                                <span style="--i:2">
+                                  <img src="assets/web-styles/images/homeslide2.png" alt="" />
+                                </span>
+                                <span style="--i:3">
+                                  <img src="assets/web-styles/images/homeslide3.png" alt="" />
+                                </span>
+                                <span style="--i:4">
+                                  <img src="assets/web-styles/images/homeslide4.png" alt="" />
+                                </span>
+                                <span style="--i:5">
+                                  <img src="assets/web-styles/images/homeslide5.png" alt="" />
+                                </span>
+                              </div>
+                              </div></div></div>
+                               -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                            <!-- <div class="slideshow-container" style="border-bottom-right-radius: 25px;border-bottom-left-radius: 25px;border-top-right-radius: 25px;border-top-left-radius: 25px;">
+                                <div *ngFor="let slide of slides; let i = index" class="mySlides fade" [class.active]="i === slideIndex">
+                                    <img [src]="slide.src" style="width:100%;height:470px;">
+                                </div>
+        
+                                <a class="prev" (click)="plusSlides(-1)">&#10094;</a>
+                                <a class="next" (click)="plusSlides(1)">&#10095;</a>
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="eservices" style="text-align: center;">
+                        <h1  style="text-align: center;height: 40px;"> e-Services
+                        </h1>
+                        <ul style="align-items: center;">
+                                        <a class="btn" style="
+                                        text-align: center;
+                                        color: white;
+                                        background-color: #dad525;
+                                        text-decoration: none;
+                                        display: inline-block; width: 100%;
+                                        text-align: left;" routerLink="/Registration"> <i class="fa fa-arrow-right" aria-hidden="true"></i> Depositor Registration&nbsp;<img style="position: absolute;" src="./assets/web-styles/images/new.gif"></a>
+                                    <br><br>
+                                    <a class="btn" style="
+                                    text-align: center;
+                                    color: white;
+                                    background-color: #dad525;
+                                    text-decoration: none;
+                                    display: inline-block; width: 100%;
+                                    text-align: left;" routerLink="/enquiry"> <i class="fa fa-arrow-right" aria-hidden="true"></i> Enquiry Form for Storage Space&nbsp;<img  style="position: absolute;" src="./assets/web-styles/images/new.gif"></a>
+                                    <br><br>
+                                    <a class="btn" style="
+                                    text-align: center;
+                                    color: white;
+                                    background-color: #dad525;
+                                    text-decoration: none;
+                                    display: inline-block; width: 100%;
+                                    text-align: left;" routerLink="/vacantSpace"> <i class="fa fa-arrow-right" aria-hidden="true"></i> Vacant Space&nbsp;<img  style="position: absolute;" src="./assets/web-styles/images/new.gif"></a>
+                        </ul>
+                    </div>
+                    <br>
+                    <div class="latestnews">
+                        <h1  style="text-align: center;height: 60px;">Latest News / Announcements
+                        </h1>
+                        <ul>
+                            <br>
+                            <a class="btn" style="
+                            text-align: center;
+                            color: white;
+                            background-color: #dad525;
+                            text-decoration: none;
+                            display: inline-block; width: 100%;
+                            text-align: left;" routerLinkActive="active" target="_blank" href="https://apswc.ap.gov.in/mobileapk/APSWC.apk"> <i class="fa fa-android" aria-hidden="true"></i>&nbsp;Pl Click here to download Mobile App for Dist Wise Warehouse details&nbsp;<img  style="position: absolute;" src="./assets/web-styles/images/new.gif"></a>
+                            <br>
+                            <br>
+                            <marquee direction="up" onmouseover="this.stop();" onmouseout="this.start();" Scrolldelay=300
+                                style="height: 80px;">
+                                <!-- <p class="mb-0" style="font-weight: bold;">Click on link <a href="https://swarnandhra.ap.gov.in/Suggestions">https://swarnandhra.ap.gov.in/Suggestions</a> for submitting your Suggestions/inputs on Swarna Andhra&#64;2047 vision Plan</p> -->
+                                <!-- <p class="mb-0">&#x27A3; Click on link <a href="https://swarnandhra.ap.gov.in/Suggestions">https://swarnandhra.ap.gov.in/Suggestions</a></p> -->
+                                <div *ngFor="let news of newslist;" style="padding: 45px 0 px 15px 0px;">
+                                    <li style="height: 50px;" *ngIf="news.iS_ACTIVE=='1'">
+                                        <a href="{{news.contenT_PHOTO}}" target="_blank" style="color: #349192 !important;">
+                                            <div class="tender-list" style="color:#009C9F;">
+                                                <h5>{{news.contenT_TITLE}}</h5>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </div>
+                                <div *ngFor="let news of newslist1;" style="padding: 45px 0 px 15px 0px;">
+                                    <li style="height: 50px;" *ngIf="news.iS_ACTIVE=='1'">
+                                        <a href="{{news.contenT_PHOTO}}" target="_blank" style="color: #349192 !important;">
+                                            <div class="tender-list" style="color:#009C9F;">
+                                                <h5>{{news.contenT_BODY}}</h5>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </div>
+                                <div *ngFor="let news of tenderlist;" style="padding: 45px 0 px 15px 0px;">
+                                    <li  *ngIf="news.iS_ACTIVE=='1'">
+                                        <a routerLink="/Tender" style="color: #349192 !important;">
+                                            <div class="tender-list" style="color:#009C9F;">
+                                                <h4 style="font-size:14px;font-weight: bold;"><i class="fa fa-arrow-right"></i>&nbsp;{{news.contenT_TITLE}}</h4>
+                                                <br><br><br><br>
+                                            </div>
+                                        </a>
+                                    </li>
+                                </div>
+                            </marquee>
+                        </ul>
+                    </div>
+                </div>
+                <!-- <div>
+                    <h6 class="text-white">Total Site Visitors: <span class="h3 ml-1" style="color: #2dcee3; font-size: large;">{{visitorscount}}</span></h6>
+                </div> -->
+            </div>
+        <br><br>
+    </div>
+    <div bsModal #imgm="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-body">
+                <form >
+                    <button type="button" class="close pull-right" aria-label="Close" (click)="this.imgm.hide()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-md-12" >
+                                            <div class="form-group">
+                                                <img    style="height: auto; width: -webkit-fill-available;"  src="./assets/web-styles/images/apswc.png"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div bsModal #imgma="bs-modal" class="modal fade" [config]="{backdrop: 'static'}" tabindex="-1" role="dialog"
+    aria-labelledby="dialog-child-name">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-body">
+                <form >
+                    <button type="button" class="close pull-right" aria-label="Close" (click)="this.imgma.hide()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <div class="card-content">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-md-12" >
+                                            <div class="form-group">
+                                                <img    style="height: auto; width: -webkit-fill-available;"  src="https://apswc.ap.gov.in/apswcapp/Aadudam Andhra_TM_.JPG"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+<script src="./assets/web-styles/js/webindex.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/1.0.2/Chart.js" integrity="sha384-AtO0QSxgl0VXLy/DNDjYhrSFAa4CBWwvsC1r1NHx1nVKocZJNGLjGkJIaGTpPJ66" crossorigin="anonymous"></script>
+
+
+<!-- <div>
+    <h1>
+        <p style="color:DarkCyan;font-weight:bold;">Website Visitors Count:</p>
+        <p style="background-color: #ff4957;color: white;border-radius: 30px;width:300px;text-align:center;">{{ visitorCount }}</p>
+    </h1>
+   
+</div> -->
+
+<div style="
+     position: fixed;
+     color:#f5f5f5;
+     bottom: 10px;
+     left: 10px;
+     border-radius: 4px;
+     line-height: 10px;
+     ">
+    <h3>Visitors Count:{{ visitorCount }}</h3>
+</div>

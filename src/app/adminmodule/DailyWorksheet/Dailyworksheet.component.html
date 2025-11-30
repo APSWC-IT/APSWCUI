@@ -1,0 +1,437 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script> -->
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Employee Daily Work Sheet</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>P & A Services</a>
+                        </li>
+                        <li class="breadcrumb-item active">Employee Daily Work Sheet
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Employee Daily Work Sheet</h4>
+                            <a class="heading-elements-toggle"><i class="fa 
+                                 fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <button class="btn btn-success btn-md ml-1" (click)="ExportDataAsExcel1()">Excel</button>
+                                <button class="btn btn btn-warning btn-md ml-1" (click)="downloadPDF()">Download PDF</button>
+                                <button class="btn btn-primary btn-md ml-1 " style="width:120px;text-align: center;" (click)="Add()"><i class="fa fa-plus"></i>ADD</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+
+                                <section class="create">
+                                    <form [formGroup]="GetForm">
+                                        <div class="row align-items-end">
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    <label for="type">Type of Activity</label>
+                                                    <ng-select placeholder="please select type of activity" (change)="typemain()" formControlName="type">
+                                                        <ng-option value="">All</ng-option>
+                                                        <ng-option value="File">File</ng-option>
+                                                        <ng-option value="Task">Task</ng-option>
+                                                    </ng-select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <button type="button" name="next" (click)="GetDetails();" class="btn btn-success btn-min-width mb-2"><i
+                                                        class="fa fa-paper-plane"></i> Get Details
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-1">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="GetF.type.value == 'File' ? columnDefsF :(GetF.type.value == 'Task' ? columnDefsT : columnDefs)"
+                                                        [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true"
+                                                        [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                                        [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                        <!-- <div class="row">
+                            <div class="col-md-12">
+                                <form [formGroup]="GetForm">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="type">Type of Activity</label>
+                                            <ng-select placeholder="please select type of activity" formControlName="type">
+                                                <ng-option value="">All</ng-option>
+                                                <ng-option value="File">File</ng-option>
+                                                <ng-option value="Task">Task</ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button type="button" name="save" style="vertical-align: middle;text-align: center;" (click)="GetDetails();"
+                                            class="btn btn-success btn-min-width"><i class="fa fa-paper-plane"></i>
+                                            Get
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div> -->
+                        <!-- <div class="row">
+                            <div class="col-md-12">
+                                <div class="ag-theme-alpine">
+                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="GetF.type.value == 'File' ? columnDefsF :(GetF.type.value == 'Task' ? columnDefsT : columnDefs)"
+                                        [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true"
+                                        [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                        [components]="components">
+                                    </ag-grid-angular>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> <!-- END: Page Main-->
+
+
+<div class="modal fade" bsModal id="worksheeRequestFormModal" #worksheeRequestFormModal="bs-modal" [config]="{backdrop: 'static'}"
+    tabindex="-1" aria-labelledby="worksheeRequestFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="LegModalLabel">Employee Daily Work Sheet</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="RFFClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <section class="create">
+                            <form [formGroup]="worksheeRequestForm">
+                                <div class="row align-items-top">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Name">Employee Name<span class="text-danger">*</span>
+
+                                            </label>
+                                            <input class="form-control" type="text" readonly formControlName="Name" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Designation">Employee Designation<span class="text-danger">*</span>
+
+                                            </label>
+                                            <input class="form-control" type="text" readonly formControlName="Designation" />
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="JoiningDate">Employee ID<span class="text-danger">*</span>
+
+                                            </label>
+                                            <input class="form-control"  type="text" readonly formControlName="EMPId" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="EmpCode">Employee Section</label>
+                                            <input class="form-control" type="text" readonly formControlName="NameoftheSection" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="ReportingOfficer">Reporting Officer<span class="text-danger">*</span></label>
+                                            <input class="form-control" type="text" readonly formControlName="ReportingOfficer" />
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="type">Type of Activity</label>
+                                            <ng-select (change)="typeChange()" placeholder="please select type of activity"
+                                                formControlName="type">
+                                                <ng-option value="File">File</ng-option>
+                                                <ng-option value="Task">Task</ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="AddQua">{{FTD}}</label>
+                                            <input class="form-control" type="text" placeholder="please enter File No"
+                                                formControlName="Fileno" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="NatPla">Section Name<span class="text-danger">*</span></label>
+                                            <ng-select (change)="LoacEmployees()" placeholder="please select section"
+                                                formControlName="Section">
+                                                <ng-option *ngFor="let dist of sections" value="{{dist.iteM_ID}}">
+                                                    {{dist.iteM_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                            <!-- <input class="form-control" type="text" formControlName="Section" /> -->
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="NatDis">Subject<span class="text-danger">*</span></label>
+                                            <!-- <input class="form-control" placeholder="please enter subject" type="text"
+                                                formControlName="Subject" /> -->
+                                            <textarea class="form-control" placeholder="please enter subject" type="text"
+                                                formControlName="Subject" rows="3"></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="FiledDate">{{FromDate}}
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                                <a triggers="mouseenter:mouseleave" popover="Enter File/Current received on"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a>
+                                            </label>
+
+                                            <div class="input-group">
+                                                <!-- <input class="form-control" type="date" formControlName="FileCurrentreceived" /> -->
+                                                <input class="form-control" type="date" id="FileCurrentreceived" min="{{ minDate }}"
+                                                [max]="getCurrentDate() | date:'yyyy-MM-dd'"
+                                                    formControlName="FileCurrentreceived"/>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="FiledDate">{{ToDate}}
+                                                <span class="telugu-text f-10"></span><span class="text-danger">*</span>
+                                            </label>
+                                            <div class="input-group">
+                                                <!-- <input class="form-control" type="date" (change)="GetNoOfdays()"
+                                                    formControlName="FileCirculatedon" /> -->
+                                                <input class="form-control" type="date" id="FileCirculatedon"
+                                                    formControlName="FileCirculatedon" (change)="onDateChange()" min="{{ minDate }}"
+                                                    [max]="getCurrentDate() | date:'yyyy-MM-dd'"/>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="FileCirculationtype">{{CirculationType}}<span class="text-danger">*</span> <a
+                                                    triggers="mouseenter:mouseleave" popover="Select File Circulation type"
+                                                    placement="right">
+                                                    <i class="fa fa-info-circle"></i>
+                                                </a></label>
+                                            <ng-select formControlName="FileCirculationtype" placeholder="Select circulation Type">
+                                                <ng-option value="e-Office">e-Office</ng-option>
+                                                <ng-option value="Manual">Manual</ng-option>
+
+
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="NatDis">{{BDN}}<span
+                                                    class="text-danger">*</span></label>
+                                            <!-- <input class="form-control" type="text"
+                                                placeholder="please enter brief description on file/Nature of work"
+                                                formControlName="BriefDescription" /> -->
+                                            <textarea class="form-control" type="text"
+                                                placeholder="please enter brief description on file/Nature of work"
+                                                formControlName="BriefDescription" rows="3"></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="NatDis">{{SentTo}}<span class="text-danger">*</span></label>
+                                            <ng-select *ngIf="SentTo == 'File Sent to'" formControlName="Filesentto" placeholder="please select employee">
+                                                <ng-option *ngFor="let dist of EmpIdListLeave" value="{{dist.emP_CODE}}">
+                                                    {{dist.emP_CODE}}[{{dist.emP_NAME}}]
+                                                </ng-option>
+                                            </ng-select>
+                                            <input *ngIf="SentTo == 'Task Sent to'" class="form-control" type="text" formControlName="Filesentto" />
+                                            <!-- <input class="form-control" type="text" formControlName="Filesentto" /> -->
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="NatDis">{{NoOfDays}}<span
+                                                    class="text-danger">*</span></label>
+                                            <input class="form-control" readonly type="text" formControlName="NDTcirculation" />
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="NatDis">Remarks</label>
+                                            <textarea class="form-control" type="text" formControlName="Remarksifany"
+                                            placeholder="please enter remarks"></textarea>
+                                            <!-- <input class="form-control" type="text" formControlName="Remarksifany"
+                                                placeholder="please enter remarks" /> -->
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="col-md-12" style="text-align: center;">
+                                    <button type="button" name="save" style="vertical-align: middle;text-align: center;" (click)="Submit();"
+                                        class="btn btn-success btn-min-width"><i class="fa fa-paper-plane"></i>
+                                        Submit
+                                    </button>
+
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div id="reportContent" style="display: none;">
+<table #table1>
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Employee ID</th>
+            <th>Employee Name</th>
+            <th>Designation</th>
+            <th>File Number</th>
+            <th>Section Name</th>
+            <th>Subject</th>
+            <th>File/Task Received On</th>
+            <th>File/Task Circulated On</th>
+            <th>File/Task Circulation Type</th>
+            <th>Brief Description on File/Task Nature of Work</th>
+            <th>No of days taken for Circulation of File/Task</th>
+            <th>Remarks</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let data of RequestFormlist let i=index">
+            <td>{{i+1}}</td>
+            <td>{{data.emP_CODE}}</td>
+            <td>{{data.emP_NAME}}</td>
+            <td>{{data.designation}}</td>
+            <td>{{data.filE_NO}}</td>
+            <td>{{data.sectioN_NAME}}</td>
+            <td>{{data.subject}}</td>
+            <td>{{data.filE_CURRENT_RECIEVED_ON}}</td>
+            <td>{{data.filE_CIRCULATED_ON}}</td>
+            <td>{{data.filE_CIRCULATION_TYPE}}</td>
+            <td>{{data.brieF_DESCRIPTION_ON_FILE}}</td>
+            <td>{{data.nO_OF_DAYS_TAKEN_FOR_CALCULATION_OF_FILE}}</td>
+            <td>{{data.remarks}}</td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+
+
+
+<table id="example" style="display: none;">
+
+    <tr style="text-align: center;">
+        <td colspan="13">
+            <h1>A.P.State Warehousing Corporation
+            </h1>
+        </td>
+    </tr>
+    <tr style="text-align: center;">
+        <td colspan="13">
+            <h3>
+                (A State Government Of AP Undertaking)
+            </h3>
+        </td>
+    </tr>
+    <tr style="text-align: center;">
+        <td colspan="13">
+            <h4>
+                Daily Work Sheet
+            </h4>
+        </td>
+    </tr>
+    <tr>
+        <td>S.No</td>
+        <td>Employee ID</td>
+        <td>Employee Name</td>
+        <td>Designation</td>
+        <td>Fileno</td>
+        <td>Section Name</td>
+        <td>Subject</td>
+        <td>File/Current Received On</td>
+        <td>File Circulated On</td>
+        <td>File Circulation Type</td>
+        <td>Brief Description on file/Nature of Work</td>
+        <td>No of days taken for Circulation of File</td>
+        <td>Remarks</td>
+
+
+    </tr>
+
+    <tr *ngFor="let data of RequestFormlist; let i=index">
+        <td>{{i+1}}</td>
+        <td>{{data.emP_CODE}}</td>
+        <td>{{data.emP_NAME}}</td>
+        <td>{{data.designation}}</td>
+        <td>{{data.filE_NO}}</td>
+        <td>{{data.sectioN_NAME}}</td>
+        <td>{{data.subject}}</td>
+        <td>{{data.filE_CURRENT_RECIEVED_ON}}</td>
+        <td>{{data.filE_CIRCULATED_ON}}</td>
+        <td>{{data.filE_CIRCULATION_TYPE}}</td>
+        <td>{{data.brieF_DESCRIPTION_ON_FILE}}</td>
+        <td>{{data.nO_OF_DAYS_TAKEN_FOR_CALCULATION_OF_FILE}}</td>
+        <td>{{data.remarks}}</td>
+    </tr>
+
+</table>

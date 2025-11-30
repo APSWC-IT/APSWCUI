@@ -1,0 +1,158 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">To Do List/Meetings</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>General</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Head Office</a>
+                        </li>
+                        <li class="breadcrumb-item active">To Do List/Meetings
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <!-- card actions section start -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">To Do List/Meetings</h4>
+                            <a class="heading-elements-toggle"><i class="fa 
+                                 fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <button class="btn btn-warning btn-md ml-1" (click)="Downloadpdf()">Download PDF</button>
+                                <button *ngIf="MdBool && !GmBool" class="btn btn-primary btn-md ml-1 " style="width:120px;text-align: center;"   (click)="Add()"><i class="fa fa-plus"></i>ADD</button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="ag-theme-alpine">
+                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                        [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true"
+                                        [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                        [components]="components">
+                                    </ag-grid-angular>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> <!-- END: Page Main-->
+
+
+<div class="modal fade" bsModal id="todolistModal" #todolistModal="bs-modal" [config]="{backdrop: 'static'}"
+    tabindex="-1" aria-labelledby="todolistModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="LegModalLabel">To Do List/Meetings</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="TDClose()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <section class="create">
+                            <form [formGroup]="todolistForm">
+                                <div class="row align-items-top">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Section">Section Name<span class="text-danger">*</span></label>
+                                            <ng-select placeholder="please select section" [readonly]="GmBool && !MdBool"
+                                                formControlName="Section">
+                                                <ng-option *ngFor="let dist of sections" value="{{dist.iteM_ID}}">
+                                                    {{dist.iteM_NAME}}
+                                                </ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="Subject">Subject<span class="text-danger">*</span></label>
+                                            <textarea class="form-control" [readOnly]="GmBool && !MdBool" placeholder="please enter subject" type="text"
+                                                formControlName="Subject"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="natureofwork">Nature of Work<span class="text-danger">*</span></label>
+                                            <textarea class="form-control" [readOnly]="GmBool && !MdBool" placeholder="please enter Nature of Work" type="text"
+                                                formControlName="natureofwork"></textarea>
+                                        </div>
+                                    </div>
+                                    <!-- <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="duedate">Due Date for Completion<span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" [readOnly]="GmBool && !MdBool" type="date" formControlName="duedate" />
+                                            </div>
+                                        </div>
+                                    </div> -->
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="duedate">Due Date for Completion
+                                                <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <input class="form-control" type="date" placeholder="DD-MM-YYYY" ngbDatepicker
+                                                    #d2="ngbDatepicker" formControlName="duedate"
+                                                    [readOnly]="GmBool && !MdBool"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label for="status">Status<span class="text-danger">*</span></label>
+                                            <ng-select formControlName="status" [readonly]="GmBool && !MdBool" placeholder="Select status">
+                                                <ng-option value="Completed">Completed</ng-option>
+                                                <ng-option value="Pending">Pending</ng-option>
+                                            </ng-select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3" *ngIf="editbool">
+                                        <div class="form-group">
+                                            <label for="remarks">Remarks by the Functional Head<span class="text-danger">*</span></label>
+                                            <!-- [readOnly]="MdBool && editbool && !GmBool" -->
+                                            <textarea class="form-control"  placeholder="please enter remarks" type="text"
+                                                formControlName="remarks"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12" style="text-align: center;">
+                                    <button type="button" *ngIf="!editbool && MdBool && !GmBool" name="save" style="vertical-align: middle;text-align: center;" (click)="Submit('save');"
+                                        class="btn btn-success btn-min-width"><i class="fa fa-paper-plane"></i>
+                                        Submit
+                                    </button>
+                                    <button type="button" *ngIf="editbool && (MdBool || GmBool)" name="save" style="vertical-align: middle;text-align: center;" (click)="Submit('update');"
+                                        class="btn btn-success btn-min-width"><i class="fa fa-paper-plane"></i>
+                                        Update
+                                    </button>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

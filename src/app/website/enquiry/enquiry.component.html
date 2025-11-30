@@ -1,0 +1,231 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status"></div>
+</div>
+<main>
+    <div class="container page-border">
+        <br>
+        <div class="row breadcum ">
+            <div class="col-sm-12">
+                <h1>Enquiry Form for Storage Space Requirement</h1>
+            </div>
+        </div>
+        <div class="card-content">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <form [formGroup]="Enqform" autocomplete="off">
+                            <div class="row align-items-top">
+                                <div class="col-md-12">
+                                    <div class="card">
+                                        <div class="card-header">
+                                            <h4 class="card-title">Details</h4>
+                                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="Name"><span class="text-danger">*</span>Name</label>
+                                                        <input class="form-control" type="text" placeholder="Name" formControlName="Name"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="City"><span class="text-danger">*</span>City</label>
+                                                        <input class="form-control" type="text" placeholder="City" formControlName="City"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="Address"><span class="text-danger">*</span>Address</label>
+                                                        <input class="form-control" type="text" placeholder="Address" formControlName="Address"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="Pincode"><span class="text-danger">*</span>Pincode</label>
+                                                        <input class="form-control" type="text" digitsOnly [maxlength]="6" placeholder="Pincode" formControlName="Pincode"/>
+                                                        <div *ngIf="Enq.Pincode.invalid && (Enq.Pincode.dirty || Enq.Pincode.touched)" class="text-danger">
+                                                            <div *ngIf="Enq.Pincode.errors.required">PIN code is required</div>
+                                                            <div *ngIf="Enq.Pincode.errors.pattern">Enter a valid 6-digit PIN code</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="District"><span class="text-danger">*</span>District</label>
+                                                        <input class="form-control" type="text" placeholder="District" formControlName="District"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="State"><span class="text-danger">*</span>State</label>
+                                                        <input class="form-control" type="text" placeholder="State" formControlName="State"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="Country"><span class="text-danger">*</span>Country</label>
+                                                        <input class="form-control" type="text" placeholder="Country" formControlName="Country"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="MobileNo"><span class="text-danger">*</span>Mobile No</label>
+                                                        <input class="form-control" (change)="MChange()" type="text" digitsOnly [maxlength]="10" placeholder="Mobile No" formControlName="MobileNo"/>
+                                                        <div *ngIf="Enq.MobileNo.invalid && (Enq.MobileNo.dirty || Enq.MobileNo.touched)" class="text-danger">
+                                                            <div *ngIf="Enq.MobileNo.errors.required">Mobile number is required</div>
+                                                            <div *ngIf="Enq.MobileNo.errors.pattern">Enter a valid Mobile number</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="AltMobileNo">Alt Mobile No</label>
+                                                        <input class="form-control" type="text" digitsOnly [maxlength]="10" placeholder="Alt Mobile No" formControlName="AltMobileNo"/>
+                                                        <div *ngIf="Enq.AltMobileNo.invalid && (Enq.AltMobileNo.dirty || Enq.AltMobileNo.touched)" class="text-danger">
+                                                            <div *ngIf="Enq.AltMobileNo.errors.pattern">Enter a valid Alt Mobile number</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="EmailId">Email Id</label>
+                                                        <input class="form-control" type="text" placeholder="Email Id" formControlName="EmailId"/>
+                                                        <div *ngIf="Enq.EmailId.invalid && (Enq.EmailId.dirty || Enq.EmailId.touched)" class="text-danger">
+                                                            <div *ngIf="Enq.EmailId.errors.email">Enter a valid Email Id</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+
+
+
+
+
+                                                <!-- <div class="card">
+                                                    <div class="card-header">
+                                                        <h4 class="card-title">Details</h4>
+                                                        <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <div class="row">
+                                                            
+                                                            
+                                                        </div>
+                                                    </div>
+                                                </div> -->
+                                            </div>
+                                        </div>
+                                        <div class="card-header">
+                                            <h4 class="card-title">Requirement Details</h4>
+                                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="RequiredSpaceDetails"><span class="text-danger">*</span>Required Space Details</label>
+                                                        <input class="form-control" type="text" placeholder="Required Space Details" formControlName="RequiredSpaceDetails"/>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        <label for="RequestDescription"><span class="text-danger">*</span>Request Description</label>
+                                                        <textarea class="form-control" type="text" placeholder="Request Description" formControlName="RequestDescription"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row" style="text-align: center;">
+                                                <div class="form-group" *ngIf="otpDivShow">
+                                                    <label for="RegMobile"> Mobile Number <span class="text-danger">
+                                                            *
+                                                        </span> <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter  Mobile Number" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <div class="input-group mb-1">
+                                                        <input type="text" readonly class="form-control"
+                                                            numbersOnly maxlength="10" minlength="10"
+                                                            placeholder="Enter Mobile No"
+                                                            formControlName="RegMobile" autocomplete="off" />
+                                                        <!-- <input type="text" readonly class="form-control"
+                                                            numbersOnly maxlength="10" minlength="10"
+                                                            placeholder="Enter Mobile No"
+                                                            formControlName="RegMobileView" autocomplete="off" /> -->
+                            
+                                                        <div class="input-group-append" style="cursor: pointer">
+                                                            <span *ngIf="!bg" (click)="GenerateOTP();"
+                                                                class="input-group-text py-0 btn-primary">Generate
+                                                                OTP</span>
+                            
+                                                            <span *ngIf="gb"
+                                                                class="input-group-text py-0 btn-success">
+                                                                <i class="fa fa-check-circle"
+                                                                    aria-hidden="true"></i>
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                            
+                                                    <div *ngIf="resend" class="text-muted">
+                                                        <div><span style="color: red;text-align: center;">If Not
+                                                                Received OTP? </span> <a *ngIf="rsenable"
+                                                                (click)="GenerateOTP();" style="color: blue;">
+                                                                Resend OTP
+                                                            </a> <span *ngIf="!rsenable" style="color: blue;">
+                                                                Resend OTP</span> <span style="color: green;"
+                                                                *ngIf="resend1"> In {{timeLeft}} Seconds</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group" *ngIf="otpdiv&&otpDivShow">
+                                                    <label for="RegMobile"> OTP Number <span class="text-danger">
+                                                            *
+                                                        </span> <a triggers="mouseenter:mouseleave"
+                                                            popover="Enter OTP Number" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a></label>
+                                                    <div class="input-group mb-1">
+                            
+                                                        <input type="text" class="form-control" numbersOnly
+                                                            maxlength="6" minlength="6"
+                                                            placeholder="Enter OTP Number" autocomplete="off"
+                                                            formControlName="OTP" />
+                            
+                                                        <div class="input-group-append" style="cursor: pointer">
+                                                            <span (click)="VerifyOTP();"
+                                                                class="input-group-text py-0 btn-primary">Verify
+                                                                OTP</span>
+                                                        </div>
+                            
+                            
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-12" style="text-align: center;">
+                                    <button type="button" name="save"
+                                        style="vertical-align: middle;text-align: center;"
+                                        (click)="SubmitEnqForm();"
+                                        class="btn btn-success btn-min-width"><i
+                                            class="fa fa-paper-plane"></i> Submit
+                                    </button>
+                                </div>
+                                <!-- <br>
+                                <div class="col-md-12" style="text-align: left;">
+                                    <h3 style="text-decoration: underline;">Requirement Details</h3>
+                                </div>
+                                <br> -->
+
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

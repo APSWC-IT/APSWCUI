@@ -1,0 +1,585 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">AG Audit Infrormation (AGAI)</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item active"><a>AG Audit Infrormation (AGAI)</a>
+                        </li>
+
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">AG Audit Infrormation (AGAI)</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div>
+                                <div class="col-md-12 text-right">
+                                    <button class="btn btn-outline-secondary ml-1 btn-md" type="button" (click)="AddAudit();">
+                                        <i class="fa fa-plus-circle"></i>Add Audit Details</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="ag-theme-alpine">
+                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs"
+                                        [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true"
+                                        [paginationPageSize]="20" rowSelection="single" [components]="components">
+                                    </ag-grid-angular>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" bsModal id="AGAuditModal" #AGAuditModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="AGAuditModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-xl" style="height:100%">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="AGAuditModalLabel">AG Audit Information (AGAI)</h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="closeAGAuditModal()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="card-content">
+                    <div class="card-body">
+                        <div class="container page-border">
+
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+
+                                            <div class="col-md-12">
+                                                <div class="collapse-icon accordion-icon-rotate">
+
+                                                    <div id="headingCollapse1" class="card-header primary" data-toggle="collapse"
+                                                        href="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                                                        <a class="card-title lead collapsed"><i class="fa fa-long-arrow-right"></i>
+                                                            AG LARs (Last Audit Report)
+                                                        </a>
+                                                    </div>
+                                                    <div id="collapse1" role="tabpanel" aria-labelledby="headingCollapse2"
+                                                        class="card  collapse show " aria-expanded="true">
+                                                        <div class="card-content">
+                                                            <div class="card-body">
+                                                                <section class="create">
+                                                                    <form [formGroup]="Auditform">
+
+
+                                                                        <div class="row align-items-top">
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label for="Respondent">Draft Para No/OBS No
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger">*</span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Enter Draft Para No/OBS No"
+                                                                                            placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label>
+
+                                                                                    <input class="form-control" type="text"
+                                                                                        placeholder="Enter Draft Para No/OBS No"
+                                                                                        formControlName="DraftParaNo"
+                                                                                        [ngClass]="{ 'is-invalid': isSubmit && Audit.DraftParaNo.errors }"
+                                                                                        [readonly]="edit" />
+
+                                                                                    <div *ngIf="isSubmit && Audit.DraftParaNo.errors"
+                                                                                        class="invalid-feedback">
+                                                                                        <div *ngIf="Audit.DraftParaNo.errors.required">
+                                                                                            Draft Para No/OBS No is Required</div>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-4" *ngIf="!edit">
+                                                                                <div class="form-group">
+                                                                                    <label for="OBSDocument">OBS Document
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger">*</span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Enter OBS Document" placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label>
+
+                                                                                    <input class="form-control" type="file"
+                                                                                        placeholder="Enter OBS Document"
+                                                                                        formControlName="OBSDocumentfile"
+                                                                                        [ngClass]="{ 'is-invalid': isSubmit && Audit.OBSDocument.errors }"
+                                                                                        (change)="uploadFile($event,'OBSDocumentfile')"
+                                                                                        [readonly]="edit" />
+
+                                                                                    <div *ngIf="!editbool" class="input-group-append"
+                                                                                        style="color: green;">
+                                                                                        <span class="upload" *ngIf="progress1 > 0">
+                                                                                            {{progress1}}%
+                                                                                        </span>
+
+                                                                                        <span class="upload" *ngIf="message1">
+                                                                                            {{message1}}
+                                                                                        </span>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-4" *ngIf="edit">
+                                                                                <div class="form-group">
+                                                                                    <label for="Upload">OBS Document
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger"></span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Upload File" placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label><br>
+                                                                                    <button type="button" class="btn btn-success"
+                                                                                        (click)="AuditDocClickEdit(1)">View</button>
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label for="FinancialYear">Financial Year
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger">*</span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Enter Financial Year"
+                                                                                            placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label>
+                                                                                    <ng-select formControlName="FinancialYear"
+                                                                                        placeholder="Select the Financial Year"
+                                                                                        [readonly]="edit">
+                                                                                        <ng-option *ngFor="let year of financialYears"
+                                                                                            value="{{year}}">{{ year }}</ng-option>
+                                                                                    </ng-select>
+
+
+
+                                                                                </div>
+                                                                            </div>
+
+
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label for="AGObjection">AG Objection
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger">*</span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Enter AG Objection" placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label>
+                                                                                    <textarea class="form-control"
+                                                                                        formControlName="AGObjection" rows="4"
+                                                                                        placeholder="Enquiry AG Objection"
+                                                                                        [readonly]="edit"></textarea>
+                                                                                </div>
+
+
+                                                                            </div>
+
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label for="AmountInvolved">Amount Involved
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger">*</span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Enter AmountInvolved"
+                                                                                            placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label>
+
+                                                                                    <input class="form-control" type="number"
+                                                                                        placeholder="Enter Amount Involved"
+                                                                                        formControlName="AmountInvolved"
+                                                                                        [ngClass]="{ 'is-invalid': isSubmit && Audit.AmountInvolved.errors }"
+                                                                                        [readonly]="edit" />
+
+                                                                                    <div *ngIf="isSubmit && Audit.AmountInvolved.errors"
+                                                                                        class="invalid-feedback">
+                                                                                        <div *ngIf="Audit.AmountInvolved.errors.required">
+                                                                                            Amount Involved is Required</div>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label for="Actiontaken">Action taken by the APSWC
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger">*</span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Enter Actiontaken" placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label>
+                                                                                    <textarea class="form-control"
+                                                                                        formControlName="Actiontaken" rows="4"
+                                                                                        placeholder="Action taken by the APSWC"
+                                                                                        [readonly]="edit"></textarea>
+
+
+
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-4" *ngIf="!edit">
+                                                                                <div class="form-group">
+                                                                                    <label for="Report">Action taken Report/Reply from
+                                                                                        APSWC
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger">*</span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Enter Report" placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label>
+
+                                                                                    <input class="form-control" type="file"
+                                                                                        placeholder="Enter Action taken Report/Reply from APSWC"
+                                                                                        formControlName="ReportReplyfile"
+                                                                                        [ngClass]="{ 'is-invalid': isSubmit && Audit.ActionReport.errors }"
+                                                                                        (change)="uploadFile($event,'ReportReplyfile')" />
+
+                                                                                    <div *ngIf="!editbool" class="input-group-append"
+                                                                                        style="color: green;">
+                                                                                        <span class="upload" *ngIf="progress2 > 0">
+                                                                                            {{progress2}}%
+                                                                                        </span>
+
+                                                                                        <span class="upload" *ngIf="message2">
+                                                                                            {{message2}}
+                                                                                        </span>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-4" *ngIf="edit">
+                                                                                <div class="form-group">
+                                                                                    <label for="Upload">Action taken Report/Reply from
+                                                                                        APSWC
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger"></span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Upload File" placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label><br>
+                                                                                    <button type="button" class="btn btn-success"
+                                                                                        (click)="AuditDocClickEdit(2)">View</button>
+                                                                                </div>
+                                                                            </div>
+
+
+                                                                            <div class="col-md-4">
+                                                                                <div class="form-group">
+                                                                                    <label for="StatusObservation">Status of Observation
+                                                                                        from AG
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger">*</span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Enter Respondent" placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label>
+                                                                                    <ng-select formControlName="Statusobservation"
+                                                                                        (change)="statusofObservation()" placeholder="Select Status of Observation
+                                                                                        from AG"
+                                                                                        [ngClass]="{ 'is-invalid': isSubmit &&  Audit.Statusobservation.errors }"
+                                                                                        [readonly]="edit">
+                                                                                        <ng-option value="Dropped"> Dropped</ng-option>
+                                                                                        <ng-option value="Pending"> Pending </ng-option>
+
+                                                                                    </ng-select>
+                                                                                    <div *ngIf="isSubmit && Audit.Statusobservation.errors"
+                                                                                        class="invalid-feedback">
+                                                                                        <div
+                                                                                            *ngIf="Audit.Statusobservation.errors.required">
+                                                                                            Status of Observation is required</div>
+                                                                                    </div>
+
+
+
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-4" *ngIf="Dropped && !edit">
+                                                                                <div class="form-group" *ngIf="Dropped">
+                                                                                    <label for="IfDropped">If Dropped
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger">*</span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Enter IfDropped" placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label>
+
+                                                                                    <input class="form-control" type="file"
+                                                                                        placeholder="Enter If Dropped"
+                                                                                        formControlName="IfDroppedfile"
+                                                                                        [ngClass]="{ 'is-invalid': isSubmit && Audit.IfDroppedfile.errors }"
+                                                                                        (change)="uploadFile($event,'IfDroppedfile')" />
+
+                                                                                    <div *ngIf="!editbool" class="input-group-append"
+                                                                                        style="color: green;">
+                                                                                        <span class="upload" *ngIf="progress3 > 0">
+                                                                                            {{progress3}}%
+                                                                                        </span>
+
+                                                                                        <span class="upload" *ngIf="message3">
+                                                                                            {{message3}}
+                                                                                        </span>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-4" *ngIf="edit">
+                                                                                <div class="form-group">
+                                                                                    <label for="Upload">If Dropped
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger"></span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Upload File" placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label><br>
+                                                                                    <button type="button" class="btn btn-success"
+                                                                                        (click)="AuditDocClickEdit(3)">View</button>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+
+                                                                    </form>
+                                                                </section>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div id="collapse1" role="tabpanel" aria-labelledby="headingCollapse2"
+                                                        class="card  collapse show " aria-expanded="true">
+                                                        <div class="card-content">
+                                                            <div class="card-body">
+                                                                <section class="create">
+                                                                    <form [formGroup]="Auditform">
+                                                                        <div class="row align-items-top"
+                                                                            *ngFor="let work of AGADT.controls; let i = index"
+                                                                            [formGroup]="work">
+
+                                                                            <div class="col-md-1">
+                                                                                <div class="form-group">
+                                                                                    <label>S No</label>
+                                                                                    <label class="form-control">{{i+1}}</label>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-3">
+                                                                                <div class="form-group">
+                                                                                    <label for="Respondent">Further Action
+                                                                                        Required
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger">*</span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Enter Respondent" placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label>
+                                                                                    <ng-select formControlName="FurtherAction"
+                                                                                        [readonly]="work.controls.ActionReportAPSWCfileUptFlag.value=='Yes'"
+                                                                                        placeholder="Select Further Action Required">
+                                                                                        <ng-option value="Yes"> Yes
+                                                                                        </ng-option>
+                                                                                        <ng-option value="No"> No
+                                                                                        </ng-option>
+
+                                                                                    </ng-select>
+
+
+                                                                                </div>
+                                                                            </div>
+
+                                                                            <div class="col-md-4"
+                                                                                *ngIf="work.controls.FurtherAction.value=='Yes'">
+                                                                                <div class="form-group">
+                                                                                    <label for="ActiontakenAPSWC">Action taken
+                                                                                        by the
+                                                                                        APSWC
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger">*</span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Enter ActiontakenAPSWC"
+                                                                                            placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label>
+                                                                                    <textarea class="form-control"
+                                                                                        [readOnly]="work.controls.ActionReportAPSWCfileUptFlag.value=='Yes'"
+                                                                                        formControlName="ActiontakenAPSWC" rows="4"
+                                                                                        placeholder="Enter Action taken by the APSWC"></textarea>
+
+
+                                                                                </div>
+                                                                            </div>
+
+
+                                                                            <div class="col-md-3"
+                                                                                *ngIf="work.controls.FurtherAction.value=='Yes' && work.controls.ActionReportAPSWCfileUptFlag.value!='Yes'">
+                                                                                <div class="form-group">
+                                                                                    <label for="ActionReportAPSWC">Action Report
+                                                                                        from
+                                                                                        the
+                                                                                        APSWC
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger">*</span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Enter ActionReportAPSWC"
+                                                                                            placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label>
+
+                                                                                    <input class="form-control" type="file"
+                                                                                        placeholder="Enter Respondent"
+                                                                                        formControlName="ActionReportAPSWCfile"
+                                                                                        (change)="uploadFileInArr($event,'ActionReportAPSWCfile',i)" />
+
+                                                                                    <div *ngIf="!editbool" class="input-group-append"
+                                                                                        style="color: green;">
+                                                                                        <span class="upload" *ngIf="progress > 0">
+                                                                                            {{progress}}%
+                                                                                        </span>
+
+                                                                                        <span class="upload" *ngIf="message">
+                                                                                            {{message}}
+                                                                                        </span>
+                                                                                    </div>
+
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="col-md-3"
+                                                                                *ngIf="work.controls.FurtherAction.value=='Yes' && edit && work.controls.ActionReportAPSWCfileUptFlag.value=='Yes'">
+                                                                                <div class="form-group">
+                                                                                    <label for="Upload">Action Report
+                                                                                        from
+                                                                                        the
+                                                                                        APSWC
+                                                                                        <span class="telugu-text f-10"></span><span
+                                                                                            class="text-danger"></span>
+                                                                                        <a triggers="mouseenter:mouseleave"
+                                                                                            popover="Upload File" placement="right">
+                                                                                            <i class="fa fa-info-circle"></i>
+                                                                                        </a>
+                                                                                    </label><br>
+                                                                                    <button type="button" class="btn btn-success"
+                                                                                        (click)="AgauditDocClickEdit(4)">View</button>
+                                                                                </div>
+                                                                            </div>
+
+                                                                        </div>
+
+
+                                                                        <div class="col-md-12" style="text-align: center;" *ngIf="!edit">
+                                                                            <button type="button" name="save"
+                                                                                style="vertical-align: middle;text-align: center;"
+                                                                                (click)="SaveAudit();"
+                                                                                class="btn btn-success btn-min-width"><i
+                                                                                    class="fa fa-paper-plane"></i> Submit
+                                                                            </button>
+                                                                        </div>
+
+                                                                        <div class="col-md-12" style="text-align: center;" *ngIf="edit">
+                                                                            <button type="button" name="save"
+                                                                                style="vertical-align: middle;text-align: center;"
+                                                                                (click)="UpdateAudit();"
+                                                                                class="btn btn-success btn-min-width"><i
+                                                                                    class="fa fa-paper-plane"></i> Update
+                                                                            </button>
+                                                                        </div>
+
+
+
+                                                                    </form>
+                                                                </section>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-content">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+
+                                            <div class="col-md-12">
+                                                <div class="collapse-icon accordion-icon-rotate">
+
+                                                    <div id="headingCollapse2" class="card-header primary" data-toggle="collapse"
+                                                        href="#collapse2" aria-expanded="true" aria-controls="collapse2">
+                                                        <a class="card-title lead collapsed"><i class="fa fa-long-arrow-right"></i>
+                                                            DP's(Draft Paras)
+                                                        </a>
+                                                    </div>
+                                                    <div id="collapse2" role="tabpanel" aria-labelledby="headingCollapse2"
+                                                        class="card  collapse " aria-expanded="true">
+                                                        <div class="card-content">
+                                                            <div class="card-body">
+                                                                <div class="table-responsive">
+
+                                                                    <h1>Under Process</h1>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

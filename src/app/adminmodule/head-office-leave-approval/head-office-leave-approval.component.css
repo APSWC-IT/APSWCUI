@@ -1,0 +1,28 @@
+#viewSection .form-group label span{
+    text-align: right;
+    float: right;
+}
+.accordion .card-header, .default-collapse .card-header, a:hover {
+    cursor: pointer;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.ag-theme-alpine {
+    height: 100%;
+    width: 100%;
+    min-height: 80vh;
+}
+.leave-table thead tr th {
+    background-color: teal;
+    color: #fff;
+}
+
+.leave-table tbody tr:nth-of-type(odd) {
+    background-color: #fff !important;
+}
+
+.leave-table tbody tr:nth-of-type(even) {
+    background: #e7fcff !important;
+}
+

@@ -1,0 +1,994 @@
+<!-- BEGIN: Content-->
+<main>
+    <div class="container page-border">
+        <br>
+        <div class="row breadcum ">
+            <div class="col-sm-12">
+                <div class="">
+
+                    <h1>Photo Gallery</h1>
+                    <!-- <p>Home /<a> Photo Gallery</a></p> -->
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row">
+
+
+
+            <div class="col-sm-12 p-md-5 p-2">
+
+                <!-- Timeline -->
+                <!-- <h2 class="text-center text-danger font-weight-bold pt-5 pb-5">Coming Soon...!</h2> -->
+                <div class="row tabs tabs--time-line">
+                    <div class="col-lg-2 col-md-12 col-sm-12 col-xs-12 mb-4 mb-lg-0">
+                        <div class="nav nav-tabs" id="myTab" role="tablist">
+                            <a class="nav-item nav-link active" (click)="getGalleryImages('2025')" id="time-2025-tab"
+                                data-toggle="tab" href="#time-2025" role="tab" aria-controls="time-2025"
+                                aria-selected="true">
+                                2025
+                                <div class="nav-item--point">
+                                    <div class="nav-item--arrow-wrap">
+                                        <span class="crumina-icon"></span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a class="nav-item nav-link" (click)="getGalleryImages('2024')" id="time-2024-tab"
+                                data-toggle="tab" href="#time-2024" role="tab" aria-controls="time-2024"
+                                aria-selected="true">
+                                2024
+                                <div class="nav-item--point">
+                                    <div class="nav-item--arrow-wrap">
+                                        <span class="crumina-icon"></span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a class="nav-item nav-link" (click)="getGalleryImages('2023')" id="time-2023-tab"
+                                data-toggle="tab" href="#time-2023" role="tab" aria-controls="time-2023"
+                                aria-selected="true">
+                                2023
+                                <div class="nav-item--point">
+                                    <div class="nav-item--arrow-wrap">
+                                        <span class="crumina-icon"></span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a class="nav-item nav-link " (click)="getGalleryImages('2022')" id="time-2022-tab"
+                                data-toggle="tab" href="#time-2022" role="tab" aria-controls="time-2022"
+                                aria-selected="true">
+                                2022
+                                <div class="nav-item--point">
+                                    <div class="nav-item--arrow-wrap">
+                                        <span class="crumina-icon"></span>
+                                    </div>
+                                </div>
+                            </a>
+                            <a class="nav-item nav-link" (click)="getGalleryImages('2021')" id="time-2021-tab"
+                                data-toggle="tab" href="#time-2021" role="tab" aria-controls="time-2021"
+                                aria-selected="true">
+                                2021
+                                <div class="nav-item--point">
+                                    <div class="nav-item--arrow-wrap">
+                                        <span class="crumina-icon"></span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-10 col-md-12 col-sm-12 col-xs-12">
+                        <div class="tab-content" id="myTabContent">
+                            <div class="tab-pane fade show active" id="time-2025" role="tabpanel" aria-labelledby="time-2025-tab">
+                                <div class="row no-gutters gallery" id="lightgallery">
+                                    <div class="col-md-12" *ngIf="imgglr">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i class="fa fa fa-arrow-right"></i> Select Album
+                                        </h4>
+                                        <div id="main" class="col-md-12">
+                                            <div id="gallery" class="row">
+                                                <div class="col-md-3 gallery-item" *ngFor="let k of plist">
+                                                    <div class="album" (click)="Gallerydata(k.gallerY_ITEM,'2025')">
+                                                        <span *ngFor="let t of gallerylist">
+                                                            <img *ngIf="k.gallerY_ITEM == t.gallerY_ITEM" src="{{t.iteM_PATH}}" alt="" />
+                                                            <img *ngIf="k.gallerY_ITEM != t.gallerY_ITEM" class="hiddenimg"
+                                                                src="./assets/web-styles/images/folder3.jpg" alt="" />
+                                                        </span>
+                                                    </div>
+                                                    <p>{{k.gallerY_ITEM}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row" *ngIf="!imgglr">
+                                    <div class="col-md-12">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i class="fa fa fa-arrow-right"></i> {{gname}}
+                                        </h4>
+                                        <div class="row justify-content-end">
+                                            <div class="col-md-2 text-right">
+                                                <button class="btn btn-secondary" (click)=Back()><i class="fa fa-long-arrow-left"></i>
+                                                    Back</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-12" *ngFor="let f of desclist">
+                                                <h4 class="text-black gallery-title"><i class="fa fa-hand-o-right mr-1" aria-hidden="true"></i>
+                                                    <b>{{f.iteM_DESCRIPTION}}</b>
+                                                </h4>
+                                                <div class="row">
+                                                    <div class="col-md-3 col-sm-auto"
+                                                        *ngFor="let t of photoslist | filterBy:['iteM_DESCRIPTION'] : f.iteM_DESCRIPTION : true;  let i = index">
+                                                        <img (click)="ImgClick(t.iteM_PATH,i)" class="inner-gallery-img"
+                                                            *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-lightbox">
+                                    <div class="title"></div>
+                                    <div class="filter"></div>
+                                    <div class="arrowr"></div>
+                                    <div class="arrowl"></div>
+                                    <div class="close"></div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="time-2024" role="tabpanel" aria-labelledby="time-2024-tab">
+                                <div class="row no-gutters gallery" id="lightgallery">
+                            
+                            
+                                    <div class="col-md-12" *ngIf="imgglr">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i class="fa fa fa-arrow-right"></i> Select Album
+                                        </h4>
+                            
+                                        <div id="main" class="col-md-12">
+                                            <div id="gallery" class="row">
+                                                <div class="col-md-3 gallery-item" *ngFor="let k of plist">
+                                                    <div class="album" (click)="Gallerydata(k.gallerY_ITEM,'2024')">
+                                                        <span *ngFor="let t of gallerylist">
+                                                            <img *ngIf="k.gallerY_ITEM == t.gallerY_ITEM" src="{{t.iteM_PATH}}" alt="" />
+                                                            <img *ngIf="k.gallerY_ITEM != t.gallerY_ITEM" class="hiddenimg"
+                                                                src="./assets/web-styles/images/folder3.jpg" alt="" />
+                                                        </span>
+                                                        <!-- <img *ngIf="k.gallerY_ITEM == t.gallerY_ITEM"  src="./assets/web-styles/images/folder2.png" alt="" /> -->
+                                                    </div>
+                                                    <p>{{k.gallerY_ITEM}}</p>
+                            
+                            
+                                                </div>
+                            
+                            
+                            
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            
+                                <div class="row" *ngIf="!imgglr">
+                                    <div class="col-md-12">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i class="fa fa fa-arrow-right"></i> {{gname}}
+                                        </h4>
+                            
+                                        <div class="row justify-content-end">
+                                            <div class="col-md-2 text-right">
+                                                <button class="btn btn-secondary" (click)=Back()><i class="fa fa-long-arrow-left"></i>
+                                                    Back</button>
+                                            </div>
+                                        </div>
+                                        <!-- <h4 class="text-black" *ngFor="let t of desclist"><i
+                                                                    class="fa fa-dot-circle-o" style="color: #008875;font-weight: normal;"></i><b>{{t.iteM_DESCRIPTION}}</b>
+                                                                </h4>    -->
+                                    </div>
+                            
+                                    <!-- <div class="col-md-2 col-sm-auto" *ngFor="let t of photoslist">
+                                                                    <img src="{{t.iteM_PATH}}" class="mr-2 mb-2 img-fluid" />
+                                                                </div> -->
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-12" *ngFor="let f of desclist">
+                                                <h4 class="text-black gallery-title"><i class="fa fa-hand-o-right mr-1" aria-hidden="true"></i>
+                                                    <b>{{f.iteM_DESCRIPTION}}</b>
+                                                </h4>
+                                                <!-- <div class="lightbox-gallery"  *ngFor="let f of desclist">
+                                                                            <span  *ngFor="let t of photoslist"><img  *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" /></span>
+                                                                        </div>  (click)="PhotoModelShow(t.iteM_PATH);" -->
+                            
+                                                <div class="row">
+                                                    <!-- <div class="col-md-3 col-sm-auto containers"   
+                                                                                    *ngFor="let t of photoslist | filterBy:['iteM_DESCRIPTION'] : f.iteM_DESCRIPTION : true">
+                                                                                    <img class="inner-gallery-img"
+                                                                                        *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION"
+                                                                                        src="{{t.iteM_PATH}}" />
+                            
+                                                                                </div> -->
+                                                    <div class="col-md-3 col-sm-auto"
+                                                        *ngFor="let t of photoslist | filterBy:['iteM_DESCRIPTION'] : f.iteM_DESCRIPTION : true;  let i = index">
+                                                        <img (click)="ImgClick(t.iteM_PATH,i)" class="inner-gallery-img"
+                                                            *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" />
+                                                    </div>
+                            
+                                                </div>
+                                            </div>
+                            
+                                        </div>
+                                    </div>
+                            
+                            
+                                </div>
+                                <div class="gallery-lightbox">
+                                    <div class="title"></div>
+                                    <div class="filter"></div>
+                                    <div class="arrowr"></div>
+                                    <div class="arrowl"></div>
+                                    <div class="close"></div>
+                                </div>
+                            
+                            </div>
+                            <div class="tab-pane fade" id="time-2023" role="tabpanel" aria-labelledby="time-2023-tab">
+                                <div class="row no-gutters gallery" id="lightgallery">
+                            
+                            
+                                    <div class="col-md-12" *ngIf="imgglr">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i class="fa fa fa-arrow-right"></i> Select Album
+                                        </h4>
+                            
+                                        <div id="main" class="col-md-12">
+                                            <div id="gallery" class="row">
+                                                <div class="col-md-3 gallery-item" *ngFor="let k of plist">
+                                                    <div class="album" (click)="Gallerydata(k.gallerY_ITEM,'2023')">
+                                                        <span *ngFor="let t of gallerylist">
+                                                            <img *ngIf="k.gallerY_ITEM == t.gallerY_ITEM" src="{{t.iteM_PATH}}" alt="" />
+                                                            <img *ngIf="k.gallerY_ITEM != t.gallerY_ITEM" class="hiddenimg"
+                                                                src="./assets/web-styles/images/folder3.jpg" alt="" />
+                                                        </span>
+                                                        <!-- <img *ngIf="k.gallerY_ITEM == t.gallerY_ITEM"  src="./assets/web-styles/images/folder2.png" alt="" /> -->
+                                                    </div>
+                                                    <p>{{k.gallerY_ITEM}}</p>
+                            
+                            
+                                                </div>
+                            
+                            
+                            
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            
+                                <div class="row" *ngIf="!imgglr">
+                                    <div class="col-md-12">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i class="fa fa fa-arrow-right"></i> {{gname}}
+                                        </h4>
+                            
+                                        <div class="row justify-content-end">
+                                            <div class="col-md-2 text-right">
+                                                <button class="btn btn-secondary" (click)=Back()><i class="fa fa-long-arrow-left"></i>
+                                                    Back</button>
+                                            </div>
+                                        </div>
+                                        <!-- <h4 class="text-black" *ngFor="let t of desclist"><i
+                                                                    class="fa fa-dot-circle-o" style="color: #008875;font-weight: normal;"></i><b>{{t.iteM_DESCRIPTION}}</b>
+                                                                </h4>    -->
+                                    </div>
+                            
+                                    <!-- <div class="col-md-2 col-sm-auto" *ngFor="let t of photoslist">
+                                                                    <img src="{{t.iteM_PATH}}" class="mr-2 mb-2 img-fluid" />
+                                                                </div> -->
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-12" *ngFor="let f of desclist">
+                                                <h4 class="text-black gallery-title"><i class="fa fa-hand-o-right mr-1" aria-hidden="true"></i>
+                                                    <b>{{f.iteM_DESCRIPTION}}</b>
+                                                </h4>
+                                                <!-- <div class="lightbox-gallery"  *ngFor="let f of desclist">
+                                                                            <span  *ngFor="let t of photoslist"><img  *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" /></span>
+                                                                        </div>  (click)="PhotoModelShow(t.iteM_PATH);" -->
+                            
+                                                <div class="row">
+                                                    <!-- <div class="col-md-3 col-sm-auto containers"   
+                                                                                    *ngFor="let t of photoslist | filterBy:['iteM_DESCRIPTION'] : f.iteM_DESCRIPTION : true">
+                                                                                    <img class="inner-gallery-img"
+                                                                                        *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION"
+                                                                                        src="{{t.iteM_PATH}}" />
+                            
+                                                                                </div> -->
+                                                    <div class="col-md-3 col-sm-auto"
+                                                        *ngFor="let t of photoslist | filterBy:['iteM_DESCRIPTION'] : f.iteM_DESCRIPTION : true;  let i = index">
+                                                        <img (click)="ImgClick(t.iteM_PATH,i)" class="inner-gallery-img"
+                                                            *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" />
+                                                    </div>
+                            
+                                                </div>
+                                            </div>
+                            
+                                        </div>
+                                    </div>
+                            
+                            
+                                </div>
+                                <div class="gallery-lightbox">
+                                    <div class="title"></div>
+                                    <div class="filter"></div>
+                                    <div class="arrowr"></div>
+                                    <div class="arrowl"></div>
+                                    <div class="close"></div>
+                                </div>
+                            
+                            </div>
+                            <div class="tab-pane fade" id="time-2022" role="tabpanel"
+                                aria-labelledby="time-2022-tab">
+                                <div class="row no-gutters gallery" id="lightgallery">
+
+
+                                    <div class="col-md-12" *ngIf="imgglr">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i
+                                                class="fa fa fa-arrow-right"></i> Select Album
+                                        </h4>
+
+                                        <div id="main" class="col-md-12">
+                                            <div id="gallery" class="row">
+                                                <div class="col-md-3 gallery-item" *ngFor="let k of plist">
+                                                    <div class="album"  (click)="Gallerydata(k.gallerY_ITEM,'2022')">
+                                                        <span  *ngFor="let t of gallerylist">
+                                                            <img *ngIf="k.gallerY_ITEM == t.gallerY_ITEM"
+                                                                src="{{t.iteM_PATH}}" alt="" />
+                                                            <img *ngIf="k.gallerY_ITEM != t.gallerY_ITEM"
+                                                                class="hiddenimg"
+                                                                src="./assets/web-styles/images/folder3.jpg" alt="" />
+                                                        </span>
+                                                        <!-- <img *ngIf="k.gallerY_ITEM == t.gallerY_ITEM"  src="./assets/web-styles/images/folder2.png" alt="" /> -->
+                                                    </div>
+                                                    <p>{{k.gallerY_ITEM}}</p>
+
+
+                                                </div>
+
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngIf="!imgglr">
+                                    <div class="col-md-12">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i
+                                                class="fa fa fa-arrow-right"></i> {{gname}}
+                                        </h4>
+
+                                        <div class="row justify-content-end">
+                                            <div class="col-md-2 text-right">
+                                                <button class="btn btn-secondary" (click)=Back()><i
+                                                        class="fa fa-long-arrow-left"></i>
+                                                    Back</button>
+                                            </div>
+                                        </div>
+                                        <!-- <h4 class="text-black" *ngFor="let t of desclist"><i
+                                        class="fa fa-dot-circle-o" style="color: #008875;font-weight: normal;"></i><b>{{t.iteM_DESCRIPTION}}</b>
+                                    </h4>    -->
+                                    </div>
+
+                                    <!-- <div class="col-md-2 col-sm-auto" *ngFor="let t of photoslist">
+                                        <img src="{{t.iteM_PATH}}" class="mr-2 mb-2 img-fluid" />
+                                    </div> -->
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-12" *ngFor="let f of desclist">
+                                                <h4 class="text-black gallery-title"><i class="fa fa-hand-o-right mr-1"
+                                                        aria-hidden="true"></i> <b>{{f.iteM_DESCRIPTION}}</b>
+                                                </h4>
+                                                <!-- <div class="lightbox-gallery"  *ngFor="let f of desclist">
+                                                <span  *ngFor="let t of photoslist"><img  *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" /></span>
+                                            </div>  (click)="PhotoModelShow(t.iteM_PATH);" -->
+
+                                                <div class="row">
+                                                    <!-- <div class="col-md-3 col-sm-auto containers"   
+                                                        *ngFor="let t of photoslist | filterBy:['iteM_DESCRIPTION'] : f.iteM_DESCRIPTION : true">
+                                                        <img class="inner-gallery-img"
+                                                            *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION"
+                                                            src="{{t.iteM_PATH}}" />
+
+                                                    </div> -->
+
+                                                    <div class="col-md-3 col-sm-auto" *ngFor="let t of photoslist | filterBy:['iteM_DESCRIPTION'] : f.iteM_DESCRIPTION : true;  let i = index">
+                                                        <img (click)="ImgClick(t.iteM_PATH,i)" class="inner-gallery-img" *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                                <div class="gallery-lightbox">
+                                    <div class="title"></div>
+                                    <div class="filter"></div>
+                                    <div class="arrowr"></div>
+                                    <div class="arrowl"></div>
+                                    <div class="close"></div>
+                                </div>
+
+                            </div>
+                            <div class="tab-pane fade" id="time-2021" role="tabpanel" aria-labelledby="time-2021-tab">
+                                <div class="row no-gutters gallery" id="lightgallery">
+
+
+                                    <div class="col-md-12" *ngIf="imgglr">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i
+                                                class="fa fa fa-arrow-right"></i> Select Album
+                                        </h4>
+
+                                        <div id="main" class="col-md-12">
+                                            <div id="gallery" class="row">
+                                                <div class="col-md-3 gallery-item" *ngFor="let k of plist">
+                                                    <div class="album" (click)="Gallerydata(k.gallerY_ITEM,'2021')">
+                                                        <span *ngFor="let t of gallerylist">
+                                                            <img *ngIf="k.gallerY_ITEM == t.gallerY_ITEM"
+                                                                src="{{t.iteM_PATH}}" alt="" />
+                                                            <img *ngIf="k.gallerY_ITEM != t.gallerY_ITEM"
+                                                                class="hiddenimg"
+                                                                src="./assets/web-styles/images/folder3.jpg" alt="" />
+                                                        </span>
+                                                        <!-- <img *ngIf="k.gallerY_ITEM == t.gallerY_ITEM"  src="./assets/web-styles/images/folder2.png" alt="" /> -->
+                                                    </div>
+                                                    <p>{{k.gallerY_ITEM}}</p>
+
+
+                                                </div>
+
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngIf="!imgglr">
+                                    <div class="col-md-12">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i
+                                                class="fa fa fa-arrow-right"></i> {{gname}}
+                                        </h4>
+
+                                        <div class="row justify-content-end">
+                                            <div class="col-md-2 text-right">
+                                                <button class="btn btn-secondary" (click)=Back()><i
+                                                        class="fa fa-long-arrow-left"></i>
+                                                    Back</button>
+                                            </div>
+                                        </div>
+                                        <!-- <h4 class="text-black" *ngFor="let t of desclist"><i
+                                            class="fa fa-dot-circle-o" style="color: #008875;font-weight: normal;"></i><b>{{t.iteM_DESCRIPTION}}</b>
+                                        </h4>    -->
+                                    </div>
+
+                                    <!-- <div class="col-md-2 col-sm-auto" *ngFor="let t of photoslist">
+                                            <img src="{{t.iteM_PATH}}" class="mr-2 mb-2 img-fluid" />
+                                        </div> -->
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-12" *ngFor="let f of desclist">
+                                                <h4 class="text-black gallery-title"><i class="fa fa-hand-o-right mr-1"
+                                                        aria-hidden="true"></i> <b>{{f.iteM_DESCRIPTION}}</b>
+                                                </h4>
+                                                <!-- <div class="lightbox-gallery"  *ngFor="let f of desclist">
+                                                    <span  *ngFor="let t of photoslist"><img  *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" /></span>
+                                                </div> -->
+
+                                                <div class="row">
+                                                    <!-- <div class="col-md-2 col-sm-auto"   
+                                                        *ngFor="let t of photoslist | filterBy:['iteM_DESCRIPTION'] : f.iteM_DESCRIPTION : true">
+                                                        <img class="inner-gallery-img"  
+                                                            *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION"
+                                                            src="{{t.iteM_PATH}}" />
+
+                                                    </div> -->
+                                                    <div class="col-md-3 col-sm-auto" *ngFor="let t of photoslist | filterBy:['iteM_DESCRIPTION'] : f.iteM_DESCRIPTION : true;  let i = index">
+                                                        <img (click)="ImgClick(t.iteM_PATH,i)" class="inner-gallery-img" *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" />
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                                <div class="gallery-lightbox">
+                                    <div class="title"></div>
+                                    <div class="filter"></div>
+                                    <div class="arrowr"></div>
+                                    <div class="arrowl"></div>
+                                    <div class="close"></div>
+                                </div>
+
+                            </div>
+                            <div class="tab-pane fade" id="time-2020" role="tabpanel" aria-labelledby="time-2020-tab">
+                                <div class="row no-gutters gallery" id="lightgallery">
+
+                                    <div class="col-md-12" *ngIf="imgglr">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i
+                                                class="fa fa fa-arrow-right"></i> Select Album
+                                        </h4>
+
+                                        <div id="main" class="col-md-12">
+                                            <div id="gallery" class="row">
+                                                <div class="col-md-3 gallery-item" *ngFor="let k of plist">
+                                                    <div class="album" (click)="Gallerydata(k.gallerY_ITEM,'2020')">
+                                                        <span *ngFor="let t of gallerylist">
+                                                            <img *ngIf="k.gallerY_ITEM == t.gallerY_ITEM"
+                                                                src="{{t.iteM_PATH}}" alt="" />
+                                                            <img *ngIf="k.gallerY_ITEM != t.gallerY_ITEM"
+                                                                class="hiddenimg"
+                                                                src="./assets/web-styles/images/folder3.jpg" alt="" />
+                                                        </span>
+
+                                                    </div>
+                                                    <p>{{k.gallerY_ITEM}}</p>
+
+
+                                                </div>
+
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngIf="!imgglr">
+                                    <div class="col-md-12">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i
+                                                class="fa fa fa-arrow-right"></i> {{gname}}
+                                        </h4>
+
+                                        <div class="row justify-content-end">
+                                            <div class="col-md-2 text-right">
+                                                <button class="btn btn-secondary" (click)=Back()><i
+                                                        class="fa fa-long-arrow-left"></i>
+                                                    Back</button>
+                                            </div>
+                                        </div>
+                                        <!-- <h4 class="text-black" *ngFor="let t of desclist"><i
+                                            class="fa fa-dot-circle-o" style="color: #008875;font-weight: normal;"></i><b>{{t.iteM_DESCRIPTION}}</b>
+                                        </h4>    -->
+                                    </div>
+
+                                    <!-- <div class="lightbox-gallery"  *ngFor="let f of desclist">
+                                        <h4 class="text-black"><i
+                                            class="fa fa-dot-circle-o" style="color: #008875;font-weight: normal;"></i><b>{{f.iteM_DESCRIPTION}}</b>
+                                        </h4>  
+                                        <span  *ngFor="let t of photoslist"><img  *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" /></span>
+
+                                    </div> -->
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-12" *ngFor="let f of desclist">
+                                                <h4 class="text-black gallery-title"><i class="fa fa-hand-o-right mr-1"
+                                                        aria-hidden="true"></i> <b>{{f.iteM_DESCRIPTION}}</b>
+                                                </h4>
+                                                <!-- <div class="lightbox-gallery"  *ngFor="let f of desclist">
+                                                        <span  *ngFor="let t of photoslist"><img  *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" /></span>
+                                                    </div> -->
+
+                                                <div class="row">
+                                                    <!-- <div class="col-md-2 col-sm-auto"
+                                                        *ngFor="let t of photoslist | filterBy:['iteM_DESCRIPTION'] : f.iteM_DESCRIPTION : true">
+                                                        <img class="inner-gallery-img" 
+                                                            *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION"
+                                                            src="{{t.iteM_PATH}}" />
+
+                                                    </div> -->
+                                                    <div class="col-md-3 col-sm-auto" *ngFor="let t of photoslist | filterBy:['iteM_DESCRIPTION'] : f.iteM_DESCRIPTION : true;  let i = index">
+                                                        <img (click)="ImgClick(t.iteM_PATH,i)" class="inner-gallery-img" *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" />
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-lightbox">
+                                    <div class="title"></div>
+                                    <div class="filter"></div>
+                                    <div class="arrowr"></div>
+                                    <div class="arrowl"></div>
+                                    <div class="close"></div>
+                                </div>
+
+                            </div>
+                            <div class="tab-pane fade" id="time-2019" role="tabpanel" aria-labelledby="time-2019-tab">
+                                <div class="row align-items-center">
+
+                                    <div class="col-md-12" *ngIf="imgglr">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i
+                                                class="fa fa fa-arrow-right"></i> Select Album
+                                        </h4>
+
+                                        <div id="main" class="col-md-12">
+                                            <div id="gallery" class="row">
+                                                <div class="col-md-3 gallery-item" *ngFor="let k of plist">
+                                                    <div class="album" (click)="Gallerydata(k.gallerY_ITEM,'2019')">
+                                                        <span *ngFor="let t of gallerylist">
+                                                            <img *ngIf="k.gallerY_ITEM == t.gallerY_ITEM"
+                                                                src="{{t.iteM_PATH}}" alt="" />
+                                                            <img *ngIf="k.gallerY_ITEM != t.gallerY_ITEM"
+                                                                class="hiddenimg"
+                                                                src="./assets/web-styles/images/folder3.jpg" alt="" />
+                                                        </span>
+
+                                                    </div>
+                                                    <p>{{k.gallerY_ITEM}}</p>
+
+
+                                                </div>
+
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row" *ngIf="!imgglr">
+                                    <div class="col-md-12">
+                                        <h4 class="border-bottom mb-2 bg-success text-white"><i
+                                                class="fa fa fa-arrow-right"></i> {{gname}}
+                                        </h4>
+
+                                        <div class="row justify-content-end">
+                                            <div class="col-md-2 text-right">
+                                                <button class="btn btn-secondary" (click)=Back()><i
+                                                        class="fa fa-long-arrow-left"></i>
+                                                    Back</button>
+                                            </div>
+                                        </div>
+
+                                        <!-- <h4 class="text-black" *ngFor="let t of desclist"><i
+                                            class="fa fa-dot-circle-o" style="color: #008875;font-weight: normal;"></i><b>{{t.iteM_DESCRIPTION}}</b>
+                                        </h4>    -->
+
+                                    </div>
+                                    <!-- <div class="lightbox-gallery"  *ngFor="let f of desclist">
+                                        <h4 class="text-black"><i
+                                            class="fa fa-dot-circle-o" style="color: #008875;font-weight: normal;"></i><b>{{f.iteM_DESCRIPTION}}</b>
+                                        </h4>  
+                                        <span  *ngFor="let t of photoslist"><img  *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" /></span>
+
+                                    </div> -->
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-12" *ngFor="let f of desclist">
+                                                <h4 class="text-black gallery-title"><i class="fa fa-hand-o-right mr-1"
+                                                        aria-hidden="true"></i> <b>{{f.iteM_DESCRIPTION}}</b>
+                                                </h4>
+                                                <!-- <div class="lightbox-gallery"  *ngFor="let f of desclist">
+                                                        <span  *ngFor="let t of photoslist"><img  *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" /></span>
+                                                    </div> -->
+
+                                                <div class="row">
+                                                    <!-- <div class="col-md-2 col-sm-auto"  
+                                                        *ngFor="let t of photoslist | filterBy:['iteM_DESCRIPTION'] : f.iteM_DESCRIPTION : true">
+                                                        <img class="inner-gallery-img" 
+                                                            *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION"
+                                                            src="{{t.iteM_PATH}}" />
+
+                                                    </div> -->
+                                                    <div class="col-md-3 col-sm-auto" *ngFor="let t of photoslist | filterBy:['iteM_DESCRIPTION'] : f.iteM_DESCRIPTION : true;  let i = index">
+                                                        <img (click)="ImgClick(t.iteM_PATH,i)" class="inner-gallery-img" *ngIf="f.iteM_DESCRIPTION == t.iteM_DESCRIPTION" src="{{t.iteM_PATH}}" />
+                                                    </div>
+
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="gallery-lightbox">
+                                    <div class="title"></div>
+                                    <div class="filter"></div>
+                                    <div class="arrowr"></div>
+                                    <div class="arrowl"></div>
+                                    <div class="close"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="row" style="display: none;">
+                        <div class="col-12 text-dark gallery">
+                            <div class="row">
+                                <div class="col-1 text-right flex-column d-none d-sm-flex">
+                                    <div class="row h-50">
+                                        <div class="col">&nbsp;</div>
+                                        <div class="col">&nbsp;</div>
+                                    </div>
+                                    <div class="font-weight-bold date-year" (click)="toggle()">
+                                        2020<br />
+                                        01/05
+                                    </div>
+                                    <div class="row h-50">
+                                        <div class="col">&nbsp;</div>
+                                        <div class="col">&nbsp;</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-auto text-center flex-column d-none d-sm-flex">
+                                    <div class="row h-50">
+                                        <div class="col">&nbsp;</div>
+                                        <div class="col">&nbsp;</div>
+                                    </div>
+                                    <h5 class="m-0">
+                                        <span class="badge badge-pill border" [class.expanded]="expanded"  (click)="toggle()"><span></span></span>
+                                    </h5>
+                                    <div class="row h-50">
+                                        <div class="col border-right">&nbsp;</div>
+                                        <div class="col">&nbsp;</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col py-2">
+                                    <div class="card bg-transparent border-0 text-light">
+                                        <div class="card-body">
+                                            <p class="card-title text-uppercase" (click)="toggle()">APSWC Warehouse</p>
+                                           <div *ngIf="show">
+                                                <div class="row no-gutters" id="lightgallery">
+                                                    <div class="col-md-2 col-sm-auto" data-src="../assets/web-styles/images/gallery/Rectangle 91.png">
+                                                        <img src="../assets/web-styles/images/gallery/Rectangle 91.png" class="mr-2 mb-2 img-fluid" />
+                                                    </div>
+                                                    <div class="col-md-2 col-sm-auto" data-src="../assets/web-styles/images/gallery/Rectangle 92.png">
+                                                        <img src="../assets/web-styles/images/gallery/Rectangle 92.png" class="mr-2 mb-2 img-fluid" />
+                                                    </div>
+                                                    <div class="col-md-2 col-sm-auto" data-src="../assets/web-styles/images/gallery/Rectangle 93.png">
+                                                        <img src="../assets/web-styles/images/gallery/Rectangle 93.png" class="mr-2 mb-2 img-fluid" />
+                                                    </div>
+                                                    <div class="col-md-2 col-sm-auto" data-src="../assets/web-styles/images/gallery/Rectangle 94.png">
+                                                        <img src="../assets/web-styles/images/gallery/Rectangle 94.png" class="mr-2 mb-2 img-fluid" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-1 text-right flex-column d-none d-sm-flex">
+                                    <div class="row h-50">
+                                        <div class="col">&nbsp;</div>
+                                        <div class="col">&nbsp;</div>
+                                    </div>
+                                    <div class="font-weight-bold date-year" (click)="toggle2()">
+                                        2020<br />
+                                        01/06
+                                    </div>
+                                    <div class="row h-50">
+                                        <div class="col">&nbsp;</div>
+                                        <div class="col">&nbsp;</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-auto text-center flex-column d-none d-sm-flex">
+                                    <div class="row h-50">
+                                        <div class="col border-right">&nbsp;</div>
+                                        <div class="col">&nbsp;</div>
+                                    </div>
+                                    <h5 class="m-0">
+                                        <span class="badge badge-pill border" [class.expanded]="expanded"  (click)="toggle2()"><span></span></span>
+                                    </h5>
+                                    <div class="row h-50">
+                                        <div class="col border-right">&nbsp;</div>
+                                        <div class="col">&nbsp;</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col py-2">
+                                    <div class="card bg-transparent border-0 text-light">
+                                        <div class="card-body">
+                                            <p class="card-title text-uppercase" (click)="toggle2()">APSWC Warehouse</p>
+                                            <div class="row no-gutters" *ngIf="show2">
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-1 text-right flex-column d-none d-sm-flex">
+                                    <div class="row h-50">
+                                        <div class="col">&nbsp;</div>
+                                        <div class="col">&nbsp;</div>
+                                    </div>
+                                    <div class="font-weight-bold" (click)="toggle3()">
+                                        2020<br />
+                                        01/07
+                                    </div>
+                                    <div class="row h-50">
+                                        <div class="col">&nbsp;</div>
+                                        <div class="col">&nbsp;</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-auto text-center flex-column d-none d-sm-flex">
+                                    <div class="row h-50">
+                                        <div class="col border-right">&nbsp;</div>
+                                        <div class="col">&nbsp;</div>
+                                    </div>
+                                    <h5 class="m-0">
+                                        <span class="badge badge-pill border" [class.expanded]="expanded"  (click)="toggle3()"><span></span></span>
+                                    </h5>
+                                    <div class="row h-50">
+                                        <div class="col border-right">&nbsp;</div>
+                                        <div class="col">&nbsp;</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col py-2">
+                                    <div class="card bg-transparent border-0 text-light">
+                                        <div class="card-body">
+                                            
+                                            <p class="card-title text-uppercase" (click)="toggle3()">APSWC Warehouse</p>
+                                            <div class="row no-gutters" *ngIf="show3">
+                                                
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div> -->
+                <!-- <div class="demo-gallery" style="display: none;">
+                        <ul  class="list-unstyled row">
+                            <li class="col-xs-6 col-sm-4 col-md-3" data-src="./assets/web-styles/images/gallery/Rectangle 91.png">
+                                <a href="">
+                                    <img class="img-responsive" src="./assets/web-styles/images/gallery/Rectangle 91.png" alt="Thumb-1">
+                                </a>
+                            </li>
+                            <li class="col-xs-6 col-sm-4 col-md-3" data-src="./assets/web-styles/images/gallery/Rectangle 92.png">
+                                <a href="">
+                                    <img class="img-responsive" src="./assets/web-styles/images/gallery/Rectangle 92.png" alt="Thumb-2">
+                                </a>
+                            </li>
+                            <li class="col-xs-6 col-sm-4 col-md-3" data-src="./assets/web-styles/images/gallery/Rectangle 93.png">
+                                <a href="">
+                                    <img class="img-responsive" src="./assets/web-styles/images/gallery/Rectangle 93.png" alt="Thumb-3">
+                                </a>
+                            </li>
+
+
+
+                            <li class="col-xs-6 col-sm-4 col-md-3" data-src="./assets/web-styles/images/gallery/Rectangle 94.png">
+                                <a href="">
+                                    <img class="img-responsive" src="./assets/web-styles/images/gallery/Rectangle 94.png" alt="Thumb-4">
+                                </a>
+                            </li>
+
+                            <li class="col-xs-6 col-sm-4 col-md-3" data-src="./assets/web-styles/images/gallery/Rectangle 91.png">
+                                <a href="">
+                                    <img class="img-responsive" src="./assets/web-styles/images/gallery/Rectangle 91.png" alt="Thumb-1">
+                                </a>
+                            </li>
+                            <li class="col-xs-6 col-sm-4 col-md-3" data-src="./assets/web-styles/images/gallery/Rectangle 93.png">
+                                <a href="">
+                                    <img class="img-responsive" src="./assets/web-styles/images/gallery/Rectangle 93.png" alt="Thumb-3">
+                                </a>
+                            </li>
+                            <li class="col-xs-6 col-sm-4 col-md-3" data-src="./assets/web-styles/images/gallery/Rectangle 92.png">
+                                <a href="">
+                                    <img class="img-responsive" src="./assets/web-styles/images/gallery/Rectangle 92.png" alt="Thumb-2">
+                                </a>
+                            </li>
+
+                            <li class="col-xs-6 col-sm-4 col-md-3" data-src="./assets/web-styles/images/gallery/Rectangle 94.png">
+                                <a href="">
+                                    <img class="img-responsive" src="./assets/web-styles/images/gallery/Rectangle 94.png" alt="Thumb-4">
+                                </a>
+                            </li>
+                        </ul>
+                    </div> -->
+
+
+            </div>
+
+        </div>
+    </div>
+</main>
+
+
+<!-- END: Page Main-->
+
+
+<!-- View Model Details   line 142 on image (click)="this.PhotoModal.show()"-->
+<div class="modal fade" id="PhotoModal" bsModal #PhotoModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable  modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="previewModalLabel">Photo Gallery</h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="this.PhotoModal.hide();"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div id="gallery" class="row">
+                    <div id="demo" class="carousel slide" data-ride="carousel">
+                        <ul class="carousel-indicators">
+                            <li data-target="#demo" data-slide-to="0" class="active"></li>
+                            <li data-target="#demo" data-slide-to="1"></li>
+                            <li data-target="#demo" data-slide-to="2"></li>
+                            <li data-target="#demo" data-slide-to="3"></li>
+                        </ul>
+                        <div class="carousel-inner">
+
+                            <div class="carousel-item active">
+                                <div class="row">
+                                    <img src={{url}} width="50%" height="60%" alt="" />
+
+                                </div>
+                            </div>
+                            <div class="carousel-item" *ngFor="let t of gallerylist">
+                                <div class="row">
+                                    <img src={{t.iteM_PATH}} width="50%" height="60%" alt="" />
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <a class="carousel-control-prev" href="#demo" data-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </a>
+                        <a class="carousel-control-next" href="#demo" data-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<div class="modal fade" id="PhotoViewModal" bsModal #PhotoViewModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog  modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="previewModalLabel">{{imgDesc}}</h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="this.PhotoViewModal.hide();"
+                    aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <!-- <button (click)="PrevClick()">prev</button>
+                <button (click)="NxtClick()">next</button> -->
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <img class="img-fluid" style="height:500px;width:100%;" src="{{imgPath}}" />  
+                </div>
+                <a class="prev" (click)="PrevClick()">❮</a>
+                <a class="next" (click)="NxtClick()">❯</a>
+            </div>
+        </div>
+    </div>
+</div>

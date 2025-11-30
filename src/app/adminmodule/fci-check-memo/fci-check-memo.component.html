@@ -1,0 +1,761 @@
+<p>fci-check-memo works!</p>
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">FCI Weigh Check Memo</h3>
+            </div>
+
+        </div>
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="card bg-blue bg-lighten-5">
+                <div class="card-body py-1">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8 text-center">
+                            <div class="form-group mb-0">
+                                <div class="custom-control custom-radio custom-control-inline">
+                                    <input type="radio" value="1" id="radio-one" [(ngModel)]="radname" name="radname"
+                                        class="custom-control-input" (change)="reqapp('1')">
+                                    <label class="custom-control-label" for="radio-one">Invoice Approve/Reject</label>
+                                </div>
+                                <div class="custom-control custom-radio custom-control-inline">
+                                    <input type="radio" value="0" id="radio-two" name="radname"
+                                        class="custom-control-input" [(ngModel)]="radname" (change)="reqapp('0')">
+                                    <label class="custom-control-label" for="radio-two">Invoice Submission</label>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div class="row" *ngIf="invoicediv">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Invoices</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+
+
+
+
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+
+                                <section class="challan-section" style="margin-top: 0px; margin-bottom: 30px;">
+
+                                    <div class="pdf-container">
+                                        <div class="row">
+
+
+                                            <div class="card col-md-12"
+                                                style="border: 2px solid #111; border-radius: 0px;">
+                                                <div class="row">
+                                                    <div id="pspdfkit-header" class="col-md-12">
+                                                        <table class="tabl-tax header-part border-0"
+                                                            style="background-color: #b8e4e7;width: 100%;">
+                                                            <thead>
+                                                                <tr>
+
+                                                                    <th class="text-center">
+                                                                        <h5 class="tax-title" style="font-size: 15px;">
+                                                                            ANDHM PRADESH STATE WAREHOUSING
+                                                                            CORPORATION:INAVABPAIEM.IG<br>
+                                                                            WEIGH CHECK MEMOS FOR RECEIPTS
+                                                                        </h5>
+                                                                    </th>
+
+                                                                </tr>
+                                                            </thead>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                                <form [formGroup]="MainForm">
+                                                    <div class="row"
+                                                        style="padding: 15px; border-top: 2px solid #111; border-bottom: 2px solid #111;">
+                                                        <div class="shape"></div>
+
+
+                                                        <table class="table table-hover table-striped table-row-repeat"
+                                                            style="width: 100%;">
+                                                            <thead>
+                                                                <tr>
+                                                                    <td>   Dispatch  </td>
+                                                                     
+                                                                    <td> <!-- <div class="row"> --><input type="text" placeholder="Enter dispatch" formControlName="DISPATCHING_CENTER"  class="form-control"> </td>     
+                                                                   
+                                                                    <td>   Book No/Ack No </td>
+
+                                                                    <td colspan="2"> <input type="text" placeholder="Enter Book No/Ack No"  formControlName="ACK_NUMBER" class="form-control">   </td>
+                                                                   
+
+                                                                </tr>
+                                                                <!-- <tr>
+                                                                    <td rowspan="3">Truck No's /Waybill No's</td>
+                                                                    <td><input type="text"  class="form-control"> </td>
+                                                                    <td><input type="text"  class="form-control"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><input type="text"  class="form-control"> </td>
+                                                                    <td><input type="text"  class="form-control"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><input type="text"  class="form-control"> </td>
+                                                                    <td><input type="text"  class="form-control"> </td>
+                                                                </tr> -->
+                                                                <tr>
+                                                                    <td rowspan="3">
+                                                                        Arrival
+                                                                    </td>
+                                                                    <td rowspan="3">
+                                                                        <input type="text" placeholder="Enter Arrival" formControlName="SOURCE_OF_RECEIPT" class="form-control">
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Name of the Depot</td>
+                                                                    <td colspan="2"><input type="text" placeholder="Enter Name of the depot" formControlName="WAREHOUSE_CODE" class="form-control"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Date of Dumping</td>
+                                                                    <td colspan="2">
+                                                                        <div class="input-group">
+                                                                            <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="FromDate" ngbDatepicker #d12="ngbDatepicker" [max]="getCurrentDate() | date:'yyyy-MM-dd'" min="{{ minDate }}" formControlName="DUMPING_DATE" [ngClass]="{ 'is-invalid': isSubmit && Main.DUMPING_DATE.errors }"
+                                                                            />
+                                                                            <!-- <div class="input-group-append">
+                                                                                <button class="btn btn-outline-secondary calendar" type="button" (click)="d12.toggle()" type="button"><i
+                                                                                    class="ficon feather icon-calendar"></i></button>
+                                                                            </div>
+                                                                            <div *ngIf="isSubmit && Main.DUMPING_DATE.errors" class="invalid-feedback">
+                                                                                <div *ngIf="Main.DUMPING_DATE.errors.required">
+                                                                                    Dumping Date is required</div>
+                                                                            </div> -->
+                                                                        </div>
+                                                                        <!-- <input type="text" formControlName="DUMPING_DATE"  class="form-control">  -->
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Miller Name</td>
+                                                                    <td><input type="text" placeholder="Enter miller name" formControlName="MILLER_CODE"  class="form-control"></td>
+                                                                    <td>No of Bags in the consignment</td>
+                                                                    <td colspan="2"><input (keypress)="numberOnly($event)" type="text" placeholder="Enter no of bags in the consignment"  (input)="AddBagWeight()" formControlName="CONSIGNMENT_BAGS"  class="form-control"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Agency Name</td>
+                                                                    <td><input type="text" placeholder="Enter agency name" formControlName="REGISTRATION_ID"  class="form-control"> </td>
+                                                                    <td>No of bags weighed (Gross weight of each bag <br/>checked i.e including the weight of the bag)</td>
+                                                                    <td colspan="2"><input (keypress)="numberOnly($event)" type="text" placeholder="Enter no of bags weighed(Gross Weight of each bag checked i.e including the weight of the bag)"  formControlName="NO_OF_BAGS"  class="form-control"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Food Grains</td>
+                                                                    <td><input type="text" placeholder="Enter food grains" formControlName="VARIETY_ID"  class="form-control"> </td>
+                                                                    <td>Date of accaptance / Stacking</td>
+                                                                    <td>
+                                                                        <div class="input-group">
+                                                                            <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="DATE_OF_ACCEPTANCE" ngbDatepicker #d13="ngbDatepicker" [max]="getCurrentDate() | date:'yyyy-MM-dd'" min="{{ minDate }}" formControlName="DATE_OF_ACCEPTANCE" [ngClass]="{ 'is-invalid': isSubmit && Main.DATE_OF_ACCEPTANCE.errors }"
+                                                                            />
+                                                                            <!-- <div class="input-group-append">
+                                                                                <button class="btn btn-outline-secondary calendar" type="button" (click)="d13.toggle()" type="button"><i
+                                                                                    class="ficon feather icon-calendar"></i></button>
+                                                                            </div> -->
+                                                                            <!-- <div *ngIf="isSubmit && Main.DATE_OF_ACCEPTANCE.errors" class="invalid-feedback">
+                                                                                <div *ngIf="Main.DATE_OF_ACCEPTANCE.errors.required">
+                                                                                    Date of acceptance is required</div>
+                                                                            </div> -->
+                                                                        </div>
+                                                                        <!-- <input type="text" formControlName="DATE_OF_ACCEPTANCE"  class="form-control">  -->
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="input-group">
+                                                                            <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="DATE_OF_STACKING" ngbDatepicker #d14="ngbDatepicker" [max]="getCurrentDate() | date:'yyyy-MM-dd'" min="{{ minDate }}" formControlName="DATE_OF_STACKING" [ngClass]="{ 'is-invalid': isSubmit && Main.DATE_OF_STACKING.errors }"
+                                                                            />
+                                                                            <!-- <div class="input-group-append">
+                                                                                <button class="btn btn-outline-secondary calendar" type="button" (click)="d14.toggle()" type="button"><i
+                                                                                    class="ficon feather icon-calendar"></i></button>
+                                                                            </div>
+                                                                            <div *ngIf="isSubmit && Main.DATE_OF_STACKING.errors" class="invalid-feedback">
+                                                                                <div *ngIf="Main.DATE_OF_STACKING.errors.required">
+                                                                                    Date of acceptance is required</div>
+                                                                            </div> -->
+                                                                        </div>
+                                                                        <!-- <input type="text" formControlName="DATE_OF_STACKING"  class="form-control">  -->
+                                                                    </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Variety /Specification</td>
+                                                                    <td><input type="text" placeholder="Enter Variety/Specification" formControlName="GRADE_ID"  class="form-control"> </td>
+                                                                    <td>Release Order No & Date</td>
+                                                                    <td colspan="2"><input type="text" placeholder="Enter Release Order No & Date" formControlName="DELIVERY_ORDER_NO"  class="form-control"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Crop Year</td>
+                                                                    <td><input type="text" placeholder="Enter Crop year" formControlName="CROP_YEAR"  class="form-control"> </td>
+                                                                    <td>Wagon No or Truck chit No</td>
+                                                                    <td colspan="2"><input type="text" (keypress)="numberOnly($event)" placeholder="Enter Wagon No or Truck chit no"  formControlName="TRUCK_SHEET_NO" class="form-control"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Despatching Center</td>
+                                                                    <td><input type="text" placeholder="Enter Dispatching center"  formControlName="DISPATCHING_CENTER" class="form-control"> </td>
+                                                                    <td>Consignee</td>
+                                                                    <td colspan="2"><input type="text" placeholder="Enter Consignee"  formControlName="CONSIGNEE" class="form-control"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Destination</td>
+                                                                    <td><input type="text" placeholder="Enter designation" formControlName="DESTINATION" class="form-control"> </td>
+                                                                    <td>Dumping Area</td>
+                                                                    <td colspan="2"><input type="text" placeholder="Enter dumping area"  formControlName="DUMPING_AREA" class="form-control"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>Consignor</td>
+                                                                    <td><input type="text" placeholder="Enter Consignor" formControlName="CONSIGNOR" class="form-control"> </td>
+                                                                    <td>Compartment/Stack No</td>
+                                                                    <td><input type="text" placeholder="Compartment" formControlName="COMPARTMENT_ID" class="form-control"> </td>
+                                                                    <td><input type="text" (keypress)="numberOnly($event)" placeholder="stack" formControlName="STACK_ID" class="form-control"> </td>
+                                                                </tr>
+                                                            </thead>
+                                                        </table>
+                                                            <div *ngIf="memo">  <!-- style="margin-top:-30px;" -->
+                                                                <div class="card spr-card">
+                                                                    <div class="card-body">
+                                                                        <div class="form-body">
+                                                                            <div class="card bg-blue bg-lighten-5">
+                                                                                <div class="card-body py-1">
+                                                                                    <div class="row align-items-center" >
+                                                                                    
+                                                                                            <div class="col-md-3"   *ngFor="let w of weight.controls; let i = index" [formGroup]="w"> 
+                                        
+                                                                                                <div class="form-group">
+                                                                                                    <div class="row">
+                                                                                                        <div class="col-md-1">
+                                                                                                            <label style="margin-top:10px;">{{i+1}}.</label>
+                                                                                                        </div>
+                                                                                                        <div class="col-md-9">
+                                                                                                            <input type="text" (keypress)="numberOnly($event)"
+                                                                                                                class="form-control" placeholder="Bag Weight"
+                                                                                                                formControlName="ABagWeight" />
+                                                                                                        </div>
+                                        
+                                                                                                    </div>
+                                                                                                </div> 
+                                        
+                                                                                            </div>
+                                         
+                                                                                    </div> 
+                                        
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div *ngIf="memo">
+                                                                <div class="card spr-card"  style="margin-top:-30px;">
+                                                                    <div class="card-body">
+                                                                        <div class="form-body">
+                                                                            <div class="card bg-blue bg-lighten-5">
+                                                                                <div class="card-body py-1">
+                                                                                    <div class="row align-items-center" >
+                                                                                    
+                                                                                            <div class="col-md-3"   *ngFor="let w of weightempty.controls; let i = index" [formGroup]="w"> 
+                                        
+                                                                                                <div class="form-group">
+                                                                                                    <div class="row">
+                                                                                                        <div class="col-md-1">
+                                                                                                            <label style="margin-top:10px;">{{i+1}}.</label>
+                                                                                                        </div>
+                                                                                                        <div class="col-md-9">
+                                                                                                            <input type="text" (keypress)="numberOnly($event)"
+                                                                                                                class="form-control" placeholder="Gunny Weight"
+                                                                                                                formControlName="ABagEmptyWeight" />
+                                                                                                        </div>
+                                        
+                                                                                                    </div>
+                                                                                                </div> 
+                                        
+                                                                                            </div>
+                                         
+                                                                                    </div> 
+                                        
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        <table class="table table-hover table-striped table-row-repeat"
+                                                            style="width: 100%;">
+                                                            <thead>
+                                                                <tr>
+                                                                    <td colspan="3">
+                                                                        Truck No's / Waybill No's
+                                                                    </td>
+                                                                </tr>
+                                                                <tr *ngFor="let w of TW.controls; let i = index" [formGroup]="w">
+                                                                    <td>
+                                                                        <input type="text" placeholder="Truck No" formControlName="Truck"  class="form-control">
+                                                                    </td>
+                                                                    <td>
+                                                                        <input type="text" placeholder="Waybill No" formControlName="Waybill"  class="form-control">
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="col-md-1" *ngIf="i==0">
+                                                                            <button class="btn btn-success btn-sm mt-0" (click)="AddBag1(i)"><i
+                                                                                    class="fa fa-plus-circle"></i> Add</button>
+                                                                        </div>
+                                                                        <div class="col-md-1" *ngIf="i!=0">
+                                                                            <button class="btn btn-danger btn-sm mt-0" (click)="RemoveBag1(i)"><i
+                                                                                    class="fa fa-minus-circle"></i> Remove</button>
+                                                                        </div>
+                                                                    </td>
+                                                                </tr>
+                                                            </thead>
+                                                        </table>
+                                                        <table class="table table-hover table-striped table-row-repeat"
+                                                            style="width: 100%;">
+                                                            <thead>
+                                                                <tr>
+                                                                    <td colspan="3">condition of Bags </td>
+                                                                    <td><input type="text" placeholder="Enter condition of bags"  formControlName="CONDITION_OF_BAGS" class="form-control"></td>
+                                                                    <td>Average Gunny wt of 2% gunnies</td>
+                                                                    <td></td>
+                                                                    <td>
+                                                                        <input type="text" (keypress)="numberOnly($event)" placeholder="Enter average gunny wt of 2% ginnies" formControlName="AVG_WTOF_TWOPERCENT_GUNNIES" class="form-control">
+                                                                    </td>
+
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="3">Types of Bag used</td>
+                                                                    <td><input type="text" placeholder="Enter types of bag used" formControlName="TYPE_OF_BAGS_USED"  class="form-control"></td>
+                                                                    <td colspan="3"></td>
+
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="3">10 % Weiqhment Basis</td>
+                                                                    <td colspan="4" rowspan="2"></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="3">10 % on Digital platform Scale </td>
+
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="3"> Gross weight of Consignment</td>
+                                                                    <td><input type="text" (keypress)="numberOnly($event)" placeholder="Enter gross weight of consignment"  formControlName="GROSS_WEIGHT"  class="form-control"></td>
+                                                                    <td>weighbridge weight(100% of weighment basis)</td>
+                                                                    <td colspan="2"><input (keypress)="numberOnly($event)" type="text" placeholder="Enter weighbridge weight(100% of weighment basis)"  formControlName="WEIGHBRIDGE_WEIGHT"  class="form-control"></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="3"> Average Gross weight per bag</td>
+                                                                    <td> <input type="text" (keypress)="numberOnly($event)" placeholder="Enter average gross wright per bag"  formControlName="AVG_GROSS_WEIGHT_BAG"  class="form-control"></td>
+                                                                    <td> Gross Weight of consignment </td>
+                                                                    <td colspan="2"><input (keypress)="numberOnly($event)" placeholder="Enter gross weight of consignment" type="text"  formControlName="GROSS_WEIGHT" class="form-control"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="3"> Average weight per Bag</td>
+                                                                    <td><input type="text" placeholder="Enter average weight per bag"  formControlName="AVG_WEIGHT_BAG"  class="form-control"> </td>
+                                                                    <td>Tare weight of consignment </td>
+                                                                    <td colspan="2"><input type="text" (keypress)="numberOnly($event)" placeholder="Enter tare weight of consignment"  formControlName="TARE_WEIGHT" class="form-control"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="3"> Tare weight of Total gunnies</td>
+                                                                    <td> 
+                                                                        <input type="text"  (keypress)="numberOnly($event)" placeholder="Enter tare weight of total gunnies" formControlName="TARE_WEIGHT_OF_TOTAL_GUNNIES"  class="form-control">
+                                                                    </td>
+                                                                    <td>Net Weight Of Consignment </td>
+                                                                    <td colspan="2"><input type="text" (keypress)="numberOnly($event)" placeholder="Enter net weight of consignment"  formControlName="NET_WEIGHT"  class="form-control"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="3">Net Weight Of Consignment </td>
+                                                                    <td><input type="text" (keypress)="numberOnly($event)"  placeholder="Enter net weight of consignment"  formControlName="NET_WEIGHT_OF_CONSIGNMENT" class="form-control"> </td>
+                                                                    <td>% of Moisture > 14%</td>
+                                                                    <td colspan="2"><input type="text" (keypress)="numberOnly($event)" placeholder="Enter % of moisture"  formControlName="PER_OF_MOISTURE" class="form-control"> </td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="3">Moisture value %</td>
+                                                                    <td><input type="text" (keypress)="numberOnly($event)"  placeholder="Enter moisture value%"  formControlName="MOISTURE" class="form-control"> </td>
+                                                                    <td rowspan="3" colspan="3"></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="3">Value cut Decuction(Quantity)</td>
+                                                                    <td> <input type="text" (keypress)="numberOnly($event)"   placeholder="Enter value cut deduction(quantity)" formControlName="QUANITY_DEDUCTION"  class="form-control"></td>
+
+                                                                </tr>
+
+                                                                <tr>
+                                                                    <td colspan="3">Weight of Consignment after value cut Deduction</td>
+                                                                    <td><input type="text" (keypress)="numberOnly($event)"  placeholder="Enter weight of consignment after value cut deduction" formControlName="WT_AFTER_VALUECUTDEDUCTION"  class="form-control"> </td>
+
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="2">Mode of Weighment</td>
+																	<td><input type="text"  (keypress)="numberOnly($event)"  placeholder="Enter Mode of weighment" formControlName="MODE_OF_WEIGHTMENT" class="form-control"></td>
+                                                                    <td  colspan="5">%</td>
+
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="3">Total Receipt Weight of Consignment</td>
+                                                                    <td>
+                                                                        <input type="text" (keypress)="numberOnly($event)" formControlName="TOTAL_WEIGHT_OF_CONSIGNMENT"  placeholder="Enter total receipt weight of consignment" class="form-control">
+                                                                    </td>
+
+
+                                                                </tr>
+															</thead>
+                                                        </table>
+                                                    </div>
+                                                </form>
+
+
+
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="row d-block text-center mb-2">
+                                        <button type="button" (click)="Save1()"
+                                            class="btn btn-primary btn-min-width ml-1">
+                                            Save </button>
+
+                                    </div>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+
+
+
+            <div class="row" *ngIf="!invoicediv">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Invoices Data </h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <!-- <div *ngIf="pdfbtn">
+                                <button class="btn btn-warning btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                    class="fa fa-file-excel-o"></i>
+                                Export To CSV</button>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="Downloadpdf()"><i
+                                        class="fa fa-download"></i>
+                                    Download PDF</button>
+
+                            </div> -->
+
+
+
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+
+                                <section class="create">
+                                    <form [formGroup]="InvoiceReportForm">
+                                        <div class="row align-items-end">
+
+                                            <div class="col-md-2" *ngIf="isdiv">
+                                                <div class="form-group thtd">
+                                                    <label for="WHtype">WareHouse Type <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Warehouse Type" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="WHtype"
+                                                        placeholder="Select WareHouse Type"
+                                                        (change)="LoadWarehouses('Warehouses')">
+                                                        <ng-option *ngFor="let c of WHTypelist"
+                                                            value="{{c.warehousE_TYPE_CODE}}">
+                                                            {{c.warehousE_TYPE}}
+                                                        </ng-option>
+                                                    </ng-select>
+
+
+                                                </div>
+
+                                            </div>
+
+                                            <div class="col-md-2" *ngIf="isdiv">
+                                                <div class="form-group thtd">
+                                                    <label for="Whname">WareHouse Name <span
+                                                            class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Warehouse Name" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="Whname"
+                                                        placeholder="Select WareHouse Name">
+                                                        <ng-option *ngFor="let c of whlist"
+                                                            value="{{c.warehousE_CODE}}">
+                                                            {{c.warehousE_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+
+
+                                                </div>
+
+                                            </div>
+
+                                            <div class="col-md-2">
+                                                <div class="form-group thtd">
+                                                    <label for="Whname">Invoice Code <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Invoice Code" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select placeholder="Invoice Code" formControlName="ICode">
+
+                                                        <ng-option class="invoice-dd" *ngFor="let inv of Invoicecodes"
+                                                            value="{{inv.iteM_ID}}">{{inv.iteM_ID}}</ng-option>
+                                                    </ng-select>
+
+
+                                                </div>
+
+                                            </div>
+
+                                            <div class="col-md-2">
+                                                <div class="form-group thtd">
+                                                    <label for="month">Month <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Month"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="month" placeholder="Select Month">
+                                                        <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                            {{c.column1}}
+                                                        </ng-option>
+                                                    </ng-select>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-2">
+                                                <div class="form-group thtd">
+                                                    <label for="year">Year <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Year"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="year" placeholder="Select Year">
+                                                        <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                            {{c.column1}}
+                                                        </ng-option>
+                                                    </ng-select>
+
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="col-md-2">
+
+                                                <button type="button" name="next" (click)="GetDetails();"
+                                                    class="btn btn-success btn-min-width mb-2"><i
+                                                        class="fa fa-paper-plane"></i> Get Details</button>
+
+                                            </div>
+
+
+                                        </div>
+
+                                        <div class="row mt-1" *ngIf="istable">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefs" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindData($event)" [pagination]="true"
+                                                        (cellClicked)="dataclicked($event)" [paginationPageSize]="20"
+                                                        [suppressExcelExport]="true"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+
+
+
+            <!--Level1 DATA START-->
+
+
+
+
+
+
+
+
+
+
+
+            <!-- <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Invoice Data </h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <section class="create">
+                                    <form [formGroup]="LevelForm">
+                                        <div class="row align-items-end">
+                                            <div class="col-md-2">
+                                                <div class="form-group thtd">
+                                                    <label for="month">Month <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Month"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="Month" placeholder="Select Month">
+                                                        <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                            {{c.column1}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <div class="form-group thtd">
+                                                    <label for="year">Year <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Year"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="Year" placeholder="Select Year">
+                                                        <ng-option *ngFor="let c of yearlist" value="{{c.column1}}">
+                                                            {{c.column1}}
+                                                        </ng-option>
+                                                    </ng-select>
+            
+                                                </div>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <button type="button" name="next" (click)="GetLevelDetails();"
+                                                    class="btn btn-success btn-min-width mb-2"><i
+                                                        class="fa fa-paper-plane"></i> Get Details
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 text-right mb-1" *ngIf="!level1">
+                                            <button class="btn btn-secondary btn-md" (click)="Back();"><i class="fa fa-long-arrow-left"></i>Back</button>
+                                        </div>
+                                        <div class="row mt-1" *ngIf="level1">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefsLevel1" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindDataLevel1($event)" [pagination]="true"
+                                                        (cellClicked)="dataclickedLevel1($event)" [paginationPageSize]="20"
+                                                        [suppressExcelExport]="true"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                           </div>
+                                        </div>
+                                        <div class="row mt-1" *ngIf="level2">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefsLevel2" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindDataLevel2($event)" (cellClicked)="dataclickedLevel2($event)" [pagination]="true" [paginationPageSize]="20"
+                                                        [suppressExcelExport]="true"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                           </div>
+                                        </div>
+                                        <div class="row mt-1"  *ngIf="level3">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine"
+                                                        [columnDefs]="columnDefsLevel3" [defaultColDef]="defaultColDef"
+                                                        (gridReady)="BindDataLevel3($event)" [pagination]="true" [paginationPageSize]="20"
+                                                        [suppressExcelExport]="true"
+                                                        [frameworkComponents]="frameworkComponents"
+                                                        rowSelection="single" [components]="components">
+                                                    </ag-grid-angular>
+                                                </div>
+                                           </div>
+                                        </div>
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+            
+
+
+
+
+            <!--Level1 DATA end-->
+
+
+
+
+
+
+
+
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+
+
+
+
+
+
+
+

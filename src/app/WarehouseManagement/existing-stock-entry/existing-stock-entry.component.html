@@ -1,0 +1,450 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-left col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">Existing Stock Entry / <span class="telugu-text f-15 telugu-heading">ఇప్పటికే నిల్వ ఉన్న సరుకు నమోదు</span></h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Warehouse</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Warehouse Management</a>
+                        </li>
+                        <li class="breadcrumb-item active">Existing Stock Entry
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">Existing Stock Entry / <span class="telugu-text f-15 telugu-heading">ఎక్సిస్టింగ్ స్టాక్ ఎంట్రీ</span></h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+
+
+                            <div *ngIf="IsPerAdd == '1'">
+                                <button class="btn btn-outline-secondary btn-md" type="button" (click)="AddStockEntry()"><i class="fa fa-plus-circle"></i>
+                                    Add</button>
+
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+                                <section class="create">
+
+                                    <div class="row mt-2">
+                                        <div class="col-md-12">
+                                            <div class="ag-theme-alpine">
+                                                <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true" [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single" [components]="components">
+                                                </ag-grid-angular>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </section>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->
+
+<!-- Edit Section Modal -->
+<div class="modal fade" bsModal #editModal="bs-modal" [config]="{backdrop: 'static'}" id="editSection" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editSectionLabel">Existing Stock Entry Form-CB (As On 31-08-2022)/ <span class="telugu-text f-15 telugu-heading">ఇప్పటికే నిల్వ ఉన్న సరుకు నమోదు (As On 31-08-2022-CB)</span></h5>
+                <button type="button" class="close" data-dismiss="modal" (click)="editModal.hide()" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <form class="form" [formGroup]="StockEntryForm">
+                    <div class="form-body">
+                        <div class="form-row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="DepositorName">Depositor Name /<br>
+                                        <span class="telugu-text f-10">డిపాసిటర్ పేరు</span><span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select Depositor Name"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="DepositorName" [ngClass]="{ 'is-invalid': isSubmit &&  stock.DepositorName.errors }" (change)="LoadBookings()" placeholder="Select Depositor Name">
+                                        <ng-option *ngFor="let dist of DeposiList" value="{{dist.registratioN_ID}}:{{dist.registratioN_TYPE}}">
+                                            {{dist.registratioN_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && stock.DepositorName.errors" class="invalid-feedback">
+                                        <div *ngIf="stock.DepositorName.errors.required">
+                                            Depositor Name is required</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="ReservationID">Reservation ID /<br>
+                                        <span class="telugu-text f-10">రిజర్వేషన్ ఐడి</span><span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select Reservation ID"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="ReservationID" [ngClass]="{ 'is-invalid': isSubmit &&  stock.ReservationID.errors }" (change)="LoadCommodities('COMMODITY_GROUP')" placeholder="Select Reservation ID">
+                                        <ng-option *ngFor="let dist of BookingList" value="{{dist.bookinG_ID}}:{{dist.commoditY_TYPE}}">
+                                            {{dist.bookinG_ID}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && stock.ReservationID.errors" class="invalid-feedback">
+                                        <div *ngIf="stock.ReservationID.errors.required">
+                                            Reservation ID is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="Insuname">Commodity Group /<br>
+                                        <span class="telugu-text f-10">సరుకు రకం</span> <span
+                                            class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave"
+                                            popover="Select Commodity Group" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="commoditygroup"
+                                        placeholder="Select Commodity Group"
+                                        (change)="LoadCommodities('COMMODITY')"
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  stock.commoditygroup.errors }">
+                                        <ng-option *ngFor="let c of CommogList"
+                                            value="{{c.commoditY_CODE}}">
+                                            {{c.commoditY_GROUP}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && stock.commoditygroup.errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="stock.commoditygroup.errors.required">
+                                            Commodity Group is required</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="CommodityName">Commodity Name /<br>
+                                        <span class="telugu-text f-10">సరుకు పేరు</span><span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select Commodity Name"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="CommodityName" [ngClass]="{ 'is-invalid': isSubmit &&  stock.CommodityName.errors }"  (change)="loadvarieties('VARIETY')" placeholder="Select Commodity Name">
+                                        <ng-option *ngFor="let dist of CommoList" value="{{dist.commoditY_ID}}">
+                                            {{dist.commodity}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && stock.CommodityName.errors" class="invalid-feedback">
+                                        <div *ngIf="stock.CommodityName.errors.required">
+                                            Commodity Name is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="Variety">Commodity Variety /<br>
+                                        <span class="telugu-text f-10">సరుకు వెరైటీ</span> <span
+                                            class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave"
+                                            popover="Select Commodity Group" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                        <ng-select formControlName="Variety"
+                                         placeholder="Select Variety" 
+                                         [ngClass]="{ 'is-invalid': isSubmit &&  stock.Variety.errors }" (change)="loadgrades('GRADE')">
+                                            <ng-option *ngFor="let c of comd_vartylist" value="{{c.varietY_ID}}">
+                                                {{c.varietY_NAME}}
+                                            </ng-option>
+                                        </ng-select>
+                                   
+                                    <div *ngIf="isSubmit && stock.Variety.errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="stock.Variety.errors.required">
+                                            Commodity Variety is required</div>
+                                    </div>
+                                </div>
+                            </div>
+                         
+
+                            
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="Grade">Grade /<br>
+                                        <span class="telugu-text f-10">గ్రేడ్</span> <span
+                                            class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave"
+                                            popover="Select Grade" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                        <ng-select formControlName="Grade" placeholder="Select Grade " 
+                                        [ngClass]="{ 'is-invalid': isSubmit &&  stock.Grade.errors }">
+                                            <ng-option *ngFor="let c of gradelist" value="{{c.grade_id}}">
+                                                {{c.grade_name}}
+                                            </ng-option>
+                                        </ng-select>
+                                   
+                                    <div *ngIf="isSubmit && stock.Grade.errors"
+                                        class="invalid-feedback">
+                                        <div *ngIf="stock.Grade.errors.required">
+                                            Grade is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="GodownName">Godown Number /<br>
+                                        <span class="telugu-text f-10">గోడౌన్ సంఖ్య</span><span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select Godown Name"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="GodownName" [ngClass]="{ 'is-invalid': isSubmit &&  stock.GodownName.errors }" (change)="LoadCompartments()" placeholder="Select Godown Name">
+                                        <ng-option *ngFor="let dist of DodownsList" value="{{dist.godowN_ID}}">
+                                            {{dist.godowN_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && stock.GodownName.errors" class="invalid-feedback">
+                                        <div *ngIf="stock.GodownName.errors.required">
+                                            Godown Name is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="CompartmentName">Compartment Number /<br>
+                                        <span class="telugu-text f-10">కంపార్ట్మెంట్ సంఖ్య</span><span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Select Compartment Name"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="CompartmentName" [ngClass]="{ 'is-invalid': isSubmit &&  stock.CompartmentName.errors }" (change)="LoadStacks()" placeholder="Select Compartment Name">
+                                        <ng-option *ngFor="let dist of CompartsList" value="{{dist.compartmenT_ID}}">
+                                            {{dist.compartmenT_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && stock.CompartmentName.errors" class="invalid-feedback">
+                                        <div *ngIf="stock.CompartmentName.errors.required">
+                                            Compartment Name is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="StackName">Stack Number /<br>
+                                        <span class="telugu-text f-10">స్టాక్ 
+                                            సంఖ్య</span><span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select Stack Name"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="StackName" [ngClass]="{ 'is-invalid': isSubmit &&  stock.StackName.errors }" placeholder="Select Stack Name">
+                                        <ng-option *ngFor="let dist of StacksList" value="{{dist.stacK_ID}}">
+                                            {{dist.stacK_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && stock.StackName.errors" class="invalid-feedback">
+                                        <div *ngIf="stock.StackName.errors.required">
+                                            Stack Name is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="StackType">Stack Type /<br>
+                                        <span class="telugu-text f-10">స్టాక్ రకం</span><span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select Stack Type"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="StackType" [ngClass]="{ 'is-invalid': isSubmit &&  stock.StackType.errors }" placeholder="Select Stack Type">
+                                        <ng-option *ngFor="let dist of StackTypeList" value="{{dist.id}}">
+                                            {{dist.stacK_TYPE}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && stock.StackType.errors" class="invalid-feedback">
+                                        <div *ngIf="stock.StackType.errors.required">
+                                            Stack Type is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="StackInDate">Stack In Date /<br>
+                                        <span class="telugu-text f-10">స్టాక్ వచ్చిన తేదీ</span><span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select In Date" placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <div class="input-group">
+                                        <input class="form-control" type="date" placeholder="DD-MM-YYYY" name="fdob" ngbDatepicker #d="ngbDatepicker" readonly formControlName="StackInDate" (click)="d.toggle()" [maxDate]="NgbDateStruct" [ngClass]="{ 'is-invalid': isSubmit && stock.StackInDate.errors }"
+                                        />
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary calendar" type="button" (click)="d.toggle()" type="button"><i
+                                                    class="ficon feather icon-calendar"></i></button>
+                                        </div>
+                                        <div *ngIf="isSubmit && stock.StackInDate.errors" class="invalid-feedback">
+                                            <div *ngIf="stock.StackInDate.errors.required">
+                                                Stack In Date is required</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="CropYear">Crop Year /<br>
+                                        <span class="telugu-text f-10">
+                                            పంట సంవత్సరం 
+                                            </span><span class="text-danger">*</span> <a
+                                            triggers="mouseenter:mouseleave" popover="Select Crop Year"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a></label>
+                                    <ng-select formControlName="CropYear" [ngClass]="{ 'is-invalid': isSubmit &&  stock.CropYear.errors }"
+                                     [readonly]="stock.ReservationID.value?.split(':')[1] == 'NON-AGRO'"  placeholder="Select Crop Year">
+                                        <ng-option *ngFor="let dist of cropyearlist" value="{{dist.iteM_ID}}">
+                                            {{dist.iteM_NAME}}
+                                        </ng-option>
+                                    </ng-select>
+                                    <div *ngIf="isSubmit && stock.CropYear.errors" class="invalid-feedback">
+                                        <div *ngIf="stock.CropYear.errors.required">
+                                            Crop Year is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="NoOfGunnyBags">Stack Weight(MT's)/<br>
+                                        <span class="telugu-text f-10">
+                                            స్టాక్ బరువు</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Stack Weight"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" maxlength="10" digitsOnly class="form-control" (input)="StackWeightChange()" placeholder="Stack Weight" formControlName="StackWeight" />
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="NoOfBags">No Of Bags /<br>
+                                        <span class="telugu-text f-10">సంచుల సంఖ్య</span><span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter No Of Bags"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" maxlength="10" numbersOnly class="form-control" placeholder="No Of Bags" (input)="NoOfBagsChange()"  formControlName="NoOfBags" [ngClass]="{ 'is-invalid': isSubmit && stock.NoOfBags.errors }" />
+                                    <div *ngIf="isSubmit && stock.NoOfBags.errors" class="invalid-feedback">
+                                        <div *ngIf="stock.NoOfBags.errors.required">
+                                            No Of Bags is required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="BagWeight">Net weight of each bag(In Kg's) /<br>
+                                        <span class="telugu-text f-10">
+                                            ప్రతి బ్యాగ్ నికర బరువు(Kg)</span><span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Net weight of each bag(In Kg's)"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" maxlength="10" digitsOnly class="form-control" readonly placeholder="Net weight of each bag(In Kg's)" formControlName="BagWeight" [ngClass]="{ 'is-invalid': isSubmit && stock.BagWeight.errors }" />
+                                    <div *ngIf="isSubmit && stock.BagWeight.errors" class="invalid-feedback">
+                                        <div *ngIf="stock.BagWeight.errors.required">
+                                            Net weight of each bagt(In Kg's) is Required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-md-3" style="display: none;">
+                                <div class="form-group">
+                                    <label for="GunnyBagWeight">Weight of empty gunny bag(In Kg's) /<br>
+                                        <span class="telugu-text f-10">
+                                            ఖాళీ గోనె సంచి బరువు(Kg)</span><span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Weight of empty gunny bag(In Kg's)"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" maxlength="10" digitsOnly class="form-control" placeholder=" Weight of empty gunny bag(In Kg's)" formControlName="GunnyBagWeight" [ngClass]="{ 'is-invalid': isSubmit && stock.GunnyBagWeight.errors }" />
+                                    <div *ngIf="isSubmit && stock.GunnyBagWeight.errors" class="invalid-feedback">
+                                        <div *ngIf="stock.GunnyBagWeight.errors.required">
+                                            Weight of empty gunny bag(In Kg's) is Required</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="MarketValue">Market Value(Per MT) /<br>
+                                        <span class="telugu-text f-10">మార్కెట్ విలువ</span><span class="text-danger">*</span>
+                                        <a triggers="mouseenter:mouseleave" popover="Enter Market Value(Per MT)"
+                                            placement="right">
+                                            <i class="fa fa-info-circle"></i>
+                                        </a>
+                                    </label>
+                                    <input type="text" maxlength="15" digitsOnly class="form-control" placeholder="Market Value(Per MT)" formControlName="MarketValue" [ngClass]="{ 'is-invalid': isSubmit && stock.MarketValue.errors }" />
+                                    <div *ngIf="isSubmit && stock.MarketValue.errors" class="invalid-feedback">
+                                        <div *ngIf="stock.MarketValue.errors.required">
+                                            Market Value(Per MT) is required</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12 text-center">
+                            <button type="button" class="btn btn-primary btn-min-width ml-1" (click)="SaveStockDetails()">
+                                <i class="fa fa-paper-plane"></i>
+                                Submit
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</div>

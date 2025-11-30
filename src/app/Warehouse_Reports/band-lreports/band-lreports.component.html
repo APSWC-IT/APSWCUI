@@ -1,0 +1,449 @@
+<!-- class 'hidden' for display none -->
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+<!-- BEGIN: Content-->
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">B&L Section Reports </h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>WareHouse Reports</a>
+                        </li>
+                        <li class="breadcrumb-item active">B&L Section Reports
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-body">
+            <!-- card actions section start -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">B&L Section Reports  </h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                            <div *ngIf="pdfbtn">
+                                <button class="btn btn-warning btn-md ml-1" type="button" (click)="ExportToExcel()"><i
+                                    class="fa fa-file-excel-o"></i>
+                                Export To CSV</button>
+                                <button class="btn btn-success btn-md ml-1" type="button" (click)="Downloadpdf()"><i
+                                    class="fa fa-download"></i>
+                                Download PDF</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-body">
+
+                                <div class="card bg-blue bg-lighten-5">
+                                    <div class="card-body py-1">
+                                        <div class="row justify-content-left">
+                                            <div class="col-md-12 text-left">
+                                                <div class="form-group mb-0">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="WHtype">B&L Section Reports <span class="text-danger">*</span>
+                                                                <a triggers="mouseenter:mouseleave"
+                                                                    popover="Select B & L Report" placement="right">
+                                                                    <i class="fa fa-info-circle"></i>
+                                                                </a>
+                                                            </label>
+                                                        </div> 
+                                                   
+                                                            <div class="form-group">
+                                                            <ng-select [(ngModel)]="BL" (change)="BLChange()" placeholder="Select B & L Report" >
+                                                                <ng-option value="SSRPP">
+                                                                    Space Reservation Particulars 
+                                                                </ng-option>
+
+                                                                <ng-option value="IGAP">
+                                                                    Investor Godown Agreement Particulars
+                                                                 </ng-option>
+
+                                                                 <ng-option value="IGBP">
+                                                                    Investor Godown Bank Guarantee Details
+                                                                 </ng-option> 
+                                                                 
+                                                                 <ng-option value="HGAP">
+                                                                    Hired Godown  Agreement Details
+                                                                 </ng-option>
+
+                                                                 <!-- <ng-option value="HGRB">
+                                                                    Hired Godowns Rent Bills Proforma
+                                                                 </ng-option> -->
+
+                                                                 <ng-option value="LOAP">
+                                                                    Let-Outs Agreement Details
+                                                                 </ng-option>
+
+                                                                 <ng-option value="SCAD">
+                                                                  Shopping Complex Agreement Details
+                                                                 </ng-option>
+
+                                                                 <!-- <ng-option value="WCR">
+                                                                    Lorry Weighbridge Charges Register
+                                                                 </ng-option> 
+
+                                                                 <ng-option value="WCB">
+                                                                  Weighment Charges Bill
+                                                                 </ng-option>-->
+                                                                
+                                                            </ng-select>                                                       
+        
+                                                            </div> 
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <section class="create">
+                                    <form [formGroup]="MonthlyConditionForm">
+                                        <div class="row align-items-end">
+                                            <div class="col-md-2" *ngIf="isdiv"  >
+                                                <div class="form-group">
+                                                    <label for="WHtype">WareHouse Type <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Warehouse Type" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="WHtype" placeholder="Select WareHouse Type" [ngClass]="{ 'is-invalid': isSubmit &&  monthly.WHtype.errors }" (change)="LoadWarehouses('Warehouses')">
+                                                        <ng-option *ngFor="let c of WHTypelist" value="{{c.warehousE_TYPE_CODE}}">
+                                                            {{c.warehousE_TYPE}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && monthly.WHtype.errors" class="invalid-feedback">
+                                                        <div *ngIf="monthly.WHtype.errors.required">
+                                                            WareHouse Type is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-2" *ngIf="isdiv" >
+                                                <div class="form-group">
+                                                    <label for="Whname">WareHouse Name <span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave"
+                                                            popover="Select Warehouse Name" placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="Whname" placeholder="Select WareHouse Name"
+                                                     [ngClass]="{ 'is-invalid': isSubmit &&  monthly.Whname.errors }"  (change)="LoadGodowns('Godown')">
+                                                        <ng-option *ngFor="let c of whlist" value="{{c.warehousE_CODE}}">
+                                                            {{c.warehousE_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && monthly.Whname.errors" class="invalid-feedback">
+                                                        <div *ngIf="monthly.Whname.errors.required">
+                                                            WareHouse Name is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                        
+                                            <div class="col-md-2" >
+                                                <div class="form-group">
+                                                    <label for="month">Month<span class="text-danger">*</span>
+                                                        <a triggers="mouseenter:mouseleave" popover="Select Month"
+                                                            placement="right">
+                                                            <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="month" placeholder="Select Month" (change)="LoadFarmers('Farmers')"
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  monthly.month.errors }">
+                                                        <ng-option *ngFor="let c of mothlist" value="{{c.column2}}">
+                                                            {{c.column1}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && monthly.month.errors"
+                                                        class="invalid-feedback">
+                                                        <div *ngIf="monthly.month.errors.required">
+                                                            Month is required</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-2">
+                                                <div class="form-group">
+                                                    <label for="year">Year <span class="text-danger">*</span>
+                                                        <a
+                                                        triggers="mouseenter:mouseleave"
+                                                        popover="Select Year"
+                                                        placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                    </label>
+                                                    <ng-select formControlName="year"
+                                                     placeholder="Select Year"                                                      
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  monthly.year.errors }">
+                                                        <ng-option *ngFor="let c of yearlist"
+                                                            value="{{c.column1}}">
+                                                            {{c.column1}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && monthly.year.errors" class="invalid-feedback">
+                                                        <div *ngIf="monthly.year.errors.required">
+                                                            Year
+                                                            is required</div>
+                                                    </div>
+                                            
+                                                </div>
+                                            
+                                            </div>
+                                            
+
+                                            <div class="col-md-2"   *ngIf="BL == 'MAR'">
+                                                <div class="form-group">
+                                                    <label for="Farmer">Depositor<span class="text-danger">*</span>
+                                                        <a
+                                                        triggers="mouseenter:mouseleave"
+                                                        popover="Select Depositor"
+                                                        placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                        </a> 
+                                                    </label>
+                                                    <ng-select formControlName="Farmer" placeholder="Select Depositer" 
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  monthly.Farmer.errors }"
+                                                        (change)="LoadCommodites('Commodity')">
+                                                        <ng-option *ngFor="let c of farmerlist"
+                                                            value="{{c.registratioN_ID}}">
+                                                            {{c.name}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && monthly.Farmer.errors" class="invalid-feedback">
+                                                        <div *ngIf="monthly.Farmer.errors.required">
+                                                             Depositor
+                                                            is required</div>
+                                                    </div>
+                                            
+                                                </div>
+                                            
+                                            </div>
+                                            <div class="col-md-2"   *ngIf="BL == 'MAR'">
+                                                <div class="form-group">
+                                                    <label for="cmdity">Commodity<span class="text-danger">*</span>
+                                                        <a
+                                                        triggers="mouseenter:mouseleave"
+                                                        popover="Select Commodity"
+                                                        placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                    </a>
+                                                    </label>
+                                                    <ng-select formControlName="cmdity"
+                                                     placeholder="Select Commodity" 
+                                                        [ngClass]="{ 'is-invalid': isSubmit &&  monthly.cmdity.errors }">
+                                                        <ng-option *ngFor="let c of cmdtylist"
+                                                            value="{{c.commodity_id}}">
+                                                            {{c.commodity}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && monthly.cmdity.errors" class="invalid-feedback">
+                                                        <div *ngIf="monthly.cmdity.errors.required">
+                                                            Commodity
+                                                            is required</div>
+                                                    </div>
+                                            
+                                                </div>
+                                            
+                                            </div>
+
+                                            <div class="col-md-2"  *ngIf="BL == 'MFR'">
+                                                <div class="form-group">
+                                                    <label for="Godown">Godown  
+                                                        <a
+                                                        triggers="mouseenter:mouseleave"
+                                                        popover="Select Godown"
+                                                        placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="Godown" placeholder="Select Godown" [ngClass]="{ 'is-invalid': isSubmit &&  monthly.Godown.errors }" (change)="ChangeGodown('Compart')">
+                                                        <ng-option *ngFor="let c of Godownlist" value="{{c.godowN_ID}}">
+                                                            {{c.godowN_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && monthly.Godown.errors" class="invalid-feedback">
+                                                        <div *ngIf="monthly.Godown.errors.required">
+                                                            Godown is required</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+                                            <div class="col-md-2"  *ngIf="BL == 'MFR'">
+                                                <div class="form-group">
+                                                    <label for="Compart">Compartment  
+                                                        <a
+                                                        triggers="mouseenter:mouseleave"
+                                                        popover="Select Compartment"
+                                                        placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="Compart" placeholder="Select Compartment" [ngClass]="{ 'is-invalid': isSubmit &&  monthly.Compart.errors }" (change)="ChangeCompartment('Stack')">
+                                                        <ng-option *ngFor="let c of Compartlist" value="{{c.compartmenT_ID}}">
+                                                            {{c.compartmenT_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && monthly.Compart.errors" class="invalid-feedback">
+                                                        <div *ngIf="monthly.Compart.errors.required">
+                                                            Compartment is required</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+
+
+                                            <div class="col-md-2"  *ngIf="BL == 'MFR'">
+                                                <div class="form-group">
+                                                    <label for="Stack">Stack 
+                                                        <a
+                                                        triggers="mouseenter:mouseleave"
+                                                        popover="Select Stack"
+                                                        placement="right">
+                                                        <i class="fa fa-info-circle"></i>
+                                                        </a>
+                                                    </label>
+                                                    <ng-select formControlName="Stack" placeholder="Select Stack" [ngClass]="{ 'is-invalid': isSubmit &&  monthly.Stack.errors }">
+                                                        <ng-option *ngFor="let c of Stacklist" value="{{c.stacK_ID}}">
+                                                            {{c.stacK_NAME}}
+                                                        </ng-option>
+                                                    </ng-select>
+                                                    <div *ngIf="isSubmit && monthly.Stack.errors" class="invalid-feedback">
+                                                        <div *ngIf="monthly.Stack.errors.required">
+                                                            Stack is required</div>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+                                            <div class="col-md-2">
+
+                                                <button type="button" name="next" (click)="GetDetails();" class="btn btn-success btn-min-width mb-2"><i
+                                                        class="fa fa-paper-plane"></i> Get Details</button>
+                                            </div>
+                                        </div>
+
+                                        <div class="row mt-1" *ngIf="'istable' && BL == 'SSRPP'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefs" [defaultColDef]="defaultColDef" (gridReady)="BindData($event)" [pagination]="true" [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row mt-1" *ngIf="'istable' && BL == 'IGAP'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsIGAP" [defaultColDef]="defaultColDef" (gridReady)="BindDataIGAP($event)" [pagination]="true" [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular> 
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row mt-1" *ngIf="'istable' && BL == 'IGBP'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsIGBP" [defaultColDef]="defaultColDef" (gridReady)="BindDataIGBP($event)" [pagination]="true" [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mt-1" *ngIf="'istable' && BL == 'HGAP'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsHGAP" [defaultColDef]="defaultColDef" (gridReady)="BindDataHGAP($event)" [pagination]="true" [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular> 
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row mt-1" *ngIf="'istable' && BL == 'HGRB'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsHGRB" [defaultColDef]="defaultColDef" (gridReady)="BindDataHGRB($event)" [pagination]="true" [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div> 
+                                        
+                                        <div class="row mt-1" *ngIf="'istable' && BL == 'LOAP'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsLOAP" [defaultColDef]="defaultColDef" (gridReady)="BindDataLOAP($event)" [pagination]="true" [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div> 
+
+                                        <div class="row mt-1" *ngIf="'istable' && BL == 'SCAD'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsSCAD" [defaultColDef]="defaultColDef" (gridReady)="BindDataSCAD($event)" [pagination]="true" [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div> 
+
+                                        <div class="row mt-1" *ngIf="'istable' && BL == 'WCR'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsWCR" [defaultColDef]="defaultColDef" (gridReady)="BindDataWCR($event)" [pagination]="true" [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div> 
+
+                                        <div class="row mt-1" *ngIf="'istable' && BL == 'WCB'">
+                                            <div class="col-md-12">
+                                                <div class="ag-theme-alpine">
+                                                    <ag-grid-angular #agGrid class="ag-theme-alpine" [columnDefs]="columnDefsWCB" [defaultColDef]="defaultColDef" (gridReady)="BindDataWCB($event)" [pagination]="true" [paginationPageSize]="20" [frameworkComponents]="frameworkComponents" rowSelection="single" [components]="components">
+
+                                                    </ag-grid-angular>
+                                                </div>
+                                            </div>
+                                        </div> 
+                                    </form>
+                                </section>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- END: Page Main-->

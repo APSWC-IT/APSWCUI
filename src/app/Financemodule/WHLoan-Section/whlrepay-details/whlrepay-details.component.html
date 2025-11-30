@@ -1,0 +1,360 @@
+<div class="preloader" [hidden]="!showloader">
+    <div class="spinner-border text-info spinner-border-lg" role="status">
+    </div>
+</div>
+
+
+<div class="app-content content">
+    <div class="content-overlay"></div>
+    <div class="content-wrapper">
+        <div class="content-header row">
+            <div class="content-header-right col-md-6 col-12 mb-1">
+                <h3 class="content-header-title">WareHouse Loan Repayment Details</h3>
+            </div>
+            <div class="content-header-right breadcrumbs-right breadcrumbs-top col-md-6 col-12">
+                <div class="breadcrumb-wrapper col-12">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a>Home</a>
+                        </li>
+                        <li class="breadcrumb-item"><a>Engg. Maintenance</a>
+                        </li>
+                        <li class="breadcrumb-item active">WareHouse Loan Repayment Details
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="content-body">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="card-title">WareHouse Loan Repayment Details</h4>
+                            <a class="heading-elements-toggle"><i class="fa fa-ellipsis-v font-medium-3"></i></a>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-body">
+                            <section class="create">
+                                <form>
+                                    <div class="row">
+                                        <div class="col-md-12 text-right  ">
+                                            <button class="btn btn-success mr-1" (click)="AddWHLoan();">
+                                                <i class="fa fa-plus-circle"></i>
+                                                Add</button>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-2">
+                                        <div class="col-md-12">
+                                            <div class="ag-theme-alpine">
+
+                                                <!-- <ag-grid-angular style="width: 100%;" #agGrid class="ag-theme-alpine"
+                                                    [columnDefs]="columnDefs" [floatingFilter]="true"
+                                                    (gridReady)="BindData($event)" [pagination]="true"
+                                                    [paginationPageSize]="20"
+                                                    [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                                    [components]="components">
+                                                </ag-grid-angular> -->
+                                                <!-- <ag-grid-angular style="width: 100%;" #agGrid class="ag-theme-alpine"
+                                                    [columnDefs]="columnDefs" [floatingFilter]="true"
+                                                    (gridReady)="BindData($event)" [pagination]="true"
+                                                    [paginationPageSize]="20"
+                                                    [frameworkComponents]="frameworkComponents" rowSelection="single"
+                                                    [components]="components">
+
+                                                </ag-grid-angular> -->
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </form>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Edit Section Modal -->
+<div class="modal fade" id="AddSection1" bsModal #EditModal="bs-modal" [config]="{backdrop: 'static'}" tabindex="-1"
+    aria-labelledby="addSectionLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="addSectionLabel1">WareHouse Loan Repayment Details
+                </h3>
+                <button type="button" class="close" data-dismiss="modal" (click)="Closemodal()" aria-label="Close">
+                    <!--  -->
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form [formGroup]="LoanRepAYAddForm">
+                    <div class="row">
+                        <input type="hidden" formControlName="WHLUNID" />
+                        <input type="hidden" formControlName="WHLTSNAT" />
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ItemType">Select WareHouse <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Select WareHouse Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+                                <ng-select formControlName="SLWareHouse"
+                                    [ngClass]="{ 'is-invalid': submitted && subf.SLWareHouse.errors }"
+                                    placeholder="Select WareHouse" (change)="ChangeWarelist()">
+                                    <ng-option value="" selected>Select WareHouse</ng-option>
+                                    <ng-option *ngFor="let Itemdd of WHList" [value]="Itemdd.requesT_ID">
+                                        {{Itemdd.warehousE_CODE}}
+                                    </ng-option>
+                                </ng-select>
+                                <!-- requesT_ID: "WH00001", warehousE_CODE -->
+                                <div *ngIf="submitted && subf.SLWareHouse.errors" class="invalid-feedback">
+                                    <div *ngIf="subf.SLWareHouse.errors.required"> WareHouse is
+                                        required
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="ItemType">Select LoanType <span class="text-danger">*</span> <a
+                                        triggers="mouseenter:mouseleave" popover="Select LoanType Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a></label>
+
+                                <ng-select formControlName="SLType"
+                                    [ngClass]="{ 'is-invalid': submitted && subf.SLType.errors }"
+                                    placeholder="Select LoanType" (change)="ChangeLoanlist()">
+                                    <ng-option value="" selected>Select LoanType</ng-option>
+                                    <ng-option *ngFor="let Itemdd of WHLTYlist" [value]="Itemdd.loan_id">
+                                        {{Itemdd.loan_name}}
+                                    </ng-option>
+                                </ng-select>
+                                <!-- requesT_ID: "WH00001", warehousE_CODE -->
+                                <div *ngIf="submitted && subf.SLType.errors" class="invalid-feedback">
+                                    <div *ngIf="subf.SLType.errors.required"> LoanType is
+                                        required
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="Section"> Sanction Amount <span class="text-danger">*</span>
+                                    <a triggers="mouseenter:mouseleave" popover="Enter Sanction Amount Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a>
+                                </label>
+                                <input type="text" formControlName="WHSAmount" autocomplete="off" class="form-control"
+                                    placeholder="Enter Sanction Amount" readonly>
+
+                                <div *ngIf="submitted && subf.WHSAmount.errors" class="invalid-feedback">
+                                    <div *ngIf="subf.WHSAmount.errors.required">Sanction Amount is required</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="Section"> Sanction Date <span class="text-danger">*</span>
+                                    <a triggers="mouseenter:mouseleave" popover="Enter Sanction Date Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a>
+                                </label>
+
+
+                                <input type="text" formControlName="WHLSDate" autocomplete="off" class="form-control"
+                                    placeholder="Enter Sanction Date" readonly>
+
+                                <div *ngIf="submitted && subf.WHLSDate.errors" class="invalid-feedback">
+                                    <div *ngIf="subf.WHLSDate.errors.required"> Sanction Date is required</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="Section">Interest Rate <span class="text-danger">*</span>
+                                    <a triggers="mouseenter:mouseleave" popover="Enter Interest Rate  Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a>
+                                </label>
+
+
+                                <input type="text" formControlName="WHLIRate" autocomplete="off" class="form-control"
+                                    placeholder="Enter Interest Rate" readonly>
+
+                                <div *ngIf="submitted && subf.WHLIRate.errors" class="invalid-feedback">
+                                    <div *ngIf="subf.WHLIRate.errors.required"> Interest Rate is required</div>
+                                </div>
+                            </div>
+                        </div>
+
+                      
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="Section"> Quarter Period<span class="text-danger">*</span>
+                                    <a triggers="mouseenter:mouseleave" popover="Enter Quarter Period Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a>
+                                </label>
+
+
+                                <input type="text" formControlName="WHLQPeriod" autocomplete="off" class="form-control"
+                                    placeholder="Enter Quarter Period" readonly>
+
+                                <div *ngIf="submitted && subf.WHLQPeriod.errors" class="invalid-feedback">
+                                    <div *ngIf="subf.WHLQPeriod.errors.required">Quarter Period is required
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="Section">Last Paid Date <span class="text-danger">*</span>
+                                    <a triggers="mouseenter:mouseleave" popover="Enter Last Paid Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a>
+                                </label>
+
+                                <input type="text" formControlName="WHFDate" autocomplete="off" class="form-control"
+                                    placeholder="Enter Last Paid  Date" readonly>
+
+                                <div *ngIf="submitted && subf.WHFDate.errors" class="invalid-feedback">
+                                    <div *ngIf="subf.WHFDate.errors.required"> Last Paid  Date is required</div>
+                                </div>
+
+                                <!-- <div class="input-group">
+                                    <input class="form-control" placeholder="DD-MM-YYYY" name="WHFDate" ngbDatepicker
+                                        #d3="ngbDatepicker" readonly formControlName="WHFDate" (click)="d3.toggle()"
+                                        [ngClass]="{ 'is-invalid': submitted && subf.WHFDate.errors }" />
+                                    <div class="input-group-append">
+                                        <button class="btn btn-outline-secondary calendar" type="button"
+                                            (click)="d3.toggle()" type="button"><i
+                                                class="ficon feather icon-calendar"></i></button>
+                                    </div>
+                                    <div *ngIf="submitted && subf.WHFDate.errors" class="invalid-feedback">
+                                        <div *ngIf="subf.WHFDate.errors.required"> From date is required</div>
+                                    </div>
+                                </div> -->
+
+                            </div>
+                        </div>
+
+
+
+
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="Section"> Financial Year<span class="text-danger">*</span>
+                                    <a triggers="mouseenter:mouseleave" popover="Enter Financial Year Here" placement="right">
+                                        <i class="fa fa-info-circle"></i>
+                                    </a>
+                                </label>
+
+
+                                <input type="text" formControlName="WHTDate" autocomplete="off" class="form-control"
+                                    placeholder="Enter Financial Year" readonly>
+
+                                <div *ngIf="submitted && subf.WHTDate.errors" class="invalid-feedback">
+                                    <div *ngIf="subf.WHTDate.errors.required"> Financial Year is required</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="Section">Principle EMI Amount <span class="text-danger">*</span></label>
+                                <input type="text" formControlName="WHLEMIAMount" autocomplete="off" class="form-control"
+                                    placeholder="Enter Principle EMI Amount " readonly>
+
+                                <div *ngIf="submitted && subf.WHLEMIAMount.errors" class="invalid-feedback">
+                                    <div *ngIf="subf.WHLEMIAMount.errors.required"> Principle EMI Amount is required</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="Section">No Of Quarters <span class="text-danger">*</span></label>
+                                <input type="text" formControlName="WHLNOQTRS" autocomplete="off" class="form-control"
+                                    placeholder="Enter No Of Quarters" readonly>
+
+                                <div *ngIf="submitted && subf.WHLNOQTRS.errors" class="invalid-feedback">
+                                    <div *ngIf="subf.WHLNOQTRS.errors.required"> No Of Quarters is required</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="Section">Loan Tenure <span class="text-danger">*</span></label>
+                                <input type="text" formControlName="WHLTenure" autocomplete="off" class="form-control"
+                                    placeholder="Enter Loan Tenure" readonly>
+
+                                <div *ngIf="submitted && subf.WHLTenure.errors" class="invalid-feedback">
+                                    <div *ngIf="subf.WHLTenure.errors.required"> Loan Tenure is required</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="Section">Date of Payment<span class="text-danger">*</span>
+                                    <a triggers="mouseenter:mouseleave" popover="Enter Date of Payment Interest  Here"
+                                        placement="right">
+                                        <i class="fa fa-info-circle"></i> </a>
+                                </label>
+
+
+                                <input type="text" formControlName="WHLDOPI" autocomplete="off" class="form-control"
+                                    placeholder="Enter Date of Payment Interest">
+
+                                <div *ngIf="submitted && subf.WHLDOPI.errors" class="invalid-feedback">
+                                    <div *ngIf="subf.WHLDOPI.errors.required"> Date of Payment Interest is required
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="Section">Remarks <span class="text-danger">*</span></label>
+
+
+                                <input type="text" formControlName="remarks" autocomplete="off" class="form-control"
+                                    placeholder="Enter remarks">
+
+                                <div *ngIf="submitted && subf.remarks.errors" class="invalid-feedback">
+                                    <div *ngIf="subf.remarks.errors.required"> Remarks is required</div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                      
+                    </div>
+                    <div class="row d-block text-center mb-2">
+                        <button type="button" class="btn btn-primary" (click)="SubmitAddDetails()">Submit</button>
+                        &nbsp;&nbsp;
+                        <button type="button" class="btn btn-primary" (click)="Closemodal()">Close</button>
+                        <!-- (click)="SubmitAddDetails();" -->
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
